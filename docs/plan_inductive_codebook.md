@@ -1,0 +1,139 @@
+# Plan: build a hierarchical codebook from the question alone (H8)
+
+Written 2026-12-03, before any code or model call. Changes to this plan after a run starts must be logged at the bottom with a reason.
+
+## 1. Goal and hypothesis
+
+Start with no codebook. Seed a vocabulary from the survey question only, then grow a hierarchical codebook from the answers, using the governance rules of `survey-gap-graph` (provisional terms, nearest-term and distinctness tests, merge/split with a logged reason, re-tag queue, periodic review).
+
+**H8.** On BES "most important issue" answers, the governed build recovers the hidden BES categories better than (B1) a one-shot LLM codebook and (B2) embedding clustering with LLM names, at no worse stability across answer orders.
+
+Track G in `README.md`; this is the first test of the graph method itself.
+
+## 2. Division of labour (hybrid)
+
+| Step | Done by | Why |
+|---|---|---|
+| Embeddings of every answer | Local open-source sentence-embedding model (CPU) | Free, deterministic, re-runnable; 81,549 short answers fit in memory |
+| Candidate detection: duplicates, merge pairs, split candidates, parent groupings, uncovered clusters, saturation | Local code on embeddings and tag counts | Cheap, auditable numbers; the LLM is only asked to judge what the numbers flag |
+| Seeding from the question; tagging answers; naming terms; writing definitions, include/exclude rules and distinctness tests; judging flagged merges and splits | Claude API | Needs language understanding |
+| Governance checks (no duplicate labels, nearest terms exist, parent exists, every change logged) | Local code, ported from `kg/vocab_tool.py` | Same refusals as the paper graph |
+
+## 3. Data, splits, and what the builder may see
+
+Data: `overall_large_coded.rda` (81,549 answers, waves 21-23), fetched by `analysis/fetch_bes_mii.sh`.
+
+The builder module loads only `id`, `wave` and answer text. The BES codes (`label`, `label_small`, `code`) are read only by the evaluation module. This is enforced in code (separate loader), not by convention.
+
+Question text given to the seeder (standard BES wording; to be checked against the wave 21-23 questionnaire before the first run):
+
+> As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?
+
+Splits, fixed with seed 20261203 before any run:
+
+| Split | Size | Use |
+|---|---|---|
+| dev | 5,000 random answers | Building the codebook (all three runs and both baselines) |
+| map | 2,000 random answers | Learning the induced-term to BES-category mapping for scoring only |
+| test | 10,000 random answers | All reported metrics |
+| rest | 64,549 | Optional final application and prevalence check; not used for any choice |
+
+The 3,000 double-coded answers are placed in `test` where they fall in it; they give the human-human ceiling.
+
+## 4. Codebook data model
+
+One JSON file per codebook version, shaped like `kg/vocab.json`:
+
+- term: `id`, `label`, `definition`, `include` (rule), `exclude` (rule), `parent`, `nearest` (1-3 ids), `distinct_test` (one line), `status` (`provisional` / `active` / `merged` / `split` / `retired`), `introduced_by` (answer id), `version_added`, `aliases`.
+- `log`: every add, promote, merge, split and parent change, with version, reason and the numbers that flagged it.
+- Answer tags stored separately: answer id, codebook version, up to 3 term ids (first = primary), or `uncodable`.
+
+The hierarchy is the `parent` field; the root is the question itself. Multi-label tags are allowed; scoring uses the primary tag.
+
+## 5. Procedure
+
+**Step 0. Seed.** The LLM gets the question text only and returns a root term and at most 5 top-level terms the wording implies, each with definition and include/exclude rules. No answers, no examples, no mention of BES. Saved as codebook v0.
+
+**Step 1. Embed.** Embed all 81,549 answers locally once; cache the vectors.
+
+**Step 2. Tag in batches.** Shuffle `dev` (seed per run). Send 50 answers per request with the current codebook. For each answer the LLM returns existing term ids, or `uncodable`, or a proposed term (label, definition, include, exclude, parent, nearest terms, distinctness test). Output is schema-constrained (structured outputs). The governance check accepts or refuses each proposal; refused proposals map to the nearest term and are logged.
+
+**Step 3. Review every 500 answers** (the 25-paper review, scaled). Local code flags; the LLM decides on flagged items only, with 5-10 example answers each:
+- **Promote** provisional terms used by 3 or more answers; terms unused for 2 reviews are retired.
+- **Merge candidates:** term pairs with centroid cosine similarity >= 0.85 or co-tag Jaccard >= 0.5.
+- **Split candidates:** terms with >= 40 answers whose embeddings split cleanly in two (k = 2 silhouette >= 0.25). An accepted split creates child terms; affected answers go to the re-tag queue and are re-tagged before the next batch.
+- **Parents:** agglomerative clustering of term centroids proposes parents for terms attached directly to the root.
+- **Uncovered:** answers tagged `uncodable` or with low similarity to every term centroid are clustered; clusters of >= 10 go to the LLM as possible new terms.
+
+Each review bumps the codebook version.
+
+**Step 4. Stop** when two consecutive reviews add fewer than 2 active terms per 1,000 answers (saturation), or when `dev` is used up. Report the saturation curve.
+
+**Step 5. Freeze and apply.** Tag `map` and `test` with the frozen codebook (classification only, no proposals), through the Message Batches API.
+
+**Runs:** three full builds with different answer orders (seeds 1-3).
+
+## 6. Baselines (same dev data, same final tagging step)
+
+- **B1 one-shot LLM codebook:** give the LLM the question and 500 random `dev` answers; ask for a hierarchical codebook in the same schema; then tag `map` and `test` with it exactly as in step 5.
+- **B2 embedding clustering:** cluster `dev` embeddings (HDBSCAN, plus k-means at k = 12 and k = 50 for reference); the LLM names each cluster and writes rules; assign `test` answers by nearest centroid and also by the LLM tagging step.
+
+## 7. Scoring (pre-stated)
+
+Reference = hidden BES codes, at 50 categories and at the 12-category `label_small` level.
+
+Primary:
+1. **Category recovery:** share of BES categories (at both levels) for which some induced term or subtree has F1 >= 0.5 on `test`, with the term-to-category mapping fixed on `map`. Reported overall and for categories under 1 % prevalence.
+2. **Adjusted mutual information** between induced primary tags and BES codes on `test`.
+
+Secondary: many-to-one purity; share of `test` answers left `uncodable`; prevalence error (total variation distance) after mapping; stability (adjusted Rand index between the three runs' tags on `test`; term counts); number of LLM calls, tokens, cost, wall time.
+
+Ceiling: the same metrics for the second human coder against the original code on the double-coded answers in `test`.
+
+Not scored but listed for review: induced terms that split a BES category or cut across two, with example answers. A mismatch may be a theme BES lumped together (memo C3/C6), not an error.
+
+**Decision rule (H8):** supported if the governed build beats both B1 and B2 on both primary outcomes at the 50-category level, with stability ARI no lower than B2's. Otherwise rejected for this dataset.
+
+## 8. Leakage and bias controls
+
+- The builder never loads BES codes (section 3).
+- **Recall probe:** before building, ask the same model, with no answers, to list the BES "most important issue" coding categories; score that list against the reference with the same mapping procedure. If the probe alone recovers much of the codebook, report it, as the model may know BES categories from training.
+- Repeat the build on a second dataset (Patient Joe, `data/datasets.md` rank 2) before claiming generality.
+- Answer-order effects are measured by the three runs, not assumed away.
+
+## 9. Technical choices
+
+- **LLM:** Claude Opus 5.5 (`claude-opus-5-5`, $4 / $20 per million input / output tokens) through the official Python SDK (`anthropic`). Thinking cannot be turned off on this model; effort `low` for tagging, `high` for seeding and review decisions. Structured outputs (`output_config.format`, `client.messages.parse`) for every response. Server-side refusal fallback enabled. Prompt caching: system prompt and codebook first, answers last, so batches under one codebook version share the cached prefix.
+- **Batch API** (50 % price, asynchronous) for step 5 and the baselines' tagging; the building loop itself is sequential, so it uses ordinary requests.
+- **Embeddings:** a small open-source English sentence-embedding model run on CPU (choice and version recorded in the results); vectors cached in `data/raw/`.
+- **Cost estimate** (to be checked against measured token use after the first 500 answers; the run pauses there for approval):
+  - one build on 5,000 dev answers: about 100 tagging requests plus about 10 reviews, roughly 1.5 M input and 0.4 M output tokens including thinking, about **$15**; three builds about $45;
+  - tagging `map` + `test` (12,000 answers) per codebook via the Batch API: about **$6**; for 3 builds + 2 baselines about $30;
+  - baselines' construction: a few dollars;
+  - total for H8 on the 5,000-answer design: **about $80-100**. Tagging all 81,549 answers per codebook would add about $40 each and is optional.
+- **Prerequisites:** an Anthropic API key for `api.anthropic.com` (reachable from the session; key not yet set); the embedding model download from Hugging Face (`huggingface.co` reachable; its file-download host may also need allowing).
+
+## 10. Files
+
+| Path | What |
+|---|---|
+| `induce/data.py` | Builder loader (text only) and evaluation loader (codes); split assignment |
+| `induce/embed.py` | Local embeddings, cached |
+| `induce/codebook.py` | Codebook model + governance checks (ported from `kg/vocab_tool.py`) |
+| `induce/llm.py` | Prompts, schemas, API calls, token and cost log |
+| `induce/build.py` | Steps 0-4 |
+| `induce/review.py` | Candidate detection for step 3 |
+| `induce/baselines.py` | B1, B2 |
+| `induce/score.py` | Section 7 metrics |
+| `docs/results/H8_*` | Plan deviations, outputs, write-up |
+
+## 11. Milestones
+
+1. Data loaders, splits, embeddings, codebook model with governance tests (no API cost).
+2. Seed + first 500 answers + first review on one run; **pause** to check prompts, governance behaviour and measured cost.
+3. Full build x 3, baselines, recall probe.
+4. Scoring and write-up; then Patient Joe.
+
+## Deviation log
+
+(none yet)
