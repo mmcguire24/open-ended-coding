@@ -40,6 +40,7 @@ The working hypothesis (see `docs/assessment.md`): **the graph is worth building
 | `analysis/` | Real-data analyses: `fetch_bes_mii.sh` (BES data), `bes_mii_prevalence.py` (H1 test) |
 | `sim/prevalence.py` | Exact identities + Monte Carlo: coding error to prevalence error; naive vs gold-only vs PPI vs PPI++ vs matrix inversion |
 | `induce/` | H8 inductive-codebook builder: data loaders and splits, local embeddings, codebook model with governance rules, review detectors |
+| `site/` | Static site (codebook explorer, hypotheses, papers, docs); `python site/export.py` refreshes `site/data/`; deployed by `.github/workflows/pages.yml` |
 | `tests/` | `python -m pytest -q tests` |
 | `docs/results/` | Saved outputs |
 

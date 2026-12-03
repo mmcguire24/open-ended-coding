@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Open-Ended Coding: testing whether graph-governed or other methods can code open-ended survey answers validly, cheaply and without biasing population estimates.">
+  <title>Open-Ended Coding — Research Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Open-Ended Coding home"><span class="brand-mark">OE</span><span>Open-Ended Coding<small>RESEARCH LOG</small></span></a>
+    <nav id="main-nav" aria-label="Sections"><button class="nav-btn active" data-view="overview">Overview</button><button class="nav-btn" data-view="codebook">Codebook experiment</button><button class="nav-btn" data-view="hypotheses">Hypotheses</button><button class="nav-btn" data-view="papers">Papers</button><button class="nav-btn" data-view="docs">Documents</button></nav>
+    <div class="top-meta"><span class="live-dot"></span><span id="snapshot">Repository snapshot</span></div>
+  </header>
+  <main>
+    <section id="overview" class="view active">
+      <div class="hero"><div class="eyebrow">CODING OPEN-ENDED SURVEY ANSWERS</div><h1>Can a governed codebook<br><em>grow from the answers?</em></h1><p class="hero-copy">This project asks which methods turn open-ended survey answers into codes that are valid, cheap, and give unbiased population estimates. The current experiment (H8) starts from the survey question alone, with no input codebook. It builds a hierarchical codebook from the answers under the governance rules of the sister project, <a href="https://github.com/mmcguire24/survey-gap-graph" target="_blank" rel="noopener">Survey Gap Graph</a>.</p><div class="hero-actions"><button class="primary-btn" data-go="codebook">See the induced codebook <span>↗</span></button><button class="text-btn" data-go="hypotheses">Browse hypotheses <span>→</span></button></div><div class="hero-note"><span class="live-dot"></span> Built from committed results only · no survey answer text is published</div></div>
+      <div class="stat-grid" id="stat-grid"></div>
+      <div class="section-head"><div><div class="eyebrow">THREE JOBS, OFTEN MIXED UP</div><h2>What "coding" has to get right</h2></div><p>Most studies score only classification accuracy. Estimation is the number readers use, and high accuracy does not make it unbiased.</p></div>
+      <div class="overview-grid three">
+        <div class="overview-tile static"><span class="tile-no">01 / DISCOVERY</span><strong>Which themes are there?</strong><p>Build the codebook. H8 tests building it inductively from the question alone, against a one-shot LLM codebook and embedding clustering.</p></div>
+        <div class="overview-tile static"><span class="tile-no">02 / CLASSIFICATION</span><strong>Which code fits each answer?</strong><p>Human, classifier or LLM. Errors are scored per category, not as overall accuracy alone.</p></div>
+        <div class="overview-tile static"><span class="tile-no">03 / ESTIMATION</span><strong>What share gave each theme?</strong><p>H1 on 81,549 BES answers: with 500 human codes, prediction-powered inference cuts RMSE about 3x against using the human codes alone.</p></div>
+      </div>
+      <div class="section-head mt"><div><div class="eyebrow">LATEST RESULT</div><h2>H8 milestone 2 pilot</h2></div><p>Seed from the question, tag the first 500 development answers, run one review, then pause.</p></div>
+      <div class="findings" id="findings"></div>
+      <div class="method-note"><div class="method-icon">i</div><div><strong>Rules this project keeps</strong><p>Every result must be provable mathematically, computationally or theoretically. Only existing public or permissioned data is used: no new surveys and no new human coding. Every hypothesis names its strongest non-graph baseline, and a graph component counts only if it beats that baseline on an outcome stated in advance.</p></div></div>
+    </section>
+
+    <section id="codebook" class="view">
+      <div class="page-heading"><div><div class="eyebrow">H8 / INDUCTIVE CODEBOOK · RUN 1</div><h1>The induced codebook</h1><p>Grown from the BES "most important issue" question and the first 500 development answers. BES categories were hidden from the builder.</p></div><div class="heading-stat"><strong id="term-count">–</strong><span>live terms, codebook v2</span></div></div>
+      <div class="question-card"><span class="eyebrow">ROOT · THE SURVEY QUESTION</span><p id="question"></p></div>
+      <div class="cb-layout">
+        <div class="tree-panel"><div class="graph-toolbar"><span>HIERARCHY · bar = answers with this primary code (of 500)</span><span class="concept-key"><span><i class="key-dot active-dot"></i>Active</span><span><i class="key-dot provisional-dot"></i>Provisional</span></span></div><div id="tree"></div></div>
+        <aside class="detail-panel" id="term-detail"><div class="empty-detail"><div class="empty-glyph">◉</div><strong>Select a term</strong><p>Its definition, include and exclude rules, distinctness test and change history appear here.</p></div></aside>
+      </div>
+      <div class="section-head mt"><div><div class="eyebrow">GOVERNANCE LOG</div><h2>Every change, with its reason</h2></div><p>Adds, refusals, promotions and re-parenting, in order. Refused proposals are mapped to an existing term and kept in the log.</p></div>
+      <div class="list-toolbar"><select id="log-filter" class="field"><option value="all">All actions</option></select></div>
+      <div id="log" class="log"></div>
+    </section>
+
+    <section id="hypotheses" class="view">
+      <div class="page-heading"><div><div class="eyebrow">FALSIFIABLE CLAIMS</div><h1>Hypotheses</h1><p>Each names one result, its strongest baseline, the outcome that decides it, and how it is checked.</p></div><div class="heading-stat"><strong id="hyp-count">–</strong><span>hypotheses</span></div></div>
+      <div id="hyp-list" class="hyp-list"></div>
+    </section>
+
+    <section id="papers" class="view">
+      <div class="page-heading"><div><div class="eyebrow">LITERATURE</div><h1>Papers</h1><p id="papers-checked">Every entry checked against OpenAlex.</p></div><div class="heading-stat"><strong id="paper-count">–</strong><span>verified papers</span></div></div>
+      <div class="list-toolbar"><input id="paper-search" type="search" class="field search-wide" placeholder="Search title, author, venue…"><select id="strand-filter" class="field"><option value="all">All strands</option></select></div><div class="result-count" id="paper-results"></div>
+      <div class="table-wrap"><table class="paper-table"><thead><tr><th>Paper</th><th>Venue / year</th><th>Authors</th><th>Strand</th></tr></thead><tbody id="paper-rows"></tbody></table></div>
+    </section>
+
+    <section id="docs" class="view">
+      <div class="page-heading"><div><div class="eyebrow">PLANS, RESULTS AND WRITE-UPS</div><h1>Documents</h1><p>Rendered from the repository's Markdown files.</p></div></div>
+      <div class="doc-layout"><nav id="doc-nav" class="doc-nav" aria-label="Documents"></nav><article id="doc-body" class="doc-body"></article></div>
+    </section>
+    <footer><span>Open-Ended Coding · Research Log</span><span><span id="commit"></span> · <a href="https://github.com/mmcguire24/open-ended-coding" target="_blank" rel="noopener">Source on GitHub ↗</a></span></footer>
+  </main>
+</body></html>

@@ -1,0 +1,113 @@
+"""Export repository results to site/data/site.json for the static site.
+
+Run from the repository root:  python site/export.py
+Reads only committed files (docs, results, lit). No answer text is exported.
+"""
+import html, json, re, subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "site" / "data" / "site.json"
+
+DOCS = [  # (id, path, group, title)
+    ("pilot", "docs/results/H8_m2_pilot.md", "H8 experiment", "Milestone 2 pilot: first 500 answers"),
+    ("plan", "docs/plan_inductive_codebook.md", "H8 experiment", "Plan: codebook from the question alone"),
+    ("m1", "docs/results/H8_m1.md", "H8 experiment", "Milestone 1: builder and calibration"),
+    ("h1", "docs/results/H1_bes_results.md", "H1 estimation", "H1 results: BES prevalence"),
+    ("h1plan", "docs/results/H1_bes_plan.md", "H1 estimation", "H1 plan"),
+    ("hyp", "docs/hypotheses.md", "Framework", "Hypotheses H1-H8"),
+    ("assess", "docs/assessment.md", "Framework", "Assessment of the founding memo"),
+    ("datasets", "data/datasets.md", "Framework", "Candidate datasets"),
+    ("memo", "docs/memo_2026-12-02.md", "Framework", "Founding memo"),
+]
+REPO = "https://github.com/mmcguire24/open-ended-coding/blob/main/"
+
+
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?!\w)", r"<em>\1</em>", s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', s)
+    return s
+
+
+def md(text):
+    """Small Markdown subset: headings, paragraphs, lists (one level of nesting), tables, quotes, code."""
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        ln = lines[i]
+        if not ln.strip():
+            i += 1; continue
+        if ln.startswith("```"):
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"):
+                j += 1
+            out.append("<pre><code>" + html.escape("\n".join(lines[i + 1:j])) + "</code></pre>"); i = j + 1; continue
+        m = re.match(r"(#{1,4})\s+(.*)", ln)
+        if m:
+            n = len(m.group(1)) + 1
+            out.append(f"<h{n}>{inline(m.group(2))}</h{n}>"); i += 1; continue
+        if ln.lstrip().startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            body = [r for r in rows[1:] if not all(re.fullmatch(r":?-{2,}:?", c) for c in r)]
+            t = "<div class='tbl'><table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>"
+            t += "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+            out.append(t + "</tbody></table></div>"); continue
+        if ln.startswith(">"):
+            q = []
+            while i < len(lines) and lines[i].startswith(">"):
+                q.append(lines[i][1:].strip()); i += 1
+            out.append("<blockquote>" + inline(" ".join(q)) + "</blockquote>"); continue
+        if re.match(r"\s*([-*]|\d+\.)\s", ln):
+            items, tag = [], "ol" if re.match(r"\s*\d+\.", ln) else "ul"
+            while i < len(lines) and (re.match(r"\s*([-*]|\d+\.)\s", lines[i]) or (lines[i].startswith("  ") and lines[i].strip())):
+                l = lines[i]
+                if re.match(r"\s{2,}([-*]|\d+\.)\s", l) and items:
+                    items[-1][1].append(re.sub(r"^\s*([-*]|\d+\.)\s+", "", l))
+                elif re.match(r"\s*([-*]|\d+\.)\s", l):
+                    items.append([re.sub(r"^\s*([-*]|\d+\.)\s+", "", l), []])
+                elif items:
+                    items[-1][0] += " " + l.strip()
+                i += 1
+            h = f"<{tag}>"
+            for head, sub in items:
+                h += "<li>" + inline(head) + ("<ul>" + "".join(f"<li>{inline(s)}</li>" for s in sub) + "</ul>" if sub else "") + "</li>"
+            out.append(h + f"</{tag}>"); continue
+        p = []
+        while i < len(lines) and lines[i].strip() and not re.match(r"(#{1,4}\s|\||>|```|\s*([-*]|\d+\.)\s)", lines[i]):
+            p.append(lines[i].strip()); i += 1
+        out.append("<p>" + inline(" ".join(p)) + "</p>")
+    return "\n".join(out)
+
+
+def hypotheses():
+    rows = []
+    for ln in (ROOT / "docs/hypotheses.md").read_text().split("\n"):
+        c = [x.strip() for x in ln.strip().strip("|").split("|")]
+        if ln.startswith("| H") and len(c) == 8:
+            rows.append(dict(zip(["id", "track", "hypothesis", "baseline", "outcome", "check", "novelty", "status"], c)))
+    return rows
+
+
+def main():
+    cb = json.loads((ROOT / "docs/results/H8_m2_pilot_codebook_v2.json").read_text())
+    counts = json.loads((ROOT / "docs/results/H8_m2_pilot_counts.json").read_text())
+    papers = json.loads((ROOT / "lit/papers.json").read_text())
+    try:
+        commit = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%h %cs"], text=True).strip()
+    except Exception:
+        commit = ""
+    docs = [dict(id=i, group=g, title=t, path=p, url=REPO + p, html=md((ROOT / p).read_text()))
+            for i, p, g, t in DOCS if (ROOT / p).exists()]
+    data = dict(commit=commit, codebook=cb, counts=counts, hypotheses=hypotheses(),
+                papers=papers["papers"], strands=papers["strands"], papers_checked=papers["checked"], docs=docs)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=0))
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(cb['terms'])} terms, {len(docs)} docs, {len(papers['papers'])} papers")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1300 @@
+{
+"commit": "fef24d4 2026-12-03",
+"codebook": {
+"version": 2,
+"question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+"n": 18,
+"terms": {
+"ROOT": {
+"id": "ROOT",
+"label": "issue facing the country",
+"definition": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+"include": "",
+"exclude": "",
+"parent": null,
+"status": "active",
+"nearest": [],
+"distinct_test": "",
+"aliases": [],
+"introduced_by": null,
+"version_added": 0
+},
+"T001": {
+"id": "T001",
+"label": "Economy and jobs",
+"definition": "Answers about money, prices, work and the cost of living.",
+"include": "Inflation, prices, cost of living, unemployment, jobs, wages, taxes, national debt, recession, housing affordability.",
+"exclude": "Complaints about government corruption or waste go to Government and politics; poverty, benefits and public services go to Social welfare and health.",
+"parent": "ROOT",
+"nearest": [],
+"distinct_test": "Is the concern about money, prices or work, rather than about who governs or how government behaves?",
+"aliases": [
+"Economy",
+"Jobs and finances"
+],
+"status": "active",
+"introduced_by": "seed",
+"version_added": 0
+},
+"T002": {
+"id": "T002",
+"label": "Government and politics",
+"definition": "Answers about how the country is governed, its leaders, parties, institutions and the political climate.",
+"include": "Corruption, government incompetence, political division and polarization, distrust of politicians, elections, democracy, partisanship, Congress or the president as an institution.",
+"exclude": "Concerns about a specific policy area (economy, immigration, security) go to that area's term.",
+"parent": "ROOT",
+"nearest": [
+"T001"
+],
+"distinct_test": "Is the complaint about the political process or the leaders themselves, rather than about a specific policy area?",
+"aliases": [
+"Politics",
+"Governance"
+],
+"status": "active",
+"introduced_by": "seed",
+"version_added": 0
+},
+"T003": {
+"id": "T003",
+"label": "Immigration",
+"definition": "Answers that name immigrants, borders or migration as the main problem.",
+"include": "Illegal immigration, border security, refugees, asylum, deportation, immigration levels.",
+"exclude": "Race relations or general discrimination go to Social and cultural values; jobs concerns with no migration focus go to Economy and jobs.",
+"parent": "ROOT",
+"nearest": [
+"T002",
+"T001"
+],
+"distinct_test": "Does the answer name immigrants, borders or migration as the problem?",
+"aliases": [
+"Border and immigration"
+],
+"status": "active",
+"introduced_by": "seed",
+"version_added": 0
+},
+"T004": {
+"id": "T004",
+"label": "Social welfare and health",
+"definition": "Answers about access to, or funding of, public services such as health care, education, housing support and social programs.",
+"include": "Health care costs and access, Medicare and Social Security, education, poverty, homelessness, welfare programs.",
+"exclude": "General prices or the cost of living go to Economy and jobs; drug or disease policy as a security matter goes to Security and foreign affairs.",
+"parent": "ROOT",
+"nearest": [
+"T001",
+"T002"
+],
+"distinct_test": "Is the concern about access to or funding of public services and welfare, rather than general prices or jobs?",
+"aliases": [
+"Healthcare and welfare",
+"Social services"
+],
+"status": "active",
+"introduced_by": "seed",
+"version_added": 0
+},
+"T005": {
+"id": "T005",
+"label": "Security and foreign affairs",
+"definition": "Answers about threats to national safety from abroad or from violence and crime, and about the country's relations with other nations.",
+"include": "War, terrorism, military and defense, foreign policy, relations with China or Russia, nuclear threats, crime and violence.",
+"exclude": "Border control and migration go to Immigration; domestic political conflict goes to Government and politics.",
+"parent": "ROOT",
+"nearest": [
+"T003",
+"T002"
+],
+"distinct_test": "Is the threat from other countries, terrorism or violence and crime, rather than domestic policy or the economy?",
+"aliases": [
+"National security",
+"Foreign policy",
+"Crime"
+],
+"status": "active",
+"introduced_by": "seed",
+"version_added": 0
+},
+"T006": {
+"id": "T006",
+"label": "Covid-19 pandemic",
+"definition": "Answers that name the coronavirus, covid or the pandemic, or its lockdowns and after-effects, as the main problem.",
+"include": "Covid, coronavirus, variants, lockdowns, ending or living with covid, pandemic recovery, misspellings of these.",
+"exclude": "Economic recovery in general with no mention of covid goes to Economic recovery and growth; health service funding goes to Social welfare and health.",
+"parent": "ROOT",
+"nearest": [
+"T004",
+"T001"
+],
+"distinct_test": "Does the answer name the virus, the pandemic or lockdowns as the problem, rather than the economy or health services?",
+"aliases": [
+"Coronavirus",
+"Covid",
+"Pandemic"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T007": {
+"id": "T007",
+"label": "Climate and environment",
+"definition": "Answers that name climate change, global warming or the environment as the main problem.",
+"include": "Climate change, global warming, climate crisis, the environment, pollution.",
+"exclude": "Energy bills and fuel prices go to Energy prices and bills.",
+"parent": "ROOT",
+"nearest": [
+"T005",
+"T001"
+],
+"distinct_test": "Is the concern about the planet and its environment, rather than about what energy costs?",
+"aliases": [
+"Environment",
+"Global warming"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T008": {
+"id": "T008",
+"label": "Energy prices and bills",
+"definition": "Answers that name the cost of energy, fuel or utilities as the main problem.",
+"include": "Energy prices, energy crisis, cost of energy, heating costs, fuel and utility bills.",
+"exclude": "Prices in general go to Cost of living and inflation; climate or environment concerns go to Climate and environment.",
+"parent": "T001",
+"nearest": [
+"T001",
+"T007"
+],
+"distinct_test": "Is the concern specifically about the price of energy, fuel or heating?",
+"aliases": [
+"Energy crisis",
+"Fuel costs"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T009": {
+"id": "T009",
+"label": "Economic recovery and growth",
+"definition": "Answers that name the economy's recovery, growth or performance as the main problem or goal.",
+"include": "Economic recovery, economic growth, recovery of the economy, getting the economy going again.",
+"exclude": "Prices and cost of living go to Cost of living and inflation; pandemic recovery with no economic focus goes to Covid-19 pandemic.",
+"parent": "T001",
+"nearest": [
+"T001",
+"T006"
+],
+"distinct_test": "Is the concern about the economy growing or recovering, rather than about what things cost?",
+"aliases": [
+"Economic growth",
+"Recovery"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T010": {
+"id": "T010",
+"label": "Government corruption and dishonesty",
+"definition": "Answers that name corruption, lies or dishonesty in the government or its leaders as the main problem.",
+"include": "Corruption, corrupt government, lies from government, corrupt officials, corrupt prime minister.",
+"exclude": "General incompetence or a poor government with no mention of corruption or lies goes to Government and politics.",
+"parent": "T002",
+"nearest": [
+"T002"
+],
+"distinct_test": "Does the answer accuse government or its people of corruption or dishonesty, rather than of poor performance?",
+"aliases": [
+"Corruption"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T011": {
+"id": "T011",
+"label": "Ukraine war and Russia",
+"definition": "Answers that name the war in Ukraine, Russia or Vladimir Putin as the main problem.",
+"include": "War in Ukraine, Ukraine, Russia, Putin, threat of war from Russia.",
+"exclude": "Relations with China or general foreign policy go to Security and foreign affairs; the energy crisis goes to Energy prices and bills.",
+"parent": "T005",
+"nearest": [
+"T005",
+"T002"
+],
+"distinct_test": "Is the concern about the war with or threat from Russia and Ukraine, rather than about security in general?",
+"aliases": [
+"Russia",
+"Ukraine"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T012": {
+"id": "T012",
+"label": "Brexit and UK union",
+"definition": "Answers that name Brexit, the UK's constitutional union or Scottish independence as the main issue.",
+"include": "Brexit, the UK remaining united, Scottish National Party and independence.",
+"exclude": "Immigration concerns go to Immigration; general government complaints go to Government and politics.",
+"parent": "ROOT",
+"nearest": [
+"T002",
+"T005"
+],
+"distinct_test": "Is the concern about the UK's relationship with the EU or the union of its nations?",
+"aliases": [
+"Brexit",
+"Scottish independence"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T013": {
+"id": "T013",
+"label": "Inequality and unfair distribution",
+"definition": "Answers that name unfair distribution of wealth, opportunity or public money between people or regions as the main problem.",
+"include": "Inequality, unequal wealth distribution, regional imbalance such as too much given to London.",
+"exclude": "Poverty without any inequality framing goes to Social welfare and health.",
+"parent": "ROOT",
+"nearest": [
+"T004",
+"T001"
+],
+"distinct_test": "Is the complaint that resources or wealth are unfairly shared between groups or regions?",
+"aliases": [
+"Regional inequality",
+"Wealth inequality"
+],
+"status": "active",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T014": {
+"id": "T014",
+"label": "Moral and social decline",
+"definition": "Answers that name a lack of moral, spiritual or social values as the main problem.",
+"include": "Moral decline, lack of spiritual direction, declining values.",
+"exclude": "Race relations or discrimination go to Social and cultural values if that term exists; otherwise to this term only when the framing is moral.",
+"parent": "ROOT",
+"nearest": [
+"T004"
+],
+"distinct_test": "Is the concern about moral or spiritual values, rather than about material conditions?",
+"aliases": [
+"Moral values",
+"Social values"
+],
+"status": "provisional",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T015": {
+"id": "T015",
+"label": "Don't know or no answer",
+"definition": "Answers in which the respondent names no problem, such as not sure or don't know.",
+"include": "Not sure, don't know, nothing, no opinion.",
+"exclude": "Answers that name any problem, however vague, go to a substantive term.",
+"parent": "T018",
+"nearest": [
+"T002"
+],
+"distinct_test": "Did the respondent name any problem at all, or only say they were unsure?",
+"aliases": [
+"Don't know",
+"Not sure"
+],
+"status": "provisional",
+"introduced_by": "002_tag",
+"version_added": 1
+},
+"T016": {
+"id": "T016",
+"label": "Injustice and unfairness",
+"definition": "Answers that name injustice or unfairness in general as the main problem, without a specific group, wealth gap or policy area.",
+"include": "Injustice, unfairness, things being unfair, lack of justice.",
+"exclude": "Unequal wealth, opportunity or regional imbalance goes to Inequality and unfair distribution; concerns about a specific policy area go to that area's term.",
+"parent": "ROOT",
+"nearest": [
+"T013",
+"T014"
+],
+"distinct_test": "Is the unfairness about how wealth, opportunity or public money is shared between people or regions (T013), or is it unspecified (this term)?",
+"aliases": [
+"Injustice",
+"Unfairness"
+],
+"status": "provisional",
+"introduced_by": "003_tag",
+"version_added": 1
+},
+"T017": {
+"id": "T017",
+"label": "Everything or too many problems",
+"definition": "Answers that name nearly everything, or too many problems to choose between, as the main problem.",
+"include": "Everything, all of it, too many things to list, the whole lot.",
+"exclude": "Answers that name one identifiable problem, even vaguely, go to a substantive term; answers naming no problem at all, such as not sure, go to Don't know or no answer.",
+"parent": "T018",
+"nearest": [
+"T015",
+"T002"
+],
+"distinct_test": "Does the answer name one identifiable problem (a substantive term), name none at all (Don't know), or refuse to pick any one problem (this term)?",
+"aliases": [
+"Everything",
+"All issues"
+],
+"status": "provisional",
+"introduced_by": "003_tag",
+"version_added": 1
+},
+"T018": {
+"id": "T018",
+"label": "No single problem named",
+"definition": "Answers that do not name one identifiable problem, either because the respondent names none or names too many to choose between.",
+"include": "Not sure, don't know, nothing, no opinion; everything, all of it, too many things to list, the whole lot.",
+"exclude": "Answers that name one identifiable problem, however vague, go to a substantive term. Answers naming a specific problem are never placed here.",
+"parent": "ROOT",
+"nearest": [
+"T015",
+"T017"
+],
+"distinct_test": "Does the answer name one identifiable problem? If so it is substantive; if it names no problem use Don't know; if it names too many to choose between use Everything.",
+"aliases": [
+"No substantive answer"
+],
+"status": "provisional",
+"introduced_by": "review",
+"version_added": 1
+}
+},
+"log": [
+{
+"version": 0,
+"action": "add",
+"at": "2026-12-03T22:50:21",
+"term": "T001",
+"label": "Economy and jobs",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "seed"
+},
+{
+"version": 0,
+"action": "add",
+"at": "2026-12-03T22:50:21",
+"term": "T002",
+"label": "Government and politics",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "seed"
+},
+{
+"version": 0,
+"action": "add",
+"at": "2026-12-03T22:50:21",
+"term": "T003",
+"label": "Immigration",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "seed"
+},
+{
+"version": 0,
+"action": "add",
+"at": "2026-12-03T22:50:21",
+"term": "T004",
+"label": "Social welfare and health",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "seed"
+},
+{
+"version": 0,
+"action": "add",
+"at": "2026-12-03T22:50:21",
+"term": "T005",
+"label": "Security and foreign affairs",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "seed"
+},
+{
+"version": 0,
+"action": "promote",
+"at": "2026-12-03T22:50:21",
+"term": "T001",
+"evidence": "seed term"
+},
+{
+"version": 0,
+"action": "promote",
+"at": "2026-12-03T22:50:21",
+"term": "T002",
+"evidence": "seed term"
+},
+{
+"version": 0,
+"action": "promote",
+"at": "2026-12-03T22:50:21",
+"term": "T003",
+"evidence": "seed term"
+},
+{
+"version": 0,
+"action": "promote",
+"at": "2026-12-03T22:50:21",
+"term": "T004",
+"evidence": "seed term"
+},
+{
+"version": 0,
+"action": "promote",
+"at": "2026-12-03T22:50:21",
+"term": "T005",
+"evidence": "seed term"
+},
+{
+"version": 1,
+"action": "version",
+"at": "2026-12-03T22:50:21",
+"note": "seed"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T006",
+"label": "Covid-19 pandemic",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T007",
+"label": "Climate and environment",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "refused",
+"at": "2026-12-03T22:51:18",
+"label": "Cost of living and inflation",
+"why": "nearest terms not live: ['NEW4']",
+"mapped_to": "T001",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T008",
+"label": "Energy prices and bills",
+"parent": "T001",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T009",
+"label": "Economic recovery and growth",
+"parent": "T001",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T010",
+"label": "Government corruption and dishonesty",
+"parent": "T002",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T011",
+"label": "Ukraine war and Russia",
+"parent": "T005",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T012",
+"label": "Brexit and UK union",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T013",
+"label": "Inequality and unfair distribution",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T014",
+"label": "Moral and social decline",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:18",
+"term": "T015",
+"label": "Don't know or no answer",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:58",
+"term": "T016",
+"label": "Injustice and unfairness",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "003_tag"
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:51:58",
+"term": "T017",
+"label": "Everything or too many problems",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "003_tag"
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T006",
+"evidence": {
+"uses": 181,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T007",
+"evidence": {
+"uses": 29,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T008",
+"evidence": {
+"uses": 17,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T009",
+"evidence": {
+"uses": 12,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T010",
+"evidence": {
+"uses": 13,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T011",
+"evidence": {
+"uses": 16,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T012",
+"evidence": {
+"uses": 14,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "promote",
+"at": "2026-12-03T22:53:26",
+"term": "T013",
+"evidence": {
+"uses": 3,
+"window_end": 500
+}
+},
+{
+"version": 1,
+"action": "add",
+"at": "2026-12-03T22:53:53",
+"term": "T018",
+"label": "No single problem named",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "review"
+},
+{
+"version": 1,
+"action": "set_parent",
+"at": "2026-12-03T22:53:53",
+"term": "T015",
+"old": "ROOT",
+"new": "T018",
+"reason": "Both flagged terms are non-substantive answers that analysts will want to report together. They stay as separate children because respondents differ: one names no problem, the other names too many to choose between.",
+"evidence": {
+"terms": [
+"T015",
+"T017"
+],
+"labels": [
+"Don't know or no answer",
+"Everything or too many problems"
+]
+}
+},
+{
+"version": 1,
+"action": "set_parent",
+"at": "2026-12-03T22:53:53",
+"term": "T017",
+"old": "ROOT",
+"new": "T018",
+"reason": "Both flagged terms are non-substantive answers that analysts will want to report together. They stay as separate children because respondents differ: one names no problem, the other names too many to choose between.",
+"evidence": {
+"terms": [
+"T015",
+"T017"
+],
+"labels": [
+"Don't know or no answer",
+"Everything or too many problems"
+]
+}
+},
+{
+"version": 2,
+"action": "version",
+"at": "2026-12-03T22:53:53",
+"note": "review at 500 answers"
+}
+]
+},
+"counts": {
+"run": 1,
+"answers": 500,
+"distinct_texts": 206,
+"multi_tag": 20,
+"primary": {
+"T006": 176,
+"T001": 128,
+"T004": 30,
+"T007": 29,
+"T003": 29,
+"T002": 22,
+"T011": 15,
+"T008": 15,
+"T010": 13,
+"T012": 12,
+"T005": 11,
+"T009": 10,
+"T013": 3,
+"T015": 2,
+"UNCODABLE": 2,
+"T014": 1,
+"T016": 1,
+"T017": 1
+},
+"any": {
+"T006": 181,
+"T001": 133,
+"T004": 32,
+"T007": 29,
+"T003": 29,
+"T002": 24,
+"T008": 17,
+"T011": 16,
+"T012": 14,
+"T010": 13,
+"T009": 12,
+"T005": 11,
+"T013": 3,
+"T015": 2,
+"UNCODABLE": 2,
+"T014": 1,
+"T016": 1,
+"T017": 1
+},
+"reviews": [
+{
+"window_end": 500,
+"version": 2,
+"flagged": {
+"merges": 0,
+"splits": 0,
+"parents": 2,
+"uncovered": 0,
+"auto": 2
+},
+"saturated": false
+}
+],
+"note": "Aggregate counts only; no answer text."
+},
+"hypotheses": [
+{
+"id": "H1",
+"track": "P",
+"hypothesis": "For survey-weighted category prevalence from LLM codes, a weighted PPI++ estimator is unbiased with valid CIs, and there is a closed-form rule (in n, N, per-category recall/precision, prevalence) for when it beats gold-only and naive in RMSE",
+"baseline": "Gold-only weighted mean; naive classify-and-count",
+"outcome": "Bias, RMSE, CI coverage by category",
+"check": "proof + simulation + reanalysis_public",
+"novelty": "partly_done (PPI known; survey-weighted rule new)",
+"status": "running: first BES test, `docs/results/H1_bes_results.md`"
+},
+{
+"id": "H2",
+"track": "G/A",
+"hypothesis": "Graph-derived features predict which responses are miscoded better than model confidence plus the He & Schonlau (2022) features",
+"baseline": "He & Schonlau model-assisted error model; LLM self-reported confidence; repeated-LLM-coding disagreement",
+"outcome": "Out-of-sample log-loss / AUC for \"code is wrong\" on double-coded data",
+"check": "reanalysis_public",
+"novelty": "open",
+"status": "open"
+},
+{
+"id": "H3",
+"track": "A",
+"hypothesis": "Active gold-coding with sampling probabilities from the H2 error model gives lower-variance prevalence estimates at fixed budget than confidence-only active inference",
+"baseline": "Zrnic & Candès (2024) active inference with model confidence; uniform sampling",
+"outcome": "Variance / CI width of prevalence at fixed review budget, coverage kept",
+"check": "simulation + reanalysis_public",
+"novelty": "open (depends on H2)",
+"status": "open"
+},
+{
+"id": "H4",
+"track": "G",
+"hypothesis": "Graph diagnostics (C1 uncovered, C2 overlap, C3 heterogeneity, C6 rare themes) recover planted codebook faults (merged, dropped, randomly split codes) more often than embedding-cluster and LLM-only diagnostics",
+"baseline": "Embedding clustering (silhouette, BERTopic); LLM codebook critique",
+"outcome": "Recovery rate and false-alarm rate of planted faults",
+"check": "simulation on public coded data",
+"novelty": "open",
+"status": "open"
+},
+{
+"id": "H5",
+"track": "P",
+"hypothesis": "Coding error matrices differ by respondent subgroup in existing coded data; the naive subgroup contrast is biased by (M1 - I) p1 - (M0 - I) p0; per-subgroup PPI removes it",
+"baseline": "Naive contrast; pooled-M correction",
+"outcome": "Bias of subgroup contrasts; test of M1 = M0 with multiplicity control",
+"check": "proof + reanalysis_public",
+"novelty": "partly_done (identity textbook; survey evidence new)",
+"status": "open"
+},
+{
+"id": "H6",
+"track": "P",
+"hypothesis": "A correction estimated on one wave and applied to another errs by (M_old^-1 M_new - I) p; a small per-wave gold sample with PPI bounds this, with a closed-form minimum per-wave n",
+"baseline": "Transported matrix inversion; re-coding a full wave",
+"outcome": "Bias across waves; required n",
+"check": "proof + simulation",
+"novelty": "open",
+"status": "open"
+},
+{
+"id": "H7",
+"track": "P",
+"hypothesis": "For multi-label codes, per-label PPI keeps label-wise validity, but co-occurrence estimates need a joint rectifier; give the estimator and its variance",
+"baseline": "Per-label naive; per-label PPI",
+"outcome": "Bias of co-occurrence rates",
+"check": "proof + simulation",
+"novelty": "open",
+"status": "open"
+},
+{
+"id": "H8",
+"track": "G",
+"hypothesis": "A codebook built inductively from the question alone, under the survey-gap-graph governance rules (provisional terms, distinctness tests, logged merge/split, periodic review), recovers hidden human categories better than a one-shot LLM codebook and embedding clustering, with no worse stability across answer orders",
+"baseline": "One-shot LLM codebook (B1); embedding clustering + LLM names (B2)",
+"outcome": "Category recovery (F1 >= 0.5) and adjusted mutual information vs hidden BES codes at 50 and 12 categories; stability ARI",
+"check": "reanalysis_public",
+"novelty": "open",
+"status": "open: plan in `docs/plan_inductive_codebook.md`"
+}
+],
+"papers": [
+{
+"id": "mellon2024",
+"authors": "Mellon, Bailey, Scott, Breckwoldt, Miori et al.",
+"year": 2024,
+"title": "Do AIs know what the most important issue is? Using language models to code open-text social survey responses at scale",
+"venue": "Research & Politics",
+"doi": "10.1177/20531680241231468",
+"openalex": "W4391758695",
+"strand": "llm_coding",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "vonderheyde2025",
+"authors": "von der Heyde, Haensch, Weiß, Daikeler",
+"year": 2025,
+"title": "Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation",
+"venue": "Survey Research Methods 19(4)",
+"doi": "10.18148/srm/2025.v19i4.8568",
+"openalex": "W4415332850",
+"strand": "llm_coding",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "maeda2025",
+"authors": "Maeda, Wang, Zhang, Banks, Kenney",
+"year": 2025,
+"title": "Balancing human and machine coding: Evaluating the credibility and potential of topic modeling for open-ended survey responses",
+"venue": "Computers in Human Behavior",
+"doi": "10.1016/j.chb.2025.108703",
+"openalex": "W4410384092",
+"strand": "discovery",
+"in_memo": true,
+"open_access": false,
+"status": "to_read"
+},
+{
+"id": "pietsch2019",
+"authors": "Pietsch, Lessmann",
+"year": 2019,
+"title": "Topic modeling for analyzing open-ended survey responses",
+"venue": "Journal of Business Analytics 1(2)",
+"doi": "10.1080/2573234X.2019.1590131",
+"openalex": "W2939962587",
+"strand": "discovery",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "jaeger2021",
+"authors": "Jaeger, Rasmussen",
+"year": 2021,
+"title": "Importance of data preparation when analysing written responses to open-ended questions",
+"venue": "Food Quality and Preference",
+"doi": "10.1016/j.foodqual.2021.104270",
+"openalex": "W3159664233",
+"strand": "automated_coding",
+"in_memo": true,
+"open_access": false,
+"status": "to_read"
+},
+{
+"id": "he2022",
+"authors": "He, Schonlau",
+"year": 2022,
+"title": "A Model-Assisted Approach for Finding Coding Errors in Manual Coding of Open-Ended Questions",
+"venue": "JSSAM 10(2)",
+"doi": "10.1093/jssam/smab022",
+"openalex": "W3190138084",
+"strand": "review_and_errors",
+"in_memo": true,
+"open_access": false,
+"status": "to_read"
+},
+{
+"id": "he2020",
+"authors": "He, Schonlau",
+"year": 2020,
+"title": "Automatic Coding of Open-ended Questions into Multiple Classes: Whether and How to Use Double Coded Data",
+"venue": "Survey Research Methods 14(3)",
+"doi": "10.18148/srm/2020.v14i3.7639",
+"openalex": "W3086958902",
+"strand": "review_and_errors",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "he2021",
+"authors": "He, Schonlau",
+"year": 2021,
+"title": "Coding Text Answers to Open-ended Questions: Human Coders and Statistical Learning Algorithms Make Similar Mistakes",
+"venue": "Methods, Data, Analyses 15(1)",
+"doi": "10.12758/mda.2020.10",
+"openalex": "W3112544537",
+"strand": "review_and_errors",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "glazier2021",
+"authors": "Glazier, Boydstun, Feezell",
+"year": 2021,
+"title": "Self-coding: A method to assess semantic validity and bias when coding open-ended responses",
+"venue": "Research & Politics",
+"doi": "10.1177/20531680211031752",
+"openalex": "W3185869393",
+"strand": "validity_and_bias",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "conrymurray2024",
+"authors": "Conry-Murray, Waltzer, DeBernardi, Fossum, Haasova et al.",
+"year": 2024,
+"title": "Validity and Transparency in Quantifying Open-Ended Data",
+"venue": "AMPPS",
+"doi": "10.1177/25152459241275217",
+"openalex": "W4404401475",
+"strand": "validity_and_bias",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "farjam2025",
+"authors": "Farjam, Meyer, Lohkamp",
+"year": 2025,
+"title": "A Practical Guide and Case Study on How to Instruct LLMs for Automated Coding During Content Analysis",
+"venue": "Social Science Computer Review",
+"doi": "10.1177/08944393251349541",
+"openalex": "W4411166431",
+"strand": "llm_coding",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "reich2026halc",
+"authors": "Reich, Thoms, Schrimpf",
+"year": 2026,
+"title": "Introducing HALC: a general pipeline for the systematic and reliable construction of prompts for automated coding with LLMs in the computational social sciences",
+"venue": "Communication Methods and Measures",
+"doi": "10.1080/19312458.2026.2693637",
+"openalex": "W7167580063",
+"strand": "llm_coding",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "olmosvallejo2026",
+"authors": "Olmos-Vallejo, Rodríguez-Mazahua, Machorro-Cano, Palet-Guzmán, Alor-Hernández et al.",
+"year": 2026,
+"title": "Application of Machine Learning and NLP Techniques for the Analysis of Surveys with Open-Ended Questions: A Scoping Review",
+"venue": "Computers 15(6)",
+"doi": "10.3390/computers15060342",
+"openalex": "W7162409195",
+"strand": "review_article",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "kosmajac2020",
+"authors": "Kosmajac, Smith, Keselj, Kirkland",
+"year": 2020,
+"title": "Graph-based Topic Extraction Using Centroid Distance of Phrase Embeddings on Healthy Aging Open-ended Survey Questions",
+"venue": "ICDM Workshops",
+"doi": "10.1109/icdmw51313.2020.00088",
+"openalex": "W3129531092",
+"strand": "graph_and_rules",
+"in_memo": true,
+"open_access": false,
+"status": "to_read"
+},
+{
+"id": "kraljnovak2009",
+"authors": "Kralj Novak, Lavrač, Webb",
+"year": 2009,
+"title": "Supervised Descriptive Rule Discovery: A Unifying Survey of Contrast Set, Emerging Pattern and Subgroup Mining",
+"venue": "JMLR 10",
+"doi": null,
+"openalex": "W2156821882",
+"strand": "graph_and_rules",
+"in_memo": true,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "angelopoulos2023",
+"authors": "Angelopoulos, Bates, Fannjiang, Jordan, Zrnic",
+"year": 2023,
+"title": "Prediction-powered inference",
+"venue": "Science",
+"doi": "10.1126/science.adi6000",
+"openalex": "W4388520288",
+"strand": "estimation",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "angelopoulos2026ppipp",
+"authors": "Angelopoulos, Duchi, Zrnic",
+"year": 2026,
+"title": "PPI++: Efficient prediction-powered inference",
+"venue": "Annals of Applied Statistics (arXiv 2311.01453)",
+"doi": "10.1214/26-aoas2215",
+"openalex": "W4388327685",
+"strand": "estimation",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "egami2023",
+"authors": "Egami, Hinck, Stewart, Wei",
+"year": 2023,
+"title": "Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of LLMs",
+"venue": "NeurIPS 36",
+"doi": "10.52202/075280-3000",
+"openalex": "W7133232943",
+"strand": "estimation",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "zrnic2024",
+"authors": "Zrnic, Candès",
+"year": 2024,
+"title": "Active Statistical Inference",
+"venue": "ICML",
+"doi": "10.48550/arxiv.2403.03208",
+"openalex": "W4392539015",
+"strand": "estimation",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "forman2008",
+"authors": "Forman",
+"year": 2008,
+"title": "Quantifying counts and costs via classification",
+"venue": "Data Mining and Knowledge Discovery",
+"doi": "10.1007/s10618-008-0097-y",
+"openalex": "W1972047492",
+"strand": "estimation",
+"in_memo": false,
+"open_access": false,
+"status": "to_read"
+},
+{
+"id": "saerens2002",
+"authors": "Saerens, Latinne, Decaestecker",
+"year": 2002,
+"title": "Adjusting the Outputs of a Classifier to New a Priori Probabilities: A Simple Procedure",
+"venue": "Neural Computation",
+"doi": "10.1162/089976602753284446",
+"openalex": "W2141253686",
+"strand": "estimation",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "hopkins2010",
+"authors": "Hopkins, King",
+"year": 2010,
+"title": "A Method of Automated Nonparametric Content Analysis for Social Science",
+"venue": "AJPS",
+"doi": "10.1111/j.1540-5907.2009.00428.x",
+"openalex": "W2171060319",
+"strand": "estimation",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "rogan1978",
+"authors": "Rogan, Gladen",
+"year": 1978,
+"title": "Estimating prevalence from the results of a screening test",
+"venue": "American Journal of Epidemiology",
+"doi": "10.1093/oxfordjournals.aje.a112510",
+"openalex": "W2271596670",
+"strand": "estimation",
+"in_memo": false,
+"open_access": false,
+"status": "to_read"
+},
+{
+"id": "schonlau2016",
+"authors": "Schonlau, Couper",
+"year": 2016,
+"title": "Semi-automated categorization of open-ended questions",
+"venue": "Survey Research Methods",
+"doi": "10.18148/srm/2016.v10i2.6213",
+"openalex": "W2518575839",
+"strand": "automated_coding",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "gweon2017",
+"authors": "Gweon, Schonlau, Kaczmirek, Blohm, Steiner",
+"year": 2017,
+"title": "Three Methods for Occupation Coding Based on Statistical Learning",
+"venue": "Journal of Official Statistics",
+"doi": "10.1515/jos-2017-0006",
+"openalex": "W2591159053",
+"strand": "automated_coding",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+},
+{
+"id": "gilardi2023",
+"authors": "Gilardi, Alizadeh, Kubli",
+"year": 2023,
+"title": "ChatGPT outperforms crowd workers for text-annotation tasks",
+"venue": "PNAS",
+"doi": "10.1073/pnas.2305016120",
+"openalex": "W4384662964",
+"strand": "llm_coding",
+"in_memo": false,
+"open_access": true,
+"status": "to_read"
+}
+],
+"strands": [
+"llm_coding",
+"automated_coding",
+"discovery",
+"review_and_errors",
+"validity_and_bias",
+"estimation",
+"graph_and_rules",
+"review_article"
+],
+"papers_checked": "2026-12-03 via OpenAlex resolve_references (title, authors, DOI matched)",
+"docs": [
+{
+"id": "pilot",
+"group": "H8 experiment",
+"title": "Milestone 2 pilot: first 500 answers",
+"path": "docs/results/H8_m2_pilot.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/results/H8_m2_pilot.md",
+"html": "<h2>H8 milestone 2 pilot: seed, first 500 dev answers, first review (run 1)</h2>\n<p>Run 2026-12-03. Run 1, answer order seed 1, dev split only. <strong>No scoring was done:</strong> BES codes were not loaded, and the builder ran unchanged from milestone 1 apart from <code>induce/build.py</code> (the request/apply loop). The frozen codebook is in <code>H8_m2_pilot_codebook_v2.json</code> (terms, rules and the full change log; no answer text).</p>\n<h3>How the LLM steps were run (deviation 4)</h3>\n<p>The plan (section 9) calls for Claude Opus 5.5 through the API. No API key was set, so the pilot used <strong>fresh Claude Haiku sub-agents, one per step</strong>, with a file-based protocol:</p>\n<ul><li><code>python -m induce.build next</code> writes the request (prompt + codebook + answers) to a file;</li><li>a new sub-agent with no prior context reads only that file and writes one JSON reply;</li><li>the run discarded any agent that made more than two tool calls (none had to be discarded);</li><li><code>python -m induce.build apply</code> checks and applies the reply (<code>induce/pilot_step.sh</code>).</li></ul>\n<p>The orchestrating session never wrote a tag, a term or a review decision. It had seen BES category labels while working on H1, so it is barred from the LLM steps.</p>\n<h3>What happened</h3>\n<div class='tbl'><table><thead><tr><th>Step</th><th>Kind</th><th>Unique texts</th><th>Result</th></tr></thead><tbody><tr><td>001</td><td>seed (question only)</td><td>0</td><td>5 top-level terms</td></tr><tr><td>002</td><td>tag</td><td>100</td><td>10 terms added, 1 refused (see bug below)</td></tr><tr><td>003</td><td>tag</td><td>100</td><td>2 terms added</td></tr><tr><td>004</td><td>tag</td><td>6</td><td>0 added (the other 494 answers repeated texts already tagged)</td></tr><tr><td>005</td><td>review at 500</td><td>–</td><td>8 terms auto-promoted; 2 parent groups flagged, 1 accepted</td></tr></tbody></table></div>\n<p>500 answers were covered by 206 distinct texts. 20 answers have more than one tag and 2 are <code>UNCODABLE</code>. The codebook is now v2, with 13 active and 5 provisional terms, of which 7 sit below the root.</p>\n<p>Primary-tag counts over the first 500 answers:</p>\n<div class='tbl'><table><thead><tr><th>Term</th><th>n</th></tr></thead><tbody><tr><td>Covid-19 pandemic</td><td>176</td></tr><tr><td>Economy and jobs</td><td>128</td></tr><tr><td>Social welfare and health</td><td>30</td></tr><tr><td>Climate and environment</td><td>29</td></tr><tr><td>Immigration</td><td>29</td></tr><tr><td>Government and politics</td><td>22</td></tr><tr><td>Ukraine war and Russia (under Security)</td><td>15</td></tr><tr><td>Energy prices and bills (under Economy)</td><td>15</td></tr><tr><td>Government corruption and dishonesty (under Government)</td><td>13</td></tr><tr><td>Brexit and UK union</td><td>12</td></tr><tr><td>Security and foreign affairs</td><td>11</td></tr><tr><td>Economic recovery and growth (under Economy)</td><td>10</td></tr><tr><td>Inequality and unfair distribution</td><td>3</td></tr><tr><td>Don't know or no answer</td><td>2</td></tr><tr><td>Moral and social decline; Injustice and unfairness; Everything or too many problems</td><td>1 each</td></tr></tbody></table></div>\n<p>The review created one parent, \"No single problem named\", over \"Don't know\" and \"Everything or too many problems\". It kept a nine-term group at the root. No merge, split or uncovered cluster passed its threshold.</p>\n<h3>Findings</h3>\n<ol><li><strong>The seed is US-centric.</strong> The question says \"the country\" without naming it, so the seed includes Medicare, Congress and the president. It has no pandemic, Brexit or environment terms. The answers fixed this in the first batch (Covid, Brexit and Climate were all added in batch 002). This supports the plan's design: the vocabulary has to come from the answers. It also means seed quality depends on how the question is worded, and the BES wording is still unverified (<code>QUESTION_VERIFIED = False</code>).</li><li><strong>Builder bug (fixed after the pilot; deviation 5).</strong> In batch 002, \"Cost of living and inflation\" was refused because its <code>nearest</code> list pointed to a term proposed later in the same reply. Its answers went to \"Economy and jobs\". Proposals now wait until their references exist (<code>_add_proposals</code>, test <code>test_forward_and_cyclic_refs_within_one_reply</code>). The pilot itself was not re-run, so this run has no cost-of-living child term. Two other rules still refer to that label.</li><li><strong>Rule text can name terms that do not exist.</strong> The seed's Immigration rule says to send some answers to \"Social and cultural values\", and the Economic-recovery and Energy rules name \"Cost of living and inflation\". Neither term exists. The governance checks look at ids, not at labels quoted inside rule text. Proposed check: the review flags any quoted label that matches no live term.</li><li><strong>The parent threshold is too loose for centroids.</strong> The threshold of 0.67 is calibrated on pairs of single answers. Centroids are averages, so they sit closer together, and 9 of the 13 root terms fell into one flagged group. Haiku rightly kept them separate, but the flag carries no information. Proposed fix: calibrate the parent threshold on centroid pairs from shuffled tag assignments, or flag only groups of 2–4 terms.</li><li><strong>Saturation is far off:</strong> 13 new active terms per 500 answers is 26 per 1,000, against the stopping rule of fewer than 2.</li><li><strong>Measured cost.</strong><ul><li>All five requests total 35.8 KB, about 9k input tokens. All replies total 16.4 KB, about 4k output tokens.</li><li>At Opus 5.5 API prices ($4 / $20 per million) that is about $0.12 per 500 answers before thinking tokens. Dev has 1,249 distinct texts, so a full build should cost well under the $15 in plan section 9, even with thinking.</li><li>Sub-agent route: each fresh agent used 70k–84k tokens. Nearly all of that is fixed per-agent overhead, not the request. That is about 0.4M Haiku tokens per 500 answers, so this route costs far more than the API.</li></ul></li></ol>\n<h3>Before milestone 3 (needs a go-ahead)</h3>\n<ul><li>Decide which LLM runs the full builds: the API (needs a key; plan as written) or sub-agents (Haiku or another model, logged as a deviation).</li><li>Apply the fixes for findings 3 and 4, or decide to keep them as they are.</li><li>Verify the BES question wording for waves 21–23.</li><li>Then start runs 1–3 from scratch, so that all three use the same code.</li></ul>"
+},
+{
+"id": "plan",
+"group": "H8 experiment",
+"title": "Plan: codebook from the question alone",
+"path": "docs/plan_inductive_codebook.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/plan_inductive_codebook.md",
+"html": "<h2>Plan: build a hierarchical codebook from the question alone (H8)</h2>\n<p>Written 2026-12-03, before any code or model call. Changes to this plan after a run starts must be logged at the bottom with a reason.</p>\n<h3>1. Goal and hypothesis</h3>\n<p>Start with no codebook. Seed a vocabulary from the survey question only, then grow a hierarchical codebook from the answers, using the governance rules of <code>survey-gap-graph</code> (provisional terms, nearest-term and distinctness tests, merge/split with a logged reason, re-tag queue, periodic review).</p>\n<p><strong>H8.</strong> On BES \"most important issue\" answers, the governed build recovers the hidden BES categories better than (B1) a one-shot LLM codebook and (B2) embedding clustering with LLM names, at no worse stability across answer orders.</p>\n<p>Track G in <code>README.md</code>; this is the first test of the graph method itself.</p>\n<h3>2. Division of labour (hybrid)</h3>\n<div class='tbl'><table><thead><tr><th>Step</th><th>Done by</th><th>Why</th></tr></thead><tbody><tr><td>Embeddings of every answer</td><td>Local open-source sentence-embedding model (CPU)</td><td>Free, deterministic, re-runnable; 81,549 short answers fit in memory</td></tr><tr><td>Candidate detection: duplicates, merge pairs, split candidates, parent groupings, uncovered clusters, saturation</td><td>Local code on embeddings and tag counts</td><td>Cheap, auditable numbers; the LLM is only asked to judge what the numbers flag</td></tr><tr><td>Seeding from the question; tagging answers; naming terms; writing definitions, include/exclude rules and distinctness tests; judging flagged merges and splits</td><td>Claude API</td><td>Needs language understanding</td></tr><tr><td>Governance checks (no duplicate labels, nearest terms exist, parent exists, every change logged)</td><td>Local code, ported from <code>kg/vocab_tool.py</code></td><td>Same refusals as the paper graph</td></tr></tbody></table></div>\n<h3>3. Data, splits, and what the builder may see</h3>\n<p>Data: <code>overall_large_coded.rda</code> (81,549 answers, waves 21-23), fetched by <code>analysis/fetch_bes_mii.sh</code>.</p>\n<p>The builder module loads only <code>id</code>, <code>wave</code> and answer text. The BES codes (<code>label</code>, <code>label_small</code>, <code>code</code>) are read only by the evaluation module. This is enforced in code (separate loader), not by convention.</p>\n<p>Question text given to the seeder (standard BES wording; to be checked against the wave 21-23 questionnaire before the first run):</p>\n<blockquote>As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?</blockquote>\n<p>Splits, fixed with seed 20261203 before any run:</p>\n<div class='tbl'><table><thead><tr><th>Split</th><th>Size</th><th>Use</th></tr></thead><tbody><tr><td>dev</td><td>5,000 random answers</td><td>Building the codebook (all three runs and both baselines)</td></tr><tr><td>map</td><td>2,000 random answers</td><td>Learning the induced-term to BES-category mapping for scoring only</td></tr><tr><td>test</td><td>10,000 random answers</td><td>All reported metrics</td></tr><tr><td>rest</td><td>64,549</td><td>Optional final application and prevalence check; not used for any choice</td></tr></tbody></table></div>\n<p>The 3,000 double-coded answers are placed in <code>test</code> where they fall in it; they give the human-human ceiling.</p>\n<h3>4. Codebook data model</h3>\n<p>One JSON file per codebook version, shaped like <code>kg/vocab.json</code>:</p>\n<ul><li>term: <code>id</code>, <code>label</code>, <code>definition</code>, <code>include</code> (rule), <code>exclude</code> (rule), <code>parent</code>, <code>nearest</code> (1-3 ids), <code>distinct_test</code> (one line), <code>status</code> (<code>provisional</code> / <code>active</code> / <code>merged</code> / <code>split</code> / <code>retired</code>), <code>introduced_by</code> (answer id), <code>version_added</code>, <code>aliases</code>.</li><li><code>log</code>: every add, promote, merge, split and parent change, with version, reason and the numbers that flagged it.</li><li>Answer tags stored separately: answer id, codebook version, up to 3 term ids (first = primary), or <code>uncodable</code>.</li></ul>\n<p>The hierarchy is the <code>parent</code> field; the root is the question itself. Multi-label tags are allowed; scoring uses the primary tag.</p>\n<h3>5. Procedure</h3>\n<p><strong>Step 0. Seed.</strong> The LLM gets the question text only and returns a root term and at most 5 top-level terms the wording implies, each with definition and include/exclude rules. No answers, no examples, no mention of BES. Saved as codebook v0.</p>\n<p><strong>Step 1. Embed.</strong> Embed all 81,549 answers locally once; cache the vectors.</p>\n<p><strong>Step 2. Tag in batches.</strong> Shuffle <code>dev</code> (seed per run). Send 50 answers per request with the current codebook. For each answer the LLM returns existing term ids, or <code>uncodable</code>, or a proposed term (label, definition, include, exclude, parent, nearest terms, distinctness test). Output is schema-constrained (structured outputs). The governance check accepts or refuses each proposal; refused proposals map to the nearest term and are logged.</p>\n<p><strong>Step 3. Review every 500 answers</strong> (the 25-paper review, scaled). Local code flags; the LLM decides on flagged items only, with 5-10 example answers each:</p>\n<ul><li><strong>Promote</strong> provisional terms used by 3 or more answers; terms unused for 2 reviews are retired.</li><li><strong>Merge candidates:</strong> term pairs with centroid cosine similarity &gt;= 0.85 or co-tag Jaccard &gt;= 0.5.</li><li><strong>Split candidates:</strong> terms with &gt;= 40 answers whose embeddings split cleanly in two (k = 2 silhouette &gt;= 0.25). An accepted split creates child terms; affected answers go to the re-tag queue and are re-tagged before the next batch.</li><li><strong>Parents:</strong> agglomerative clustering of term centroids proposes parents for terms attached directly to the root.</li><li><strong>Uncovered:</strong> answers tagged <code>uncodable</code> or with low similarity to every term centroid are clustered; clusters of &gt;= 10 go to the LLM as possible new terms.</li></ul>\n<p>Each review bumps the codebook version.</p>\n<p><strong>Step 4. Stop</strong> when two consecutive reviews add fewer than 2 active terms per 1,000 answers (saturation), or when <code>dev</code> is used up. Report the saturation curve.</p>\n<p><strong>Step 5. Freeze and apply.</strong> Tag <code>map</code> and <code>test</code> with the frozen codebook (classification only, no proposals), through the Message Batches API.</p>\n<p><strong>Runs:</strong> three full builds with different answer orders (seeds 1-3).</p>\n<h3>6. Baselines (same dev data, same final tagging step)</h3>\n<ul><li><strong>B1 one-shot LLM codebook:</strong> give the LLM the question and 500 random <code>dev</code> answers; ask for a hierarchical codebook in the same schema; then tag <code>map</code> and <code>test</code> with it exactly as in step 5.</li><li><strong>B2 embedding clustering:</strong> cluster <code>dev</code> embeddings (HDBSCAN, plus k-means at k = 12 and k = 50 for reference); the LLM names each cluster and writes rules; assign <code>test</code> answers by nearest centroid and also by the LLM tagging step.</li></ul>\n<h3>7. Scoring (pre-stated)</h3>\n<p>Reference = hidden BES codes, at 50 categories and at the 12-category <code>label_small</code> level.</p>\n<p>Primary:</p>\n<ol><li><strong>Category recovery:</strong> share of BES categories (at both levels) for which some induced term or subtree has F1 &gt;= 0.5 on <code>test</code>, with the term-to-category mapping fixed on <code>map</code>. Reported overall and for categories under 1 % prevalence.</li><li><strong>Adjusted mutual information</strong> between induced primary tags and BES codes on <code>test</code>.</li></ol>\n<p>Secondary: many-to-one purity; share of <code>test</code> answers left <code>uncodable</code>; prevalence error (total variation distance) after mapping; stability (adjusted Rand index between the three runs' tags on <code>test</code>; term counts); number of LLM calls, tokens, cost, wall time.</p>\n<p>Ceiling: the same metrics for the second human coder against the original code on the double-coded answers in <code>test</code>.</p>\n<p>Not scored but listed for review: induced terms that split a BES category or cut across two, with example answers. A mismatch may be a theme BES lumped together (memo C3/C6), not an error.</p>\n<p><strong>Decision rule (H8):</strong> supported if the governed build beats both B1 and B2 on both primary outcomes at the 50-category level, with stability ARI no lower than B2's. Otherwise rejected for this dataset.</p>\n<h3>8. Leakage and bias controls</h3>\n<ul><li>The builder never loads BES codes (section 3).</li><li><strong>Recall probe:</strong> before building, ask the same model, with no answers, to list the BES \"most important issue\" coding categories; score that list against the reference with the same mapping procedure. If the probe alone recovers much of the codebook, report it, as the model may know BES categories from training.</li><li>Repeat the build on a second dataset (Patient Joe, <code>data/datasets.md</code> rank 2) before claiming generality.</li><li>Answer-order effects are measured by the three runs, not assumed away.</li></ul>\n<h3>9. Technical choices</h3>\n<ul><li><strong>LLM:</strong> Claude Opus 5.5 (<code>claude-opus-5-5</code>, $4 / $20 per million input / output tokens) through the official Python SDK (<code>anthropic</code>). Thinking cannot be turned off on this model; effort <code>low</code> for tagging, <code>high</code> for seeding and review decisions. Structured outputs (<code>output_config.format</code>, <code>client.messages.parse</code>) for every response. Server-side refusal fallback enabled. Prompt caching: system prompt and codebook first, answers last, so batches under one codebook version share the cached prefix.</li><li><strong>Batch API</strong> (50 % price, asynchronous) for step 5 and the baselines' tagging; the building loop itself is sequential, so it uses ordinary requests.</li><li><strong>Embeddings:</strong> a small open-source English sentence-embedding model run on CPU (choice and version recorded in the results); vectors cached in <code>data/raw/</code>.</li><li><strong>Cost estimate</strong> (to be checked against measured token use after the first 500 answers; the run pauses there for approval):<ul><li>one build on 5,000 dev answers: about 100 tagging requests plus about 10 reviews, roughly 1.5 M input and 0.4 M output tokens including thinking, about <strong>$15</strong>; three builds about $45;</li><li>tagging <code>map</code> + <code>test</code> (12,000 answers) per codebook via the Batch API: about <strong>$6</strong>; for 3 builds + 2 baselines about $30;</li><li>baselines' construction: a few dollars;</li><li>total for H8 on the 5,000-answer design: <strong>about $80-100</strong>. Tagging all 81,549 answers per codebook would add about $40 each and is optional.</li></ul></li><li><strong>Prerequisites:</strong> an Anthropic API key for <code>api.anthropic.com</code> (reachable from the session; key not yet set); the embedding model download from Hugging Face (<code>huggingface.co</code> reachable; its file-download host may also need allowing).</li></ul>\n<h3>10. Files</h3>\n<div class='tbl'><table><thead><tr><th>Path</th><th>What</th></tr></thead><tbody><tr><td><code>induce/data.py</code></td><td>Builder loader (text only) and evaluation loader (codes); split assignment</td></tr><tr><td><code>induce/embed.py</code></td><td>Local embeddings, cached</td></tr><tr><td><code>induce/codebook.py</code></td><td>Codebook model + governance checks (ported from <code>kg/vocab_tool.py</code>)</td></tr><tr><td><code>induce/llm.py</code></td><td>Prompts, schemas, API calls, token and cost log</td></tr><tr><td><code>induce/build.py</code></td><td>Steps 0-4</td></tr><tr><td><code>induce/review.py</code></td><td>Candidate detection for step 3</td></tr><tr><td><code>induce/baselines.py</code></td><td>B1, B2</td></tr><tr><td><code>induce/score.py</code></td><td>Section 7 metrics</td></tr><tr><td><code>docs/results/H8_*</code></td><td>Plan deviations, outputs, write-up</td></tr></tbody></table></div>\n<h3>11. Milestones</h3>\n<ol><li>Data loaders, splits, embeddings, codebook model with governance tests (no API cost).</li><li>Seed + first 500 answers + first review on one run; <strong>pause</strong> to check prompts, governance behaviour and measured cost.</li><li>Full build x 3, baselines, recall probe.</li><li>Scoring and write-up; then Patient Joe.</li></ol>\n<h3>Deviation log</h3>\n<p>All made during milestone 1, before any LLM call or any look at BES codes for the build.</p>\n<ol><li><strong>Splits by respondent, not by answer</strong> (section 3). 43,629 respondents give the 81,549 answers; many answer in several waves. Whole respondents are assigned to a split so one person's answers cannot be in both dev and test. Sizes: dev 5,001, map 2,001, test 10,000, rest 64,547 (overshoot from whole respondents).</li><li><strong>Similarity thresholds calibrated, not fixed</strong> (section 5, step 3). With bge-small, random pairs of unrelated dev answers already have cosine 0.56 (median) and \"covid\" vs \"immigration\" scores 0.61, so the planned 0.60 \"uncovered\" cut-off would never fire. Thresholds are now quantiles of the cosine between 18,964 random pairs of distinct dev answers (label-free): merge &gt;= 0.874 (97th percentile), parent &gt;= 0.670 (85th), uncovered &lt; 0.722 (90th). The Jaccard (0.5) and silhouette (0.25) cut-offs are unchanged.</li><li><strong>Identical answers are tagged once</strong> (section 5, step 2). Dev has 1,249 distinct normalised texts among 5,001 answers (median answer length: one word). Each distinct text is tagged once and the tag applies to every answer with that text; clustering uses distinct texts weighted by their counts. The LLM cost of a build falls to about a quarter of the section 9 estimate.</li></ol>\n<p>Made during milestone 2 (pilot, run 1, first 500 dev answers; see <code>docs/results/H8_m2_pilot.md</code>):</p>\n<ol><li><strong>LLM steps run by fresh Claude Haiku sub-agents, not the Opus 5.5 API</strong> (section 9), because no API key was set. One new agent per step reads a single request file and writes one JSON reply; any agent making more than two tool calls is discarded. The orchestrating session, which has seen BES labels, writes no tags, terms or decisions. No structured-output enforcement: replies are parsed and checked by <code>induce/build.py</code>.</li><li><strong>Forward references within one reply allowed</strong> (section 5, step 2), fixed after the pilot. A proposal naming a NEW ref defined later in the same reply was refused in the pilot; such proposals now wait for their refs. The pilot was not re-run; full builds will start from scratch with the fixed code.</li></ol>"
+},
+{
+"id": "m1",
+"group": "H8 experiment",
+"title": "Milestone 1: builder and calibration",
+"path": "docs/results/H8_m1.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/results/H8_m1.md",
+"html": "<h2>H8 milestone 1: data, embeddings, codebook model (no API calls)</h2>\n<p>Done 2026-12-03. Plan: <code>docs/plan_inductive_codebook.md</code> (see its deviation log).</p>\n<div class='tbl'><table><thead><tr><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Builder loader (<code>induce/data.py</code>)</td><td>Text only (<code>aid</code>, <code>respondent</code>, <code>wave</code>, <code>text</code>); BES codes only through <code>load_reference()</code>, which no builder module may import (checked by <code>tests/test_data.py</code>)</td></tr><tr><td>Splits</td><td>By respondent, seed 20261203: dev 5,001 / map 2,001 / test 10,000 / rest 64,547 answers; 43,629 respondents</td></tr><tr><td>Embeddings (<code>induce/embed.py</code>)</td><td>BAAI/bge-small-en-v1.5, revision 5c38ec7c, ONNX on CPU; weights sha256 prefix 828e1496d7fabb79, tokenizer d241a60d5e8f04cc. All 81,549 answers (13,066 distinct texts) in 86 s; cached in <code>data/raw/induce/</code></td></tr><tr><td>Neighbour check</td><td>Variants and misspellings cluster (e.g. covid / covid 19 / covid vaccine at 0.91; brexit / brexot / eu - brexit at 0.92)</td></tr><tr><td>Codebook model (<code>induce/codebook.py</code>)</td><td>Governance ported from <code>kg/vocab_tool.py</code>: duplicate labels and aliases refused; 1-3 live nearest terms; distinctness test, definition, include/exclude required; provisional on entry; merge/split keep old ids and log reason + evidence; split frees the label, re-parents children, queues re-tags, rolls back on refusal; no parent cycles</td></tr><tr><td>Review detectors (<code>induce/review.py</code>)</td><td>Promote/retire, merge (centroid cosine or co-tag Jaccard), split (weighted 2-means + silhouette), uncovered clusters, parent groups, saturation; thresholds calibrated on dev (merge 0.874, parent 0.670, uncovered 0.722)</td></tr><tr><td>Tests</td><td>16 passing: governance refusals, merge/split/rollback, planted duplicate / mixture / uncovered theme / parent group recovered by the detectors, leakage guard, respondent-level splits</td></tr></tbody></table></div>\n<p>Next (milestone 2): seed from the question, tag the first 500 dev answers, run the first review, then pause to check prompts, governance behaviour and measured cost. Needs an Anthropic API key. The question wording in <code>induce/data.py</code> is still marked unverified.</p>"
+},
+{
+"id": "h1",
+"group": "H1 estimation",
+"title": "H1 results: BES prevalence",
+"path": "docs/results/H1_bes_results.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/results/H1_bes_results.md",
+"html": "<h2>Results: H1 first real-data test, BES \"most important issue\"</h2>\n<p>Run 2026-12-03, <code>python analysis/bes_mii_prevalence.py</code> (seed 1, 1,000 reps). Plan written beforehand: <code>H1_bes_plan.md</code>. Full output: <code>H1_bes_gpt4_seed1.txt</code>.</p>\n<p>Data: 81,549 BES Internet Panel answers (waves 21-23), 50 categories, original BES human code as gold; LLM codes from Mellon et al. (2024). 15 categories have prevalence &gt;= 1 %, 21 have 0.1-1 %.</p>\n<h3>Primary outcome (GPT-4, n = 500 random gold codes)</h3>\n<div class='tbl'><table><thead><tr><th>Estimator</th><th>RMSE, p &gt;= 1 %</th><th>95 % CI coverage, p &gt;= 1 %</th><th>RMSE, 0.1-1 %</th><th>Coverage, 0.1-1 %</th></tr></thead><tbody><tr><td>Naive (GPT-4 codes only)</td><td>0.0037</td><td>no valid CI</td><td>0.0008</td><td>no valid CI</td></tr><tr><td>Gold only (500 human codes)</td><td>0.0089</td><td>0.933</td><td>0.0022</td><td>0.641</td></tr><tr><td>PPI</td><td><strong>0.0029</strong></td><td>0.935</td><td>0.0016</td><td>0.837</td></tr><tr><td>PPI++</td><td>0.0034</td><td>0.904</td><td>0.0017</td><td>0.580</td></tr></tbody></table></div>\n<h3>Findings</h3>\n<ol><li><strong>GPT-4's prevalence errors are small overall but not random.</strong> Agreement 93.8 %, total variation distance 0.041 from the human distribution. The largest relative errors: foreign affairs 1.1 % to 0.3 %, war 1.8 % to 2.6 %, inflation 2.8 % to 3.6 %. Claude 2 and Claude 1.3 make the same errors in the same direction (correlated machine errors, as in He &amp; Schonlau 2021). PaLM chat-bison puts economy-general at 16.0 % against 9.9 %.</li><li><strong>PPI with 500 gold codes cuts RMSE by about 3x against gold-only</strong> for common categories. It also beats naive (0.0029 vs 0.0037), but only modestly: with a good LLM, naive coding gives a good point estimate for common categories. What it lacks is any valid statement of uncertainty, and its bias does not shrink with N.</li><li><strong>Naive bias matters most for change over time.</strong> From wave 21 to wave 23, the human-coded rise in \"inflation\" is 7.3 points; GPT-4 says 9.6 (32 % too large). The rise in \"living costs\" is 42.3 points; GPT-4 says 39.6. PPI with 500 gold codes per wave recovers both (mean 7.23 and 42.36, RMSE under 0.8 points).</li><li><strong>Standard (Wald) CIs fail for rare categories, for every estimator.</strong> At n = 500, categories with 0.1-1 % prevalence are covered 64 % (gold only), 84 % (PPI) and 58 % (PPI++) of the time, not 95 %. Even at n = 2,000, PPI covers 94 % but PPI++ only 86 %. Example: \"europe\" (2.8 %) PPI coverage is 0.575, because GPT-4 rarely disagrees with humans on it. Most 500-answer gold samples contain no disagreement, so the estimated rectifier variance is zero while the true bias is not.</li><li><strong>PPI++ is worse than plain PPI here</strong> at every n: estimating the tuning weight from a few hundred cases per category adds error and breaks coverage. The asymptotic \"never worse\" guarantee does not hold at these sample sizes.</li><li><strong>Some PPI intervals over-cover (1.000)</strong> for categories GPT-4 codes almost perfectly. The target is the prevalence in these 81,549 answers (a finite population), but the PPI variance formula also counts sampling noise in the machine-coded share as if they were a sample from a larger population. For a finite-population target that term should be dropped or corrected.</li><li><strong>The human \"gold\" is itself noisy at nearly the same scale.</strong> On 1,000 double-coded answers, a second human coder differs from the original code by a total variation distance of 0.032; GPT-4 differs by 0.041. Most of GPT-4's prevalence distortion is within the range of human-human disagreement; inflation (2.6 % human, 3.5 % GPT-4, 2.9 % second human) is the clearest exception.</li></ol>\n<h3>What this means for the hypotheses</h3>\n<ul><li><strong>H1</strong> (survey-weighted PPI rule): supported in direction. The unweighted version works, and the estimator-choice question is real: naive vs PPI vs gold-only depends on n, the category's prevalence and the coder's per-category error rate. Two concrete open problems came out of the data:<ul><li><strong>valid intervals for rare categories</strong> under PPI (zero-disagreement samples). This is a provable, survey-relevant refinement; candidate tools are Wilson/score-type or exact intervals for the rectifier, or Bayesian shrinkage.</li><li><strong>the finite-population variance</strong> of PPI when the target is the coded sample itself.</li></ul></li><li><strong>H5/H6</strong> (subgroup and wave contrasts): the wave result (finding 3) is a first real example of naive error distorting a contrast. A per-subgroup analysis needs respondent covariates, which this package does not include (only wave).</li><li><strong>H2/H3</strong> (graph features predict errors): this dataset can be used. It has text, a second human coder for 3,000 answers, and 5+ machine coders per answer, so per-answer error labels and confidence-only baselines (agreement among LLMs) are available.</li></ul>\n<h3>Caveats</h3>\n<ul><li>Gold = original BES code, one coder per answer; finding 7 bounds how much that matters.</li><li>Unweighted; BES weights are in the main panel files (not in this package).</li><li>Gold samples drawn at random from the same 81,549 answers; real designs would gold-code before seeing all machine codes, which changes nothing for simple random sampling.</li></ul>"
+},
+{
+"id": "h1plan",
+"group": "H1 estimation",
+"title": "H1 plan",
+"path": "docs/results/H1_bes_plan.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/results/H1_bes_plan.md",
+"html": "<h2>Plan: H1 first real-data test on BES \"most important issue\" (written before running)</h2>\n<p>Date: 2026-12-03</p>\n<h3>Data</h3>\n<p>Mellon et al. (2024) replication package, Harvard Dataverse doi:10.7910/DVN/8H0WTT, CC0. Fetched by <code>analysis/fetch_bes_mii.sh</code> into <code>data/raw/</code> (gitignored; the package holds response text, which is not committed even though the licence would allow it).</p>\n<ul><li><code>overall_large_coded.rda</code>: 81,549 BES Internet Panel answers, waves 21-23, each with the original BES human code (50 categories, <code>label</code>) and codes from zero-shot LLMs (GPT-4, Claude 2, Claude 1.3, GPT-3.5, PaLM chat-bison) and supervised models (SVM, NN, DistilRoBERTa).</li><li><code>overall_sample_coded.rda</code>: a 1,000-answer subsample that also has an independent second human coder (<code>newhandcoder_label</code>).</li></ul>\n<h3>Estimand</h3>\n<p>Population = the 81,549 answers. Target = prevalence vector p of the original human code over the 50 categories, overall and by wave. The original human code is treated as gold here; section \"Gold noise\" measures how far that is from a second human coder.</p>\n<h3>Machine coders</h3>\n<p>Primary: GPT-4 and Claude 2 (zero-shot; never trained on BES). Secondary: GPT-3.5, Claude 1.3, chat-bison. Supervised models are excluded from the primary analysis because their training data come from BES coded waves and may overlap the test waves.</p>\n<p>No prompt or codebook development happens in this analysis, so there is one split only: the gold-coded validation sample (random, size n) versus the rest.</p>\n<h3>Design</h3>\n<p>For n in {250, 500, 1000, 2000}, 1,000 repetitions: draw n answers uniformly at random without replacement as the gold sample; all other answers are machine-coded only. Estimators: naive classify-and-count (machine codes on all answers), gold-only, PPI, PPI++ (per-category power tuning). Same estimators as <code>sim/prevalence.py</code>.</p>\n<h3>Primary outcome (fixed in advance)</h3>\n<p>For GPT-4, at n = 500:</p>\n<ol><li>Per-category bias and RMSE of each estimator against the full-sample human prevalence.</li><li>95 % CI coverage of gold-only, PPI and PPI++ per category.</li><li>Summary: mean RMSE over categories with p &gt;= 1 %, and over categories with 0.1 % &lt;= p &lt; 1 %.</li></ol>\n<h3>Secondary</h3>\n<ul><li>Same for other n and other LLMs.</li><li>Wave contrast (W23 minus W21) for the 10 most common categories: naive versus PPI bias.</li><li>Gold noise: on the 1,000 double-coded answers, per-category prevalence difference between the second human coder and the original code, compared with the GPT-4 vs original difference on the same answers.</li></ul>"
+},
+{
+"id": "hyp",
+"group": "Framework",
+"title": "Hypotheses H1-H8",
+"path": "docs/hypotheses.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/hypotheses.md",
+"html": "<h2>Hypotheses</h2>\n<p>Each hypothesis names one result, its strongest baseline, the outcome that decides it, and how it is checked (<code>proof</code>, <code>simulation</code>, <code>reanalysis_public</code>). None needs new surveys or new human coding. Status: <code>open</code>, <code>running</code>, <code>supported</code>, <code>rejected</code>.</p>\n<div class='tbl'><table><thead><tr><th>ID</th><th>Track</th><th>Hypothesis</th><th>Strongest baseline</th><th>Deciding outcome</th><th>Check</th><th>Novelty</th><th>Status</th></tr></thead><tbody><tr><td>H1</td><td>P</td><td>For survey-weighted category prevalence from LLM codes, a weighted PPI++ estimator is unbiased with valid CIs, and there is a closed-form rule (in n, N, per-category recall/precision, prevalence) for when it beats gold-only and naive in RMSE</td><td>Gold-only weighted mean; naive classify-and-count</td><td>Bias, RMSE, CI coverage by category</td><td>proof + simulation + reanalysis_public</td><td>partly_done (PPI known; survey-weighted rule new)</td><td>running: first BES test, <code>docs/results/H1_bes_results.md</code></td></tr><tr><td>H2</td><td>G/A</td><td>Graph-derived features predict which responses are miscoded better than model confidence plus the He &amp; Schonlau (2022) features</td><td>He &amp; Schonlau model-assisted error model; LLM self-reported confidence; repeated-LLM-coding disagreement</td><td>Out-of-sample log-loss / AUC for \"code is wrong\" on double-coded data</td><td>reanalysis_public</td><td>open</td><td>open</td></tr><tr><td>H3</td><td>A</td><td>Active gold-coding with sampling probabilities from the H2 error model gives lower-variance prevalence estimates at fixed budget than confidence-only active inference</td><td>Zrnic &amp; Candès (2024) active inference with model confidence; uniform sampling</td><td>Variance / CI width of prevalence at fixed review budget, coverage kept</td><td>simulation + reanalysis_public</td><td>open (depends on H2)</td><td>open</td></tr><tr><td>H4</td><td>G</td><td>Graph diagnostics (C1 uncovered, C2 overlap, C3 heterogeneity, C6 rare themes) recover planted codebook faults (merged, dropped, randomly split codes) more often than embedding-cluster and LLM-only diagnostics</td><td>Embedding clustering (silhouette, BERTopic); LLM codebook critique</td><td>Recovery rate and false-alarm rate of planted faults</td><td>simulation on public coded data</td><td>open</td><td>open</td></tr><tr><td>H5</td><td>P</td><td>Coding error matrices differ by respondent subgroup in existing coded data; the naive subgroup contrast is biased by (M1 - I) p1 - (M0 - I) p0; per-subgroup PPI removes it</td><td>Naive contrast; pooled-M correction</td><td>Bias of subgroup contrasts; test of M1 = M0 with multiplicity control</td><td>proof + reanalysis_public</td><td>partly_done (identity textbook; survey evidence new)</td><td>open</td></tr><tr><td>H6</td><td>P</td><td>A correction estimated on one wave and applied to another errs by (M_old^-1 M_new - I) p; a small per-wave gold sample with PPI bounds this, with a closed-form minimum per-wave n</td><td>Transported matrix inversion; re-coding a full wave</td><td>Bias across waves; required n</td><td>proof + simulation</td><td>open</td><td>open</td></tr><tr><td>H7</td><td>P</td><td>For multi-label codes, per-label PPI keeps label-wise validity, but co-occurrence estimates need a joint rectifier; give the estimator and its variance</td><td>Per-label naive; per-label PPI</td><td>Bias of co-occurrence rates</td><td>proof + simulation</td><td>open</td><td>open</td></tr><tr><td>H8</td><td>G</td><td>A codebook built inductively from the question alone, under the survey-gap-graph governance rules (provisional terms, distinctness tests, logged merge/split, periodic review), recovers hidden human categories better than a one-shot LLM codebook and embedding clustering, with no worse stability across answer orders</td><td>One-shot LLM codebook (B1); embedding clustering + LLM names (B2)</td><td>Category recovery (F1 &gt;= 0.5) and adjusted mutual information vs hidden BES codes at 50 and 12 categories; stability ARI</td><td>reanalysis_public</td><td>open</td><td>open: plan in <code>docs/plan_inductive_codebook.md</code></td></tr></tbody></table></div>\n<h3>Already checked</h3>\n<ul><li>H1 on real data (BES, 81,549 answers, GPT-4 and four other LLMs): PPI with 500 gold codes cuts RMSE ~3x vs gold-only; naive inflates the W21-W23 rise in 'inflation' by 32 %; Wald CIs under-cover rare categories for every estimator; PPI++ worse than PPI at these n. <code>docs/results/H1_bes_results.md</code>.</li></ul>\n<ul><li>The exact identities behind H1 and H5 (bias = (M - I) p, spurious subgroup gap) and the unbiasedness of PPI: <code>sim/prevalence.py</code>. Findings in <code>docs/assessment.md</code> section 4.</li></ul>\n<h3>Splits and leakage (apply to every reanalysis)</h3>\n<p>Fix three disjoint splits per dataset before any run: codebook/feature development, prompt development, test. Graph features and prompts may only be built on the first two. Record the split seed and the primary outcome in <code>docs/results/&lt;hyp&gt;_plan.md</code> before running.</p>"
+},
+{
+"id": "assess",
+"group": "Framework",
+"title": "Assessment of the founding memo",
+"path": "docs/assessment.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/assessment.md",
+"html": "<h2>Assessment of the founding memo, and competing methods</h2>\n<p>Written 2026-12-03 against <code>docs/memo_2026-12-02.md</code>. Results quoted here come from <code>sim/prevalence.py</code> (seed 1, saved in <code>docs/results/prevalence_sim_seed1.txt</code>).</p>\n<h3>1. What the memo gets right</h3>\n<ul><li>It separates discovery, classification and measurement validation, and refuses to treat clusters or single human codes as ground truth.</li><li>Its novelty claim is already narrow (section 11.4): a versioned, evidence-linked graph of the coding process, tested for incremental value over strong baselines.</li><li>It names the right baselines for targeted review (He &amp; Schonlau 2022) and prompt construction (HALC).</li><li>It points at the right estimand problem: high accuracy does not imply unbiased prevalence (section 7).</li></ul>\n<h3>2. Citation check</h3>\n<p>All 15 works cited in the memo resolve in OpenAlex with matching titles and authors (<code>lit/papers.json</code>). Small corrections:</p>\n<ul><li>He &amp; Schonlau, \"A Model-Assisted Approach...\" (JSSAM 10(2)): first published online 2021.</li><li>Pietsch &amp; Lessmann (J. Business Analytics 1(2)): first published online 2018.</li><li>HALC: Reich, Thoms &amp; Schrimpf (2026), <em>Communication Methods and Measures</em>. The memo gives no authors or venue.</li><li>Kosmajac et al. (2020) is in ICDM Workshops, doi:10.1109/icdmw51313.2020.00088.</li></ul>\n<h3>3. The main gap in the memo: estimation is a solved-ish problem it treats as open</h3>\n<p>Section 7 says a misclassification-matrix correction \"may be explored\". There is a mature literature on exactly this, with guarantees, that the memo does not cite:</p>\n<div class='tbl'><table><thead><tr><th>Method</th><th>What it gives</th><th>Ref</th></tr></thead><tbody><tr><td>Prediction-powered inference (PPI)</td><td>Unbiased estimate + valid CI from machine codes on all cases plus gold codes on a random subsample</td><td>Angelopoulos et al. 2023, <em>Science</em></td></tr><tr><td>PPI++</td><td>Power-tuned PPI, never worse than gold-only asymptotically</td><td>Angelopoulos, Duchi &amp; Zrnic, <em>Ann. Appl. Stat.</em> 2026 (arXiv 2023)</td></tr><tr><td>Design-based supervised learning (DSL)</td><td>Same idea for LLM labels in social-science regressions</td><td>Egami et al. 2023, NeurIPS</td></tr><tr><td>Active statistical inference</td><td>Chooses <em>which</em> cases to gold-code to minimise variance</td><td>Zrnic &amp; Candès 2024, ICML</td></tr><tr><td>Quantification (adjusted classify-and-count, EM prior adjustment)</td><td>Prevalence from classifier output</td><td>Forman 2008; Saerens et al. 2002</td></tr><tr><td>ReadMe</td><td>Category proportions from text without classifying individual responses</td><td>Hopkins &amp; King 2010, AJPS</td></tr></tbody></table></div>\n<p>Consequence: \"coding errors distort prevalence, and here is a correction\" is <code>partly_done</code>. What remains open is survey-specific: weights, subgroup contrasts with differential error, multi-label codes, error matrices that do not transport across waves, and gold codes that are themselves noisy.</p>\n<h3>4. What the simulation shows</h3>\n<p>Setting: 5 categories, true shares 50/25/15/8/2 %, classifier accuracy 0.931, N = 10,000 machine-coded, n = 300 randomly gold-coded, 2,000 reps.</p>\n<ol><li><strong>Accuracy hides prevalence bias (exact).</strong> At 93.1 % accuracy, the rare category is overstated by 30 % in relative terms (2.0 % to 2.6 %), the 15 % category by 10 %.</li><li><strong>Differential error makes fake group differences (exact).</strong> Two groups with identical true shares; one group's recall on category 1 drops from 0.93 to 0.80. The naive contrast shows a 3.25-point gap in two categories that does not exist.</li><li><strong>PPI removes the bias and its CIs cover</strong> (coverage 0.93-0.95), with CIs about a third as wide as gold-only for common categories.</li><li><strong>But PPI is not free.</strong> For the 2 % category plain PPI has higher RMSE than gold-only (0.0089 vs 0.0080), because the classifier is poor on it. PPI++ fixes the RMSE (0.0071) but its CI under-covers (0.917) at n = 300, where the category has about 6 gold cases.</li><li><strong>Naive can have the lowest RMSE</strong> at this N and n (rare category 0.0062) because its bias is small next to sampling noise. Its reported uncertainty is still wrong, and its bias does not shrink with N.</li><li><strong>Matrix inversion is fragile</strong> with small validation samples: singular in 66 of 2,000 reps, and twice the RMSE of PPI.</li></ol>\n<p>Points 4-6 are the interesting ones: the right estimator depends on n, N, the rare categories and the classifier's per-category quality. That is a decision rule worth proving.</p>\n<h3>5. Where a graph could still earn its place</h3>\n<p>Two routes, both testable on existing double-coded data with no new human coding.</p>\n<p><strong>Route 1: better review targeting (job 3).</strong> Under active inference the variance-optimal gold-coding probability for case i is proportional to the square root of the expected squared coding error given its features. So a graph helps estimation <em>exactly as much as it improves prediction of per-response coding error</em>. He &amp; Schonlau (2021) found human and model errors are correlated, so the test is whether graph features (concept neighbourhood, distance to code definitions, local disagreement density) add predictive information beyond model confidence. One number decides it: variance of the active-PPI estimate at a fixed review budget.</p>\n<p><strong>Route 2: codebook diagnostics (job 1).</strong> Discovery cannot be scored by accuracy, but it can be scored by <strong>planted faults</strong>: take a coded dataset, merge two codes, drop a code, or split one at random, and measure whether a diagnostic (C1 uncovered, C2 overlap, C3 heterogeneity, C6 rare themes) finds the planted fault. Baselines: embedding clustering and LLM-only codebook critique.</p>\n<p>Graph pieces that help neither route (versioning, provenance, audit trail) are good engineering and good reporting practice (Conry-Murray et al. 2024), but they are not a methodological result. Build them only as infrastructure.</p>\n<h3>6. Decision rule</h3>\n<ul><li>If graph features do not improve out-of-sample error prediction over model confidence + He &amp; Schonlau features (H2), drop Route 1.</li><li>If graph diagnostics do not beat embedding and LLM-only diagnostics on planted faults (H4), drop Route 2.</li><li>If both fail, the project's contribution is the estimation track (H1, H5, H6): survey-weighted, subgroup-aware, transport-robust prevalence estimation from LLM codes, with a proven estimator-choice rule.</li></ul>\n<h3>7. Caveat on \"gold\"</h3>\n<p>PPI is unbiased for the prevalence of whatever the gold coders would assign, not for respondents' meaning. Human-human disagreement and self-coding (Glazier et al. 2021) bound how far that gap can be ignored. Where two independent human codes exist, the gap can be bounded computationally (H5 extension).</p>"
+},
+{
+"id": "datasets",
+"group": "Framework",
+"title": "Candidate datasets",
+"path": "data/datasets.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/data/datasets.md",
+"html": "<h2>Candidate datasets</h2>\n<p>Needed for H2-H5: open-ended text, at least two independent human codes (or codes plus adjudication), ideally respondent covariates and survey weights, enough cases per category.</p>\n<p>Searched 2026-12-03 (web search only; none of the data pages could be opened from the cloud session, whose network blocks these hosts). Details below come from search-result summaries of the catalogue records and must be checked on the record itself before use.</p>\n<h3>Ranked candidates</h3>\n<div class='tbl'><table><thead><tr><th>Rank</th><th>Dataset</th><th>What it has</th><th>Access</th><th>Fits</th><th>Status</th></tr></thead><tbody><tr><td>1 (in use)</td><td><strong>Mellon et al. (2024) replication package</strong>, Harvard Dataverse, doi:10.7910/DVN/8H0WTT (Breckwoldt, Mellon, Bailey, Scott, Miori, Schmedeman; 2023-12-21)</td><td>Replication data for the BES \"most important issue\" LLM study. The paper compares six LLMs, supervised models and a <strong>second human coder</strong> on 50 categories. Confirmed: response text, original human code, second-coder codes (3,000 answers), model predictions.</td><td>Harvard Dataverse, open download, CC0</td><td>H1, H2, H3; no covariates beyond wave</td><td>Fetched 2026-12-03, CC0. 81,549 answers W21-23 with original code + 5 LLMs + 6 supervised models; 3 x 1,000 answers with a second human coder</td></tr><tr><td>2</td><td><strong>Patient Joe (open-ended question)</strong>, Schonlau 2022, GESIS doi:10.7802/2474</td><td>\"What should Joe do?\" answers; <strong>two coders' codes</strong> into 4 ordered classes (destructive, passive, somewhat proactive, proactive); codebook supplied. Not linked to other variables.</td><td>GESIS, free with registration, CC BY 4.0</td><td>H2, H3 (error prediction with double coding: the He &amp; Schonlau setting). No covariates, so no H5</td><td>Needs manual download (login)</td></tr><tr><td>3</td><td><strong>Patient Joe, LISS archive</strong> (study unit 971)</td><td>Same item from the LISS panel: coder 1, coder 2 and final code; 1,823 responses. LISS variables can be merged in (covariates).</td><td>LISS archive, free for researchers after registration and a signed statement</td><td>H2, H3, H5</td><td>Needs manual download (login)</td></tr><tr><td>4</td><td><strong>BES Internet Panel</strong> \"most important issue\", all waves</td><td>Text in the \"Strings\" files; codes <code>mii_cat</code> (50 categories) and <code>small_mii_cat</code> (12). Large N, weights, covariates. <strong>Caution:</strong> the 2024 provisional codebook says wave 26 was coded with GPT-4o, so recent waves are not human-coded. Earlier waves partly coded by a trained SVM.</td><td>britishelectionstudy.com, free with registration</td><td>H1, H5, H6 (waves). Only one code per response, so not for H2</td><td>Check which waves are human-coded</td></tr><tr><td>5</td><td><strong>ANES 2008 Open-Ended Coding Project</strong> and later Time Series open-ends</td><td>First ANES release of verbatim open-ends with codes (MIP, office recognition, likes/dislikes). From 2020 the text is in a separate redacted file. 2024 coded MIP not yet released.</td><td>electionstudies.org, free with registration</td><td>H1, H5 (weights, covariates). Double-coding data unconfirmed</td><td>Check documentation</td></tr><tr><td>6</td><td><strong>GESIS Panel survey motivation</strong> (Haensch et al. 2022; von der Heyde et al. 2025)</td><td>About 25,000 German answers; 5,000 hand-coded into 22 categories; 20 % double-coded (kappa 0.91), expert adjudication.</td><td>Public release not confirmed</td><td>Non-English check of H1-H3</td><td>Ask authors / check GESIS catalogue</td></tr></tbody></table></div>\n<p>Rejected for now: Glazier et al. (2021) self-coding data (no replication deposit found); Harvard Dataverse \"journal quality\" coded open-ends (10.7910/DVN/2FNDXL; not a survey-methods setting, coder count unknown).</p>\n<h3>Plan</h3>\n<ol><li>Rank 1 first: if the package holds human code 1, human code 2 and LLM codes for the same responses, every estimator in <code>sim/prevalence.py</code> can be run on it straight away, treating one human coder as gold and the other as a second opinion.</li><li>Rank 2 or 3 for the double-coded error-prediction tests (H2, H3) against He &amp; Schonlau.</li><li>Rank 4 or 5 when weights and subgroups are needed (H1 weighted, H5).</li></ol>\n<h3>Getting the files</h3>\n<p>The cloud session cannot reach dataverse.harvard.edu, GESIS, LISS, BES or ANES. Either allow <code>dataverse.harvard.edu</code> and <code>dvn-cloud.s3.amazonaws.com</code> for Rank 1 in the environment's network settings, or download the files yourself and upload them. Registration-only archives (Ranks 2-5) need a manual download in any case. Put files in <code>data/raw/</code> (gitignored); commit only fetch scripts and aggregate results.</p>"
+},
+{
+"id": "memo",
+"group": "Framework",
+"title": "Founding memo",
+"path": "docs/memo_2026-12-02.md",
+"url": "https://github.com/mmcguire24/open-ended-coding/blob/main/docs/memo_2026-12-02.md",
+"html": "<h2>Research Memo: A Graph-Assisted System for Open-Ended Survey Response Coding</h2>\n<p><strong>Date:</strong> 2 December 2026\\ <strong>Status:</strong> Initial research memo; literature investigation underway\\ <strong>Working project name:</strong> Open-Ended Coding Graph (OECG)</p>\n<h3>Executive summary</h3>\n<p>This memo proposes adapting the architecture of the <code>survey-gap-graph</code> project to the methodological problem of coding open-ended survey responses. The proposed system would not merely assign labels to text. It would represent and connect the full coding process: raw responses, semantic concepts, candidate themes, codebook categories, code definitions, coder decisions, disagreements, uncertainty, adjudication, and downstream estimates.</p>\n<p>The central research opportunity is not the generic use of large language models (LLMs) to code survey responses. That is already an active and increasingly mature literature. Nor is it enough to put embeddings, topic models, and a knowledge graph in one software package. The potentially valuable contribution is a rigorously evaluated, auditable workflow that uses the relationships among responses, categories, codebook definitions, coder disagreements, and respondent characteristics to improve codebook development and identify consequential coding errors.</p>\n<p>A particularly promising statistical extension is to study how category-specific coding errors distort estimated population theme prevalence. High overall accuracy does not guarantee unbiased estimates of category prevalence or group differences.</p>\n<h3>1. Problem and motivation</h3>\n<p>Open-ended survey questions allow respondents to answer in their own words, avoiding the restrictions and potential priming effects of fixed response options. Their analytical value is limited, however, by the cost and difficulty of converting unstructured text into reproducible variables.</p>\n<p>Traditional quantitative content analysis typically involves: 1. Developing a coding scheme. 2. Defining categories and coding rules. 3. Training human coders. 4. Coding a sample independently. 5. Assessing agreement and resolving disagreements. 6. Applying the finalized scheme to the remaining responses. 7. Reporting category frequencies or using the codes in statistical analyses.</p>\n<p>Each stage involves judgment. Categories can overlap, be too broad, omit respondent meanings, or be applied inconsistently. Automated classifiers can scale coding but may reproduce or introduce errors, especially for rare, ambiguous, multilingual, or context-dependent responses.</p>\n<p>The project should distinguish three tasks that are often conflated:</p>\n<ul><li><strong>Inductive discovery:</strong> What concepts or themes occur in the responses?</li><li><strong>Deductive classification:</strong> Which established code or codes apply to a response?</li><li><strong>Measurement validation:</strong> Do the resulting codes represent respondents' intended meanings and support valid statistical conclusions?</li></ul>\n<p>A reliable system must address all three without treating machine-generated clusters or human-coded labels as unquestionable ground truth.</p>\n<h3>2. Initial literature review</h3>\n<h4>2.1 LLMs for direct survey-response classification</h4>\n<p><strong>Mellon et al. (2024), \"Do AIs know what the most important issue is? Using language models to code open-text social survey responses at scale,\" Research &amp; Politics.</strong>\\ DOI: https://doi.org/10.1177/20531680241231468</p>\n<p>This study compares six LLMs, supervised classifiers, and a second human coder on British Election Study \"most important issue\" responses classified into 50 categories. In a new-question/no-existing-training-data scenario, the best-performing LLM achieved 93.9% accuracy, close to the second human coder at 94.7%. In a novel-text scenario using a large historical labeled dataset, the best LLM achieved 80.9%, compared with 88.6% for the human coder and 77.8% for the best supervised model.</p>\n<p><strong>Implication:</strong> LLMs can be highly competitive for established, well-defined survey coding tasks. However, performance depends on the coding scenario, category granularity, and distribution of responses. Overall accuracy alone is not sufficient to establish category-level validity.</p>\n<h4>2.2 LLM coding across language and task contexts</h4>\n<p><strong>von der Heyde, Haensch, Weiß, and Daikeler (2025), \"Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation,\" Survey Research Methods, 19(4), 355--370.</strong>\\ DOI: https://doi.org/10.18148/srm/2025.v19i4.8568</p>\n<p>The authors compare GPT, Llama, and Mistral models, along with zero-shot, few-shot, and fine-tuning approaches, on German-language survey-motivation responses. Performance differs considerably across models and approaches; only a fine-tuned model reaches satisfactory predictive performance in their setting. Unequal category-level performance also changes the resulting distribution of coded responses when fine-tuning is not used.</p>\n<p><strong>Implication:</strong> Coding quality is context-specific. More importantly, category-specific errors can alter substantive estimates even when a model appears useful overall. This supports evaluating prevalence distortion and not only label-level accuracy.</p>\n<h4>2.3 Topic modeling versus manual theme identification</h4>\n<p><strong>Maeda et al. (2025), \"Balancing human and machine coding: Evaluating the credibility and potential of topic modeling for open-ended survey responses,\" Computers in Human Behavior.</strong>\\ DOI: https://doi.org/10.1016/j.chb.2025.108703</p>\n<p>The study compares topic-model outputs with manually identified themes and examines the effects of corpus size, response length, and matching thresholds. Topic modeling recovered most themes found through manual coding, but did not always align with abstract, high-level human themes and sometimes identified topics that were not prominent in manual coding.</p>\n<p><strong>Implication:</strong> Unsupervised discovery and codebook classification are complementary, not interchangeable. A system should preserve candidate themes and their evidence rather than automatically converting every cluster into a code.</p>\n<h4>2.4 Earlier automated coding and short-text topic models</h4>\n<p><strong>Pietsch and Lessmann (2019), \"Topic modeling for analyzing open-ended survey responses,\" Journal of Business Analytics, 1(2), 93--116.</strong>\\ DOI: https://doi.org/10.1080/2573234X.2019.1590131</p>\n<p>The authors evaluate short-text topic models, including Biterm Topic Model and Word Network Topic Model, using real-world market-research responses. Topic models can provide useful structure, but their usefulness is limited when exact one-to-one response-to-topic assignment or accurate topic distributions are required.</p>\n<p><strong>Jaeger and Rasmussen (2021), \"Importance of data preparation when analysing written responses to open-ended questions: An empirical assessment and comparison with manual coding,\" Food Quality and Preference.</strong>\\ DOI: https://doi.org/10.1016/j.foodqual.2021.104270</p>\n<p>Using 4,341 consumer responses, this study compares text-preparation choices and machine classification against manual content coding. It illustrates that preprocessing decisions can materially affect automated classification.</p>\n<p><strong>Implication:</strong> Short survey answers create specific challenges for topic modeling, and data representation/preprocessing choices must be treated as part of the method rather than invisible technical details.</p>\n<h4>2.5 Human coding error and targeted review</h4>\n<p><strong>He and Schonlau (2022), \"A Model-Assisted Approach for Finding Coding Errors in Manual Coding of Open-Ended Questions,\" Journal of Survey Statistics and Methodology, 10(2), 365--376.</strong>\\ DOI: https://doi.org/10.1093/jssam/smab022</p>\n<p>The authors train statistical models on a double-coded subset to estimate which singly coded responses have the greatest risk of error. In three datasets, their approach identifies two to three times as many errors in additional responses as random selection.</p>\n<p><strong>Implication:</strong> The idea of using model-derived uncertainty or disagreement to prioritize human review is not new. A proposed graph-based system must compare itself against this important baseline rather than claiming novelty for targeted review alone.</p>\n<p><strong>He and Schonlau (2020), \"Automatic Coding of Open-ended Questions into Multiple Classes: Whether and How to Use Double Coded Data,\" Survey Research Methods, 14(3), 267--287.</strong>\\ DOI: https://doi.org/10.18148/srm/2020.v14i3.7639</p>\n<p>This study examines how double-coded data should be used to train automatic classifiers. Expert adjudication of disagreements can improve classification when double-coded data are already available; under a fixed coding budget, single coding may be preferable when the expected coding error rate is sufficiently low.</p>\n<p><strong>Implication:</strong> Human annotation and adjudication budgets are design variables. The proposed system should measure error detection per additional unit of human review, not just accuracy.</p>\n<h4>2.6 Semantic validity, bias, and transparency</h4>\n<p><strong>Glazier, Boydstun, and Feezell (2021), \"Self-coding: A method to assess semantic validity and bias when coding open-ended responses,\" Research &amp; Politics.</strong>\\ DOI: https://doi.org/10.1177/20531680211031752</p>\n<p>The authors compare respondent self-coding with researcher-assigned codes and find meaningful disagreement, including variation associated with demographic characteristics. They argue that self-coding can expose problems in codebook validity and potential misrepresentation.</p>\n<p><strong>Implication:</strong> Agreement between human coders or between an LLM and a human coder does not establish semantic validity. Respondent interpretation, self-coding, or other external validity evidence may be needed where feasible.</p>\n<p><strong>Conry-Murray et al. (2024), \"Validity and Transparency in Quantifying Open-Ended Data,\" Advances in Methods and Practices in Psychological Science.</strong>\\ DOI: https://doi.org/10.1177/25152459241275217</p>\n<p>The authors examine reporting practices and propose guidance covering research design, coding manuals, coder training, reliability, and transparent reporting. Their review finds that only about one-third of examined articles using human-coded open-ended data reported sufficient detail to replicate or evaluate coding validity. They also warn that repeated testing and category manipulation can inflate Cohen's kappa.</p>\n<p><strong>Implication:</strong> Auditability, preregistration, versioned codebooks, and transparent reporting should be core system requirements, not optional add-ons.</p>\n<h4>2.7 Systematic LLM prompt construction</h4>\n<p><strong>Farjam, Meyer, and Lohkamp (2025/2026), \"A Practical Guide and Case Study on How to Instruct LLMs for Automated Coding During Content Analysis,\" Social Science Computer Review.</strong>\\ DOI: https://doi.org/10.1177/08944393251349541</p>\n<p>This paper presents a practical LLM-assisted content-analysis workflow and compares model coding with human coding, including a larger corpus and a German-language extension.</p>\n<p><strong>HALC: \"Introducing HALC: a general pipeline for the systematic and reliable construction of prompts for automated coding with LLMs in the computational social sciences\" (2026).</strong>\\ DOI: https://doi.org/10.1080/19312458.2026.2693637</p>\n<p>HALC argues for systematic prompt construction grounded in conventional codebook development and a manually coded validation sample, rather than ad hoc prompt trial and error. It emphasizes model choice, prompt strategies, repeated coding, and transparent evaluation.</p>\n<p><strong>Implication:</strong> A graph-assisted workflow must be compared with well-designed LLM coding pipelines such as HALC. Prompt optimization alone is not the proposed contribution.</p>\n<h4>2.8 State-of-the-field review</h4>\n<p><strong>Olmos-Vallejo et al. (2026), \"Application of Machine Learning and Natural Language Processing Techniques for the Analysis of Surveys with Open-Ended Questions: A Scoping Review,\" Computers, 15(6), 342.</strong>\\ DOI: https://doi.org/10.3390/computers15060342</p>\n<p>This scoping review covers 79 studies from 2014--2026. It surveys supervised and unsupervised learning, NLP, opinion comparison, and supervised descriptive rule discovery (SDRD). The review reports common use of combinations of supervised and unsupervised methods and identifies a gap in integrating emerging-pattern mining, contrast-set mining, and subgroup discovery with NLP. The review also notes that its corpus underrepresents the recent LLM shift because much of the included literature predates widespread LLM adoption.</p>\n<p><strong>Implication:</strong> The literature already contains graph-based topic approaches, hybrid supervised/unsupervised methods, and calls for integrated analytical software. A generic integration claim is not novel. The SDRD direction is a potentially relevant adjacent literature that merits deeper investigation.</p>\n<h3>3. Preliminary synthesis: what is established and what remains open</h3>\n<h4>Established</h4>\n<ol><li>LLMs can classify some open-ended survey responses at or near human-coder performance.</li><li>Performance varies materially by model, question, language, codebook, category granularity, and prompting/fine-tuning strategy.</li><li>Topic models can help discover themes but are not reliable substitutes for exact response-level classification in all settings.</li><li>Model-assisted review can identify human coding errors more efficiently than random rechecking.</li><li>Coding disagreements and researcher-defined categories can threaten semantic validity and introduce group-specific bias.</li><li>Transparent coding procedures, codebook definitions, reliability plans, and preregistration matter.</li><li>Category-specific errors can change estimated category distributions.</li></ol>\n<h4>Not established by the initial review</h4>\n<ol><li>Whether a graph representation of response concepts, code definitions, and disagreement patterns improves coding outcomes over strong non-graph baselines.</li><li>Whether graph-based codebook diagnostics can identify meaningful category overlap, category splitting opportunities, or omitted themes more accurately than embedding-based or LLM-only diagnostics.</li><li>Whether graph-derived features predict human-human or human-AI disagreement out of sample.</li><li>Whether graph-guided review improves error detection per unit of human annotation budget beyond the model-assisted sampling methods already proposed by He and Schonlau.</li><li>Whether the combined system reduces bias in population theme-prevalence estimates or subgroup comparisons.</li><li>Whether any gains generalize across questions, datasets, languages, and category structures.</li></ol>\n<p>These are candidate research questions, not yet verified gaps. The 2026 scoping review and the studies above must be examined in depth before making a novelty claim.</p>\n<h3>4. Proposed system: Open-Ended Coding Graph</h3>\n<p>The proposed architecture adapts the <code>survey-gap-graph</code> pattern but changes the objects represented.</p>\n<h4>Graph A: response and semantic graph</h4>\n<p>Potential node types: - Response - Response segment - Semantic concept - Candidate theme - Topic/cluster - Code category - Respondent-provided self-code, where available - Survey question and context</p>\n<p>Potential edge types: - response expresses concept - response belongs to cluster - concept overlaps concept - concept is a subtheme of theme - theme is represented by code - response supports or contradicts proposed code definition</p>\n<h4>Graph B: coding-methodology graph</h4>\n<p>Potential node types: - Codebook version - Code definition - Inclusion criterion - Exclusion criterion - Human coder - Model and model version - Coding decision - Disagreement - Adjudication - Validation sample - Performance metric - Population estimate</p>\n<p>Potential edge types: - coder applies code - model predicts code - decision conflicts with decision - adjudication resolves disagreement - codebook version supersedes version - category error affects estimate - response subgroup is associated with error pattern</p>\n<p>The two graphs should be linked. A code disagreement should be traceable to the response, the relevant concepts, the exact codebook version, the model/prompt version, and the final adjudication.</p>\n<h4>Proposed discovery rules</h4>\n<ul><li><strong>C1 --- Uncovered responses:</strong> identify responses not well represented by any existing category.</li><li><strong>C2 --- Category overlap:</strong> flag code definitions or response clusters that substantially overlap.</li><li><strong>C3 --- Category heterogeneity:</strong> flag a category containing distinct semantic subclusters.</li><li><strong>C4 --- Disagreement concentration:</strong> identify concepts or response types associated with repeated coder disagreement.</li><li><strong>C5 --- Model-human disagreement:</strong> locate systematic model-human disagreement by code, response type, or subgroup.</li><li><strong>C6 --- Rare-theme candidates:</strong> surface low-frequency but coherent themes for expert review.</li><li><strong>C7 --- Group-conditional error:</strong> test whether coding errors differ across respondent groups, subject to adequate sample sizes and privacy safeguards.</li><li><strong>C8 --- Definition inconsistency:</strong> flag cases where inclusion/exclusion rules are incomplete or conflict.</li><li><strong>C9 --- Multi-label structure:</strong> identify responses that plausibly express multiple distinct concepts.</li><li><strong>C10 --- Temporal drift:</strong> detect changes in themes or coding behavior across survey waves.</li></ul>\n<p>These rules should generate review leads, not automatically alter the codebook. Every proposed change requires human review and versioning.</p>\n<h3>5. Candidate methodological contribution</h3>\n<p>The strongest candidate is a graph-assisted, human-in-the-loop codebook development and quality-control procedure that combines:</p>\n<ol><li>Semantic structure from response embeddings and/or LLM extraction.</li><li>Explicit codebook definitions and category relationships.</li><li>Human-human and human-model disagreement information.</li><li>Model-assisted selection of cases for additional review.</li><li>Statistical analysis of how coding errors affect estimated theme prevalence and subgroup comparisons.</li></ol>\n<p>A possible central research question:</p>\n<blockquote>Does a graph-assisted coding workflow improve the validity and efficiency of open-ended survey coding, relative to strong LLM-only, embedding-based, and model-assisted review baselines?</blockquote>\n<p>A more specific statistical question:</p>\n<blockquote>Can graph-derived semantic and disagreement features identify responses whose coding errors would materially distort estimated population theme prevalence or subgroup differences?</blockquote>\n<h3>6. Proposed empirical evaluation</h3>\n<p>Use multiple public or permissioned survey datasets with open-ended responses and existing human codes. Prefer datasets with multiple independent coders, adjudicated labels, survey weights, respondent covariates, and sufficient response volume. Avoid assuming a single human code is an error-free gold standard.</p>\n<h4>Comparison conditions</h4>\n<p>A. Human-developed codebook + human coding\\ B. Human-developed codebook + LLM classification\\ C. Human-developed codebook + LLM classification + conventional uncertainty sampling\\ D. Human-developed codebook + topic/embedding diagnostics + human review\\ E. Graph-assisted diagnostics + LLM classification\\ F. Graph-assisted diagnostics + LLM classification + targeted human review</p>\n<p>Where possible, include a supervised classifier and a strong established prompt-optimization workflow (e.g., HALC-style) as additional baselines.</p>\n<h4>Primary outcomes</h4>\n<ul><li>Macro-F1 and per-category precision/recall.</li><li>Human-human, human-model, and adjudicated agreement.</li><li>Theme coverage and omission rate.</li><li>Category overlap and within-category semantic heterogeneity.</li><li>Error detection yield per additional human review.</li><li>Calibration and selective classification performance.</li><li>Bias in estimated category prevalence.</li><li>Bias in subgroup prevalence differences.</li><li>Time and cost to construct, validate, and apply the codebook.</li></ul>\n<h4>Design safeguards</h4>\n<ul><li>Separate codebook-development, prompt-development, and final test samples.</li><li>Prevent leakage between discovery and evaluation.</li><li>Use independent human coding and blinded adjudication where feasible.</li><li>Predefine primary outcomes and review budgets.</li><li>Report category-level results, not accuracy alone.</li><li>Evaluate by response length, language, and relevant respondent groups where sample sizes permit.</li><li>Preserve model, prompt, codebook, and data-processing versions.</li><li>Use survey weights when estimating population quantities.</li><li>Treat self-coding as an additional semantic-validity signal, not automatically as perfect ground truth.</li><li>Report uncertainty intervals for performance and prevalence estimates.</li></ul>\n<h3>7. Statistical framing: coding errors and population estimates</h3>\n<p>Let (Y_i <code>\\in</code>{=tex}{1,<code>\\ldots</code>{=tex},K}) be the latent or adjudicated substantive category for response (i), and let (<code>\\hat{Y}</code>{=tex}\\_i) be the automated code.</p>\n<p>Define a category-specific misclassification matrix:</p>\n<p>\\[ M\\_{jk} = P(<code>\\hat{Y}</code>{=tex}=j <code>\\mid</code>{=tex}Y=k). \\]</p>\n<p>If (<code>\\mathbf{p}</code>{=tex}) is the true category-prevalence vector, then the expected observed coded distribution is:</p>\n<p>\\[ E\\[<code>\\hat{\\mathbf{p}}</code>{=tex}\\] = M<code>\\mathbf{p}</code>{=tex}. \\]</p>\n<p>Thus, even a classifier with high overall accuracy can distort category prevalence when its errors are asymmetric or concentrated in rare categories. For subgroup (g), the relevant matrix may be (M\\^{(g)}), so differential error can create or conceal subgroup differences.</p>\n<p>The empirical study should test whether graph-guided review reduces: - overall classification error; - error in the estimated prevalence vector; - error in subgroup contrasts; - and human review cost.</p>\n<p>A correction estimator based on an estimated misclassification matrix may be explored, but it must account for uncertainty in the validation sample and possible non-transportability of the error matrix.</p>\n<h3>8. Key risks and limitations</h3>\n<ol><li><strong>Graph complexity without incremental value:</strong> A graph may make the system harder to build without improving outcomes. The graph must earn its place against simpler baselines.</li><li><strong>Human labels are not perfect truth:</strong> Intercoder agreement is not semantic validity. Independent adjudication, respondent self-coding, and substantive review may be needed.</li><li><strong>Circular discovery and evaluation:</strong> If the same responses drive codebook revision and test performance, results will be optimistic.</li><li><strong>Rare-category instability:</strong> Small category counts make estimates and performance metrics noisy.</li><li><strong>Privacy and governance:</strong> Survey responses can contain sensitive personal information. Data minimization, local models where appropriate, access controls, and consent/legal review are essential.</li><li><strong>Model drift:</strong> API model changes, prompts, and decoding settings can alter coding behavior. Version control and reproducibility are required.</li><li><strong>Overinterpretation of clusters:</strong> A semantic cluster is not automatically a valid social-scientific construct or code.</li><li><strong>Subgroup analysis risks:</strong> Group-conditional error analyses require adequate sample sizes and careful handling of sensitive attributes.</li></ol>\n<h3>9. Recommended literature investigation plan</h3>\n<p>The literature review should now be expanded systematically across these strands:</p>\n<ol><li><strong>Survey-methodology foundations:</strong> open-ended question design, coding schemes, double coding, adjudication, intercoder reliability, and semantic validity.</li><li><strong>Automated survey coding:</strong> SVM, random forests, BERT/transformers, supervised and semi-supervised methods, transfer across waves and questions.</li><li><strong>LLM coding:</strong> zero-shot/few-shot prompting, fine-tuning, prompt optimization, repeatability, model comparison, and multilingual coding.</li><li><strong>Inductive discovery:</strong> LDA, STM, short-text topic models, BERTopic, embedding clustering, and human-machine theme comparison.</li><li><strong>Disagreement and active learning:</strong> uncertainty sampling, model-assisted error detection, annotation budgets, selective classification, and adjudication.</li><li><strong>Measurement and bias:</strong> semantic validity, respondent self-coding, differential misclassification, prevalence estimation, and subgroup comparisons.</li><li><strong>Knowledge representation and rule discovery:</strong> graph-based text analysis, knowledge graphs, supervised descriptive rule discovery, emerging-pattern mining, contrast-set mining, and subgroup discovery.</li></ol>\n<p>For each paper, record: research question, data, unit of analysis, language, codebook status, coding task, model/method, human benchmark, validation design, metrics, error analysis, limitations, code/data availability, and relevance to candidate gaps.</p>\n<h3>10. Preliminary conclusion</h3>\n<p>The application is promising, but the novelty claim must be narrow. Automated coding, LLM-assisted coding, topic discovery, codebook optimization, model-assisted error review, and graph-based text analysis all have prior literature.</p>\n<p>The strongest opportunity to investigate is whether explicitly linking semantic response structure, codebook structure, coder disagreement, and downstream population estimates yields measurable gains that are not achieved by existing LLM pipelines, topic models, or uncertainty-sampling methods.</p>\n<p>The immediate next step is not software development. It is a structured literature review that maps the existing methods and establishes the strongest baselines. Only then should the project specify a falsifiable methodological contribution.</p>\n<h3>Selected references</h3>\n<ol><li>Conry-Murray, C., et al. (2024). Validity and Transparency in Quantifying Open-Ended Data. <em>Advances in Methods and Practices in Psychological Science</em>. https://doi.org/10.1177/25152459241275217</li><li>Farjam, M., Meyer, H., &amp; Lohkamp, M. (2025/2026). A Practical Guide and Case Study on How to Instruct LLMs for Automated Coding During Content Analysis. <em>Social Science Computer Review</em>. https://doi.org/10.1177/08944393251349541</li><li>Glazier, R. A., Boydstun, A. E., &amp; Feezell, J. T. (2021). Self-coding: A method to assess semantic validity and bias when coding open-ended responses. <em>Research &amp; Politics</em>. https://doi.org/10.1177/20531680211031752</li><li>He, Z., &amp; Schonlau, M. (2020). Automatic Coding of Open-ended Questions into Multiple Classes: Whether and How to Use Double Coded Data. <em>Survey Research Methods</em>, 14(3), 267--287. https://doi.org/10.18148/srm/2020.v14i3.7639</li><li>He, Z., &amp; Schonlau, M. (2022). A Model-Assisted Approach for Finding Coding Errors in Manual Coding of Open-Ended Questions. <em>Journal of Survey Statistics and Methodology</em>, 10(2), 365--376. https://doi.org/10.1093/jssam/smab022</li><li>Jaeger, S. R., &amp; Rasmussen, M. A. (2021). Importance of data preparation when analysing written responses to open-ended questions: An empirical assessment and comparison with manual coding. <em>Food Quality and Preference</em>. https://doi.org/10.1016/j.foodqual.2021.104270</li><li>Maeda, Y., Wang, X., Zhang, Y., Banks, J. B., &amp; Kenney, R. H. (2025). Balancing human and machine coding: Evaluating the credibility and potential of topic modeling for open-ended survey responses. <em>Computers in Human Behavior</em>. https://doi.org/10.1016/j.chb.2025.108703</li><li>Mellon, J., et al. (2024). Do AIs know what the most important issue is? Using language models to code open-text social survey responses at scale. <em>Research &amp; Politics</em>. https://doi.org/10.1177/20531680241231468</li><li>Olmos-Vallejo, A., et al. (2026). Application of Machine Learning and Natural Language Processing Techniques for the Analysis of Surveys with Open-Ended Questions: A Scoping Review. <em>Computers</em>, 15(6), 342. https://doi.org/10.3390/computers15060342</li><li>Pietsch, A.-S., &amp; Lessmann, S. (2019). Topic modeling for analyzing open-ended survey responses. <em>Journal of Business Analytics</em>, 1(2), 93--116. https://doi.org/10.1080/2573234X.2019.1590131</li><li>von der Heyde, L., Haensch, A.-C., Weiß, B., &amp; Daikeler, J. (2025). Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation. <em>Survey Research Methods</em>, 19(4), 355--370. https://doi.org/10.18148/srm/2025.v19i4.8568</li><li>(2026). Introducing HALC: a general pipeline for the systematic and reliable construction of prompts for automated coding with LLMs in the computational social sciences. https://doi.org/10.1080/19312458.2026.2693637</li></ol>\n<p>------------------------------------------------------------------------</p>\n<h3>11. Literature update: graph-based topic extraction and error complementarity</h3>\n<p>The initial search identified two additional papers that materially affect the novelty assessment.</p>\n<h4>11.1 Graph-based topic extraction already exists</h4>\n<p><strong>Kosmajac, Smith, Keselj, and Kirkland (2020), \"Graph-based Topic Extraction Using Centroid Distance of Phrase Embeddings on Healthy Aging Open-ended Survey Questions.\"</strong>\\ Workshop paper: https://web.cs.dal.ca/\\~vlado/papers/icdm2020ws.pdf</p>\n<p>This is a direct precedent for graph-based analysis of open-ended survey responses. The authors represent text as a directed graph of word tokens connected by neighboring-token relationships, enrich tokens with linguistic information, and connect response tokens to participant and survey attributes. They combine this representation with phrase embeddings and clustering to extract interpretable topics. The application uses more than 50,000 responses to a healthy-aging question, in English and French. They compare their approach with LDA, Biterm Topic Model, and Word Network Topic Model and report that the extracted keyphrases were more intuitive to domain experts.</p>\n<p><strong>Novelty consequence:</strong> We cannot claim that a graph-based representation of open-ended survey text, graph-assisted topic discovery, or linking text to respondent covariates is itself new. The proposed system must differ in its graph ontology and methodological purpose. Kosmajac et al. primarily construct a graph over token sequences and participant attributes for topic extraction. The proposed Open-Ended Coding Graph would represent a versioned coding process: semantic concepts, codebook definitions, inclusion/exclusion rules, human and model decisions, disagreements, adjudications, validation evidence, and downstream estimates.</p>\n<h4>11.2 Human and machine coders may share error patterns</h4>\n<p><strong>He and Schonlau (2021), \"Coding Text Answers to Open-ended Questions: Human Coders and Statistical Learning Algorithms Make Similar Mistakes,\" Methods, Data, Analyses, 15(1), 103--120.</strong>\\ DOI: https://doi.org/10.12758/mda.2020.10</p>\n<p>The authors find that statistical models have higher error rates than human coders, but that model and human coding errors are correlated to a degree comparable to the correlation between two human coders. Two different statistical models also have highly correlated estimated error probabilities.</p>\n<p><strong>Novelty consequence:</strong> It is not enough to argue that a machine coder supplies an independent second opinion. If human and machine errors are correlated, simply adding another model may not provide much new information. The research should test whether semantic graph features, explicit code-definition relationships, response context, and subgroup/error structure provide genuinely incremental predictive information about coding errors.</p>\n<h4>11.3 Supervised descriptive rule discovery is a relevant adjacent field</h4>\n<p>The 2026 scoping review points to supervised descriptive rule discovery (SDRD), including: - <strong>Subgroup discovery:</strong> identifying subgroups with unusual values of a target property. - <strong>Emerging pattern mining:</strong> finding patterns whose support changes substantially between classes or datasets. - <strong>Contrast-set mining:</strong> identifying descriptive patterns that distinguish groups.</p>\n<p>A foundational synthesis is Kralj Novak, Lavrač, and Webb (2009), \"Supervised Descriptive Rule Discovery: A Unifying Survey of Contrast Set, Emerging Pattern and Subgroup Mining,\" <em>Journal of Machine Learning Research</em>, 10, 377--403.\\ https://www.jmlr.org/papers/v10/kralj-novak09a.html</p>\n<p>This literature may be useful for discovering interpretable conditions associated with coding errors, category prevalence, or disagreement. For example, rules could describe combinations of response length, language, semantic features, survey wave, and respondent characteristics associated with elevated misclassification risk. However, subgroup discovery must be evaluated carefully for multiplicity, instability, and spurious patterns.</p>\n<h4>11.4 Revised novelty assessment</h4>\n<p>The following ideas are already represented in prior research and should not be claimed as novel by themselves:</p>\n<ul><li>Applying NLP or LLMs to open-ended survey responses.</li><li>Using graph representations for topic extraction.</li><li>Combining topic models with human theme identification.</li><li>Using respondent covariates to examine topic differences.</li><li>Using machine learning to prioritize responses for double-coding.</li><li>Developing systematic prompts for LLM classification.</li><li>Applying descriptive rule discovery to labeled data in general.</li></ul>\n<p>The more specific candidate contribution is:</p>\n<blockquote>A versioned, evidence-linked graph of the coding process that jointly represents semantic response structure, codebook structure, coder/model decisions, disagreement and adjudication, and the effect of classification errors on survey estimands; together with graph-derived diagnostics that are tested for incremental value over established text classifiers, topic models, prompt-optimization pipelines, and uncertainty-sampling baselines.</blockquote>\n<p>This is still a hypothesis about a research gap. It requires a broader search and direct comparison with relevant systems and methods before a novelty claim can be made.</p>\n<h3>12. Immediate next research tasks</h3>\n<ol><li>Retrieve and inspect the full methods and appendices for Mellon et al. (2024), von der Heyde et al. (2025), Maeda et al. (2025), HALC (2026), and He and Schonlau (2020, 2021, 2022).</li><li>Extract the 79-study bibliography and screening criteria from Olmos-Vallejo et al. (2026), then identify papers directly relevant to codebook design, graph-based representations, SDRD, and LLM coding.</li><li>Search specifically for codebook ontology/versioning, multi-label survey coding, semantic validity, differential misclassification, and population prevalence correction.</li><li>Identify at least two public datasets with response text, multiple human codes or adjudication, respondent covariates, and sufficient category counts.</li><li>Build a comparison matrix that records each paper's task, unit of analysis, graph representation (if any), human benchmark, uncertainty method, validation design, and downstream statistical outcome.</li><li>Only after this mapping, specify the narrowest falsifiable contribution and design an ablation study to test whether graph structure adds value.</li></ol>"
+}
+]
+}
