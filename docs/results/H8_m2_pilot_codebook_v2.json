@@ -1,0 +1,729 @@
+{
+ "version": 2,
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+ "n": 18,
+ "terms": {
+  "ROOT": {
+   "id": "ROOT",
+   "label": "issue facing the country",
+   "definition": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+   "include": "",
+   "exclude": "",
+   "parent": null,
+   "status": "active",
+   "nearest": [],
+   "distinct_test": "",
+   "aliases": [],
+   "introduced_by": null,
+   "version_added": 0
+  },
+  "T001": {
+   "id": "T001",
+   "label": "Economy and jobs",
+   "definition": "Answers about money, prices, work and the cost of living.",
+   "include": "Inflation, prices, cost of living, unemployment, jobs, wages, taxes, national debt, recession, housing affordability.",
+   "exclude": "Complaints about government corruption or waste go to Government and politics; poverty, benefits and public services go to Social welfare and health.",
+   "parent": "ROOT",
+   "nearest": [],
+   "distinct_test": "Is the concern about money, prices or work, rather than about who governs or how government behaves?",
+   "aliases": [
+    "Economy",
+    "Jobs and finances"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T002": {
+   "id": "T002",
+   "label": "Government and politics",
+   "definition": "Answers about how the country is governed, its leaders, parties, institutions and the political climate.",
+   "include": "Corruption, government incompetence, political division and polarization, distrust of politicians, elections, democracy, partisanship, Congress or the president as an institution.",
+   "exclude": "Concerns about a specific policy area (economy, immigration, security) go to that area's term.",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the complaint about the political process or the leaders themselves, rather than about a specific policy area?",
+   "aliases": [
+    "Politics",
+    "Governance"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T003": {
+   "id": "T003",
+   "label": "Immigration",
+   "definition": "Answers that name immigrants, borders or migration as the main problem.",
+   "include": "Illegal immigration, border security, refugees, asylum, deportation, immigration levels.",
+   "exclude": "Race relations or general discrimination go to Social and cultural values; jobs concerns with no migration focus go to Economy and jobs.",
+   "parent": "ROOT",
+   "nearest": [
+    "T002",
+    "T001"
+   ],
+   "distinct_test": "Does the answer name immigrants, borders or migration as the problem?",
+   "aliases": [
+    "Border and immigration"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T004": {
+   "id": "T004",
+   "label": "Social welfare and health",
+   "definition": "Answers about access to, or funding of, public services such as health care, education, housing support and social programs.",
+   "include": "Health care costs and access, Medicare and Social Security, education, poverty, homelessness, welfare programs.",
+   "exclude": "General prices or the cost of living go to Economy and jobs; drug or disease policy as a security matter goes to Security and foreign affairs.",
+   "parent": "ROOT",
+   "nearest": [
+    "T001",
+    "T002"
+   ],
+   "distinct_test": "Is the concern about access to or funding of public services and welfare, rather than general prices or jobs?",
+   "aliases": [
+    "Healthcare and welfare",
+    "Social services"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T005": {
+   "id": "T005",
+   "label": "Security and foreign affairs",
+   "definition": "Answers about threats to national safety from abroad or from violence and crime, and about the country's relations with other nations.",
+   "include": "War, terrorism, military and defense, foreign policy, relations with China or Russia, nuclear threats, crime and violence.",
+   "exclude": "Border control and migration go to Immigration; domestic political conflict goes to Government and politics.",
+   "parent": "ROOT",
+   "nearest": [
+    "T003",
+    "T002"
+   ],
+   "distinct_test": "Is the threat from other countries, terrorism or violence and crime, rather than domestic policy or the economy?",
+   "aliases": [
+    "National security",
+    "Foreign policy",
+    "Crime"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T006": {
+   "id": "T006",
+   "label": "Covid-19 pandemic",
+   "definition": "Answers that name the coronavirus, covid or the pandemic, or its lockdowns and after-effects, as the main problem.",
+   "include": "Covid, coronavirus, variants, lockdowns, ending or living with covid, pandemic recovery, misspellings of these.",
+   "exclude": "Economic recovery in general with no mention of covid goes to Economic recovery and growth; health service funding goes to Social welfare and health.",
+   "parent": "ROOT",
+   "nearest": [
+    "T004",
+    "T001"
+   ],
+   "distinct_test": "Does the answer name the virus, the pandemic or lockdowns as the problem, rather than the economy or health services?",
+   "aliases": [
+    "Coronavirus",
+    "Covid",
+    "Pandemic"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T007": {
+   "id": "T007",
+   "label": "Climate and environment",
+   "definition": "Answers that name climate change, global warming or the environment as the main problem.",
+   "include": "Climate change, global warming, climate crisis, the environment, pollution.",
+   "exclude": "Energy bills and fuel prices go to Energy prices and bills.",
+   "parent": "ROOT",
+   "nearest": [
+    "T005",
+    "T001"
+   ],
+   "distinct_test": "Is the concern about the planet and its environment, rather than about what energy costs?",
+   "aliases": [
+    "Environment",
+    "Global warming"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T008": {
+   "id": "T008",
+   "label": "Energy prices and bills",
+   "definition": "Answers that name the cost of energy, fuel or utilities as the main problem.",
+   "include": "Energy prices, energy crisis, cost of energy, heating costs, fuel and utility bills.",
+   "exclude": "Prices in general go to Cost of living and inflation; climate or environment concerns go to Climate and environment.",
+   "parent": "T001",
+   "nearest": [
+    "T001",
+    "T007"
+   ],
+   "distinct_test": "Is the concern specifically about the price of energy, fuel or heating?",
+   "aliases": [
+    "Energy crisis",
+    "Fuel costs"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T009": {
+   "id": "T009",
+   "label": "Economic recovery and growth",
+   "definition": "Answers that name the economy's recovery, growth or performance as the main problem or goal.",
+   "include": "Economic recovery, economic growth, recovery of the economy, getting the economy going again.",
+   "exclude": "Prices and cost of living go to Cost of living and inflation; pandemic recovery with no economic focus goes to Covid-19 pandemic.",
+   "parent": "T001",
+   "nearest": [
+    "T001",
+    "T006"
+   ],
+   "distinct_test": "Is the concern about the economy growing or recovering, rather than about what things cost?",
+   "aliases": [
+    "Economic growth",
+    "Recovery"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T010": {
+   "id": "T010",
+   "label": "Government corruption and dishonesty",
+   "definition": "Answers that name corruption, lies or dishonesty in the government or its leaders as the main problem.",
+   "include": "Corruption, corrupt government, lies from government, corrupt officials, corrupt prime minister.",
+   "exclude": "General incompetence or a poor government with no mention of corruption or lies goes to Government and politics.",
+   "parent": "T002",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Does the answer accuse government or its people of corruption or dishonesty, rather than of poor performance?",
+   "aliases": [
+    "Corruption"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T011": {
+   "id": "T011",
+   "label": "Ukraine war and Russia",
+   "definition": "Answers that name the war in Ukraine, Russia or Vladimir Putin as the main problem.",
+   "include": "War in Ukraine, Ukraine, Russia, Putin, threat of war from Russia.",
+   "exclude": "Relations with China or general foreign policy go to Security and foreign affairs; the energy crisis goes to Energy prices and bills.",
+   "parent": "T005",
+   "nearest": [
+    "T005",
+    "T002"
+   ],
+   "distinct_test": "Is the concern about the war with or threat from Russia and Ukraine, rather than about security in general?",
+   "aliases": [
+    "Russia",
+    "Ukraine"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T012": {
+   "id": "T012",
+   "label": "Brexit and UK union",
+   "definition": "Answers that name Brexit, the UK's constitutional union or Scottish independence as the main issue.",
+   "include": "Brexit, the UK remaining united, Scottish National Party and independence.",
+   "exclude": "Immigration concerns go to Immigration; general government complaints go to Government and politics.",
+   "parent": "ROOT",
+   "nearest": [
+    "T002",
+    "T005"
+   ],
+   "distinct_test": "Is the concern about the UK's relationship with the EU or the union of its nations?",
+   "aliases": [
+    "Brexit",
+    "Scottish independence"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T013": {
+   "id": "T013",
+   "label": "Inequality and unfair distribution",
+   "definition": "Answers that name unfair distribution of wealth, opportunity or public money between people or regions as the main problem.",
+   "include": "Inequality, unequal wealth distribution, regional imbalance such as too much given to London.",
+   "exclude": "Poverty without any inequality framing goes to Social welfare and health.",
+   "parent": "ROOT",
+   "nearest": [
+    "T004",
+    "T001"
+   ],
+   "distinct_test": "Is the complaint that resources or wealth are unfairly shared between groups or regions?",
+   "aliases": [
+    "Regional inequality",
+    "Wealth inequality"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T014": {
+   "id": "T014",
+   "label": "Moral and social decline",
+   "definition": "Answers that name a lack of moral, spiritual or social values as the main problem.",
+   "include": "Moral decline, lack of spiritual direction, declining values.",
+   "exclude": "Race relations or discrimination go to Social and cultural values if that term exists; otherwise to this term only when the framing is moral.",
+   "parent": "ROOT",
+   "nearest": [
+    "T004"
+   ],
+   "distinct_test": "Is the concern about moral or spiritual values, rather than about material conditions?",
+   "aliases": [
+    "Moral values",
+    "Social values"
+   ],
+   "status": "provisional",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T015": {
+   "id": "T015",
+   "label": "Don't know or no answer",
+   "definition": "Answers in which the respondent names no problem, such as not sure or don't know.",
+   "include": "Not sure, don't know, nothing, no opinion.",
+   "exclude": "Answers that name any problem, however vague, go to a substantive term.",
+   "parent": "T018",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Did the respondent name any problem at all, or only say they were unsure?",
+   "aliases": [
+    "Don't know",
+    "Not sure"
+   ],
+   "status": "provisional",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T016": {
+   "id": "T016",
+   "label": "Injustice and unfairness",
+   "definition": "Answers that name injustice or unfairness in general as the main problem, without a specific group, wealth gap or policy area.",
+   "include": "Injustice, unfairness, things being unfair, lack of justice.",
+   "exclude": "Unequal wealth, opportunity or regional imbalance goes to Inequality and unfair distribution; concerns about a specific policy area go to that area's term.",
+   "parent": "ROOT",
+   "nearest": [
+    "T013",
+    "T014"
+   ],
+   "distinct_test": "Is the unfairness about how wealth, opportunity or public money is shared between people or regions (T013), or is it unspecified (this term)?",
+   "aliases": [
+    "Injustice",
+    "Unfairness"
+   ],
+   "status": "provisional",
+   "introduced_by": "003_tag",
+   "version_added": 1
+  },
+  "T017": {
+   "id": "T017",
+   "label": "Everything or too many problems",
+   "definition": "Answers that name nearly everything, or too many problems to choose between, as the main problem.",
+   "include": "Everything, all of it, too many things to list, the whole lot.",
+   "exclude": "Answers that name one identifiable problem, even vaguely, go to a substantive term; answers naming no problem at all, such as not sure, go to Don't know or no answer.",
+   "parent": "T018",
+   "nearest": [
+    "T015",
+    "T002"
+   ],
+   "distinct_test": "Does the answer name one identifiable problem (a substantive term), name none at all (Don't know), or refuse to pick any one problem (this term)?",
+   "aliases": [
+    "Everything",
+    "All issues"
+   ],
+   "status": "provisional",
+   "introduced_by": "003_tag",
+   "version_added": 1
+  },
+  "T018": {
+   "id": "T018",
+   "label": "No single problem named",
+   "definition": "Answers that do not name one identifiable problem, either because the respondent names none or names too many to choose between.",
+   "include": "Not sure, don't know, nothing, no opinion; everything, all of it, too many things to list, the whole lot.",
+   "exclude": "Answers that name one identifiable problem, however vague, go to a substantive term. Answers naming a specific problem are never placed here.",
+   "parent": "ROOT",
+   "nearest": [
+    "T015",
+    "T017"
+   ],
+   "distinct_test": "Does the answer name one identifiable problem? If so it is substantive; if it names no problem use Don't know; if it names too many to choose between use Everything.",
+   "aliases": [
+    "No substantive answer"
+   ],
+   "status": "provisional",
+   "introduced_by": "review",
+   "version_added": 1
+  }
+ },
+ "log": [
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T22:50:21",
+   "term": "T001",
+   "label": "Economy and jobs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T22:50:21",
+   "term": "T002",
+   "label": "Government and politics",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T22:50:21",
+   "term": "T003",
+   "label": "Immigration",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T22:50:21",
+   "term": "T004",
+   "label": "Social welfare and health",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T22:50:21",
+   "term": "T005",
+   "label": "Security and foreign affairs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T22:50:21",
+   "term": "T001",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T22:50:21",
+   "term": "T002",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T22:50:21",
+   "term": "T003",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T22:50:21",
+   "term": "T004",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T22:50:21",
+   "term": "T005",
+   "evidence": "seed term"
+  },
+  {
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-03T22:50:21",
+   "note": "seed"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T006",
+   "label": "Covid-19 pandemic",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T007",
+   "label": "Climate and environment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "refused",
+   "at": "2026-12-03T22:51:18",
+   "label": "Cost of living and inflation",
+   "why": "nearest terms not live: ['NEW4']",
+   "mapped_to": "T001",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T008",
+   "label": "Energy prices and bills",
+   "parent": "T001",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T009",
+   "label": "Economic recovery and growth",
+   "parent": "T001",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T010",
+   "label": "Government corruption and dishonesty",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T011",
+   "label": "Ukraine war and Russia",
+   "parent": "T005",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T012",
+   "label": "Brexit and UK union",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T013",
+   "label": "Inequality and unfair distribution",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T014",
+   "label": "Moral and social decline",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:18",
+   "term": "T015",
+   "label": "Don't know or no answer",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:58",
+   "term": "T016",
+   "label": "Injustice and unfairness",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:51:58",
+   "term": "T017",
+   "label": "Everything or too many problems",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T006",
+   "evidence": {
+    "uses": 181,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T007",
+   "evidence": {
+    "uses": 29,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T008",
+   "evidence": {
+    "uses": 17,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T009",
+   "evidence": {
+    "uses": 12,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T010",
+   "evidence": {
+    "uses": 13,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T011",
+   "evidence": {
+    "uses": 16,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T012",
+   "evidence": {
+    "uses": 14,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T22:53:26",
+   "term": "T013",
+   "evidence": {
+    "uses": 3,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T22:53:53",
+   "term": "T018",
+   "label": "No single problem named",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "review"
+  },
+  {
+   "version": 1,
+   "action": "set_parent",
+   "at": "2026-12-03T22:53:53",
+   "term": "T015",
+   "old": "ROOT",
+   "new": "T018",
+   "reason": "Both flagged terms are non-substantive answers that analysts will want to report together. They stay as separate children because respondents differ: one names no problem, the other names too many to choose between.",
+   "evidence": {
+    "terms": [
+     "T015",
+     "T017"
+    ],
+    "labels": [
+     "Don't know or no answer",
+     "Everything or too many problems"
+    ]
+   }
+  },
+  {
+   "version": 1,
+   "action": "set_parent",
+   "at": "2026-12-03T22:53:53",
+   "term": "T017",
+   "old": "ROOT",
+   "new": "T018",
+   "reason": "Both flagged terms are non-substantive answers that analysts will want to report together. They stay as separate children because respondents differ: one names no problem, the other names too many to choose between.",
+   "evidence": {
+    "terms": [
+     "T015",
+     "T017"
+    ],
+    "labels": [
+     "Don't know or no answer",
+     "Everything or too many problems"
+    ]
+   }
+  },
+  {
+   "version": 2,
+   "action": "version",
+   "at": "2026-12-03T22:53:53",
+   "note": "review at 500 answers"
+  }
+ ]
+}
