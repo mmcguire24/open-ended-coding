@@ -36,6 +36,7 @@ The working hypothesis (see `docs/assessment.md`): **the graph is worth building
 | `lit/TEMPLATE.md`, `lit/records/` | Reading-record template (memo section 9 fields) and records |
 | `lit/matrix.py` | Builds the comparison matrix from the records |
 | `data/datasets.md` | Candidate public / permissioned datasets (to verify) |
+| `analysis/` | Real-data analyses: `fetch_bes_mii.sh` (BES data), `bes_mii_prevalence.py` (H1 test) |
 | `sim/prevalence.py` | Exact identities + Monte Carlo: coding error to prevalence error; naive vs gold-only vs PPI vs PPI++ vs matrix inversion |
 | `docs/results/` | Saved outputs |
 

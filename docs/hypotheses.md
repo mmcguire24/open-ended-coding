@@ -4,7 +4,7 @@ Each hypothesis names one result, its strongest baseline, the outcome that decid
 
 | ID | Track | Hypothesis | Strongest baseline | Deciding outcome | Check | Novelty | Status |
 |---|---|---|---|---|---|---|---|
-| H1 | P | For survey-weighted category prevalence from LLM codes, a weighted PPI++ estimator is unbiased with valid CIs, and there is a closed-form rule (in n, N, per-category recall/precision, prevalence) for when it beats gold-only and naive in RMSE | Gold-only weighted mean; naive classify-and-count | Bias, RMSE, CI coverage by category | proof + simulation + reanalysis_public | partly_done (PPI known; survey-weighted rule new) | open |
+| H1 | P | For survey-weighted category prevalence from LLM codes, a weighted PPI++ estimator is unbiased with valid CIs, and there is a closed-form rule (in n, N, per-category recall/precision, prevalence) for when it beats gold-only and naive in RMSE | Gold-only weighted mean; naive classify-and-count | Bias, RMSE, CI coverage by category | proof + simulation + reanalysis_public | partly_done (PPI known; survey-weighted rule new) | running: first BES test, `docs/results/H1_bes_results.md` |
 | H2 | G/A | Graph-derived features predict which responses are miscoded better than model confidence plus the He & Schonlau (2022) features | He & Schonlau model-assisted error model; LLM self-reported confidence; repeated-LLM-coding disagreement | Out-of-sample log-loss / AUC for "code is wrong" on double-coded data | reanalysis_public | open | open |
 | H3 | A | Active gold-coding with sampling probabilities from the H2 error model gives lower-variance prevalence estimates at fixed budget than confidence-only active inference | Zrnic & Candès (2024) active inference with model confidence; uniform sampling | Variance / CI width of prevalence at fixed review budget, coverage kept | simulation + reanalysis_public | open (depends on H2) | open |
 | H4 | G | Graph diagnostics (C1 uncovered, C2 overlap, C3 heterogeneity, C6 rare themes) recover planted codebook faults (merged, dropped, randomly split codes) more often than embedding-cluster and LLM-only diagnostics | Embedding clustering (silhouette, BERTopic); LLM codebook critique | Recovery rate and false-alarm rate of planted faults | simulation on public coded data | open | open |
@@ -13,6 +13,8 @@ Each hypothesis names one result, its strongest baseline, the outcome that decid
 | H7 | P | For multi-label codes, per-label PPI keeps label-wise validity, but co-occurrence estimates need a joint rectifier; give the estimator and its variance | Per-label naive; per-label PPI | Bias of co-occurrence rates | proof + simulation | open | open |
 
 ## Already checked
+
+- H1 on real data (BES, 81,549 answers, GPT-4 and four other LLMs): PPI with 500 gold codes cuts RMSE ~3x vs gold-only; naive inflates the W21-W23 rise in 'inflation' by 32 %; Wald CIs under-cover rare categories for every estimator; PPI++ worse than PPI at these n. `docs/results/H1_bes_results.md`.
 
 - The exact identities behind H1 and H5 (bias = (M - I) p, spurious subgroup gap) and the unbiasedness of PPI: `sim/prevalence.py`. Findings in `docs/assessment.md` section 4.
 

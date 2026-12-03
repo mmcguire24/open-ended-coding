@@ -1,0 +1,132 @@
+N = 81549 answers, 50 category labels; 15 categories with p>=1%, 21 with 0.1-1%
+
+== Naive classify-and-count vs human code, full sample ==
+coder                  agreement max |bias| sum |bias|/2  largest relative biases (p>=1%)
+gpt_4_label                0.938     0.0110       0.0406  foreign affairs 1.1%->0.3%, war 1.8%->2.6%, inflation 2.8%->3.6%
+claude_2_label             0.932     0.0125       0.0432  foreign affairs 1.1%->0.2%, war 1.8%->2.8%, inflation 2.8%->3.5%
+gpt_3.5_turbo_label        0.919     0.0215       0.0516  partisan-neg 1.9%->0.9%, foreign affairs 1.1%->0.7%, war 1.8%->2.2%
+claude_1.3_label           0.939     0.0108       0.0362  foreign affairs 1.1%->0.3%, war 1.8%->2.6%, inflation 2.8%->3.2%
+chat_bison_001_label       0.852     0.0608       0.1237  partisan-neg 1.9%->0.0%, foreign affairs 1.1%->0.2%, economy-general 9.9%->16.0%
+
+== gpt_4_label, n = 250 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00371               -          0.00083               -
+gold_only           0.01265           0.926          0.00311           0.444
+ppi                 0.00404           0.886          0.00222           0.778
+ppi++               0.00535           0.866          0.00229           0.383
+
+== gpt_4_label, n = 500 gold, 1000 reps (PRIMARY) ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00371               -          0.00083               -
+gold_only           0.00887           0.933          0.00217           0.641
+ppi                 0.00291           0.935          0.00157           0.837
+ppi++               0.00343           0.904          0.00167           0.580
+
+Per-category detail, categories with p >= 1% (GPT-4, n = 500):
+category                  p   naive RMSE gold  RMSE ppi RMSE ppi++ cov ppi cov ppi++
+coronavirus           0.367   0.361    0.0215    0.0042     0.0042   0.943     0.937
+living costs          0.153   0.141    0.0162    0.0048     0.0050   0.932     0.922
+economy-general       0.099   0.098    0.0136    0.0034     0.0040   0.983     0.945
+environment           0.060   0.060    0.0105    0.0012     0.0023   1.000     0.962
+immigration           0.059   0.060    0.0105    0.0022     0.0030   0.999     0.961
+pol-neg               0.035   0.031    0.0081    0.0042     0.0046   0.946     0.915
+health                0.028   0.028    0.0074    0.0019     0.0028   1.000     0.943
+europe                0.028   0.027    0.0073    0.0017     0.0025   0.575     0.656
+inflation             0.028   0.036    0.0074    0.0043     0.0043   0.928     0.906
+partisan-neg          0.019   0.022    0.0061    0.0034     0.0036   0.889     0.888
+war                   0.018   0.026    0.0058    0.0043     0.0039   0.922     0.911
+poverty               0.014   0.014    0.0048    0.0015     0.0021   1.000     0.929
+foreign affairs       0.011   0.003    0.0047    0.0044     0.0046   0.915     0.885
+inequality            0.011   0.011    0.0046    0.0013     0.0022   1.000     0.915
+crime                 0.010   0.010    0.0045    0.0009     0.0022   1.000     0.889
+
+== gpt_4_label, n = 1000 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00371               -          0.00083               -
+gold_only           0.00625           0.939          0.00155           0.813
+ppi                 0.00204           0.957          0.00110           0.884
+ppi++               0.00223           0.930          0.00117           0.760
+
+== gpt_4_label, n = 2000 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00371               -          0.00083               -
+gold_only           0.00435           0.952          0.00107           0.908
+ppi                 0.00141           0.976          0.00078           0.942
+ppi++               0.00145           0.963          0.00079           0.863
+
+== claude_2_label, n = 250 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00377               -          0.00095               -
+gold_only           0.01246           0.929          0.00304           0.443
+ppi                 0.00427           0.902          0.00233           0.611
+ppi++               0.00543           0.872          0.00232           0.365
+
+== claude_2_label, n = 500 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00377               -          0.00095               -
+gold_only           0.00879           0.935          0.00219           0.641
+ppi                 0.00301           0.939          0.00167           0.729
+ppi++               0.00349           0.912          0.00172           0.577
+
+== claude_2_label, n = 1000 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00377               -          0.00095               -
+gold_only           0.00626           0.941          0.00154           0.817
+ppi                 0.00215           0.963          0.00118           0.840
+ppi++               0.00231           0.940          0.00121           0.762
+
+== claude_2_label, n = 2000 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00377               -          0.00095               -
+gold_only           0.00438           0.948          0.00108           0.908
+ppi                 0.00149           0.977          0.00083           0.915
+ppi++               0.00152           0.964          0.00081           0.871
+
+== gpt_3.5_turbo_label, n = 500 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00457               -          0.00071               -
+gold_only           0.00893           0.930          0.00219           0.640
+ppi                 0.00324           0.926          0.00172           0.774
+ppi++               0.00378           0.899          0.00175           0.565
+
+== claude_1.3_label, n = 500 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.00297               -          0.00100               -
+gold_only           0.00886           0.931          0.00219           0.645
+ppi                 0.00282           0.945          0.00165           0.846
+ppi++               0.00335           0.911          0.00170           0.603
+
+== chat_bison_001_label, n = 500 gold, 1000 reps ==
+estimator        RMSE p>=1%     cover p>=1%      RMSE 0.1-1%    cover 0.1-1%
+naive               0.01308               -          0.00187               -
+gold_only           0.00892           0.927          0.00219           0.643
+ppi                 0.00445           0.903          0.00198           0.701
+ppi++               0.00460           0.881          0.00186           0.577
+
+== Wave contrast W23 - W21, GPT-4, top 10 categories (n = 500 gold per wave, 1000 reps) ==
+category                true   naive PPI mean PPI RMSE PPI cover
+coronavirus          -0.5802 -0.5664  -0.5803   0.0060     0.981
+living costs          0.4233  0.3956   0.4236   0.0078     0.959
+economy-general       0.0364  0.0323   0.0360   0.0053     0.975
+environment          -0.0083 -0.0084  -0.0084   0.0018     0.999
+immigration           0.0203  0.0194   0.0204   0.0031     0.992
+pol-neg               0.0131  0.0080   0.0131   0.0054     0.952
+health               -0.0102 -0.0112  -0.0102   0.0024     0.999
+europe               -0.0034 -0.0030  -0.0033   0.0024     0.998
+inflation             0.0725  0.0957   0.0723   0.0068     0.951
+partisan-neg          0.0042  0.0083   0.0041   0.0043     0.955
+
+== Gold noise: 1,000 double-coded answers ==
+answers 1000; agreement human2-vs-original 0.947, GPT-4-vs-original 0.940
+total variation distance from original code: human2 0.0320, GPT-4 0.0410
+category             original  human2   GPT-4
+coronavirus             0.383   0.376   0.378
+living costs            0.136   0.135   0.124
+economy-general         0.095   0.092   0.096
+immigration             0.057   0.058   0.060
+environment             0.056   0.054   0.054
+pol-neg                 0.037   0.033   0.040
+europe                  0.034   0.035   0.034
+health                  0.030   0.030   0.031
+inflation               0.026   0.029   0.035
+partisan-neg            0.017   0.016   0.017
