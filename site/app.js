@@ -1,23 +1,28 @@
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let D, selectedTerm = null, currentDoc = 'pilot';
+let D, RUN = null, selectedTerm = null, currentDoc = 'nhs';
 
 const FINDINGS = [
-  ['FINDING', 'The seed was US-centric', 'The question says "the country" without naming it, so the seed had Medicare and Congress but no Covid, Brexit or climate terms. The first batch of answers added all three.'],
+  ['NHS PILOT', 'Longer answers, better seed', 'On NHS feedback (median 7 words) all five seed terms were used and no top-level theme was missing. 500 answers held 407 distinct texts, so growth came as narrower child terms.'],
+  ['NHS PILOT', 'Half the answers suggest nothing', '253 of 500 say "nothing" or only praise. The reviewer kept those two groups together; the full run will show whether that costs category recovery.'],
+  ['OPEN', 'Thresholds too loose for term centroids', 'On both datasets the merge and parent flags fire on nearly every pair of terms, because they are calibrated on single answers. Next fix: calibrate on centroids.'],
+  ['FINDING', 'The BES seed was US-centric', 'The question says "the country" without naming it, so the seed had Medicare and Congress but no Covid, Brexit or climate terms. The first batch of answers added all three.'],
   ['FINDING', 'Covid dominates early answers', '176 of the first 500 answers have Covid-19 as their primary code. The term did not exist in the seed; the answers created it.'],
   ['BUG FIXED', 'Forward references were refused', '"Cost of living and inflation" pointed to a term proposed later in the same reply and was refused. Fixed after the pilot, with a test. The pilot run still carries it.'],
-  ['OPEN', 'Rules can name missing terms', 'Some include/exclude rules send answers to labels that do not exist. The governance check covers ids, not labels quoted in rule text.'],
-  ['OPEN', 'Parent threshold too loose', 'Calibrated on single answers, it grouped 9 of 13 top-level terms. Term centroids sit closer together than single answers do.'],
-  ['COST', 'About $0.12 per 500 answers by API', 'About 9k input and 4k output tokens at Opus 5.5 prices, before thinking tokens. The pilot itself ran on fresh Haiku sub-agents.'],
+  ['FIXED', 'Rules naming missing terms', 'The review now flags include/exclude rules that send answers to a term that does not exist, and the reviewer may rewrite them (logged).'],
+  ['COST', '$0.12 (BES) and $0.27 (NHS) per 500 answers', 'Estimated API cost at Opus 5.5 prices, before thinking tokens. Both pilots ran on fresh Haiku sub-agents, one per step.'],
 ];
 
 async function init() {
   D = await (await fetch('data/site.json')).json();
+  setRun(D.runs[0].id);
   $('#snapshot').textContent = 'Snapshot ' + (D.commit || '');
   $('#commit').textContent = D.commit ? 'Commit ' + D.commit : '';
+  $('#run-switch').innerHTML = D.runs.map(r => `<button class="nav-btn" data-run="${r.id}">${esc(r.name)}</button>`).join('');
+  $$('#run-switch [data-run]').forEach(b => b.onclick = () => { location.hash = '#codebook/' + b.dataset.run; });
   renderOverview(); renderCodebook(); renderHypotheses(); renderPapers(); renderDocNav();
-  $$('.nav-btn').forEach(b => b.onclick = () => { location.hash = '#' + b.dataset.view; });
+  $$('#main-nav .nav-btn').forEach(b => b.onclick = () => { location.hash = '#' + b.dataset.view; });
   $$('[data-go]').forEach(b => b.onclick = () => { location.hash = '#' + b.dataset.go; });
   window.addEventListener('hashchange', route); route();
 }
@@ -27,30 +32,46 @@ function route() {
   let [view, arg] = h.split('/');
   if (!document.getElementById(view) || !$('#' + view).classList.contains('view')) view = 'overview';
   $$('.view').forEach(v => v.classList.toggle('active', v.id === view));
-  $$('.nav-btn').forEach(b => { const on = b.dataset.view === view; b.classList.toggle('active', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
+  $$('#main-nav .nav-btn').forEach(b => { const on = b.dataset.view === view; b.classList.toggle('active', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
   if (view === 'docs') showDoc(arg || currentDoc);
-  if (view === 'codebook' && arg) selectTerm(arg, false);
+  if (view === 'codebook') {
+    const [r, t] = (arg || '').split(':');
+    if (r && r !== RUN.id && D.runs.some(x => x.id === r)) { setRun(r); renderCodebook(); }
+    if (t) selectTerm(t, false); else if (r) clearTerm();
+  }
   window.scrollTo(0, 0);
 }
 
+function setRun(id) {
+  RUN = D.runs.find(r => r.id === id) || D.runs[0];
+  D.codebook = RUN.codebook; D.counts = RUN.counts;
+}
+function clearTerm() {
+  selectedTerm = null;
+  $$('#tree .node').forEach(n => n.classList.remove('selected'));
+  $('#term-detail').innerHTML = '<div class="empty-detail"><div class="empty-glyph">◉</div><strong>Select a term</strong><p>Its definition, include and exclude rules, distinctness test and change history appear here.</p></div>';
+}
 const terms = () => Object.values(D.codebook.terms).filter(t => t.id !== 'ROOT');
 const live = () => terms().filter(t => ['active', 'provisional'].includes(t.status));
 
 function renderOverview() {
-  const c = D.counts, L = live();
+  const nLive = r => Object.values(r.codebook.terms).filter(t => t.id !== 'ROOT' && ['active', 'provisional'].includes(t.status)).length;
   const stats = [
-    [c.answers, 'development answers coded so far'],
-    [L.length, `codebook terms (${L.filter(t => t.status === 'active').length} active) from a 5-term seed`],
+    [D.runs.length, 'datasets piloted (' + D.runs.map(r => r.counts.answers).join(' + ') + ' answers coded)'],
+    [D.runs.map(nLive).join(' / '), 'codebook terms grown from 5-term seeds (' + D.runs.map(r => r.id.toUpperCase()).join(' / ') + ')'],
     [D.hypotheses.length, 'falsifiable hypotheses'],
     [D.papers.length, 'papers, each checked against OpenAlex'],
   ];
   $('#stat-grid').innerHTML = stats.map(x => `<div class="stat-card"><strong>${esc(x[0])}</strong><span>${esc(x[1])}</span></div>`).join('');
   $('#findings').innerHTML = FINDINGS.map(([k, b, p]) => `<div class="finding"><span class="tier-pill ${k === 'OPEN' ? 'pending' : k === 'BUG FIXED' ? 'b' : ''}">${k}</span><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('')
-    + `<div class="finding" style="grid-column:1/-1"><p>Full write-up: <a href="#docs/pilot">Milestone 2 pilot</a> · Plan: <a href="#docs/plan">Codebook from the question alone</a></p></div>`;
+    + `<div class="finding" style="grid-column:1/-1"><p>Write-ups: <a href="#docs/nhs">NHS pilot</a> · <a href="#docs/pilot">BES pilot</a> · Plan: <a href="#docs/plan">Codebook from the question alone</a></p></div>`;
 }
 
 function renderCodebook() {
   const cb = D.codebook, prim = D.counts.primary || {}, L = live();
+  $$('#run-switch [data-run]').forEach(b => b.classList.toggle('active', b.dataset.run === RUN.id));
+  $('#run-note').innerHTML = `${esc(RUN.note)} · ${D.counts.answers} answers, ${D.counts.distinct_texts} distinct texts · <a href="#docs/${RUN.doc}">write-up</a>`;
+  $('#bar-note').textContent = `HIERARCHY · bar = answers with this primary code (of ${D.counts.answers})`;
   $('#question').textContent = cb.question;
   $('#term-count').textContent = L.length;
   const max = Math.max(...L.map(t => prim[t.id] || 0), 1);
@@ -65,15 +86,16 @@ function renderCodebook() {
   const unc = prim.UNCODABLE || 0;
   rows.push(`<div class="node d0" style="cursor:default"><span class="lab"><i class="key-dot" style="background:#c9cfd1"></i><strong class="muted">Uncodable</strong></span><span class="bar"><i style="width:${(100 * unc / max).toFixed(1)}%;background:#c9cfd1"></i></span><span class="n">${unc}</span></div>`);
   $('#tree').innerHTML = rows.join('');
-  $$('#tree [data-term]').forEach(b => b.onclick = () => { location.hash = '#codebook/' + b.dataset.term; });
+  $$('#tree [data-term]').forEach(b => b.onclick = () => { location.hash = '#codebook/' + RUN.id + ':' + b.dataset.term; });
+  clearTerm();
 
   const actions = [...new Set(cb.log.map(e => e.action))];
-  $('#log-filter').innerHTML += actions.map(a => `<option value="${a}">${a.replace('_', ' ')}</option>`).join('');
+  $('#log-filter').innerHTML = '<option value="all">All actions</option>' + actions.map(a => `<option value="${a}">${a.replace('_', ' ')}</option>`).join('');
   $('#log-filter').onchange = renderLog; renderLog();
 }
 
 const label = id => (D.codebook.terms[id] || {}).label || id;
-const termLink = id => D.codebook.terms[id] && id !== 'ROOT' ? `<a href="#codebook/${id}">${esc(label(id))}</a>` : esc(id === 'ROOT' ? 'the question (root)' : id);
+const termLink = id => D.codebook.terms[id] && id !== 'ROOT' ? `<a href="#codebook/${RUN.id}:${id}">${esc(label(id))}</a>` : esc(id === 'ROOT' ? 'the question (root)' : id);
 
 function describe(e) {
   const by = e.introduced_by ? ` <small>Source: ${esc(e.introduced_by === 'seed' ? 'seed (question only)' : e.introduced_by === 'review' ? 'review' : 'tag batch ' + e.introduced_by.split('_')[0])}</small>` : '';
@@ -82,6 +104,7 @@ function describe(e) {
     case 'refused': return `Refused proposal <strong>${esc(e.label)}</strong>: ${esc(e.why)}. Its answers were mapped to ${termLink(e.mapped_to)}.${by}`;
     case 'promote': return `Promoted ${termLink(e.term)} to active. <small>Evidence: ${esc(typeof e.evidence === 'string' ? e.evidence : `${e.evidence.uses} answers by answer ${e.evidence.window_end}`)}</small>`;
     case 'set_parent': return `Moved ${termLink(e.term)} from ${termLink(e.old)} to ${termLink(e.new)}. <small>Reason: ${esc(e.reason)}</small>`;
+    case 'set_rule': return `Rewrote the ${esc(e.field)} rule of ${termLink(e.term)}. <small>Reason: ${esc(e.reason)}</small>`;
     case 'version': return `Codebook version ${e.version + 1} frozen (${esc(e.note)}).`;
     default: return esc(JSON.stringify(e));
   }
@@ -107,14 +130,14 @@ function selectTerm(id, push = true) {
     <div class="term-rule"><h4>INCLUDE</h4><p>${esc(t.include)}</p></div>
     <div class="term-rule"><h4>EXCLUDE</h4><p>${esc(t.exclude)}</p></div>
     <div class="term-rule"><h4>DISTINCTNESS TEST</h4><p>${esc(t.distinct_test)}</p></div>
-    <div class="detail-section"><h4>USE IN FIRST 500 ANSWERS</h4><p class="detail-copy">${prim} as primary code · ${any} in any position</p></div>
+    <div class="detail-section"><h4>USE IN FIRST ${D.counts.answers} ANSWERS</h4><p class="detail-copy">${prim} as primary code · ${any} in any position</p></div>
     <div class="detail-section"><h4>PLACE IN THE CODEBOOK</h4><div class="chips">
       <span class="chip" style="cursor:default">parent: ${t.parent === 'ROOT' ? 'root' : esc(label(t.parent))}</span>
       ${children.map(c => `<button class="chip" data-t="${c.id}">child: ${esc(c.label)}</button>`).join('')}
       ${(t.nearest || []).map(n => `<button class="chip" data-t="${n}">nearest: ${esc(label(n))}</button>`).join('')}</div></div>
     ${t.aliases && t.aliases.length ? `<div class="detail-section"><h4>ALIASES</h4><p class="detail-copy">${t.aliases.map(esc).join(' · ')}</p></div>` : ''}
     <div class="detail-section"><h4>HISTORY</h4><ul class="hist">${hist.map(e => `<li><span class="mono">v${e.version} · ${esc(e.action.replace('_', ' '))}</span>${describe(e)}</li>`).join('')}</ul></div>`;
-  $$('#term-detail [data-t]').forEach(b => b.onclick = () => { location.hash = '#codebook/' + b.dataset.t; });
+  $$('#term-detail [data-t]').forEach(b => b.onclick = () => { location.hash = '#codebook/' + RUN.id + ':' + b.dataset.t; });
   if (window.innerWidth < 1100) $('#term-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 

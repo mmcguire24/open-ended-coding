@@ -1,0 +1,814 @@
+{
+ "version": 2,
+ "question": "How could we improve? (Asked of patients after they used an NHS service, as the follow-up to the NHS Friends and Family Test rating; some services word it \"What could we do better?\")",
+ "n": 22,
+ "terms": {
+  "ROOT": {
+   "id": "ROOT",
+   "label": "issue facing the country",
+   "definition": "How could we improve? (Asked of patients after they used an NHS service, as the follow-up to the NHS Friends and Family Test rating; some services word it \"What could we do better?\")",
+   "include": "",
+   "exclude": "",
+   "parent": null,
+   "status": "active",
+   "nearest": [],
+   "distinct_test": "",
+   "aliases": [],
+   "introduced_by": null,
+   "version_added": 0
+  },
+  "T001": {
+   "id": "T001",
+   "label": "Waiting and access",
+   "definition": "Suggestions about how long people wait, or how easily they can get an appointment, referral, test or service.",
+   "include": "Long waits in reception or clinic, delays to appointments, cancellations, difficulty booking or getting through by phone, slow referrals, wanting earlier or more convenient times.",
+   "exclude": "Complaints about how staff behaved while the person waited (staff and care quality); problems with the building or waiting room comfort (facilities and environment).",
+   "parent": "ROOT",
+   "nearest": [],
+   "distinct_test": "Is the suggestion about the time taken or the ease of getting in, rather than about the people, the building or the information given?",
+   "aliases": [
+    "Waiting times",
+    "Access and appointments"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T002": {
+   "id": "T002",
+   "label": "Staff and care quality",
+   "definition": "Suggestions about how staff treat patients or the clinical care they provide.",
+   "include": "Rude or caring staff, attitude, respect, dignity, being listened to, clinical skill, treatment quality, more staff or more experienced staff, pain management.",
+   "exclude": "Requests for shorter waits as such (waiting and access); requests for clearer explanations or written information (information and communication).",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the suggestion about how a person was treated or how well they were cared for, rather than how long it took or what they were told?",
+   "aliases": [
+    "Staff attitude",
+    "Clinical care"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T003": {
+   "id": "T003",
+   "label": "Facilities and environment",
+   "definition": "Suggestions about the physical premises, equipment, comfort and cleanliness of the service.",
+   "include": "Cleanliness, toilets, seating, temperature, noise, décor, parking, signage, room layout, food and drink facilities, equipment condition.",
+   "exclude": "Complaints about staff manners in those spaces (staff and care quality); difficulty finding the place by phone or online (waiting and access).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002",
+    "T001"
+   ],
+   "distinct_test": "Is the suggestion about the physical place or its equipment, rather than about the people who work there?",
+   "aliases": [
+    "Premises",
+    "Environment and cleanliness"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T004": {
+   "id": "T004",
+   "label": "Information and communication",
+   "definition": "Suggestions about what patients are told, how clearly, and how they are kept informed.",
+   "include": "Clearer explanations, written information, leaflets, follow-up calls or letters, updates on delays, telling people what to expect, consistent messages from different staff.",
+   "exclude": "Rude or dismissive tone when speaking (staff and care quality); the wait itself without a request for updates (waiting and access).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Is the suggestion about receiving or understanding information, rather than about how the person was treated?",
+   "aliases": [
+    "Explanations and updates",
+    "Communication"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T005": {
+   "id": "T005",
+   "label": "No suggestion or praise",
+   "definition": "Answers that give no improvement, say everything was fine, or only thank the service.",
+   "include": "Nothing to improve, all good, thank you, keep up the good work, no comments, positive remarks without any request for change.",
+   "exclude": "Any answer that names a specific problem or request, even if it also contains praise (the matching problem term); answers that are only abuse or unrelated text (out of scope).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002",
+    "T003"
+   ],
+   "distinct_test": "Does the answer request or describe any change or problem at all?",
+   "aliases": [
+    "Positive or no comment",
+    "No improvement needed"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T006": {
+   "id": "T006",
+   "label": "Transport timing and journey",
+   "definition": "Suggestions about when patient transport or ambulance pick-ups and drop-offs happen, and about the vehicle or ride itself.",
+   "include": "Late pick-ups or drop-offs, long gaps between arriving and leaving, pick-up windows that start too early, mixed-up return journeys, need for transport when a person has no car or cannot travel alone, ride comfort, vehicle condition.",
+   "exclude": "Time waited for an ambulance to answer a call or arrive after a call (waiting and access); driver or crew manner (staff and care quality).",
+   "parent": "T001",
+   "nearest": [
+    "T001",
+    "T003"
+   ],
+   "distinct_test": "Is the problem about the transport vehicle's timing or journey, rather than how long it took to get a call answered or an ambulance dispatched?",
+   "aliases": [
+    "Patient transport",
+    "Transport and pick-up"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T007": {
+   "id": "T007",
+   "label": "Follow-up and discharge decisions",
+   "definition": "Suggestions about whether, when or how often patients continue to be followed up, or are discharged from a service.",
+   "include": "Asking for a further follow-up check, objecting to discharge that is too early, asking for longer or repeated review, monitoring after discharge to prevent relapse.",
+   "exclude": "Requests for faster appointments as such (waiting and access); requests for clearer letters or calls about what happens next (information and communication).",
+   "parent": "T002",
+   "nearest": [
+    "T004",
+    "T002",
+    "T001"
+   ],
+   "distinct_test": "Is the suggestion about whether ongoing care continues or ends, rather than how fast a slot is offered or how the next steps are explained?",
+   "aliases": [
+    "Discharge and follow-up"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T008": {
+   "id": "T008",
+   "label": "Service rules and restrictions",
+   "definition": "Suggestions to change a service rule, policy or restriction that limits patients' contact with others or how they use the service.",
+   "include": "Visiting or isolation rules, rules about mixing with other people, group-contact policies, rigid procedures that limit patient choice.",
+   "exclude": "Complaints about how staff enforce rules rudely (staff and care quality); delays caused by waiting lists (waiting and access).",
+   "parent": "ROOT",
+   "nearest": [
+    "T004",
+    "T002"
+   ],
+   "distinct_test": "Is the suggestion to change a rule or restriction that limits contact or choice, rather than how staff behave or how long people wait?",
+   "aliases": [
+    "Policies and restrictions"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T009": {
+   "id": "T009",
+   "label": "Activities and things to do",
+   "definition": "Suggestions for more activities, occupation or entertainment for patients, especially during long stays.",
+   "include": "More activities, things to do at weekends, reducing boredom, entertainment, occupational things.",
+   "exclude": "Comfort of the room, noise or lighting (facilities and environment); food quality (facilities and environment).",
+   "parent": "ROOT",
+   "nearest": [
+    "T003",
+    "T004"
+   ],
+   "distinct_test": "Is the request for something for patients to do or occupy them, rather than for the building, its noise or its food?",
+   "aliases": [
+    "Activities and entertainment"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T010": {
+   "id": "T010",
+   "label": "Funding, pay and recognition",
+   "definition": "Suggestions that the service needs more money, better pay for staff, or more public recognition of staff.",
+   "include": "More funding, better pay for staff, staff deserve more recognition, the service needs more money to recruit.",
+   "exclude": "Requests for more staff on shift as such (staff and care quality); praise for staff without a request for money or pay (no suggestion or praise).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002",
+    "T005"
+   ],
+   "distinct_test": "Is the suggestion about money, pay or recognition for staff, rather than how staff behave or how many are available?",
+   "aliases": [
+    "Staff pay",
+    "Funding"
+   ],
+   "status": "active",
+   "introduced_by": "003_tag",
+   "version_added": 1
+  },
+  "T011": {
+   "id": "T011",
+   "label": "Acting on feedback",
+   "definition": "Suggestions that the service should act on patient feedback or complaints, or publish what it learns from them.",
+   "include": "Feedback is not acted on, publish all feedback, the same problems recur, complaints are ignored.",
+   "exclude": "Asking for updates on one's own care or case (information and communication); complaints about how staff treated the patient (staff and care quality).",
+   "parent": "ROOT",
+   "nearest": [
+    "T004",
+    "T002"
+   ],
+   "distinct_test": "Is the request about what the service does with feedback in general, rather than what the patient is told about their own care?",
+   "aliases": [
+    "Feedback not acted on"
+   ],
+   "status": "provisional",
+   "introduced_by": "003_tag",
+   "version_added": 1
+  },
+  "T012": {
+   "id": "T012",
+   "label": "Unrelated or out-of-scope comment",
+   "definition": "A meaningful answer that makes neither a suggestion nor a praise about the service, such as a note about another person's history or an unrelated remark.",
+   "include": "Notes about another person's hospital or ambulance visits, remarks unrelated to the service.",
+   "exclude": "Any answer that praises the service or makes a suggestion about it (the matching term); empty or unreadable answers (UNCODABLE).",
+   "parent": "ROOT",
+   "nearest": [
+    "T005"
+   ],
+   "distinct_test": "Does the answer say anything about the service or a change to it?",
+   "aliases": [
+    "Out of scope"
+   ],
+   "status": "active",
+   "introduced_by": "003_tag",
+   "version_added": 1
+  },
+  "T013": {
+   "id": "T013",
+   "label": "Repeated or scripted questions",
+   "definition": "Complaints that the questions asked during a call or intake are repetitive, scripted or not relevant to the patient's situation.",
+   "include": "Being asked the same questions again, scripted questions that felt irrelevant, having to repeat answers across calls.",
+   "exclude": "The wait to reach someone (waiting and access); information not explained clearly (information and communication).",
+   "parent": "ROOT",
+   "nearest": [
+    "T004",
+    "T001",
+    "T002"
+   ],
+   "distinct_test": "Is the complaint that the questions are repeated or scripted, rather than about how long it took to reach someone or what the patient was told?",
+   "aliases": [
+    "scripted questions",
+    "repetitive questioning"
+   ],
+   "status": "active",
+   "introduced_by": "004_tag",
+   "version_added": 1
+  },
+  "T014": {
+   "id": "T014",
+   "label": "Unspecified general improvement",
+   "definition": "Says that things could be better or improved without naming any particular area or change.",
+   "include": "Everything can be improved, a general sense that the service should do better with no detail.",
+   "exclude": "Answers that name a specific change (the matching term); answers that say nothing needs improving (no suggestion or praise).",
+   "parent": "ROOT",
+   "nearest": [
+    "T005",
+    "T012"
+   ],
+   "distinct_test": "Does the answer name any particular area or action that should change?",
+   "aliases": [
+    "vague improvement"
+   ],
+   "status": "provisional",
+   "introduced_by": "004_tag",
+   "version_added": 1
+  },
+  "T015": {
+   "id": "T015",
+   "label": "Involving family in care",
+   "definition": "Suggestions that relatives or carers should be involved in the patient's treatment or decisions.",
+   "include": "Involve family members in treatment, include carers or relatives in discussions about care.",
+   "exclude": "Requests for clearer information about care (information and communication); complaints about how staff treated the patient (staff and care quality).",
+   "parent": "T002",
+   "nearest": [
+    "T002",
+    "T004"
+   ],
+   "distinct_test": "Is the request that family or carers be brought into the patient's care, rather than that staff treat or inform the patient better?",
+   "aliases": [
+    "family involvement"
+   ],
+   "status": "provisional",
+   "introduced_by": "004_tag",
+   "version_added": 1
+  },
+  "T016": {
+   "id": "T016",
+   "label": "Internet and device access",
+   "definition": "Requests for patients to have internet access, Wi-Fi or devices to use while receiving the service.",
+   "include": "More access to internet, Wi-Fi for patients, being able to use a phone or computer on the ward.",
+   "exclude": "Condition of equipment or the building (facilities and environment); organised activities or things to do (activities and things to do).",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T009"
+   ],
+   "distinct_test": "Does the request concern patients being able to get online or use their own devices?",
+   "aliases": [
+    "Wi-Fi access"
+   ],
+   "status": "provisional",
+   "introduced_by": "004_tag",
+   "version_added": 1
+  },
+  "T017": {
+   "id": "T017",
+   "label": "Extend service to more people",
+   "definition": "Suggestions that the service should be offered to more people, or to people in other groups or situations.",
+   "include": "Offer this to people my age, make it available to more patients, wider eligibility, others could benefit from it too.",
+   "exclude": "Requests for more places or faster access to the existing service (waiting and access); praise for what the service does with no request to widen it (no suggestion or praise).",
+   "parent": "ROOT",
+   "nearest": [
+    "T001",
+    "T008",
+    "T005"
+   ],
+   "distinct_test": "Does the respondent ask for the service to reach more or different people, rather than sooner or in a different form?",
+   "aliases": [
+    "Wider eligibility",
+    "Offer to more people"
+   ],
+   "status": "provisional",
+   "introduced_by": "005_tag",
+   "version_added": 1
+  },
+  "T018": {
+   "id": "T018",
+   "label": "Longer or unrushed sessions",
+   "definition": "Suggestions that sessions or appointments should last longer or should not feel rushed.",
+   "include": "Session could be longer, two hours instead of an hour, sessions felt rushed, slow down.",
+   "exclude": "Requests for shorter waits to get an appointment (waiting and access); requests for more staff to be available (staff and care quality).",
+   "parent": "ROOT",
+   "nearest": [
+    "T001",
+    "T002",
+    "T007"
+   ],
+   "distinct_test": "Is the complaint about the length or pace of the session itself, rather than how long one waits before it starts?",
+   "aliases": [
+    "Session length",
+    "Rushed sessions"
+   ],
+   "status": "provisional",
+   "introduced_by": "005_tag",
+   "version_added": 1
+  },
+  "T019": {
+   "id": "T019",
+   "label": "Passed between services without help",
+   "definition": "Complaints that the patient was redirected from one service, department or person to another without getting the help they needed.",
+   "include": "Told to contact the pharmacist who could not help, referred between 111, GP, crisis team and 999 with no one helping, or told to seek help from a service that cannot take them that day.",
+   "exclude": "Long waits themselves without redirection (waiting and access); advice that was given but felt unhelpful (staff and care quality); unclear information about what to do next (information and communication).",
+   "parent": "T001",
+   "nearest": [
+    "T001",
+    "T004",
+    "T002"
+   ],
+   "distinct_test": "Was the patient sent on to another service or person without being helped, rather than made to wait too long for help?",
+   "aliases": [
+    "Redirected between services",
+    "Referral runaround"
+   ],
+   "status": "active",
+   "introduced_by": "005_tag",
+   "version_added": 1
+  },
+  "T020": {
+   "id": "T020",
+   "label": "Placement with suitable peers",
+   "definition": "Requests about which other patients, by age or need, a person is placed or grouped with.",
+   "include": "Not put me in a hospital with very old people, keep patients with similar needs together.",
+   "exclude": "Rules that limit contact with visitors or other people (service rules and restrictions); room privacy, noise or layout (facilities and environment).",
+   "parent": "ROOT",
+   "nearest": [
+    "T008",
+    "T003"
+   ],
+   "distinct_test": "Is the request about who the patient is grouped or placed alongside, rather than how many people they may see or how the room is arranged?",
+   "aliases": [
+    "Ward mix",
+    "Age-appropriate placement"
+   ],
+   "status": "provisional",
+   "introduced_by": "005_tag",
+   "version_added": 1
+  },
+  "T021": {
+   "id": "T021",
+   "label": "Close or overhaul the service",
+   "definition": "Suggestion that a service or site should be closed, shut down or fundamentally replaced rather than adjusted.",
+   "include": "Close this hub, shut it down, the service needs replacing, the whole place should go.",
+   "exclude": "Requests that staff be held accountable or disciplined without asking for the service to close (staff and care quality); requests to widen or extend the service (extend service to more people).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002",
+    "T017"
+   ],
+   "distinct_test": "Does the answer ask for the service itself to stop or be replaced, rather than for changes to how it is run?",
+   "aliases": [
+    "close the service",
+    "shut down the hub"
+   ],
+   "status": "provisional",
+   "introduced_by": "006_tag",
+   "version_added": 1
+  },
+  "T022": {
+   "id": "T022",
+   "label": "Patient answers intake questions directly",
+   "definition": "Suggestion that the patient, rather than a caller or bystander, should be allowed to answer the questions asked during a call or intake.",
+   "include": "Let the patient answer the call questions, a bystander answering for the patient, use speakerphone so the patient can speak.",
+   "exclude": "Questions that are repetitive, scripted or irrelevant (repeated or scripted questions); concerns about data protection as such (information and communication).",
+   "parent": "T013",
+   "nearest": [
+    "T013",
+    "T004"
+   ],
+   "distinct_test": "Is the suggestion about who answers the questions, rather than about how many or how relevant the questions are?",
+   "aliases": [
+    "caller answers for patient",
+    "let the patient speak on the call"
+   ],
+   "status": "provisional",
+   "introduced_by": "006_tag",
+   "version_added": 1
+  }
+ },
+ "log": [
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T23:18:34",
+   "term": "T001",
+   "label": "Waiting and access",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T23:18:34",
+   "term": "T002",
+   "label": "Staff and care quality",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T23:18:34",
+   "term": "T003",
+   "label": "Facilities and environment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T23:18:34",
+   "term": "T004",
+   "label": "Information and communication",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-03T23:18:34",
+   "term": "T005",
+   "label": "No suggestion or praise",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T23:18:34",
+   "term": "T001",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T23:18:34",
+   "term": "T002",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T23:18:34",
+   "term": "T003",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T23:18:34",
+   "term": "T004",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-03T23:18:34",
+   "term": "T005",
+   "evidence": "seed term"
+  },
+  {
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-03T23:18:34",
+   "note": "seed"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:19:56",
+   "term": "T006",
+   "label": "Transport timing and journey",
+   "parent": "T001",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:19:56",
+   "term": "T007",
+   "label": "Follow-up and discharge decisions",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:19:56",
+   "term": "T008",
+   "label": "Service rules and restrictions",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:19:56",
+   "term": "T009",
+   "label": "Activities and things to do",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:20:46",
+   "term": "T010",
+   "label": "Funding, pay and recognition",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:20:46",
+   "term": "T011",
+   "label": "Acting on feedback",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:20:46",
+   "term": "T012",
+   "label": "Unrelated or out-of-scope comment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:21:30",
+   "term": "T013",
+   "label": "Repeated or scripted questions",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:21:30",
+   "term": "T014",
+   "label": "Unspecified general improvement",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:21:30",
+   "term": "T015",
+   "label": "Involving family in care",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "004_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:21:30",
+   "term": "T016",
+   "label": "Internet and device access",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "004_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:22:28",
+   "term": "T017",
+   "label": "Extend service to more people",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "005_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:22:28",
+   "term": "T018",
+   "label": "Longer or unrushed sessions",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "005_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:22:28",
+   "term": "T019",
+   "label": "Passed between services without help",
+   "parent": "T001",
+   "status": "provisional",
+   "introduced_by": "005_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:22:28",
+   "term": "T020",
+   "label": "Placement with suitable peers",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "005_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:22:47",
+   "term": "T021",
+   "label": "Close or overhaul the service",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "006_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-03T23:22:47",
+   "term": "T022",
+   "label": "Patient answers intake questions directly",
+   "parent": "T013",
+   "status": "provisional",
+   "introduced_by": "006_tag"
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T006",
+   "evidence": {
+    "uses": 21,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T007",
+   "evidence": {
+    "uses": 7,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T008",
+   "evidence": {
+    "uses": 5,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T009",
+   "evidence": {
+    "uses": 6,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T010",
+   "evidence": {
+    "uses": 4,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T012",
+   "evidence": {
+    "uses": 8,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T013",
+   "evidence": {
+    "uses": 5,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-03T23:22:48",
+   "term": "T019",
+   "evidence": {
+    "uses": 4,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "set_rule",
+   "at": "2026-12-03T23:23:31",
+   "term": "T019",
+   "field": "include",
+   "old": "Told to contact the pharmacist who could not help, referred between 111, GP, crisis team and 999 with no one helping, told to go to urgent care the next morning.",
+   "new": "Told to contact the pharmacist who could not help, referred between 111, GP, crisis team and 999 with no one helping, or told to seek help from a service that cannot take them that day.",
+   "reason": "The original include rule used 'urgent care the next morning' as a service name that is not a term in the codebook. The rewrite describes the same situation in plain terms without naming an unlisted term.",
+   "evidence": {
+    "named": "urgent care the next morning"
+   }
+  },
+  {
+   "version": 2,
+   "action": "version",
+   "at": "2026-12-03T23:23:31",
+   "note": "review at 500 answers"
+  }
+ ]
+}

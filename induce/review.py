@@ -8,6 +8,7 @@ Embeddings are unit vectors (induce.embed), so cosine similarity is a dot produc
 Identical answers are collapsed to unique texts for clustering, with their counts
 kept as weights, so a phrase given by 500 people does not look like 500 points.
 """
+import re
 from collections import Counter, defaultdict
 import numpy as np
 
@@ -181,3 +182,34 @@ def saturated(history):
     if len(history) < 2:
         return False
     return all(n_new * 1000 / max(n, 1) < SATURATION_NEW_PER_1000 for n, n_new in history[-2:])
+
+
+_REF = re.compile(r"\b(?:go(?:es)?|belongs?|are coded|is coded|fall)\s+(?:to|under|in|into)\s+([^;.()]+)", re.I)
+_TAIL = re.compile(r"\s*(?:,.*|\bif (?:that|such a|one|this) .*|\bterms?\b.*|\binstead\b.*)$", re.I)
+
+
+def _norm_label(s):
+    s = re.sub(r"^(?:the|a|an)\s+", "", s.strip().strip("'\"").strip(), flags=re.I)
+    return re.sub(r"[^a-z0-9& ]+", "", s.lower()).strip()
+
+
+def dangling_rule_refs(cb):
+    """Include/exclude rules that send answers to a term name matching no live term or alias.
+    The governance checks cover ids; this covers labels written inside rule text.
+    Returns [dict(term, field, named, rule)]."""
+    names = set()
+    for t in cb.live():
+        names.add(_norm_label(t["label"]))
+        names.update(_norm_label(a) for a in t.get("aliases", []))
+    out = []
+    for t in cb.live():
+        for field in ("include", "exclude"):
+            for m in _REF.finditer(t.get(field, "")):
+                for part in re.split(r"\s+or\s+|\s+and\s+(?=[A-Z])", m.group(1)):
+                    named = _norm_label(_TAIL.sub("", part))
+                    if not named or len(named.split()) > 7 or named.startswith(("that ", "this ", "its ", "their ")) or named in ("root", "a substantive"):
+                        continue
+                    if named in names or any(named in n or n in named for n in names if len(n) > 3):
+                        continue
+                    out.append(dict(term=t["id"], field=field, named=named, rule=t[field]))
+    return out

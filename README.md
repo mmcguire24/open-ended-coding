@@ -31,7 +31,7 @@ The working hypothesis (see `docs/assessment.md`): **the graph is worth building
 |---|---|
 | `docs/memo_2026-12-02.md` | Founding research memo (graph-assisted coding proposal) |
 | `docs/assessment.md` | Critical read of the memo, competing methods, decision rule |
-| `docs/plan_inductive_codebook.md` | Plan for H8: build a hierarchical codebook from the question alone (hybrid: local embeddings + Claude API) |
+| `docs/plan_inductive_codebook.md` | Plan for H8: build a hierarchical codebook from the question alone (hybrid: local embeddings + Claude API); `docs/plan_nhs_pilot.md` adds the NHS patient-feedback dataset (`INDUCE_DATASET=nhs`) |
 | `docs/hypotheses.md` | Falsifiable hypotheses H1-H8 with baselines, outcomes and how each is checked |
 | `lit/papers.json` | Bibliography, every entry checked against OpenAlex, with strand and reading status |
 | `lit/TEMPLATE.md`, `lit/records/` | Reading-record template (memo section 9 fields) and records |

@@ -121,6 +121,18 @@ class Codebook:
         self.terms[tid]["aliases"].append(alias)
         self._log("alias", term=tid, alias=alias)
 
+    def set_rule(self, tid, field, text, reason, evidence=None):
+        """Rewrite a term's include or exclude rule (e.g. when it names a term that does not exist)."""
+        if field not in ("include", "exclude"):
+            raise Refused(f"cannot edit field {field}")
+        if tid not in self.terms or self.terms[tid]["status"] not in LIVE or tid == ROOT_ID:
+            raise Refused(f"{tid} is not a live term")
+        if not str(text).strip():
+            raise Refused(f"empty {field} rule")
+        old = self.terms[tid][field]
+        self.terms[tid][field] = str(text).strip()
+        self._log("set_rule", term=tid, field=field, old=old, new=self.terms[tid][field], reason=reason, evidence=evidence)
+
     def promote(self, tid, evidence):
         t = self.terms[tid]
         if t["status"] != "provisional":

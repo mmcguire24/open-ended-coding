@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
-    ("pilot", "docs/results/H8_m2_pilot.md", "H8 experiment", "Milestone 2 pilot: first 500 answers"),
+    ("nhs", "docs/results/H8_nhs_m2_pilot.md", "H8 experiment", "NHS pilot: longer answers"),
+    ("pilot", "docs/results/H8_m2_pilot.md", "H8 experiment", "BES pilot: first 500 answers"),
+    ("nhsplan", "docs/plan_nhs_pilot.md", "H8 experiment", "Plan addendum: NHS pilot"),
     ("plan", "docs/plan_inductive_codebook.md", "H8 experiment", "Plan: codebook from the question alone"),
     ("m1", "docs/results/H8_m1.md", "H8 experiment", "Milestone 1: builder and calibration"),
     ("h1", "docs/results/H1_bes_results.md", "H1 estimation", "H1 results: BES prevalence"),
@@ -93,8 +95,15 @@ def hypotheses():
 
 
 def main():
-    cb = json.loads((ROOT / "docs/results/H8_m2_pilot_codebook_v2.json").read_text())
-    counts = json.loads((ROOT / "docs/results/H8_m2_pilot_counts.json").read_text())
+    runs = []
+    for rid, name, note, stem in [
+        ("nhs", "NHS patient feedback", "NHS Friends and Family Test, \"could improve\" follow-up · median 7 words", "H8_nhs_m2_pilot"),
+        ("bes", "BES most important issue", "British Election Study · median 1 word", "H8_m2_pilot")]:
+        f = ROOT / "docs/results" / f"{stem}_codebook_v2.json"
+        if f.exists():
+            runs.append(dict(id=rid, name=name, note=note, doc="nhs" if rid == "nhs" else "pilot",
+                             codebook=json.loads(f.read_text()),
+                             counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     papers = json.loads((ROOT / "lit/papers.json").read_text())
     try:
         commit = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%h %cs"], text=True).strip()
@@ -102,11 +111,11 @@ def main():
         commit = ""
     docs = [dict(id=i, group=g, title=t, path=p, url=REPO + p, html=md((ROOT / p).read_text()))
             for i, p, g, t in DOCS if (ROOT / p).exists()]
-    data = dict(commit=commit, codebook=cb, counts=counts, hypotheses=hypotheses(),
+    data = dict(commit=commit, runs=runs, hypotheses=hypotheses(),
                 papers=papers["papers"], strands=papers["strands"], papers_checked=papers["checked"], docs=docs)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=0))
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(cb['terms'])} terms, {len(docs)} docs, {len(papers['papers'])} papers")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(runs)} codebooks, {len(docs)} docs, {len(papers['papers'])} papers")
 
 
 if __name__ == "__main__":

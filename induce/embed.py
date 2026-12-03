@@ -11,13 +11,13 @@ similarity is a dot product.
 import hashlib, os, urllib.request
 import numpy as np
 
-from .data import ROOT, CACHE, norm_text
+from .data import ROOT, CACHE, DATASET, norm_text
 
 MODEL = "BAAI/bge-small-en-v1.5"
 REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
 FILES = ("onnx/model.onnx", "tokenizer.json")
 MODEL_DIR = os.path.join(ROOT, "data", "raw", "models", "bge-small-en-v1.5", REVISION)
-MAX_LEN = 64      # answers are short: median 1 word, 95th percentile 5 words
+MAX_LEN = 64 if DATASET == "bes" else 256   # BES: median 1 word, p95 5 words; NHS: p90 28 words, long tail
 DIM = 384
 
 

@@ -16,13 +16,31 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROC = os.path.join(ROOT, "data", "raw", "_data", "proc")
-CACHE = os.path.join(ROOT, "data", "raw", "induce")
 SPLIT_SEED = 20261203
-SPLIT_TARGETS = {"dev": 5000, "map": 2000, "test": 10000}   # answers; rest -> "rest"
 
-QUESTION = ("As far as you're concerned, what is the SINGLE MOST important issue "
-            "facing the country at the present time?")
-QUESTION_VERIFIED = False  # check against the BES wave 21-23 questionnaire before the first API run
+# Dataset switch: INDUCE_DATASET=bes (default) or nhs. Each dataset has its own cache
+# directory (splits, embeddings, thresholds, runs), so the two can never mix.
+DATASET = os.environ.get("INDUCE_DATASET", "bes")
+if DATASET not in ("bes", "nhs"):
+    raise SystemExit(f"unknown INDUCE_DATASET {DATASET!r}")
+CACHE = os.path.join(ROOT, "data", "raw", "induce" if DATASET == "bes" else f"induce_{DATASET}")
+
+if DATASET == "bes":
+    SPLIT_TARGETS = {"dev": 5000, "map": 2000, "test": 10000}   # answers; rest -> "rest"
+    QUESTION = ("As far as you're concerned, what is the SINGLE MOST important issue "
+                "facing the country at the present time?")
+    QUESTION_VERIFIED = False  # check against the BES wave 21-23 questionnaire before the first API run
+else:
+    # NHS Friends and Family Test, "could improve" follow-up (pxtextmining v6 data; docs/plan_nhs_pilot.md).
+    # Two wordings of the same follow-up are pooled, as pxtextmining's own q_map does.
+    SPLIT_TARGETS = {"dev": 1500, "map": 500}                   # rest -> "test" (see assign_splits)
+    QUESTION = ("How could we improve? (Asked of patients after they used an NHS service, as the follow-up to "
+                "the NHS Friends and Family Test rating; some services word it \"What could we do better?\")")
+    QUESTION_VERIFIED = True   # exact wordings are in the data's "FFT question" column
+NHS_FILE = os.path.join(ROOT, "data", "raw", "px", "repo", "datasets", "v6framework_230831.csv")
+NHS_QUESTIONS = ("How could we improve?", "What could we do better?")
+NHS_META = ("Comment ID", "Trust", "Respondent ID", "Date", "Service type 1", "Service type 2",
+            "FFT categorical answer", "FFT question", "FFT answer", "Person identifiable info?", "Comment sentiment")
 
 _CODE_COLUMNS = ("code", "label", "label_small")
 
@@ -36,8 +54,21 @@ def _answer_id(df):
     return df["id"].astype(int).astype(str) + "_w" + df["wave"].astype(int).astype(str)
 
 
+def _read_nhs():
+    d = pd.read_csv(NHS_FILE)
+    d = d[d["FFT question"].astype(str).str.strip().isin(NHS_QUESTIONS)]
+    d = d[d["FFT answer"].notna()].drop_duplicates("Comment ID")
+    return d.reset_index(drop=True)
+
+
 def load_builder():
-    """Answers without any code column. Columns: aid, respondent, wave, text."""
+    """Answers without any code column. Columns: aid, respondent, wave, text.
+    (For NHS, 'wave' is 0: the data has no waves.)"""
+    if DATASET == "nhs":
+        d = _read_nhs()
+        return pd.DataFrame({"aid": d["Comment ID"].astype(str).to_numpy(),
+                             "respondent": d["Respondent ID"].astype(str).to_numpy(),
+                             "wave": 0, "text": d["FFT answer"].astype(str).str.strip().to_numpy()})
     L = _read_large()
     out = pd.DataFrame({
         "aid": _answer_id(L),
@@ -50,7 +81,15 @@ def load_builder():
 
 
 def load_reference():
-    """Scoring only. Columns: aid, label (50), label_small (12), human2 (second coder or NaN)."""
+    """Scoring only. BES columns: aid, label (50), label_small (12), human2 (second coder or NaN).
+    NHS columns: aid, then one 0/1 column per v6 framework label (multi-label), and sentiment."""
+    if DATASET == "nhs":
+        d = _read_nhs()
+        labels = [c for c in d.columns if c not in NHS_META]
+        ref = d[labels].fillna(0).astype(int)
+        ref.insert(0, "aid", d["Comment ID"].astype(str).to_numpy())
+        ref["sentiment"] = d["Comment sentiment"].to_numpy()
+        return ref
     import pyreadr
     L = _read_large()
     ref = pd.DataFrame({"aid": _answer_id(L), "label": L["label"].to_numpy(),
@@ -75,10 +114,11 @@ def assign_splits(df, seed=SPLIT_SEED, targets=SPLIT_TARGETS):
     rng = np.random.default_rng(seed)
     per = df.groupby("respondent").size()
     order = per.index.to_numpy()[rng.permutation(len(per))]
-    names = list(targets) + ["rest"]
+    last = "rest" if "test" in targets else "test"      # NHS: everything after dev and map is test
+    names = list(targets) + [last]
     split_of, i, filled = {}, 0, 0
     for r, c in zip(order, per.loc[order].to_numpy()):
-        while names[i] != "rest" and filled >= targets[names[i]]:
+        while names[i] != last and filled >= targets[names[i]]:
             i, filled = i + 1, 0
         split_of[r] = names[i]
         filled += c

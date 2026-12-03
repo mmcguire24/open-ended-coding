@@ -123,3 +123,19 @@ def test_tags_limits_and_save_load(tmp_path):
     cb.save(p)
     cb2 = Codebook.load(p)
     assert cb2.version == 1 and cb2.terms == cb.terms and cb2.add(P("crime", nearest=[a])) == "T004"
+
+
+def test_dangling_rule_refs_and_set_rule():
+    from induce.codebook import Codebook, Refused
+    from induce.review import dangling_rule_refs
+    import pytest
+    cb = Codebook("Q?")
+    base = dict(definition="d", include="i", distinct_test="t", parent="ROOT")
+    a = cb.add(dict(base, label="Waiting times", exclude="Staff rudeness goes to Staff attitude; parking goes to the Parking term.", nearest=[]))
+    b = cb.add(dict(base, label="Staff attitude", exclude="Concerns about a specific policy area go to that area's term.", nearest=[a]))
+    named = [(r["term"], r["named"]) for r in dangling_rule_refs(cb)]
+    assert named == [(a, "parking")]
+    cb.set_rule(a, "exclude", "Staff rudeness goes to Staff attitude.", reason="no parking term")
+    assert dangling_rule_refs(cb) == [] and cb.log[-1]["action"] == "set_rule"
+    with pytest.raises(Refused):
+        cb.set_rule(a, "label", "x", reason="")

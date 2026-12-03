@@ -81,7 +81,8 @@ Reply format:
 {{"merges":   [{{"id": "M1", "decision": "merge" or "keep", "into": "<surviving term id>", "reason": "..."}}],
  "splits":   [{{"id": "S1", "decision": "split" or "keep", "parts": [term objects, 2 or more, only if split], "reason": "..."}}],
  "parents":  [{{"id": "P1", "decision": "group" or "keep", "parent": "<existing id>" or a term object, "members": [ids to put under it], "reason": "..."}}],
- "uncovered":[{{"id": "U1", "decision": "new" or "assign" or "none", "term": term object (if new) or existing id (if assign), "reason": "..."}}]}}
+ "uncovered":[{{"id": "U1", "decision": "new" or "assign" or "none", "term": term object (if new) or existing id (if assign), "reason": "..."}}],
+ "rules":    [{{"id": "R1", "decision": "rewrite" or "keep", "text": "the full new rule text (if rewrite)", "reason": "..."}}]}}
 Include one decision for every flagged item id. Use empty lists for sections with no items.
 """
 
@@ -251,6 +252,16 @@ def _review_request(run, dev, text):
             k = f"U{i}"
             meta["uncovered"][k] = dict(n=u["n"], aids=u["aids"])
             items.append(f"{k}: {u['n']} answers, e.g. {u['examples']}")
+    rules = R.dangling_rule_refs(cb)
+    meta["rules"] = {}
+    if rules:
+        items.append("RULE REFERENCES (an include/exclude rule sends answers to a term name that is not in the codebook; "
+                     "rewrite the rule to name an existing term, or keep it if the name is meant as plain description):")
+        for i, r in enumerate(rules[:15], 1):
+            k = f"R{i}"
+            meta["rules"][k] = r
+            items.append(f"{k}: {r['term']} '{cb.terms[r['term']]['label']}' {r['field']} rule names '{r['named']}'. "
+                         f"Current rule: \"{r['rule']}\"")
     meta["window_end"] = st["pos"]
     if not items:
         _finish_review(run, meta, {})
@@ -419,6 +430,14 @@ def _finish_review(run, meta, data, events=None):
             for a in u["aids"]:
                 run.tags.set(a, [target], cb.version)
             events.append(dict(event="uncovered_tagged", item=d.get("id"), term=target, n=len(u["aids"])))
+    for d in data.get("rules", []):
+        r = meta.get("rules", {}).get(d.get("id"))
+        if r and d.get("decision") == "rewrite" and cb.resolve(r["term"]) == r["term"]:
+            try:
+                cb.set_rule(r["term"], r["field"], d.get("text", ""), reason=d.get("reason", ""), evidence=dict(named=r["named"]))
+                events.append(dict(event="rule_rewritten", term=r["term"], field=r["field"]))
+            except Refused as e:
+                events.append(dict(event="rule_refused", item=d.get("id"), why=str(e)))
     run.tags.resolve_all(cb)
     # idle counts for provisional terms, saturation history
     seen = st["order"][:st["pos"]]
@@ -454,15 +473,29 @@ def status(run):
     print(cb.render())
 
 
+def calibrate():
+    """Embed every dev answer and write label-free thresholds (plan deviation 2) to CACHE/thresholds_dev.json."""
+    from .embed import embed_answers, _fetch, MODEL, REVISION, MAX_LEN
+    dev = _data()
+    X = embed_answers(dev.text.tolist())
+    th = R.calibrate(X, keys=[norm_text(t) for t in dev.text])
+    th.update(model=MODEL, revision=REVISION, max_len=MAX_LEN, files=_fetch(), dev_answers=len(dev),
+              quantiles=R.CALIBRATION_QUANTILES)
+    json.dump(th, open(os.path.join(CACHE, "thresholds_dev.json"), "w"), indent=1)
+    print(json.dumps(th, indent=1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["init", "next", "apply", "status"])
+    ap.add_argument("cmd", choices=["calibrate", "init", "next", "apply", "status"])
     ap.add_argument("file", nargs="?")
     ap.add_argument("--run", type=int, default=1)
     ap.add_argument("--window", type=int, default=500)
     ap.add_argument("--batch", type=int, default=100)
     ap.add_argument("--stop-at", type=int, default=None, help="stop after this many answers (pilot)")
     a = ap.parse_args(argv)
+    if a.cmd == "calibrate":
+        return calibrate()
     if a.cmd == "init":
         return init(a.run, a.window, a.batch)
     run = Run(a.run).load()
