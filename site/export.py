@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
-    ("nhs", "docs/results/H8_nhs_m2_pilot.md", "H8 experiment", "NHS pilot: longer answers"),
+    ("nhs1500", "docs/results/H8_nhs_dev1500.md", "H8 experiment", "NHS run: all 1,500 dev answers"),
+    ("nhs", "docs/results/H8_nhs_m2_pilot.md", "H8 experiment", "NHS pilot: first 500 answers"),
     ("pilot", "docs/results/H8_m2_pilot.md", "H8 experiment", "BES pilot: first 500 answers"),
     ("nhsplan", "docs/plan_nhs_pilot.md", "H8 experiment", "Plan addendum: NHS pilot"),
     ("plan", "docs/plan_inductive_codebook.md", "H8 experiment", "Plan: codebook from the question alone"),
@@ -96,12 +97,15 @@ def hypotheses():
 
 def main():
     runs = []
-    for rid, name, note, stem in [
-        ("nhs", "NHS patient feedback", "NHS Friends and Family Test, \"could improve\" follow-up · median 7 words", "H8_nhs_m2_pilot"),
-        ("bes", "BES most important issue", "British Election Study · median 1 word", "H8_m2_pilot")]:
-        f = ROOT / "docs/results" / f"{stem}_codebook_v2.json"
+    for rid, name, note, stem, exstem, doc in [
+        ("nhs", "NHS patient feedback", "NHS Friends and Family Test, \"could improve\" follow-up · median 7 words", "H8_nhs_dev1500", "H8_nhs_examples", "nhs1500"),
+        ("bes", "BES most important issue", "British Election Study · median 1 word", "H8_m2_pilot", "H8_bes_examples", "pilot")]:
+        f = ROOT / "docs/results" / f"{stem}_codebook.json"
+        f = f if f.exists() else ROOT / "docs/results" / f"{stem}_codebook_v2.json"
+        ex = ROOT / "docs/results" / f"{exstem}.json"
         if f.exists():
-            runs.append(dict(id=rid, name=name, note=note, doc="nhs" if rid == "nhs" else "pilot",
+            runs.append(dict(id=rid, name=name, note=note, doc=doc,
+                             examples=json.loads(ex.read_text())["examples"] if ex.exists() else {},
                              codebook=json.loads(f.read_text()),
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     papers = json.loads((ROOT / "lit/papers.json").read_text())

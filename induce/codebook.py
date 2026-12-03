@@ -176,10 +176,18 @@ class Codebook:
             self.terms[old]["status"] = "split"        # frees its label for reuse by a part
             new = []
             fallback = [x for x in self.terms[old]["nearest"] if self.terms[x]["status"] in LIVE]
+            refs = {}
             for p in proposals:
-                near = [x for x in p.get("nearest", []) if x != old] or (new[:1] + fallback)[:3]
+                near = []
+                for x in p.get("nearest", []):
+                    x = refs.get(x, x)
+                    if x != old and x in self.terms and self.terms[x]["status"] in LIVE and x not in near:
+                        near.append(x)
+                near = near[:3] or (new[:1] + fallback)[:3]
                 p = dict(p, parent=self.terms[old]["parent"], nearest=near)
                 new.append(self.add(p, introduced_by=f"split:{old}", status="active"))
+                if p.get("ref"):
+                    refs[p["ref"]] = new[-1]
             for c in self.children(old):
                 self.terms[c]["parent"] = new[0]
         except Refused:

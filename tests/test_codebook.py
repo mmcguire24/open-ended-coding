@@ -139,3 +139,16 @@ def test_dangling_rule_refs_and_set_rule():
     assert dangling_rule_refs(cb) == [] and cb.log[-1]["action"] == "set_rule"
     with pytest.raises(Refused):
         cb.set_rule(a, "label", "x", reason="")
+
+
+def test_split_parts_may_name_each_other_and_the_old_term():
+    """NHS run 1, review at 1,000: parts named the term being split and each other by NEW refs."""
+    from induce.codebook import Codebook
+    cb = Codebook("Q?")
+    base = dict(definition="d", include="i", exclude="e", distinct_test="t", parent="ROOT")
+    a = cb.add(dict(base, label="Waiting", nearest=[]))
+    b = cb.add(dict(base, label="No suggestion", nearest=[a]))
+    new = cb.split(b, [dict(base, ref="NEW1", label="Nothing to say", nearest=[b, "NEW2"]),
+                       dict(base, ref="NEW2", label="Praise only", nearest=[b, "NEW1", a])], reason="two groups")
+    assert cb.terms[new[0]]["nearest"] == [a]               # old term and forward ref dropped, fallback used
+    assert cb.terms[new[1]]["nearest"] == [new[0], a]        # backward ref resolved

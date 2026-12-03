@@ -160,7 +160,12 @@ def next_request(run):
     text = _texts(dev)
     # retag queue first
     if run.tags.retag:
-        aids = sorted(run.tags.retag)
+        # re-tag in batches of at most `batch` distinct texts, like ordinary tagging
+        groups = {}
+        for a in sorted(run.tags.retag):
+            groups.setdefault(norm_text(text[a]), []).append(a)
+        keys = list(groups)[:st["batch"]]
+        aids = [a for k in keys for a in groups[k]]
         return _tag_request(run, aids, text, retag=True)
     # review due?
     if st["pos"] - st["last_review_pos"] >= st["window"]:
@@ -250,7 +255,7 @@ def _review_request(run, dev, text):
         items.append("UNCOVERED ANSWERS (not close to any term, or marked UNCODABLE):")
         for i, u in enumerate(unc[:10], 1):
             k = f"U{i}"
-            meta["uncovered"][k] = dict(n=u["n"], aids=u["aids"])
+            meta["uncovered"][k] = dict(n=u["n"], aids=u["aids"], keys=sorted({norm_text(text[a]) for a in u["aids"]}))
             items.append(f"{k}: {u['n']} answers, e.g. {u['examples']}")
     rules = R.dangling_rule_refs(cb)
     meta["rules"] = {}
@@ -310,7 +315,10 @@ def _add_one(run, p, introduced_by, refmap, events):
     p["parent"] = refmap.get(p.get("parent"), p.get("parent")) or ROOT_ID
     if p["parent"] == "ROOT":
         p["parent"] = ROOT_ID
-    p["nearest"] = [refmap.get(x, x) for x in p.get("nearest", []) if refmap.get(x, x)]
+    p["nearest"] = [refmap.get(x, x) for x in p.get("nearest", [])
+                    if refmap.get(x, x) and not (isinstance(x, str) and x.upper().startswith("NEW") and x not in refmap)]
+    if not p["nearest"] and p["parent"] != ROOT_ID:
+        p["nearest"] = [p["parent"]]          # a narrower term is at least near its parent
     p["aliases"] = [a for a in p.get("aliases", []) if isinstance(a, str)]
     try:
         tid = run.cb.add({k: p.get(k, "") if k != "nearest" else p["nearest"] for k in PROPOSAL_FIELDS[1:]} |
@@ -361,11 +369,15 @@ def apply_reply(run, raw):
                     events.append(dict(event="bad_tag", answer=lid, tag=x))
             if not ids:
                 events.append(dict(event="untagged", answer=lid))
-                ids = [Tags.UNCODABLE]
+                continue                          # not in the reply: re-ask, do not guess
             text_tag[key] = ids
         dev_text = _texts(_data())
         for a in meta["aids"]:
-            run.tags.set(a, text_tag[norm_text(dev_text[a])], run.cb.version)
+            k = norm_text(dev_text[a])
+            if k in text_tag:
+                run.tags.set(a, text_tag[k], run.cb.version)
+            else:
+                run.tags.retag.add(a)
         st["text_tag"].update(text_tag)
     elif kind == "review":
         _finish_review(run, meta, data, events)
@@ -405,8 +417,9 @@ def _finish_review(run, meta, data, events=None):
         parent = d.get("parent")
         if isinstance(parent, dict):
             refmap = {}
+            n_before = len(cb.terms)
             _add_proposals(run, [dict(parent, ref="NEWP")], "review", refmap, events)
-            parent = refmap.get("NEWP")
+            parent = refmap.get("NEWP") if len(cb.terms) > n_before else None
         parent = cb.resolve(parent) if parent else None
         for t in d.get("members", p["terms"]):
             if parent and cb.resolve(t) == t and t != parent:
@@ -422,13 +435,16 @@ def _finish_review(run, meta, data, events=None):
         target = None
         if d.get("decision") == "new" and isinstance(d.get("term"), dict):
             refmap = {}
+            n_before = len(run.cb.terms)
             _add_proposals(run, [dict(d["term"], ref="NEWU")], "review", refmap, events)
-            target = refmap.get("NEWU")
+            target = refmap.get("NEWU") if len(run.cb.terms) > n_before else None   # refused: leave answers as they are
         elif d.get("decision") == "assign" and isinstance(d.get("term"), str):
             target = cb.resolve(d["term"])
         if target:
             for a in u["aids"]:
                 run.tags.set(a, [target], cb.version)
+            for k in u.get("keys", []):          # later copies of the same text get the same code
+                st["text_tag"][k] = [target]
             events.append(dict(event="uncovered_tagged", item=d.get("id"), term=target, n=len(u["aids"])))
     for d in data.get("rules", []):
         r = meta.get("rules", {}).get(d.get("id"))

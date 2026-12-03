@@ -1,0 +1,374 @@
+{
+ "dataset": "bes",
+ "run": 1,
+ "rule": "by a fixed rule, not by hand:\n  - only dev answers whose PRIMARY tag is the term (so the example shows what the term is for);\n  - distinct normalised texts, ranked by how many answers gave that text, then shorter first, then text;\n  - at most 40 words; no digits-only or empty texts;\n  - NHS only: skip rows the dataset's labellers flagged as containing person-identifiable information\n    or a safeguarding concern, and skip any text mentioning self-harm or suicide.\nThis script reads the labellers' PII / safeguarding flags only to decide what may be published.\nThey are never passed to the builder.",
+ "per_term": 5,
+ "max_words": 40,
+ "skipped": {
+  "empty_or_too_long": 1
+ },
+ "examples": {
+  "T001": {
+   "label": "Economy and jobs",
+   "examples": [
+    {
+     "text": "Cost of living",
+     "n": 34
+    },
+    {
+     "text": "Economy",
+     "n": 29
+    },
+    {
+     "text": "the economy",
+     "n": 9
+    },
+    {
+     "text": "Inflation",
+     "n": 8
+    },
+    {
+     "text": "Cost of living crisis",
+     "n": 5
+    }
+   ]
+  },
+  "T002": {
+   "label": "Government and politics",
+   "examples": [
+    {
+     "text": "The government",
+     "n": 2
+    },
+    {
+     "text": "Boris",
+     "n": 1
+    },
+    {
+     "text": "populism",
+     "n": 1
+    },
+    {
+     "text": "Government",
+     "n": 1
+    },
+    {
+     "text": "Politicians",
+     "n": 1
+    }
+   ]
+  },
+  "T003": {
+   "label": "Immigration",
+   "examples": [
+    {
+     "text": "immigration",
+     "n": 17
+    },
+    {
+     "text": "Illegal immigration",
+     "n": 3
+    },
+    {
+     "text": "imigration",
+     "n": 1
+    },
+    {
+     "text": "Migrant crisis",
+     "n": 1
+    },
+    {
+     "text": "Illegal migrants",
+     "n": 1
+    }
+   ]
+  },
+  "T004": {
+   "label": "Social welfare and health",
+   "examples": [
+    {
+     "text": "Poverty",
+     "n": 9
+    },
+    {
+     "text": "Nhs",
+     "n": 8
+    },
+    {
+     "text": "Healthcare",
+     "n": 2
+    },
+    {
+     "text": "health",
+     "n": 1
+    },
+    {
+     "text": "Education",
+     "n": 1
+    }
+   ]
+  },
+  "T005": {
+   "label": "Security and foreign affairs",
+   "examples": [
+    {
+     "text": "Crime",
+     "n": 3
+    },
+    {
+     "text": "War",
+     "n": 1
+    },
+    {
+     "text": "china",
+     "n": 1
+    },
+    {
+     "text": "Peace",
+     "n": 1
+    },
+    {
+     "text": "Defence",
+     "n": 1
+    }
+   ]
+  },
+  "T006": {
+   "label": "Covid-19 pandemic",
+   "examples": [
+    {
+     "text": "covid",
+     "n": 90
+    },
+    {
+     "text": "Coronavirus",
+     "n": 16
+    },
+    {
+     "text": "COVID-19",
+     "n": 13
+    },
+    {
+     "text": "Covid 19",
+     "n": 8
+    },
+    {
+     "text": "Pandemic",
+     "n": 4
+    }
+   ]
+  },
+  "T007": {
+   "label": "Climate and environment",
+   "examples": [
+    {
+     "text": "Climate change",
+     "n": 18
+    },
+    {
+     "text": "Environment",
+     "n": 3
+    },
+    {
+     "text": "The environment",
+     "n": 2
+    },
+    {
+     "text": "Climate",
+     "n": 1
+    },
+    {
+     "text": "GLOBAL WARMING",
+     "n": 1
+    }
+   ]
+  },
+  "T008": {
+   "label": "Energy prices and bills",
+   "examples": [
+    {
+     "text": "Energy crisis",
+     "n": 2
+    },
+    {
+     "text": "Energy prices",
+     "n": 2
+    },
+    {
+     "text": "cost of energy",
+     "n": 2
+    },
+    {
+     "text": "rising energy prices",
+     "n": 2
+    },
+    {
+     "text": "Energy",
+     "n": 1
+    }
+   ]
+  },
+  "T009": {
+   "label": "Economic recovery and growth",
+   "examples": [
+    {
+     "text": "Economic growth",
+     "n": 2
+    },
+    {
+     "text": "economic recovery",
+     "n": 2
+    },
+    {
+     "text": "job recovery",
+     "n": 1
+    },
+    {
+     "text": "Economy post-covid",
+     "n": 1
+    },
+    {
+     "text": "recovery post COVID",
+     "n": 1
+    }
+   ]
+  },
+  "T010": {
+   "label": "Government corruption and dishonesty",
+   "examples": [
+    {
+     "text": "Corrupt government",
+     "n": 2
+    },
+    {
+     "text": "Corruption",
+     "n": 1
+    },
+    {
+     "text": "Political corruption",
+     "n": 1
+    },
+    {
+     "text": "Corruption in politics",
+     "n": 1
+    },
+    {
+     "text": "Corruption in government",
+     "n": 1
+    }
+   ]
+  },
+  "T011": {
+   "label": "Ukraine war and Russia",
+   "examples": [
+    {
+     "text": "Ukraine",
+     "n": 3
+    },
+    {
+     "text": "Russia",
+     "n": 2
+    },
+    {
+     "text": "ukraine war",
+     "n": 2
+    },
+    {
+     "text": "War in UKraine",
+     "n": 2
+    },
+    {
+     "text": "Putin",
+     "n": 1
+    }
+   ]
+  },
+  "T012": {
+   "label": "Brexit and UK union",
+   "examples": [
+    {
+     "text": "Brexit",
+     "n": 9
+    },
+    {
+     "text": "SNP",
+     "n": 1
+    },
+    {
+     "text": "Independence",
+     "n": 1
+    },
+    {
+     "text": "Remaining part of U.K.",
+     "n": 1
+    }
+   ]
+  },
+  "T013": {
+   "label": "Inequality and unfair distribution",
+   "examples": [
+    {
+     "text": "Inequality",
+     "n": 1
+    },
+    {
+     "text": "Poverty through inequality in wealth distribution",
+     "n": 1
+    },
+    {
+     "text": "Its not a level playground too much is given to London",
+     "n": 1
+    }
+   ]
+  },
+  "T014": {
+   "label": "Moral and social decline",
+   "examples": [
+    {
+     "text": "Increasing lack of moral /spiritual direction",
+     "n": 1
+    }
+   ]
+  },
+  "T015": {
+   "label": "Don't know or no answer",
+   "examples": [
+    {
+     "text": "Good",
+     "n": 1
+    },
+    {
+     "text": "Not sure",
+     "n": 1
+    }
+   ]
+  },
+  "T016": {
+   "label": "Injustice and unfairness",
+   "examples": [
+    {
+     "text": "Injustice",
+     "n": 1
+    }
+   ]
+  },
+  "T017": {
+   "label": "Everything or too many problems",
+   "examples": [
+    {
+     "text": "everything",
+     "n": 1
+    }
+   ]
+  },
+  "UNCODABLE": {
+   "label": "UNCODABLE",
+   "examples": [
+    {
+     "text": "Breeding",
+     "n": 1
+    }
+   ]
+  }
+ }
+}

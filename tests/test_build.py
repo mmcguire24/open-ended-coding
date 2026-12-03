@@ -71,3 +71,37 @@ def test_forward_and_cyclic_refs_within_one_reply(tmp_path):
     assert {"Cost of living", "Energy bills", "Fuel"} <= set(labels)
     assert labels["Fuel"]["parent"] == labels["Energy bills"]["id"]
     assert labels["Energy bills"]["nearest"] == [labels["Cost of living"]["id"]]   # unresolved NEW3 dropped
+
+
+def test_unknown_new_ref_dropped_and_refused_uncovered_term_not_assigned():
+    from induce.codebook import Codebook, Tags
+    from induce import build
+    class R: pass
+    run = R(); run.cb = Codebook("Q?"); run.tags = Tags()
+    base = dict(definition="d", include="i", exclude="e", distinct_test="t", aliases=[])
+    build._add_proposals(run, [dict(base, ref="NEW1", label="Economy", parent="ROOT", nearest=[])], "seed", {}, [])
+    ev, refmap = [], {}
+    build._add_proposals(run, [dict(base, ref="NEWU", label="Unanswered", parent="ROOT", nearest=["NEW1", "T001"])], "review", refmap, ev)
+    assert ev[0]["event"] == "added" and run.cb.terms[refmap["NEWU"]]["nearest"] == ["T001"]
+    # a refused uncovered term (duplicate label) must not move the cluster to a fallback term
+    run.state = dict(order=[], pos=0, last_review_pos=0, idle={}, history=[], terms_at_last_review=0, reviews=[], text_tag={})
+    run.tags.set("x1", ["T001"], 1)
+    meta = dict(uncovered={"U1": dict(n=1, aids=["x1"])}, merges={}, splits={}, parents={})
+    build._finish_review(run, meta, {"uncovered": [{"id": "U1", "decision": "new", "term": dict(base, label="Economy", parent="ROOT", nearest=["T001"])}]})
+    assert run.tags.tags["x1"]["terms"] == ["T001"]
+
+
+def test_uncovered_decision_updates_text_cache():
+    """NHS run 1: 'did not answer' was assigned at one review but later copies kept the old cached tag."""
+    from induce.codebook import Codebook, Tags
+    from induce import build
+    class R: pass
+    run = R(); run.cb = Codebook("Q?"); run.tags = Tags()
+    base = dict(definition="d", include="i", exclude="e", distinct_test="t", aliases=[])
+    build._add_proposals(run, [dict(base, ref="NEW1", label="No answer", parent="ROOT", nearest=[])], "seed", {}, [])
+    run.state = dict(order=[], pos=0, last_review_pos=0, idle={}, history=[], terms_at_last_review=0, reviews=[],
+                     text_tag={"did not answer": [Tags.UNCODABLE]})
+    run.tags.set("x1", [Tags.UNCODABLE], 1)
+    meta = dict(uncovered={"U1": dict(n=1, aids=["x1"], keys=["did not answer"])}, merges={}, splits={}, parents={})
+    build._finish_review(run, meta, {"uncovered": [{"id": "U1", "decision": "assign", "term": "T001"}]})
+    assert run.tags.tags["x1"]["terms"] == ["T001"] and run.state["text_tag"]["did not answer"] == ["T001"]

@@ -1,0 +1,901 @@
+{
+ "dataset": "nhs",
+ "run": 1,
+ "rule": "by a fixed rule, not by hand:\n  - only dev answers whose PRIMARY tag is the term (so the example shows what the term is for);\n  - distinct normalised texts, ranked by how many answers gave that text, then shorter first, then text;\n  - at most 40 words; no digits-only or empty texts;\n  - NHS only: skip rows the dataset's labellers flagged as containing person-identifiable information\n    or a safeguarding concern (in this file the PII column is empty, so this removes only safeguarding rows);\n    skip any text with a capitalised word mid-sentence outside a short allowlist (it may be a name);\n    skip any text mentioning self-harm, suicide, or a named mental-health symptom or test.\nThis script reads the labellers' PII / safeguarding flags only to decide what may be published.\nThey are never passed to the builder.",
+ "per_term": 5,
+ "max_words": 40,
+ "skipped": {
+  "empty_or_too_long": 76,
+  "possible_name": 60,
+  "sensitive_wording": 6,
+  "flagged_pii_or_safeguarding": 1
+ },
+ "examples": {
+  "T001": {
+   "label": "Waiting and access",
+   "examples": [
+    {
+     "text": "Came sooner",
+     "n": 2
+    },
+    {
+     "text": "Got there quicker",
+     "n": 2
+    },
+    {
+     "text": "Lack of contact by council.  Failure to provide support or even do an assessment, leaving my care to my parents who are getting older.",
+     "n": 2
+    },
+    {
+     "text": "Come sooner",
+     "n": 1
+    },
+    {
+     "text": "Waiting time",
+     "n": 1
+    }
+   ]
+  },
+  "T002": {
+   "label": "Staff and care quality",
+   "examples": [
+    {
+     "text": "More staff.",
+     "n": 2
+    },
+    {
+     "text": "Help with anxiety management, coping strategies, more help looking after my baby and more staff willing to help.  Activities were limited and timetable in bedroom not followed.  Thought I'd get more support practical & emotional.",
+     "n": 2
+    },
+    {
+     "text": "No staff.",
+     "n": 1
+    },
+    {
+     "text": "Move staff",
+     "n": 1
+    },
+    {
+     "text": "Being honest.",
+     "n": 1
+    }
+   ]
+  },
+  "T003": {
+   "label": "Facilities and environment",
+   "examples": [
+    {
+     "text": "Food",
+     "n": 1
+    },
+    {
+     "text": "Parking",
+     "n": 1
+    },
+    {
+     "text": "Pudding.",
+     "n": 1
+    },
+    {
+     "text": "Bigger meals.",
+     "n": 1
+    },
+    {
+     "text": "More hot drinks",
+     "n": 1
+    }
+   ]
+  },
+  "T004": {
+   "label": "Information and communication",
+   "examples": [
+    {
+     "text": "Communication.",
+     "n": 1
+    },
+    {
+     "text": "Keeping in touch more.",
+     "n": 1
+    },
+    {
+     "text": "Bit more communication.",
+     "n": 1
+    },
+    {
+     "text": "Explaining information.",
+     "n": 1
+    },
+    {
+     "text": "I didn't speak to anyone",
+     "n": 1
+    }
+   ]
+  },
+  "T006": {
+   "label": "Transport timing and journey",
+   "examples": [
+    {
+     "text": "Be on time.",
+     "n": 1
+    },
+    {
+     "text": "Trips with OT dept.",
+     "n": 1
+    },
+    {
+     "text": "Arrived a little quicker.",
+     "n": 1
+    },
+    {
+     "text": "Stop noisy shaky ambulances.",
+     "n": 1
+    },
+    {
+     "text": "Maybe have a softer ride lol. 😊",
+     "n": 1
+    }
+   ]
+  },
+  "T007": {
+   "label": "Follow-up and discharge decisions",
+   "examples": [
+    {
+     "text": "Let me out sooner.",
+     "n": 1
+    },
+    {
+     "text": "To be seen more often.",
+     "n": 1
+    },
+    {
+     "text": "More frequent visits from NHS professionals.",
+     "n": 1
+    },
+    {
+     "text": "Wish they could have stayed longer than eight weeks.",
+     "n": 1
+    },
+    {
+     "text": "Actually caring and trying to help, rather than discharging me because I'm too high risk, and leaving me with no one.",
+     "n": 1
+    }
+   ]
+  },
+  "T008": {
+   "label": "Service rules and restrictions",
+   "examples": [
+    {
+     "text": "COVID restrictions.",
+     "n": 1
+    },
+    {
+     "text": "Visiting time COVID 19.",
+     "n": 1
+    },
+    {
+     "text": "Allow friends/family in the room.",
+     "n": 1
+    },
+    {
+     "text": "Stop closing day room.  Give us more staff. Give us some staff that care.",
+     "n": 1
+    },
+    {
+     "text": "Nothing. \nWould have been better without masks bur we know this can't happen yet.",
+     "n": 1
+    }
+   ]
+  },
+  "T009": {
+   "label": "Activities and things to do",
+   "examples": [
+    {
+     "text": "Off ward more.",
+     "n": 1
+    },
+    {
+     "text": "More activities on leave.",
+     "n": 1
+    },
+    {
+     "text": "More activities and games.",
+     "n": 1
+    },
+    {
+     "text": "More staff to come out of room more.",
+     "n": 1
+    },
+    {
+     "text": "More activities on ward as we get bored.",
+     "n": 1
+    }
+   ]
+  },
+  "T010": {
+   "label": "Funding, pay and recognition",
+   "examples": [
+    {
+     "text": "Add more funding.",
+     "n": 1
+    },
+    {
+     "text": "Pay the staff more!",
+     "n": 1
+    },
+    {
+     "text": "Nothing the deserve a 3.5% pay rise.",
+     "n": 1
+    },
+    {
+     "text": "Management should be putting pressure on government for more funding to train more staff to make up for shortage of staff.",
+     "n": 1
+    },
+    {
+     "text": "The staff who came were fantastic. The ambulance service needs more money to recruit more staff. I think the ambulance service do a brilliant job.",
+     "n": 1
+    }
+   ]
+  },
+  "T011": {
+   "label": "Acting on feedback",
+   "examples": [
+    {
+     "text": "Not discount issues.",
+     "n": 1
+    },
+    {
+     "text": "Listen and act upon complaints.",
+     "n": 1
+    }
+   ]
+  },
+  "T012": {
+   "label": "Unrelated or out-of-scope comment",
+   "examples": [
+    {
+     "text": "COVID.",
+     "n": 1
+    },
+    {
+     "text": "The ladies.",
+     "n": 1
+    },
+    {
+     "text": "I had a bad fall.",
+     "n": 1
+    },
+    {
+     "text": "Continuing sickness",
+     "n": 1
+    },
+    {
+     "text": "Terrible tooth ache",
+     "n": 1
+    }
+   ]
+  },
+  "T013": {
+   "label": "Repeated or scripted questions",
+   "examples": [
+    {
+     "text": "Comprehensive way in to system but too long winded.",
+     "n": 1
+    },
+    {
+     "text": "Less questionsFaster response time although I requires more funding and staff",
+     "n": 1
+    },
+    {
+     "text": "Having to go through the same questions a few times. When feeling ill or in pain this can be quite frustrating.",
+     "n": 1
+    },
+    {
+     "text": "I understand the checks highlight any issues with children, but in all honestly there didn't seem much point to it.",
+     "n": 1
+    },
+    {
+     "text": "Don't ask if me and wife have taken 'the jab'. Not appropriate to a baby check up and none of your business. Completely inappropriate.",
+     "n": 1
+    }
+   ]
+  },
+  "T014": {
+   "label": "Unspecified general improvement",
+   "examples": [
+    {
+     "text": "Everything and anything.",
+     "n": 1
+    },
+    {
+     "text": "All the people mess around.",
+     "n": 1
+    },
+    {
+     "text": "Everything can be improved.",
+     "n": 1
+    },
+    {
+     "text": "Get my mental health better.",
+     "n": 1
+    },
+    {
+     "text": "Compromise, stop constantly being.",
+     "n": 1
+    }
+   ]
+  },
+  "T015": {
+   "label": "Involving family in care",
+   "examples": [
+    {
+     "text": "Involve family members in the treatment.",
+     "n": 1
+    },
+    {
+     "text": "When patient is a vulnerable person the carer should be allowed in the ambulance with them, I was not.",
+     "n": 1
+    }
+   ]
+  },
+  "T016": {
+   "label": "Internet and device access",
+   "examples": [
+    {
+     "text": "More access to internet.",
+     "n": 1
+    },
+    {
+     "text": "Internet facilities on the ward for education purposes.",
+     "n": 1
+    }
+   ]
+  },
+  "T017": {
+   "label": "Extend service to more people",
+   "examples": [
+    {
+     "text": "These sessions helped my coping strategies with worrys. I think these skills would really help other people around my age and could really benefit them (even if they're not going through anything at the moment).",
+     "n": 1
+    }
+   ]
+  },
+  "T018": {
+   "label": "Longer or unrushed sessions",
+   "examples": [
+    {
+     "text": "More time.",
+     "n": 1
+    },
+    {
+     "text": "Phone call too long.",
+     "n": 1
+    },
+    {
+     "text": "Longer meets.\nMore regular.",
+     "n": 1
+    },
+    {
+     "text": "slow down, some sessions felt rushed",
+     "n": 1
+    },
+    {
+     "text": "Spend more time with the patients if possible\nMake an improvement on choice of food - very repetitive",
+     "n": 1
+    }
+   ]
+  },
+  "T019": {
+   "label": "Passed between services without help",
+   "examples": [
+    {
+     "text": "Automatically send to A&E rather than do more on the phone.",
+     "n": 1
+    },
+    {
+     "text": "Took nearly 2 hours for my call to be answered to be told to call my gp",
+     "n": 1
+    },
+    {
+     "text": "I was just told to call my doctor as my doctor told me to call 111 if I was still in pain over weekend.",
+     "n": 1
+    },
+    {
+     "text": "I was recommended to a group but the group is inoperative due to lack of funding so truth is I get no care.",
+     "n": 1
+    },
+    {
+     "text": "I tried 111 and the doctors and the crisis team as well as 999. I kept getting referred to each department by another department and no one actually helped.",
+     "n": 1
+    }
+   ]
+  },
+  "T020": {
+   "label": "Placement with suitable peers",
+   "examples": [
+    {
+     "text": "Not put me in a hospital with very old people. Not my thing.",
+     "n": 1
+    }
+   ]
+  },
+  "T021": {
+   "label": "Close or overhaul the service",
+   "examples": [
+    {
+     "text": "It the hospital system  which need a overhaul.  Staff were very professional  and did all they could to support us.",
+     "n": 1
+    }
+   ]
+  },
+  "T022": {
+   "label": "Patient answers intake questions directly",
+   "examples": [
+    {
+     "text": "when someone else phone because you cannot and gives them all the information then they insist speaking to you but will not listen to the person on the phone does not help",
+     "n": 1
+    }
+   ]
+  },
+  "T023": {
+   "label": "Handover and hospital transfer delays",
+   "examples": [
+    {
+     "text": "It was a shame that they had to wait for a while to hand over when they could have been looking after someone else",
+     "n": 1
+    },
+    {
+     "text": "Change the system of keeping paramedics waiting around at hospitals which means ambulances are not able to respond to a shout which could be a life or death situation.",
+     "n": 1
+    },
+    {
+     "text": "Waiting to be admitted to the A&E department felt like a waste of the responders time.  I waited for 2 hrs to be admitted and the responder stayed with me the whole time",
+     "n": 1
+    },
+    {
+     "text": "Waiting times in A&E hold up calls to help public. [unreadable] ambulance crews do their upmost to make sure that whilst waiting for attention the patient get full support.",
+     "n": 1
+    },
+    {
+     "text": "Not having all the ambulances sat with the engines running outside a&e. There should be an electrical cable to connect to, to keep the vehicles working and stop everyone breathing in fumes!",
+     "n": 1
+    }
+   ]
+  },
+  "T024": {
+   "label": "More vehicles, beds or centres",
+   "examples": [
+    {
+     "text": "More ambulances and crew",
+     "n": 1
+    },
+    {
+     "text": "The service needs more staff and ambulances as the system is clearly broken and failing",
+     "n": 1
+    },
+    {
+     "text": "increase number of beds/centres over the UK.  this will make it accessible for wider population.",
+     "n": 1
+    },
+    {
+     "text": "Perhaps location of venues could be more localised, as travelling can be difficult for older patients especially with IBS symptoms",
+     "n": 1
+    }
+   ]
+  },
+  "T025": {
+   "label": "Staff training and education",
+   "examples": [
+    {
+     "text": "Some training for bank staff.",
+     "n": 2
+    },
+    {
+     "text": "More mental health training",
+     "n": 1
+    },
+    {
+     "text": "Give education to nurses, on how to support patients correctly.",
+     "n": 1
+    }
+   ]
+  },
+  "T026": {
+   "label": "Medication timing and supply",
+   "examples": [
+    {
+     "text": "Speed up medication.",
+     "n": 1
+    }
+   ]
+  },
+  "T027": {
+   "label": "Joined-up working with other services",
+   "examples": [
+    {
+     "text": "Check my records that should have helped.",
+     "n": 1
+    },
+    {
+     "text": "GP staff working with this service closer.",
+     "n": 1
+    },
+    {
+     "text": "Communication between control room and ambulance personnel  !!!!",
+     "n": 1
+    },
+    {
+     "text": "It makes me wonder if the team know what they are doing. Nothing is joined up. Appointments are all over the place. Poor communication. Not helped me at all.",
+     "n": 1
+    },
+    {
+     "text": "The stroke team should have been engaged from the hospital before I was discharged, so the support and rehabilitation could have commenced from me getting back home.",
+     "n": 1
+    }
+   ]
+  },
+  "T028": {
+   "label": "Cheaper equipment or supplies",
+   "examples": [
+    {
+     "text": "Made the sticky pads for the heart monitor the same as they use in the hospital, half the cost.",
+     "n": 1
+    }
+   ]
+  },
+  "T029": {
+   "label": "Face-to-face rather than video contact",
+   "examples": [
+    {
+     "text": "Video call are difficult to see, hear and keep up with.\nDementia patients need to be seen face to face.",
+     "n": 1
+    },
+    {
+     "text": "Your automated appointment system, especially regarding microsoft teams video links, needs improvement.",
+     "n": 1
+    }
+   ]
+  },
+  "T030": {
+   "label": "Mental health detention and leave",
+   "examples": [
+    {
+     "text": "More leave.",
+     "n": 1
+    },
+    {
+     "text": "Let me go home.",
+     "n": 1
+    }
+   ]
+  },
+  "T031": {
+   "label": "Continuity of named clinician",
+   "examples": [
+    {
+     "text": "Now I see someone else I'm struggling with developing a relationship with them.",
+     "n": 1
+    }
+   ]
+  },
+  "T032": {
+   "label": "Language and cultural support",
+   "examples": [
+    {
+     "text": "Help people to integrate into their own culture.  Difficult if first language isn't English.  People from different heritage or background may find it difficult.",
+     "n": 1
+    }
+   ]
+  },
+  "T033": {
+   "label": "Keep agreed plans and promises",
+   "examples": [
+    {
+     "text": "Actually do what you say you will, would be a start. Useless service which made no difference to my health and wellbeing",
+     "n": 1
+    },
+    {
+     "text": "Make sure you follow up on things that are promised to you, a lot of the stuff talked about does not materialise and often left without reason i.e. missed appointments.",
+     "n": 1
+    },
+    {
+     "text": "I am lost for words about this 'service'. Poor communication between staff and patients. Agreed treatment doesn't go ahead. Cancelled appointments take weeks to rearrange. Duty worker call backs not received.",
+     "n": 1
+    }
+   ]
+  },
+  "T034": {
+   "label": "Help getting on and off vehicles",
+   "examples": [
+    {
+     "text": "No help leaving transport to front door.",
+     "n": 1
+    },
+    {
+     "text": "Disabled so more assistance from my door to car",
+     "n": 1
+    },
+    {
+     "text": "I am disabled and need help to get on and off the ambulance.",
+     "n": 1
+    },
+    {
+     "text": "Not very good, for people with bad mobility I could not fit in the seats owing to the size of my legs (lipoedema) I had to sit on a very low seat with no arms on to pull up.",
+     "n": 1
+    },
+    {
+     "text": "The ambulance staff to be made more aware of my mobility problems it could take two staff at times to get me in wheelchair, this question should be asked when booking ambulance.",
+     "n": 1
+    }
+   ]
+  },
+  "T035": {
+   "label": "Accessible communication support",
+   "examples": [
+    {
+     "text": "Different staff treat me a lot different at times.\nUse my flash cards.",
+     "n": 1
+    },
+    {
+     "text": "Everything.  Listen to the patient.  Communicate with the patient.  Old or deaf does not mean daft.",
+     "n": 1
+    },
+    {
+     "text": "Operators found difficult to talk to me as I am partially deaf. They stick to 'script' and I am unable to follow call which goes on for long time.",
+     "n": 1
+    }
+   ]
+  },
+  "T036": {
+   "label": "No comment or no answer",
+   "examples": [
+    {
+     "text": "Nothing.",
+     "n": 67
+    },
+    {
+     "text": "Nothing",
+     "n": 60
+    },
+    {
+     "text": "Did not answer",
+     "n": 45
+    },
+    {
+     "text": "Can't think of anything",
+     "n": 4
+    },
+    {
+     "text": "Can't think of anything.",
+     "n": 4
+    }
+   ]
+  },
+  "T037": {
+   "label": "Praise without a suggestion",
+   "examples": [
+    {
+     "text": "Very good.",
+     "n": 5
+    },
+    {
+     "text": "Very helpful.",
+     "n": 4
+    },
+    {
+     "text": "Because it is true.",
+     "n": 3
+    },
+    {
+     "text": "Because it was very good.",
+     "n": 3
+    },
+    {
+     "text": "Very helpful",
+     "n": 2
+    }
+   ]
+  },
+  "T038": {
+   "label": "Question left unanswered",
+   "examples": [
+    {
+     "text": "Did not answer",
+     "n": 98
+    },
+    {
+     "text": "Never answer my question.",
+     "n": 1
+    },
+    {
+     "text": "Duty system is a waste of time. Rang on numerous occasions and no call back. Don't feel like my calls are taken seriously as no one rings back. Makes me feel worse.",
+     "n": 1
+    }
+   ]
+  },
+  "T039": {
+   "label": "Praise for punctuality",
+   "examples": [
+    {
+     "text": "Prompt.",
+     "n": 1
+    },
+    {
+     "text": "On time.",
+     "n": 1
+    },
+    {
+     "text": "Arrived earlier",
+     "n": 1
+    },
+    {
+     "text": "Prompt service.",
+     "n": 1
+    },
+    {
+     "text": "On time. Helpful.",
+     "n": 1
+    }
+   ]
+  },
+  "T040": {
+   "label": "Praise for staff manner",
+   "examples": [
+    {
+     "text": "Drivers manner.",
+     "n": 1
+    },
+    {
+     "text": "Helpful people.",
+     "n": 1
+    },
+    {
+     "text": "Brilliant staff.",
+     "n": 1
+    },
+    {
+     "text": "Expertly treated",
+     "n": 1
+    },
+    {
+     "text": "Staff very caring.",
+     "n": 1
+    }
+   ]
+  },
+  "T041": {
+   "label": "Praise for reliability and consistency",
+   "examples": [
+    {
+     "text": "Regular and reliable.",
+     "n": 1
+    },
+    {
+     "text": "Reliable. Helpful driver.",
+     "n": 1
+    },
+    {
+     "text": "I always have the same service.",
+     "n": 1
+    },
+    {
+     "text": "I have never had any trouble with transport.",
+     "n": 1
+    },
+    {
+     "text": "Ambulance service is really reliable part of the team.",
+     "n": 1
+    }
+   ]
+  },
+  "T042": {
+   "label": "Praise for clear communication",
+   "examples": [
+    {
+     "text": "Got all my answers.",
+     "n": 1
+    },
+    {
+     "text": "Nothing. All informative.",
+     "n": 1
+    },
+    {
+     "text": "Provided me with information",
+     "n": 1
+    },
+    {
+     "text": "111 service gave calm clear advice.",
+     "n": 1
+    },
+    {
+     "text": "The man explained everything very well.",
+     "n": 1
+    }
+   ]
+  },
+  "T043": {
+   "label": "Keep the service as it is",
+   "examples": [
+    {
+     "text": "Nothing, all good.",
+     "n": 1
+    },
+    {
+     "text": "Nothing. Very satisfied.",
+     "n": 1
+    },
+    {
+     "text": "Nothing really was ,all good",
+     "n": 1
+    },
+    {
+     "text": "NOTHING, and I mean nothing.",
+     "n": 1
+    },
+    {
+     "text": "Keep doing what you're doing.",
+     "n": 1
+    }
+   ]
+  },
+  "T044": {
+   "label": "Too early to comment",
+   "examples": [
+    {
+     "text": "After only one visit I can't comment.",
+     "n": 1
+    },
+    {
+     "text": "Hard to say as I have nothing to compare with.",
+     "n": 1
+    }
+   ]
+  },
+  "T045": {
+   "label": "Patient involvement in own care",
+   "examples": [
+    {
+     "text": "Care/treatment I need to been involved myself more.  Health/wellbeing need to ask for more help.",
+     "n": 1
+    }
+   ]
+  },
+  "T046": {
+   "label": "More sessions or contact",
+   "examples": [
+    {
+     "text": "More time & appointments.",
+     "n": 1
+    },
+    {
+     "text": "More sessions would be good.",
+     "n": 1
+    },
+    {
+     "text": "I would like to see the psychologist more while I was on the ward. I understand that work load is hard, and staff shortages are a major thing on the wards at the moment.",
+     "n": 1
+    }
+   ]
+  },
+  "UNCODABLE": {
+   "label": "UNCODABLE",
+   "examples": [
+    {
+     "text": "N/a",
+     "n": 3
+    },
+    {
+     "text": "w",
+     "n": 1
+    },
+    {
+     "text": "Note.",
+     "n": 1
+    },
+    {
+     "text": "Arrived on time to get me to hospital. Very pleasant driver. Was worried about my procedure but he made me take my mind off it.",
+     "n": 1
+    }
+   ]
+  }
+ }
+}

@@ -40,3 +40,9 @@ Same as plan section 7, adapted to multi-label reference codes:
 - baselines B1 and B2 as in the plan.
 
 There is no second human coder in this dataset, so there is no human-human ceiling.
+
+## Deviation log
+
+1. **Run 1 extended from 500 to all 1,500 dev answers** (user request, 2026-12-03). Same code and thresholds, apart from item 2. Results: `docs/results/H8_nhs_dev1500.md`.
+2. **Builder fixes during the run, with an exact replay.** At the review at 1,000, the review's own new terms could not refer to each other or to the term being split. The fallback rule then mis-assigned 99 answers. The fix: review references are resolved, and refused review terms no longer reassign answers. Run 1 was then rebuilt by replaying all 12 saved replies; each regenerated request was byte-identical to the original. Re-tags are now batched at 100 distinct texts. Two later fixes (the text cache after an uncovered assignment, and omitted answers going back on the re-tag queue) came after the run and do not change its data.
+3. **Example answers are published** for each induced term (`analysis/h8_examples.py`; both datasets are public). The fixed selection rule and its filters are stated in the results file.

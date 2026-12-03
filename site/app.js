@@ -1,17 +1,15 @@
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let D, RUN = null, selectedTerm = null, currentDoc = 'nhs';
+let D, RUN = null, selectedTerm = null, currentDoc = 'nhs1500';
 
 const FINDINGS = [
-  ['NHS PILOT', 'Longer answers, better seed', 'On NHS feedback (median 7 words) all five seed terms were used and no top-level theme was missing. 500 answers held 407 distinct texts, so growth came as narrower child terms.'],
-  ['NHS PILOT', 'Half the answers suggest nothing', '253 of 500 say "nothing" or only praise. The reviewer kept those two groups together; the full run will show whether that costs category recovery.'],
+  ['NHS RUN', 'No saturation on longer answers', 'Over all 1,500 NHS dev answers, each 500-answer window added 11-13 new active terms (49 live terms at the end). The stopping rule needs fewer than 2 per 1,000.'],
+  ['NHS RUN', '37% of "improve" answers are praise', 'Once "no suggestion or praise" was split, praise grew its own subtree: staff manner, punctuality, communication, reliability. Many people explain their rating instead of suggesting a change.'],
+  ['FIXED', 'Review terms could not name each other', 'A review split was refused and 99 answers were sent to the wrong term. Fixed, and the run rebuilt by exactly replaying all saved agent replies.'],
+  ['OPEN', 'Same text under two terms', '"Did not answer" sits under two terms because a review assignment did not update the text cache. Fixed for future runs; this run keeps the split.'],
   ['OPEN', 'Thresholds too loose for term centroids', 'On both datasets the merge and parent flags fire on nearly every pair of terms, because they are calibrated on single answers. Next fix: calibrate on centroids.'],
   ['FINDING', 'The BES seed was US-centric', 'The question says "the country" without naming it, so the seed had Medicare and Congress but no Covid, Brexit or climate terms. The first batch of answers added all three.'],
-  ['FINDING', 'Covid dominates early answers', '176 of the first 500 answers have Covid-19 as their primary code. The term did not exist in the seed; the answers created it.'],
-  ['BUG FIXED', 'Forward references were refused', '"Cost of living and inflation" pointed to a term proposed later in the same reply and was refused. Fixed after the pilot, with a test. The pilot run still carries it.'],
-  ['FIXED', 'Rules naming missing terms', 'The review now flags include/exclude rules that send answers to a term that does not exist, and the reviewer may rewrite them (logged).'],
-  ['COST', '$0.12 (BES) and $0.27 (NHS) per 500 answers', 'Estimated API cost at Opus 5.5 prices, before thinking tokens. Both pilots ran on fresh Haiku sub-agents, one per step.'],
 ];
 
 async function init() {
@@ -63,8 +61,8 @@ function renderOverview() {
     [D.papers.length, 'papers, each checked against OpenAlex'],
   ];
   $('#stat-grid').innerHTML = stats.map(x => `<div class="stat-card"><strong>${esc(x[0])}</strong><span>${esc(x[1])}</span></div>`).join('');
-  $('#findings').innerHTML = FINDINGS.map(([k, b, p]) => `<div class="finding"><span class="tier-pill ${k === 'OPEN' ? 'pending' : k === 'BUG FIXED' ? 'b' : ''}">${k}</span><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('')
-    + `<div class="finding" style="grid-column:1/-1"><p>Write-ups: <a href="#docs/nhs">NHS pilot</a> · <a href="#docs/pilot">BES pilot</a> · Plan: <a href="#docs/plan">Codebook from the question alone</a></p></div>`;
+  $('#findings').innerHTML = FINDINGS.map(([k, b, p]) => `<div class="finding"><span class="tier-pill ${k === 'OPEN' ? 'pending' : k === 'FIXED' ? 'b' : ''}">${k}</span><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('')
+    + `<div class="finding" style="grid-column:1/-1"><p>Write-ups: <a href="#docs/nhs1500">NHS full dev run</a> · <a href="#docs/nhs">NHS pilot</a> · <a href="#docs/pilot">BES pilot</a> · Plan: <a href="#docs/plan">Codebook from the question alone</a></p></div>`;
 }
 
 function renderCodebook() {
@@ -130,6 +128,7 @@ function selectTerm(id, push = true) {
     <div class="term-rule"><h4>INCLUDE</h4><p>${esc(t.include)}</p></div>
     <div class="term-rule"><h4>EXCLUDE</h4><p>${esc(t.exclude)}</p></div>
     <div class="term-rule"><h4>DISTINCTNESS TEST</h4><p>${esc(t.distinct_test)}</p></div>
+    ${examplesHtml(id)}
     <div class="detail-section"><h4>USE IN FIRST ${D.counts.answers} ANSWERS</h4><p class="detail-copy">${prim} as primary code · ${any} in any position</p></div>
     <div class="detail-section"><h4>PLACE IN THE CODEBOOK</h4><div class="chips">
       <span class="chip" style="cursor:default">parent: ${t.parent === 'ROOT' ? 'root' : esc(label(t.parent))}</span>
@@ -139,6 +138,14 @@ function selectTerm(id, push = true) {
     <div class="detail-section"><h4>HISTORY</h4><ul class="hist">${hist.map(e => `<li><span class="mono">v${e.version} · ${esc(e.action.replace('_', ' '))}</span>${describe(e)}</li>`).join('')}</ul></div>`;
   $$('#term-detail [data-t]').forEach(b => b.onclick = () => { location.hash = '#codebook/' + RUN.id + ':' + b.dataset.t; });
   if (window.innerWidth < 1100) $('#term-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function examplesHtml(id) {
+  const ex = ((RUN.examples || {})[id] || {}).examples || [];
+  if (!ex.length) return '';
+  return `<div class="detail-section"><h4>EXAMPLE ANSWERS</h4><ul class="examples">${ex.map(e =>
+    `<li>“${esc(e.text)}”${e.n > 1 ? `<span>×${e.n}</span>` : ''}</li>`).join('')}</ul>
+    <p class="ex-note">Most common wordings among answers with this primary code, by a fixed rule; possible names and sensitive health content are excluded. <a href="#docs/${RUN.doc}">How they were chosen</a></p></div>`;
 }
 
 function renderHypotheses() {
