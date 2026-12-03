@@ -1,0 +1,21 @@
+== Exact identities ==
+overall accuracy           0.931
+true prevalence p           [0.5  0.25 0.15 0.08 0.02]
+expected coded q = M p      [0.485  0.2475 0.1645 0.077  0.026 ]
+bias (M - I) p              [-0.015  -0.0025  0.0145 -0.003   0.006 ]
+relative bias               [-0.03  -0.01   0.097 -0.038  0.3  ]
+
+subgroups share p; group 1 has lower recall for category 1
+true subgroup gap           [0. 0. 0. 0. 0.]
+naive expected gap          [ 0.     -0.0325  0.0325  0.      0.    ]
+
+== Monte Carlo: N=10000 machine-coded, n=300 gold-coded, 2000 reps ==
+estimator   max|bias| rare-cat bias rare-cat RMSE  mean RMSE
+naive          0.0149        0.0060        0.0062     0.0092
+gold_only      0.0008        0.0001        0.0080     0.0196
+ppi            0.0004        0.0002        0.0089     0.0100
+ppi++          0.0019       -0.0011        0.0071     0.0096
+matrix_inv     0.0035        0.0035        0.0195     0.0152  (66 reps singular, dropped)
+95% CI gold_only coverage by category [0.937 0.944 0.945 0.944 0.936]  mean width [0.1132 0.0979 0.0809 0.0613 0.0311]
+95% CI ppi       coverage by category [0.932 0.954 0.95  0.95  0.95 ]  mean width [0.0332 0.0437 0.0493 0.0337 0.0349]
+95% CI ppi++     coverage by category [0.932 0.946 0.94  0.929 0.917]  mean width [0.0326 0.0426 0.046  0.033  0.0273]
