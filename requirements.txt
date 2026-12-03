@@ -1,0 +1,8 @@
+numpy
+pandas
+pyreadr        # reads the BES .rda files
+scikit-learn   # clustering and metrics (induce/review.py)
+onnxruntime    # local embeddings, CPU
+tokenizers
+openpyxl
+pytest

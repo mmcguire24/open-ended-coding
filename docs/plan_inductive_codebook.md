@@ -136,4 +136,8 @@ Not scored but listed for review: induced terms that split a BES category or cut
 
 ## Deviation log
 
-(none yet)
+All made during milestone 1, before any LLM call or any look at BES codes for the build.
+
+1. **Splits by respondent, not by answer** (section 3). 43,629 respondents give the 81,549 answers; many answer in several waves. Whole respondents are assigned to a split so one person's answers cannot be in both dev and test. Sizes: dev 5,001, map 2,001, test 10,000, rest 64,547 (overshoot from whole respondents).
+2. **Similarity thresholds calibrated, not fixed** (section 5, step 3). With bge-small, random pairs of unrelated dev answers already have cosine 0.56 (median) and "covid" vs "immigration" scores 0.61, so the planned 0.60 "uncovered" cut-off would never fire. Thresholds are now quantiles of the cosine between 18,964 random pairs of distinct dev answers (label-free): merge >= 0.874 (97th percentile), parent >= 0.670 (85th), uncovered < 0.722 (90th). The Jaccard (0.5) and silhouette (0.25) cut-offs are unchanged.
+3. **Identical answers are tagged once** (section 5, step 2). Dev has 1,249 distinct normalised texts among 5,001 answers (median answer length: one word). Each distinct text is tagged once and the tag applies to every answer with that text; clustering uses distinct texts weighted by their counts. The LLM cost of a build falls to about a quarter of the section 9 estimate.
