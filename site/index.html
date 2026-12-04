@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="Open-Ended Coding home"><span class="brand-mark">OE</span><span>Open-Ended Coding<small>RESEARCH LOG</small></span></a>
-    <nav id="main-nav" aria-label="Sections"><button class="nav-btn active" data-view="overview">Overview</button><button class="nav-btn" data-view="codebook">Codebook experiment</button><button class="nav-btn" data-view="graph">Question graph</button><button class="nav-btn" data-view="hypotheses">Hypotheses</button><button class="nav-btn" data-view="papers">Papers</button><button class="nav-btn" data-view="docs">Documents</button></nav>
+    <nav id="main-nav" aria-label="Sections"><button class="nav-btn active" data-view="overview">Overview</button><button class="nav-btn" data-view="codebook">Codebook experiment</button><button class="nav-btn" data-view="graph">Question graph</button><button class="nav-btn" data-view="process">Process</button><button class="nav-btn" data-view="hypotheses">Hypotheses</button><button class="nav-btn" data-view="papers">Papers</button><button class="nav-btn" data-view="docs">Documents</button></nav>
     <div class="top-meta"><span class="live-dot"></span><span id="snapshot">Repository snapshot</span></div>
   </header>
   <main>
@@ -56,6 +56,94 @@
       <div id="qg-facets" class="qg-facets"></div>
       <div class="section-head mt"><div><div class="eyebrow">STRONGEST RELATIONS</div><h2>The same graph as a table</h2></div><p>Each row is one relation between two values, read as a sentence. Click a value to see its definition and examples.</p></div>
       <div class="table-wrap"><table class="paper-table"><thead><tr><th>Respondents</th><th>Relation</th></tr></thead><tbody id="qg-rows"></tbody></table></div>
+    </section>
+
+    <section id="process" class="view">
+      <div class="page-heading"><div><div class="eyebrow">H9 / HOW A QUESTION GRAPH IS BUILT</div><h1>Process</h1><p>From one open-ended survey question to a weighted graph of what respondents said, in four steps, with the checks run on each.</p></div></div>
+
+      <div class="proc-flow" role="img" aria-label="Pipeline: the question goes to a schema step, then encoding, then the graph; checks run on the encoding; the reference codes never enter any step">
+        <svg viewBox="0 0 1040 200" width="100%">
+          <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a9aa3"/></marker></defs>
+          <g class="pbox"><rect x="10" y="30" width="180" height="92" rx="8"/><text x="100" y="62" class="pt">1 · Question</text><text x="100" y="84">the wording and survey</text><text x="100" y="101">context, nothing else</text></g>
+          <g class="pbox"><rect x="240" y="30" width="200" height="92" rx="8"/><text x="340" y="62" class="pt">2 · Schema</text><text x="340" y="84">facets, starter values,</text><text x="340" y="101">relations · 5 replicates</text></g>
+          <g class="pbox"><rect x="490" y="30" width="200" height="92" rx="8"/><text x="590" y="62" class="pt">3 · Encode answers</text><text x="590" y="84">statements → values;</text><text x="590" y="101">new values when needed</text></g>
+          <g class="pbox"><rect x="740" y="30" width="290" height="92" rx="8"/><text x="885" y="62" class="pt">4 · Graph</text><text x="885" y="84">respondents per value and</text><text x="885" y="101">per relation, by group if the question has one</text></g>
+          <path d="M190,76 H236" class="pa" marker-end="url(#pa)"/><path d="M440,76 H486" class="pa" marker-end="url(#pa)"/><path d="M690,76 H736" class="pa" marker-end="url(#pa)"/>
+          <g class="pchk"><rect x="400" y="150" width="380" height="40" rx="8"/><text x="590" y="175">Checks: re-encoding agreement · missed points · held-out test</text></g>
+          <path d="M590,122 V146" class="pa" marker-end="url(#pa)"/>
+          <text x="10" y="18" class="pn">Reference codes (human labels, a dataset's own categories) never enter any step.</text>
+        </svg>
+      </div>
+
+      <div class="proc-steps">
+        <article class="proc-step"><div class="proc-no">1</div><div>
+          <h3>Start from the question alone</h3>
+          <p>The only input is the question as respondents saw it, with a line of survey context (who was asked, when, and anything the question names, such as which party). No answers, no codebook and no human codes are used. For the inflation data this is: <i>"Why has the inflation rate increased? … Which factors do you think caused the increase in the inflation rate?"</i>, asked of US adults from November 2021 to May 2022.</p>
+        </div></article>
+
+        <article class="proc-step"><div class="proc-no">2</div><div>
+          <h3>Derive a schema: facets, relations and a statement rule</h3>
+          <p>A fresh model call reads the question and states what it is trying to find out. It then proposes a schema:</p>
+          <ul>
+            <li><b>Facets</b> (2–6): the separate things an answer can say. Each facet has a definition, a test for why it is distinct from the others, whether every statement must fill it, and up to six starter values.</li>
+            <li><b>Relations</b> (up to 6), each joining two different facets, for example <i>cause</i> → <i>is attributed to</i> → <i>responsible party</i>.</li>
+            <li><b>A statement rule</b>: how to split one answer into separate claims.</li>
+          </ul>
+          <p>The schema must also give a place to "nothing to report" answers. Code checks refuse a schema that breaks these limits, and a fresh call then tries again.</p>
+          <p><b>Stability.</b> Five independent calls each derive a schema from the same question. Every facet is embedded, the facets of each pair of schemas are matched one to one, and the schema most similar to the other four (the medoid) is used. On the inflation question all five agreed on the same two facets; on the party-dislike question the core agreed and the edges varied.</p>
+        </div></article>
+
+        <article class="proc-step"><div class="proc-no">3</div><div>
+          <h3>Encode each answer as statements</h3>
+          <p>Answers go to a fresh, tool-less model call in batches (25 distinct texts; 10 for long complaint narratives; 50 for the larger ANES run). Identical answers are coded once. For each answer the call:</p>
+          <ul>
+            <li><b>splits</b> the answer into statements by the schema's rule;</li>
+            <li><b>fills each statement's facets</b> with existing values, by id;</li>
+            <li><b>proposes a new value</b> (label, definition, nearest existing value) only when none fits, or marks the answer <i>uncodable</i>.</li>
+          </ul>
+          <p><b>Open vocabulary, governed.</b> A proposed value whose label duplicates an existing one is refused and mapped to that value. Accepted values start <i>provisional</i>, and become <i>active</i> once at least 3 respondents use them. Every add, refusal and promotion is logged with its reason. The vocabulary seen by each batch includes every value added before it.</p>
+          <div class="proc-ex">
+            <div class="eyebrow">WORKED EXAMPLE · INFLATION, A REAL ANSWER</div>
+            <p class="proc-quote">"i think what caused the inflation rate was people using money too much. the government is also printing a lot of money and that can contribute to inflation."</p>
+            <div class="proc-stmts">
+              <div><span class="proc-k">Statement 1</span><span class="chip c1">cause: demand / stimulus spending</span><span class="proc-r">is attributed to</span><span class="chip c2">party: consumers / public</span></div>
+              <div><span class="proc-k">Statement 2</span><span class="chip c1">cause: money printing / low rates</span><span class="proc-r">is attributed to</span><span class="chip c2">party: federal government</span></div>
+            </div>
+            <p class="proc-small">This respondent adds 1 to each of the four values and to the two relation edges. An answer that names a cause and no one to blame fills only the cause facet and adds no edge.</p>
+          </div>
+        </div></article>
+
+        <article class="proc-step"><div class="proc-no">4</div><div>
+          <h3>Count respondents: the graph</h3>
+          <p>A <b>node</b> is a facet value, weighted by the number of respondents with a statement that uses it. An <b>edge</b> joins two values held in the same statement by one of the schema's relations, weighted by the number of respondents who made that link. Counts are of respondents, not statements, so one long answer cannot outweigh others.</p>
+          <p>Where the question itself defines groups, every node and edge also carries counts per group. For example, the ANES question was asked about each party, so per-party shares come with 95&nbsp;% intervals from resampling respondents. The group comes from which question was asked, never from coding.</p>
+          <p>On the <a href="#graph">Question graph</a> tab, the <i>columns</i> layout puts each facet in a column with relations running left to right. The <i>party lean</i> layout places each value by how much more it is said about one party.</p>
+        </div></article>
+      </div>
+
+      <div class="section-head mt"><div><div class="eyebrow">CHECKS</div><h2>How each run is tested</h2></div><p>Each check is written into the plan before any answer is coded. A metric beyond its threshold is a flag for review, not an automatic change.</p></div>
+      <div class="findings proc-checks">
+        <div class="finding"><b>Re-encoding agreement</b><p>A fresh call re-encodes 100 answers with the vocabulary frozen. Agreement per facet is Krippendorff's α on the set of values each answer uses (MASI distance), with a bootstrap interval. Flag: below 0.667.</p></div>
+        <div class="finding"><b>Missed points</b><p>A fresh call reads 50 answers next to their encodings and lists anything the schema could not express. Recurring kinds show what a facet is missing.</p></div>
+        <div class="finding"><b>Use and redundancy</b><p>Flags: a facet used in under 5&nbsp;% of statements; two facets whose values overlap too much (normalised mutual information above 0.8); a relation with no edge reaching 5 respondents.</p></div>
+        <div class="finding"><b>Held-out test</b><p>After at most one revision from the review, the question-only and revised schemas each encode the same 200 unseen test answers. The pre-stated outcome is the missed-point rate, compared with a paired interval and an exact McNemar test.</p></div>
+      </div>
+
+      <div class="section-head mt"><div><div class="eyebrow">GUARDRAILS</div><h2>What keeps it honest</h2></div><p>The model steps never see the labels the graph could later be compared with.</p></div>
+      <div class="proc-guard">
+        <p><b>Hidden references.</b> The loaders return answer text only. Human codes are kept in separate files that no model step reads: BES and NHS codes, the CFPB issue labels, the authors' causal graphs for the inflation question.</p>
+        <p><b>Fresh calls.</b> Schema, encoding, review, revision and audits are each done by a fresh, tool-less call (Haiku through the headless CLI). The session that runs the pipeline has seen reference labels, so it never writes prompt content from the answers. Plan deviation 4 records the one time an example in a prompt was taken from the data, and its effect.</p>
+        <p><b>Splits and outcomes fixed first.</b> Development, mapping and test splits are assigned by respondent, and the primary outcome is written into <a href="#docs/plan_question_graph">the plan</a> and pushed before running.</p>
+        <p><b>Published examples are read by hand</b> before they go on the site.</p>
+      </div>
+
+      <div class="section-head mt"><div><div class="eyebrow">KNOWN LIMITS</div><h2>What the graph cannot yet do</h2></div><p></p></div>
+      <div class="proc-guard">
+        <p><b>No chains within a facet.</b> A relation must join two different facets, so "Covid → supply chains → inflation" cannot be written down. In the authors' coding, 45&nbsp;% of inflation answers contain such a chain.</p>
+        <p><b>One dominant value lowers α.</b> When most answers share one value (ANES: "the party as an organisation"), a few disagreements pull α down even at 81&nbsp;% exact agreement.</p>
+        <p><b>The missed-point audit is noisy.</b> One audit call per 50 answers can move by around 10 answers between runs.</p>
+        <p><b>No flat-codebook comparison yet.</b> Whether the graph beats a flat codebook on a pre-stated outcome (H8 vs H9) is still open.</p>
+      </div>
     </section>
 
     <section id="hypotheses" class="view">

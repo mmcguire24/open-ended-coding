@@ -97,3 +97,24 @@ td.cnt .cbar{position:absolute;left:15px;top:50%;height:16px;margin-top:-8px;max
 td.cnt b{padding-left:6px}
 @media(max-width:700px){.run-select{width:100%}.run-select select{flex:1}.graph-toolbar{height:auto;flex-wrap:wrap;gap:8px;padding:8px 12px}}
 .qg-svg text.axis{font:500 11px 'DM Sans';fill:#5f7079}.qg-svg .e.lane{opacity:.07}.qg-svg .e.lane.hi{opacity:.9}
+/* process tab */
+.proc-flow{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:8px 0 26px;overflow-x:auto}
+.proc-flow svg{min-width:640px;display:block}
+.proc-flow .pbox rect{fill:#f6f8f7;stroke:#c9d3d7}.proc-flow .pchk rect{fill:#fff;stroke:#c9d3d7;stroke-dasharray:4 4}
+.proc-flow text{font:400 12px 'DM Sans';fill:#5f7079;text-anchor:middle}.proc-flow text.pt{font:700 14px Manrope;fill:#172b3a}
+.proc-flow text.pn{text-anchor:start;font-size:11px;fill:#8a5a2b}.proc-flow .pa{stroke:#8a9aa3;stroke-width:1.6;fill:none}
+.proc-steps{display:grid;gap:12px}
+.proc-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.proc-no{width:32px;height:32px;border-radius:50%;background:#172b3a;color:#fff;font:700 14px Manrope;display:flex;align-items:center;justify-content:center}
+.proc-step h3{margin:4px 0 10px;font:700 16px/1.35 Manrope}
+.proc-step p,.proc-step li{font-size:13.5px;line-height:1.65;color:#3f525c}.proc-step ul{padding-left:20px;margin:6px 0 10px}
+.proc-ex{background:#f6f8f7;border-radius:7px;padding:16px 18px;margin-top:12px}
+.proc-quote{font-style:italic;color:#172b3a!important;margin:8px 0 12px}
+.proc-stmts{display:grid;gap:8px}.proc-stmts>div{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.proc-k{font:500 11px 'DM Mono';color:#8a9aa3;min-width:88px}.proc-r{font-size:12px;color:#5f7079}
+.proc-stmts .chip{cursor:default;font-size:11px;padding:5px 8px}.proc-stmts .chip.c1{background:#e3eef5;color:#1f4f6e}.proc-stmts .chip.c2{background:#f5ebe0;color:#7a4a1c}
+.proc-small{font-size:12px!important;color:#62737b!important;margin:12px 0 0}
+.proc-checks{grid-template-columns:repeat(2,1fr)}
+.proc-guard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 22px}
+.proc-guard p{font-size:13.5px;line-height:1.65;color:#3f525c;margin:12px 0}
+@media(max-width:700px){.proc-step{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:16px}.proc-no{width:24px;height:24px;font-size:12px}.proc-checks{grid-template-columns:1fr}.proc-guard{padding:4px 16px}}
