@@ -198,26 +198,37 @@ def reencode_apply(run, replies):
 
 
 # ------------------------------------------------------------------ C: missing points
-def missing_request(run, out_dir):
+def missing_request(run, out_dir, n=N_MISSING, chunk=50):
+    """Missed-point audit. Dev review: 50 answers (seed 2). Held-out outcome (plan 10.4): n=None audits every
+    encoded answer, in chunks of `chunk`, one fresh agent per chunk."""
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    aids = _sample(run, N_MISSING, seed=2)
-    items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, run.state['enc'][a])}"
-                      for i, a in enumerate(aids))
+    aids = _sample(run, len(run.state["enc"]) if n is None else n, seed=2)
     s = run.schema
     fac = "\n".join(f"- {f['id']}: {f['name']}. {f['captures']}" for f in s["facets"])
-    json.dump(dict(aids=aids), open(os.path.join(_review_dir(run), "missing_meta.json"), "w"))
-    p = os.path.join(out_dir, "missing_001.txt")
-    open(p, "w").write(MISSING.format(q=Q, intent=s["intent"], facets=fac, vocab=_vocab_text(run), items=items))
-    return p
+    chunks, paths = [aids[i:i + chunk] for i in range(0, len(aids), chunk)], []
+    for c, part in enumerate(chunks):
+        items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, run.state['enc'][a])}"
+                          for i, a in enumerate(part))
+        p = os.path.join(out_dir, f"missing_{c + 1:03d}.txt")
+        open(p, "w").write(MISSING.format(q=Q, intent=s["intent"], facets=fac, vocab=_vocab_text(run), items=items))
+        paths.append(p)
+    json.dump(dict(aids=aids, chunks=chunks), open(os.path.join(_review_dir(run), "missing_meta.json"), "w"))
+    return paths
 
 
-def missing_apply(run, reply):
-    d = parse_reply(open(reply).read())
+def missing_apply(run, replies):
     meta = json.load(open(os.path.join(_review_dir(run), "missing_meta.json")))
-    per = d.get("answers") or {}
-    n_miss = sum(bool(per.get(f"M{i + 1}")) for i in range(len(meta["aids"])))
-    out = dict(answers=len(meta["aids"]), answers_with_missed_point=n_miss, per_answer=per,
-               recurring=d.get("recurring") or [])
+    chunks = meta.get("chunks") or [meta["aids"]]
+    per, recurring = {}, []
+    for part, reply in zip(chunks, replies):
+        d = parse_reply(open(reply).read())
+        got = d.get("answers") or {}
+        for i, a in enumerate(part):
+            per[a] = got.get(f"M{i + 1}")
+        recurring += d.get("recurring") or []
+    n_miss = sum(bool(v) for v in per.values())
+    out = dict(answers=len(per), answers_with_missed_point=n_miss, not_returned=sum(v is None for v in per.values()),
+               per_answer=per, recurring=recurring)
     json.dump(out, open(os.path.join(_review_dir(run), "missing.json"), "w"), indent=1, ensure_ascii=False)
     return out
 
@@ -254,7 +265,7 @@ def revise_request(run, out_dir):
     r = dict(metrics=metrics(run), reliability=json.load(open(os.path.join(rd, "reliability.json"))),
              missing=json.load(open(os.path.join(rd, "missing.json"))))
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    aids = json.load(open(os.path.join(rd, "missing_meta.json")))["aids"]
+    aids = json.load(open(os.path.join(rd, "missing_meta.json")))["aids"][:N_MISSING]
     items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, run.state['enc'][a])}"
                       for i, a in enumerate(aids))
     sch = {k: run.schema[k] for k in ("intent", "facets", "relations", "statement_rule")}
@@ -282,6 +293,7 @@ def main(argv=None):
                                     "report", "revise-request", "revise-apply"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--out")
+    ap.add_argument("--all", action="store_true", help="missing-request: audit every encoded answer")
     a = ap.parse_args(argv)
     if a.cmd == "revise-apply":
         print(revise_apply(a.args[0]))
@@ -294,9 +306,10 @@ def main(argv=None):
     elif a.cmd == "reencode-apply":
         print(json.dumps(reencode_apply(run, a.args[1:]), indent=1))
     elif a.cmd == "missing-request":
-        print(missing_request(run, a.out))
+        print("\n".join(missing_request(run, a.out, None if a.all else N_MISSING)))
     elif a.cmd == "missing-apply":
-        print(json.dumps(missing_apply(run, a.args[1]), indent=1, ensure_ascii=False)[:2000])
+        r = missing_apply(run, a.args[1:])
+        print(json.dumps({k: r[k] for k in ("answers", "answers_with_missed_point", "not_returned")}))
     elif a.cmd == "report":
         r = report(run, a.out)
         print(_report_text(r))

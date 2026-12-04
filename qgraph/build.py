@@ -98,6 +98,7 @@ class Run:
     def load(self):
         st = json.load(open(os.path.join(self.dir, "state.json")))
         self.state = st
+        _SPLIT[0] = st.get("split", "dev")
         self.schema = st["schema"]
         self.cbs = {}
         for fid, d in st["codebooks"].items():
@@ -111,10 +112,18 @@ class Run:
         json.dump(self.state, open(os.path.join(self.dir, "state.json"), "w"), indent=1, ensure_ascii=False)
 
 
+_SPLIT = ["dev"]     # the split of the run being worked on; set by init() and Run.load()
+_CACHE = {}
+
+
 def _dev():
-    df = load_builder()
-    s = splits(df)
-    return df[s.loc[df.aid].to_numpy() == "dev"].reset_index(drop=True)
+    """Answers of the current run's split (dev unless the run was initialised with --split)."""
+    sp = _SPLIT[0]
+    if sp not in _CACHE:
+        df = load_builder()
+        s = splits(df)
+        _CACHE[sp] = df[s.loc[df.aid].to_numpy() == sp].reset_index(drop=True)
+    return _CACHE[sp]
 
 
 def _new_cb(f):
@@ -123,7 +132,8 @@ def _new_cb(f):
     return cb
 
 
-def init(n, limit, batch, version="v2", order_seed=None):
+def init(n, limit, batch, version="v2", order_seed=None, split="dev"):
+    _SPLIT[0] = split
     schema = json.load(open(schema_path(version)))
     run = Run(n)
     os.makedirs(run.req_dir, exist_ok=True)
@@ -143,10 +153,10 @@ def init(n, limit, batch, version="v2", order_seed=None):
             except Refused as e:
                 events.append(dict(facet=f["id"], label=sv.get("label"), refused=str(e)))
         cb.bump("schema") if hasattr(cb, "bump") else None
-    run.state = dict(run=n, order_seed=n if order_seed is None else order_seed, schema_version=version, schema=schema, order=order, pos=0, step=0, batch=batch, pending=None,
+    run.state = dict(run=n, order_seed=n if order_seed is None else order_seed, schema_version=version, split=split, schema=schema, order=order, pos=0, step=0, batch=batch, pending=None,
                      text_enc={}, enc={}, retry=[], usage=[], schema_events=events)
     run.save()
-    print(f"run {n}: {len(order)} dev answers, batch {batch} distinct texts; starter refusals: {len(events)}")
+    print(f"run {n}: {len(order)} {split} answers, batch {batch} distinct texts; starter refusals: {len(events)}")
 
 
 # ------------------------------------------------------------------ requests
@@ -376,7 +386,8 @@ def main(argv=None):
     ap.add_argument("arg2", nargs="?")
     ap.add_argument("--limit", type=int, default=300)
     ap.add_argument("--batch", type=int, default=25)
-    ap.add_argument("--schema", default="v2", choices=["v1", "v2"])
+    ap.add_argument("--schema", default="v2", choices=["v1", "v2", "v2_rev"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test"])
     ap.add_argument("--rep", type=int, default=None, help="schema replicate number (stability step)")
     ap.add_argument("--order-seed", type=int, default=None, help="answer order seed (default: the run number)")
     a = ap.parse_args(argv)
@@ -385,7 +396,7 @@ def main(argv=None):
     elif a.cmd == "schema-apply":
         print(schema_apply(a.arg, a.schema, a.rep))
     elif a.cmd == "init":
-        init(int(a.arg), a.limit, a.batch, a.schema, a.order_seed)
+        init(int(a.arg), a.limit, a.batch, a.schema, a.order_seed, a.split)
     elif a.cmd == "next":
         p = next_request(Run(int(a.arg)).load())
         print(p or "DONE")

@@ -213,3 +213,8 @@ The orchestrator has seen a few answers and the top-level headings of the 1984�
    - **Run 2:** encodes the first 100 answers of the same NHS dev order as run 1 (seed 1), so the two schemas can be compared on the same 100 answers. The user asked for 100.
    - **Why:** the pilot left 24 % of answers uncodable, most of them "Nothing", and had no facet for the requested change.
    - **Risk:** the change was prompted by seeing NHS answers, though not the reference codes. NHS therefore stays secondary, and BES stays the confirmatory dataset.
+2. **ANES question wording, checked partially** (2026-12-04, before step E).
+   - **What could not be checked:** the ANES 2020 questionnaire on electionstudies.org refuses automated access (HTTP 403), so the exact wording could not be compared.
+   - **What was checked:** the ANES 2020 full-release codebook (Berkeley SDA, `nes2020full`, variables V201160PRE–V201165PRE) confirms the structure the schema prompt describes. A yes/no item ("Is there anything R dislikes about the Democratic / Republican Party") is followed by an open answer ("What does R dislike about the … party"), asked only of those who said yes.
+   - **What remains unconfirmed:** the phrase "anything in particular", taken from the cumulative-file wording, is not confirmed for 2020.
+   - **Consequence:** the schemas are already frozen, so nothing changes. `QUESTION_VERIFIED` stays `False`.
