@@ -168,12 +168,21 @@ function partyView(base, gname) {
       edges: g.edges.map(pick).filter(e => e.respondents).sort((a, b) => b.respondents - a.respondents) } };
 }
 const REL_COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#6a4ce2'];   // fixed categorical order
+// datasets, by run-id prefix, in display order; a run's name is "dataset · run" and the picker shows the run part
+const QDS = [['narr', 'Inflation narratives'], ['cfpb', 'CFPB student loans'], ['mip', 'ANES most important problem'],
+             ['anes', 'ANES party dislikes'], ['v', 'NHS patient feedback']];
+const dsOf = id => (QDS.find(([k]) => id.startsWith(k)) || QDS[QDS.length - 1])[0];
+const runPart = name => name.includes(' · ') ? name.slice(name.indexOf(' · ') + 3) : name;
+let QLAYOUT = null;      // null: columns unless the question defines groups (then network)
 function initGraph() {
   QG = D.qgraph[0];
-  $('#qg-switch').innerHTML = D.qgraph.map(r => `<button class="nav-btn" data-qg="${r.id}">${esc(r.name)}</button>`).join('');
-  $$('#qg-switch [data-qg]').forEach(b => b.onclick = () => { location.hash = '#graph/' + b.dataset.qg; });
+  const have = new Set(D.qgraph.map(r => dsOf(r.id)));
+  $('#qg-ds').innerHTML = QDS.filter(([k]) => have.has(k)).map(([k, n]) => `<button class="nav-btn" role="tab" data-ds="${k}">${esc(n)}</button>`).join('');
+  $$('#qg-ds [data-ds]').forEach(b => b.onclick = () => { location.hash = '#graph/' + D.qgraph.find(r => dsOf(r.id) === b.dataset.ds).id; });
+  $('#qg-run').onchange = e => { location.hash = '#graph/' + e.target.value; };
   $$('#qg-color [data-c]').forEach(b => b.onclick = () => { QCOLOR = b.dataset.c; renderGraph(); });
   $$('#qg-party [data-p]').forEach(b => b.onclick = () => { QPARTY = b.dataset.p; renderGraph(); });
+  $$('#qg-layout [data-l]').forEach(b => b.onclick = () => { QLAYOUT = b.dataset.l; renderGraph(); });
   $('#qg-min').onchange = () => { drawGraph(); selectValue(QSEL, false); };
   renderGraph();
 }
@@ -189,7 +198,11 @@ function renderGraph() {
   const s = QG.schema;
   $('#qg-party').style.display = QB.graph.groups ? '' : 'none';
   $$('#qg-party [data-p]').forEach(b => b.classList.toggle('active', b.dataset.p === QPARTY));
-  $$('#qg-switch [data-qg]').forEach(b => b.classList.toggle('active', b.dataset.qg === QG.id));
+  const ds = dsOf(QB.id);
+  $$('#qg-ds [data-ds]').forEach(b => { b.classList.toggle('active', b.dataset.ds === ds); b.setAttribute('aria-selected', b.dataset.ds === ds); });
+  $('#qg-run').innerHTML = D.qgraph.filter(r => dsOf(r.id) === ds).map(r => `<option value="${r.id}"${r.id === QB.id ? ' selected' : ''}>${esc(runPart(r.name))}</option>`).join('');
+  const layout = QLAYOUT || (QB.graph.groups ? 'net' : 'cols');
+  $$('#qg-layout [data-l]').forEach(b => b.classList.toggle('active', b.dataset.l === layout));
   $('#qg-note').textContent = QG.note;
   $('#qg-answers').textContent = QB.answers;
   $('#qg-question').textContent = s.question;
@@ -206,7 +219,8 @@ function renderGraph() {
     + (QG.party ? `<span class="rel-note">Showing only the ${QG.answers} answers about the ${esc(QG.party)}. Dot area and line width keep the scale of the view with both parties.</span>` : '')
     + `<span class="rel-note">Lines: ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}</span>`;
   drawGraph();
-  $('#qg-rows').innerHTML = QG.graph.edges.slice(0, 40).map(e => `<tr><td>${e.respondents}</td><td>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</td></tr>`).join('');
+  const topE = Math.max(1, ...QG.graph.edges.slice(0, 1).map(e => e.respondents));
+  $('#qg-rows').innerHTML = QG.graph.edges.slice(0, 40).map(e => `<tr><td class="cnt"><span class="cbar" style="width:${(4 + 106 * e.respondents / topE).toFixed(0)}px"></span><b>${e.respondents}</b></td><td>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</td></tr>`).join('');
   bindValueLinks('#qg-rows');
   selectValue(null, false);
 }
@@ -222,6 +236,51 @@ function leanColor(t) {
 }
 function qNode(id) { const [f, t] = id.split(':'); return QG.graph.nodes.find(n => n.facet === f && n.term === t) || {}; }
 function drawGraph() {
+  const layout = QLAYOUT || (QG.graph.groups ? 'net' : 'cols');
+  return layout === 'cols' ? drawColumns() : drawNetwork();
+}
+function drawColumns() {
+  // One column per facet. A facet's column is its depth along the schema's relations (sources left), so every
+  // relation runs left to right; facets at the same depth stack in one column. Values are sorted by respondents.
+  const s = QG.schema, min = +$('#qg-min').value;
+  const fcol = Object.fromEntries(s.facets.map((f, i) => [f.id, REL_COLORS[i % REL_COLORS.length]]));
+  const lvl = Object.fromEntries(s.facets.map(f => [f.id, 0]));
+  for (let k = 0; k < s.facets.length; k++) s.relations.forEach(r => { if (r.from in lvl && r.to in lvl) lvl[r.to] = Math.max(lvl[r.to], Math.min(lvl[r.from] + 1, s.facets.length - 1)); });
+  const L = Math.max(...Object.values(lvl)) + 1, W = 1040, ROW = 25, HEAD = 34, maxN = QG.scaleN || Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
+  const lw0 = Math.max(120, ...s.facets.filter(f => lvl[f.id] === 0).flatMap(f => (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0)
+    .map(v => (qLabel(v.label) + ' ' + qN(v.id)).length * 6.3)),
+    ...s.facets.filter(f => lvl[f.id] === 0).map(f => f.name.length * 7.4 - 14)) + 30;       // the first column's labels sit left of its dots
+  const X0 = L === 1 ? 40 : Math.min(380, lw0), X = l => L === 1 ? X0 : X0 + l * (W - X0 - 270) / (L - 1);
+  const pos = {}, heads = [], colH = Array(L).fill(16);
+  s.facets.forEach(f => {
+    const l = lvl[f.id], vals = (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0).sort((a, b) => qN(b.id) - qN(a.id));
+    if (!vals.length) return;
+    heads.push({ x: X(l), y: colH[l] + 12, t: f.name, l, c: fcol[f.id] }); colH[l] += HEAD;
+    vals.forEach(v => { pos[v.id] = { x: X(l), y: colH[l] + ROW / 2, l, f: f.id, n: qN(v.id), r: 3.5 + 9 * Math.sqrt(qN(v.id) / maxN) }; colH[l] += ROW; });
+    colH[l] += 14;
+  });
+  const H = Math.max(...colH) + 10;
+  const lw = id => qLabel(qVal(id).label).length * 6.1 + 30;      // label plus count, approximate width
+  const all = QG.graph.edges.filter(e => pos[e.source] && pos[e.target]);
+  const maxE = QG.scaleE || Math.max(1, ...all.map(e => e.respondents));
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Facet values in columns; bands join values that respondents put in the same statement, wider for more respondents">`;
+  heads.forEach(h => { g += `<text class="col" x="${h.l === 0 && L > 1 ? h.x + 14 : h.x - 4}" y="${h.y}" text-anchor="${h.l === 0 && L > 1 ? 'end' : 'start'}">${esc(h.t.toUpperCase())}</text>`; });
+  all.filter(e => e.respondents >= min).sort((a, b) => b.respondents - a.respondents).forEach(e => {
+    let a = pos[e.source], b = pos[e.target], sid = e.source, tid = e.target;
+    if (a.l > b.l) [a, b, sid, tid] = [b, a, tid, sid];
+    const x1 = a.x + (a.l === 0 ? a.r : a.r + lw(sid)), x2 = b.x - b.r - 2, mx = (x1 + x2) / 2;
+    g += `<path class="e" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="M${x1.toFixed(1)},${a.y.toFixed(1)} C${mx.toFixed(1)},${a.y.toFixed(1)} ${mx.toFixed(1)},${b.y.toFixed(1)} ${x2.toFixed(1)},${b.y.toFixed(1)}" stroke="${fcol[pos[sid].f]}" stroke-width="${(1 + 11 * e.respondents / maxE).toFixed(1)}"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
+  });
+  Object.entries(pos).forEach(([id, p]) => {
+    const v = qVal(id), left = p.l === 0 && L > 1;
+    g += `<g class="n" data-v="${esc(id)}" tabindex="0"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${fcol[p.f]}" fill-opacity="${v.status === 'active' ? 1 : 0.45}" stroke="#fff" stroke-width="1.5"/>`
+      + `<text x="${(p.x + (left ? -1 : 1) * (p.r + 6)).toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="${left ? 'end' : 'start'}">${esc(qLabel(v.label))} <tspan class="cnt">${p.n}</tspan></text>`
+      + `<title>${esc(qLabel(v.label))} (${esc(p.f)}): ${p.n} respondents, ${esc(v.status)}</title></g>`;
+  });
+  $('#qg-svg').innerHTML = g + '</svg>';
+  $$('#qg-svg .n').forEach(n => { n.onclick = () => go(n.dataset.v); n.onkeydown = ev => { if (ev.key === 'Enter') go(n.dataset.v); }; });
+}
+function drawNetwork() {
   // Force-directed network: one dot per facet value, coloured by facet; lines join values held in the same
   // statement by a schema relation. The layout is deterministic (fixed start, fixed number of steps).
   const s = QG.schema, min = +$('#qg-min').value;

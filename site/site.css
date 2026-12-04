@@ -84,3 +84,15 @@
 .qg-color{display:inline-flex;gap:4px;align-items:center;font-size:11px;color:#4f6470;margin-right:14px}.qg-color .nav-btn{padding:3px 9px;font-size:11px}
 .qg-svg .e.g{opacity:.35}.qg-svg .grp text.gl{font:700 16px 'DM Sans';fill:#172b3a;stroke:none}.qg-svg .grp text.gname{font:600 12.5px 'DM Sans'}
 .qg-edge-row .ci{font-weight:400;color:#6b7c86;font-size:11px}
+/* --- question graph: dataset picker, columns layout, table bars --- */
+.run-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:100%}
+.ds-switch{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;overflow-x:auto;max-width:100%}
+.ds-switch .nav-btn{white-space:nowrap}
+.run-select{display:flex;align-items:center;gap:8px;font:10px 'DM Mono';letter-spacing:.6px;color:#6c7c84}.run-select select{width:auto;min-width:0;max-width:100%;padding:8px 10px}
+.question-card p{font-size:15px!important}
+.qg-svg text .cnt{font:500 10px 'DM Mono';fill:#8a989d}
+.qg-svg .e{opacity:.4}
+td.cnt{width:150px;position:relative;white-space:nowrap}td.cnt b{position:relative;font:500 11px 'DM Mono';color:#172b3a}
+td.cnt .cbar{position:absolute;left:15px;top:50%;height:16px;margin-top:-8px;max-width:110px;background:#dcebe8;border-radius:3px}
+td.cnt b{padding-left:6px}
+@media(max-width:700px){.run-select{width:100%}.run-select select{flex:1}.graph-toolbar{height:auto;flex-wrap:wrap;gap:8px;padding:8px 12px}}
