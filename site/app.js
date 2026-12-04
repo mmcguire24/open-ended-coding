@@ -247,7 +247,7 @@ function drawColumns() {
   const s = QG.schema, min = +$('#qg-min').value;
   const fcol = Object.fromEntries(s.facets.map((f, i) => [f.id, REL_COLORS[i % REL_COLORS.length]]));
   const lvl = Object.fromEntries(s.facets.map(f => [f.id, 0]));
-  for (let k = 0; k < s.facets.length; k++) s.relations.forEach(r => { if (r.from in lvl && r.to in lvl) lvl[r.to] = Math.max(lvl[r.to], Math.min(lvl[r.from] + 1, s.facets.length - 1)); });
+  for (let k = 0; k < s.facets.length; k++) s.relations.forEach(r => { if (r.from !== r.to && r.from in lvl && r.to in lvl) lvl[r.to] = Math.max(lvl[r.to], Math.min(lvl[r.from] + 1, s.facets.length - 1)); });
   const L = Math.max(...Object.values(lvl)) + 1, W = 1040, ROW = 25, HEAD = 34, maxN = QG.scaleN || Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
   const lw0 = Math.max(120, ...s.facets.filter(f => lvl[f.id] === 0).flatMap(f => (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0)
     .map(v => (qLabel(v.label) + ' ' + qN(v.id)).length * 6.3)),
@@ -288,9 +288,15 @@ function drawColumns() {
   const all = QG.graph.edges.filter(e => pos[e.source] && pos[e.target]);
   const maxE = QG.scaleE || Math.max(1, ...all.map(e => e.respondents));
   let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Facet values in columns; bands join values that respondents put in the same statement, wider for more respondents">`;
+  g += '<defs><marker id="qg-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L8,4L0,8z" fill="#5b6b72"/></marker></defs>';
   heads.forEach(h => { g += `<text class="col" x="${h.l === 0 && L > 1 ? h.x + 14 : h.x - 4}" y="${h.y}" text-anchor="${h.l === 0 && L > 1 ? 'end' : 'start'}">${esc(h.t.toUpperCase())}</text>`; });
   all.filter(e => e.respondents >= min).sort((a, b) => b.respondents - a.respondents).forEach(e => {
     let a = pos[e.source], b = pos[e.target], sid = e.source, tid = e.target;
+    if (a.f === b.f) {        // a link within one facet (plan 15): a directed arc beside the column, away from its labels
+      const sg = a.l === 0 && L > 1 ? 1 : -1, xa = a.x + sg * (a.r + 2), xb = b.x + sg * (b.r + 6), bend = sg * (14 + 0.35 * Math.abs(b.y - a.y));
+      g += `<path class="e" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="M${xa.toFixed(1)},${a.y.toFixed(1)} C${(xa + bend).toFixed(1)},${a.y.toFixed(1)} ${(xb + bend).toFixed(1)},${b.y.toFixed(1)} ${xb.toFixed(1)},${b.y.toFixed(1)}" stroke="${fcol[a.f]}" stroke-width="${(1 + 5 * e.respondents / maxE).toFixed(1)}" marker-end="url(#qg-arr)"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
+      return;
+    }
     if (a.l > b.l) [a, b, sid, tid] = [b, a, tid, sid];
     const x1 = a.x + (a.l === 0 ? a.r : a.r + lw(sid)), x2 = b.x - b.r - 2, mx = (x1 + x2) / 2;
     g += `<path class="e" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="M${x1.toFixed(1)},${a.y.toFixed(1)} C${mx.toFixed(1)},${a.y.toFixed(1)} ${mx.toFixed(1)},${b.y.toFixed(1)} ${x2.toFixed(1)},${b.y.toFixed(1)}" stroke="${fcol[pos[sid].f]}" stroke-width="${(1 + 11 * e.respondents / maxE).toFixed(1)}"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
