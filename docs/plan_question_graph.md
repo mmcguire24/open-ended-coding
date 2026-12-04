@@ -468,6 +468,35 @@ Written before any code or model call for it, at the user's request (option B of
   - Chain recall: 53 vs 42 of 151. Link edges: 20 of 32 match a reference chain.
   - Exploratory, not pre-stated: dropping only the link edges lowers C's F1 by 0.009 (−0.006 to +0.024). Most of the margin over the star comes from the within-statement relation, which arm A also has.
 
+## 16. Combined: extended facets plus chain links (addendum, 2026-12-04)
+
+Written before any code or model call for it, at the user's request ("run a combined one … quicker … on less data").
+
+**Why.** Sections 14 and 15 changed different things: 14 added facets inside statements, and 15 added links between statements. Section 15 re-derived its schema, so it lost the extension facets and gained an unconnected, unreliable evaluation facet. As a result, its comparison with arm A was confounded.
+
+### 16.1 Method (H9cx, run 8)
+
+- **Schema.** Run 6's schema (the 4 facets that passed the gates, with their 3 relations), plus one within-facet relation, `factor_leads_to_factor` (causal_factor --leads to--> causal_factor). Its name and meaning are taken word for word from the v3 medoid's *cause leads to cause*. Nothing else is added or changed.
+- **Vocabulary.** Run 6's final vocabulary, frozen. There are no new values, so batches are independent and run in parallel. This replaces the sequential build of sections 14 and 15, for speed.
+- **Encoder.** The frozen re-encoding prompt v3 (`REENCODE_V3`), the same link rule as section 15.
+- **Data.**
+  - (a) **Site graph:** the first 300 `dev` answers in the seed-1 order, descriptive only.
+  - (b) **Test:** `test` answers 401–600 in the step F order, the set of section 15. This allows a head-to-head comparison with runs 4 and 7 on the same answers. These answers were scored in section 15 but never used to tune any prompt or schema.
+  - **Run 6** is also frozen-encoded on (b), with its own v2 prompt and no links.
+- **Alignment.** Agreement of two calls per arm, as in 15.2.
+- **Reliability.** Link and facet α from a 50-answer frozen re-encode of (a).
+
+### 16.2 Outcomes (pre-stated)
+
+- **Primary:** run 8 graph − run 6 graph on (b), edge F1 pooled, with a paired percentile bootstrap (2,000 resamples). The two arms differ only in the link rule, so this is the clean test of links that section 15 could not make.
+  - **Rule:** links count as a result only if the 95 % interval lies above 0 and link α ≥ 0.667.
+  - **Caveat:** (b) is not unseen data for this programme.
+- **Secondary:**
+  - run 8 graph − run 8 star;
+  - run 6 graph − run 6 star under the agreement alignment (does section 14's pass survive?);
+  - run 8 against runs 4 and 7 on (b);
+  - chain recall and link precision.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
