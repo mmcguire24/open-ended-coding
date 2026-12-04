@@ -1,0 +1,476 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "embed_hashes": {
+  "onnx/model.onnx": "828e1496d7fabb79",
+  "tokenizer.json": "d241a60d5e8f04cc"
+ },
+ "reps": 5,
+ "facets_per_schema": [
+  5,
+  3,
+  3,
+  3,
+  3
+ ],
+ "relations_per_schema": [
+  3,
+  2,
+  2,
+  2,
+  2
+ ],
+ "mean_matched_similarity": [
+  [
+   1.0,
+   0.818,
+   0.831,
+   0.929,
+   0.796
+  ],
+  [
+   0.818,
+   1.0,
+   0.872,
+   0.766,
+   0.879
+  ],
+  [
+   0.831,
+   0.872,
+   1.0,
+   0.759,
+   0.884
+  ],
+  [
+   0.929,
+   0.766,
+   0.759,
+   1.0,
+   0.711
+  ],
+  [
+   0.796,
+   0.879,
+   0.884,
+   0.711,
+   1.0
+  ]
+ ],
+ "medoid_score": [
+  0.843,
+  0.834,
+  0.837,
+  0.791,
+  0.817
+ ],
+ "medoid": "r1",
+ "medoid_facets": [
+  {
+   "facet": "problem_domain",
+   "name": "Problem domain",
+   "others": {
+    "r2": {
+     "best": "problem_topic",
+     "best_sim": 0.841,
+     "matched": "problem_topic",
+     "matched_sim": 0.841
+    },
+    "r3": {
+     "best": "problem_topic",
+     "best_sim": 0.845,
+     "matched": "problem_locus",
+     "matched_sim": 0.779
+    },
+    "r4": {
+     "best": "problem_domain",
+     "best_sim": 0.968,
+     "matched": "problem_domain",
+     "matched_sim": 0.968
+    },
+    "r5": {
+     "best": "problem_topic",
+     "best_sim": 0.813,
+     "matched": "scope",
+     "matched_sim": 0.682
+    }
+   }
+  },
+  {
+   "facet": "problem_direction",
+   "name": "Stated direction or evaluation",
+   "others": {
+    "r2": {
+     "best": "perceived_cause",
+     "best_sim": 0.767,
+     "matched": "problem_level",
+     "matched_sim": 0.744
+    },
+    "r3": {
+     "best": "problem_topic",
+     "best_sim": 0.754,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r4": {
+     "best": "problem_evaluation",
+     "best_sim": 0.881,
+     "matched": "problem_evaluation",
+     "matched_sim": 0.881
+    },
+    "r5": {
+     "best": "problem_topic",
+     "best_sim": 0.742,
+     "matched": null,
+     "matched_sim": null
+    }
+   }
+  },
+  {
+   "facet": "stated_cause",
+   "name": "Attributed cause",
+   "others": {
+    "r2": {
+     "best": "perceived_cause",
+     "best_sim": 0.868,
+     "matched": "perceived_cause",
+     "matched_sim": 0.868
+    },
+    "r3": {
+     "best": "attributed_cause",
+     "best_sim": 0.951,
+     "matched": "attributed_cause",
+     "matched_sim": 0.951
+    },
+    "r4": {
+     "best": "problem_evaluation",
+     "best_sim": 0.731,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r5": {
+     "best": "attributed_cause",
+     "best_sim": 0.931,
+     "matched": "attributed_cause",
+     "matched_sim": 0.931
+    }
+   }
+  },
+  {
+   "facet": "stated_remedy",
+   "name": "Action or remedy proposed",
+   "others": {
+    "r2": {
+     "best": "perceived_cause",
+     "best_sim": 0.753,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r3": {
+     "best": "problem_topic",
+     "best_sim": 0.764,
+     "matched": "problem_topic",
+     "matched_sim": 0.764
+    },
+    "r4": {
+     "best": "remedy_action",
+     "best_sim": 0.938,
+     "matched": "remedy_action",
+     "matched_sim": 0.938
+    },
+    "r5": {
+     "best": "problem_topic",
+     "best_sim": 0.749,
+     "matched": null,
+     "matched_sim": null
+    }
+   }
+  },
+  {
+   "facet": "nothing_to_report",
+   "name": "Nothing to report",
+   "others": {
+    "r2": {
+     "best": "problem_topic",
+     "best_sim": 0.719,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r3": {
+     "best": "problem_topic",
+     "best_sim": 0.675,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r4": {
+     "best": "problem_evaluation",
+     "best_sim": 0.615,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r5": {
+     "best": "problem_topic",
+     "best_sim": 0.774,
+     "matched": "problem_topic",
+     "matched_sim": 0.774
+    }
+   }
+  }
+ ],
+ "schemas": [
+  {
+   "rep": 1,
+   "intent": "Identify which problems American adults believe are the most important facing the country after the 2020 election, so researchers can tally which issues are salient and how respondents frame them.",
+   "facets": [
+    {
+     "id": "problem_domain",
+     "name": "Problem domain",
+     "captures": "The broad subject area of the problem the respondent names (e.g., economy, health, government, social issues).",
+     "cardinality": "optional",
+     "starters": [
+      "economy_jobs",
+      "healthcare",
+      "immigration",
+      "government_institutions",
+      "social_division"
+     ]
+    },
+    {
+     "id": "problem_direction",
+     "name": "Stated direction or evaluation",
+     "captures": "Whether the respondent's framing indicates the problem is getting worse, better, or is merely named as a concern, and whether they evaluate it as too much or too little of something.",
+     "cardinality": "optional",
+     "starters": [
+      "getting_worse",
+      "too_much_or_too_little",
+      "named_only"
+     ]
+    },
+    {
+     "id": "stated_cause",
+     "name": "Attributed cause",
+     "captures": "The reason or actor the respondent blames for the problem, if any.",
+     "cardinality": "optional",
+     "starters": [
+      "named_party_or_politician",
+      "unspecified_government",
+      "outside_actor"
+     ]
+    },
+    {
+     "id": "stated_remedy",
+     "name": "Action or remedy proposed",
+     "captures": "What the respondent says should be done about the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "more_government_action",
+      "less_government_action",
+      "private_action"
+     ]
+    },
+    {
+     "id": "nothing_to_report",
+     "name": "Nothing to report",
+     "captures": "Whether the respondent names no problem at all, indicating they do not know, have none, or decline to answer.",
+     "cardinality": "optional",
+     "starters": [
+      "dont_know_or_none",
+      "refusal_or_non_answer"
+     ]
+    }
+   ],
+   "relations": [
+    "problem_domain -is addressed by-> stated_remedy",
+    "problem_domain -is blamed on-> stated_cause",
+    "problem_direction -is described as-> problem_domain"
+   ]
+  },
+  {
+   "rep": 2,
+   "intent": "Determine which problems respondents consider most important for the country, so that the issues people prioritize after the 2020 election can be identified and compared across respondents.",
+   "facets": [
+    {
+     "id": "problem_topic",
+     "name": "Problem topic",
+     "captures": "The issue or subject area the respondent names as a problem, or that no problem is named.",
+     "cardinality": "one",
+     "starters": [
+      "economy_cost_of_living",
+      "government_politics",
+      "health_care",
+      "race_discrimination",
+      "crime_public_safety",
+      "no_problem_named"
+     ]
+    },
+    {
+     "id": "problem_level",
+     "name": "Level or scope affected",
+     "captures": "Whether the named problem is described as affecting society broadly, a particular group, or the respondent's own life.",
+     "cardinality": "optional",
+     "starters": [
+      "society_wide",
+      "specific_group",
+      "personal_household"
+     ]
+    },
+    {
+     "id": "perceived_cause",
+     "name": "Perceived cause or blame",
+     "captures": "Who or what the respondent holds responsible for the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "government_leaders",
+      "opposing_party_voters",
+      "outside_forces"
+     ]
+    }
+   ],
+   "relations": [
+    "problem_topic -is blamed on-> perceived_cause",
+    "problem_topic -is described as affecting-> problem_level"
+   ]
+  },
+  {
+   "rep": 3,
+   "intent": "Identify which problems the public considers most important facing the United States in late 2020, so the researcher can see the salient issues and how respondents frame them.",
+   "facets": [
+    {
+     "id": "problem_topic",
+     "name": "Problem topic",
+     "captures": "The subject matter of the problem the respondent names (what the problem is about).",
+     "cardinality": "one",
+     "starters": [
+      "economy and cost of living",
+      "health care and pandemic",
+      "government and politics",
+      "race and inequality",
+      "immigration",
+      "none or don't know"
+     ]
+    },
+    {
+     "id": "attributed_cause",
+     "name": "Attributed cause or actor",
+     "captures": "Who or what the respondent blames for the problem, if anyone.",
+     "cardinality": "optional",
+     "starters": [
+      "federal government and leaders",
+      "political parties and partisanship",
+      "corporations and wealthy",
+      "immigrants and outsiders",
+      "people and society in general"
+     ]
+    },
+    {
+     "id": "problem_locus",
+     "name": "Locus of the problem",
+     "captures": "The level at which the respondent places the problem: national system, local community, global, or personal.",
+     "cardinality": "optional",
+     "starters": [
+      "national system",
+      "local community",
+      "global or international",
+      "personal or household"
+     ]
+    }
+   ],
+   "relations": [
+    "problem_topic -is attributed to-> attributed_cause",
+    "problem_topic -is placed at-> problem_locus"
+   ]
+  },
+  {
+   "rep": 4,
+   "intent": "Determine which problems respondents consider most important facing the United States, after the 2020 election, so the researcher can tally the issues people name (and their rough categories and any evaluative framing), including respondents who name nothing.",
+   "facets": [
+    {
+     "id": "problem_domain",
+     "name": "Problem domain",
+     "captures": "The subject area of the problem the respondent names (e.g., economy, health care, race relations, government, the environment).",
+     "cardinality": "optional",
+     "starters": [
+      "economy_jobs",
+      "health_care",
+      "government_politics",
+      "race_discrimination",
+      "crime_safety",
+      "immigration"
+     ]
+    },
+    {
+     "id": "problem_evaluation",
+     "name": "Evaluative framing",
+     "captures": "Whether the respondent describes the problem as a worsening or current crisis, a generally positive state, or simply names it neutrally.",
+     "cardinality": "optional",
+     "starters": [
+      "worsening_crisis",
+      "neutral_mention"
+     ]
+    },
+    {
+     "id": "remedy_action",
+     "name": "Proposed remedy",
+     "captures": "The kind of action the respondent says should be taken to address the problem, if any.",
+     "cardinality": "optional",
+     "starters": [
+      "more_government_action",
+      "less_government_action"
+     ]
+    }
+   ],
+   "relations": [
+    "problem_domain -is addressed by-> remedy_action",
+    "problem_domain -is described as-> problem_evaluation"
+   ]
+  },
+  {
+   "rep": 5,
+   "intent": "Identify which problems respondents consider most important facing the country after the 2020 election, and how they frame them in terms of scope and attributed cause.",
+   "facets": [
+    {
+     "id": "problem_topic",
+     "name": "Problem topic",
+     "captures": "The subject matter of the problem the respondent names, or that they name no problem.",
+     "cardinality": "one",
+     "starters": [
+      "Cost of living / inflation",
+      "Jobs / unemployment",
+      "Healthcare",
+      "Government / polarization",
+      "Immigration / border",
+      "No problem / don't know"
+     ]
+    },
+    {
+     "id": "scope",
+     "name": "Scope of problem",
+     "captures": "The level at which the named problem is said to operate: the whole nation, a state or local community, the respondent's own household, or the wider world.",
+     "cardinality": "optional",
+     "starters": [
+      "National",
+      "State / local community",
+      "Personal / household",
+      "Global / international"
+     ]
+    },
+    {
+     "id": "attributed_cause",
+     "name": "Attributed cause",
+     "captures": "Who or what the respondent says is responsible for or producing the named problem.",
+     "cardinality": "optional",
+     "starters": [
+      "Government action",
+      "Opposing politicians / party",
+      "Outside forces",
+      "Moral / cultural decline",
+      "Individual behavior"
+     ]
+    }
+   ],
+   "relations": [
+    "attributed_cause -is blamed for-> problem_topic",
+    "scope -applies to-> problem_topic"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "dataset": "anes_mip",
+ "schema_version": "v2",
+ "question": "What do you think are the most important problems facing this country? (Asked after the 2020 presidential election in the American National Election Study, a survey of US adults. Respondents could name up to three problems.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify which problems American adults believe are the most important facing the country after the 2020 election, so researchers can tally which issues are salient and how respondents frame them.",
+ "facets": [
+  {
+   "id": "problem_domain",
+   "name": "Problem domain",
+   "captures": "The broad subject area of the problem the respondent names (e.g., economy, health, government, social issues).",
+   "distinct_test": "If you can change the subject area of a named problem without changing its stated cause, remedy, or evaluation, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "economy_jobs",
+     "definition": "Problems about the general economy, jobs, unemployment, wages, or cost of living.",
+     "include": "Unemployment, job losses, inflation, prices, wages, recession, economic inequality framed economically.",
+     "exclude": "Specific government budget or spending debates framed as government competence (use government_institutions).",
+     "nearest": [],
+     "distinct_test": "Not applicable (first starter)."
+    },
+    {
+     "label": "healthcare",
+     "definition": "Problems about health care access, cost, insurance, or public health.",
+     "include": "Health insurance costs, access to doctors, drug prices, COVID-19 handling as a health problem.",
+     "exclude": "General cost of living not tied to health costs (use economy_jobs).",
+     "nearest": [
+      "economy_jobs"
+     ],
+     "distinct_test": "The problem concerns medical care or health, not wages or prices in general."
+    },
+    {
+     "label": "immigration",
+     "definition": "Problems about immigration levels, border security, or treatment of immigrants.",
+     "include": "Illegal immigration, border walls, refugee policy, deportation.",
+     "exclude": "Race relations or discrimination against minorities generally (use social_division).",
+     "nearest": [
+      "healthcare"
+     ],
+     "distinct_test": "The problem concerns people crossing or residing in the country as migrants."
+    },
+    {
+     "label": "government_institutions",
+     "definition": "Problems about the functioning, honesty, or leadership of government and political institutions.",
+     "include": "Corruption, partisanship, gridlock, election integrity, distrust of Congress or the presidency.",
+     "exclude": "Specific policy outcomes such as taxes or spending (use the policy's domain).",
+     "nearest": [
+      "immigration"
+     ],
+     "distinct_test": "The problem is about how government operates or is run, not about a policy outcome."
+    },
+    {
+     "label": "social_division",
+     "definition": "Problems about divisions among groups, polarization, race, or moral and cultural conflict.",
+     "include": "Racism, political polarization among citizens, hatred, violence between groups, cultural decline.",
+     "exclude": "Partisanship inside government (use government_institutions).",
+     "nearest": [
+      "government_institutions"
+     ],
+     "distinct_test": "The conflict is between citizens or groups in society rather than inside government."
+    }
+   ]
+  },
+  {
+   "id": "problem_direction",
+   "name": "Stated direction or evaluation",
+   "captures": "Whether the respondent's framing indicates the problem is getting worse, better, or is merely named as a concern, and whether they evaluate it as too much or too little of something.",
+   "distinct_test": "If you can change the evaluation of a problem (e.g., worsening vs. stable) without changing its subject area, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "getting_worse",
+     "definition": "The respondent states the problem is increasing, deteriorating, or out of control.",
+     "include": "Words like 'rising', 'getting worse', 'out of control', 'spiraling'.",
+     "exclude": "Simple naming of a problem with no trend or evaluative word.",
+     "nearest": [],
+     "distinct_test": "Not applicable (first starter)."
+    },
+    {
+     "label": "too_much_or_too_little",
+     "definition": "The respondent frames the problem as an excess or deficit of something.",
+     "include": "'Too much spending', 'not enough police', 'lack of leadership'.",
+     "exclude": "Trend words alone such as 'rising' (use getting_worse).",
+     "nearest": [
+      "getting_worse"
+     ],
+     "distinct_test": "The framing names a quantity or amount that is too high or too low, not a change over time."
+    },
+    {
+     "label": "named_only",
+     "definition": "The respondent names the problem with no trend, degree, or evaluative framing.",
+     "include": "A bare noun phrase such as 'the economy' or 'healthcare'.",
+     "exclude": "Any statement of trend or degree.",
+     "nearest": [
+      "getting_worse",
+      "too_much_or_too_little"
+     ],
+     "distinct_test": "The statement contains no direction, trend, or degree word at all."
+    }
+   ]
+  },
+  {
+   "id": "stated_cause",
+   "name": "Attributed cause",
+   "captures": "The reason or actor the respondent blames for the problem, if any.",
+   "distinct_test": "If you can change the blamed cause without changing the named problem, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "named_party_or_politician",
+     "definition": "The respondent blames a specific political party, politician, or administration.",
+     "include": "'Democrats', 'Trump', 'the Biden administration', 'Congress'.",
+     "exclude": "Generic 'the government' without a party or person (use unspecified_government).",
+     "nearest": [],
+     "distinct_test": "Not applicable (first starter)."
+    },
+    {
+     "label": "unspecified_government",
+     "definition": "The respondent blames government or leaders generally without naming a party or person.",
+     "include": "'The government', 'politicians', 'lawmakers'.",
+     "exclude": "A named party or person (use named_party_or_politician).",
+     "nearest": [
+      "named_party_or_politician"
+     ],
+     "distinct_test": "The blame targets government in general, with no identified actor."
+    },
+    {
+     "label": "outside_actor",
+     "definition": "The respondent blames a foreign country, a group of people, or an external force.",
+     "include": "'China', 'immigrants', 'big corporations', 'foreign enemies'.",
+     "exclude": "Blame placed on government (use unspecified_government or named_party_or_politician).",
+     "nearest": [
+      "unspecified_government"
+     ],
+     "distinct_test": "The blamed actor is outside government and not a political party."
+    }
+   ]
+  },
+  {
+   "id": "stated_remedy",
+   "name": "Action or remedy proposed",
+   "captures": "What the respondent says should be done about the problem.",
+   "distinct_test": "If you can change the proposed action without changing the named problem, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "more_government_action",
+     "definition": "The respondent calls for government to act, spend, or regulate more.",
+     "include": "'Government should fund', 'more regulation', 'create programs'.",
+     "exclude": "Calls for individual or private action (use private_action).",
+     "nearest": [],
+     "distinct_test": "Not applicable (first starter)."
+    },
+    {
+     "label": "less_government_action",
+     "definition": "The respondent calls for government to act less, cut spending, or reduce regulation.",
+     "include": "'Cut taxes', 'get government out of', 'reduce spending'.",
+     "exclude": "Calls for government to act more (use more_government_action).",
+     "nearest": [
+      "more_government_action"
+     ],
+     "distinct_test": "The remedy asks government to reduce its role or activity."
+    },
+    {
+     "label": "private_action",
+     "definition": "The respondent calls for individuals, families, or private organizations to act.",
+     "include": "'People should be more responsible', 'churches should help', 'vote'.",
+     "exclude": "Calls for government action (use more_government_action).",
+     "nearest": [
+      "less_government_action"
+     ],
+     "distinct_test": "The remedy is carried out by people or private bodies rather than government."
+    }
+   ]
+  },
+  {
+   "id": "nothing_to_report",
+   "name": "Nothing to report",
+   "captures": "Whether the respondent names no problem at all, indicating they do not know, have none, or decline to answer.",
+   "distinct_test": "If a statement names any problem or remedy, it is not in this facet; this facet holds only statements that name no problem.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "dont_know_or_none",
+     "definition": "The respondent says they do not know, cannot think of any problem, or that there are none.",
+     "include": "'None', 'don't know', 'nothing', 'can't think of any'.",
+     "exclude": "Any named problem, even a vague one.",
+     "nearest": [],
+     "distinct_test": "Not applicable (first starter)."
+    },
+    {
+     "label": "refusal_or_non_answer",
+     "definition": "The respondent declines to answer or gives an answer unrelated to problems facing the country.",
+     "include": "'Pass', 'not going to answer', 'not sure what you mean'.",
+     "exclude": "Statements claiming there are no problems (use dont_know_or_none).",
+     "nearest": [
+      "dont_know_or_none"
+     ],
+     "distinct_test": "The respondent refuses or deflects rather than claiming there are no problems."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "problem_to_remedy",
+   "from": "problem_domain",
+   "to": "stated_remedy",
+   "name": "is addressed by",
+   "meaning": "A named problem area is linked to the kind of action the respondent says should be taken about it."
+  },
+  {
+   "id": "problem_to_cause",
+   "from": "problem_domain",
+   "to": "stated_cause",
+   "name": "is blamed on",
+   "meaning": "A named problem area is linked to the actor or cause the respondent attributes it to."
+  },
+  {
+   "id": "direction_to_domain",
+   "from": "problem_direction",
+   "to": "problem_domain",
+   "name": "is described as",
+   "meaning": "A trend or evaluation is attached to a named problem area, showing how the respondent frames its severity."
+  }
+ ],
+ "statement_rule": "Each distinct problem named by the respondent is one statement, so an answer naming two problems yields two statements. A problem together with its stated cause, remedy, or trend belongs to the same statement, but a second problem mentioned in the same answer is a separate statement.",
+ "replicate": 1
+}

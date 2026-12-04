@@ -1,0 +1,199 @@
+{
+ "dataset": "anes_mip",
+ "schema_version": "v2",
+ "question": "What do you think are the most important problems facing this country? (Asked after the 2020 presidential election in the American National Election Study, a survey of US adults. Respondents could name up to three problems.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify which problems respondents consider most important facing the country after the 2020 election, and how they frame them in terms of scope and attributed cause.",
+ "facets": [
+  {
+   "id": "problem_topic",
+   "name": "Problem topic",
+   "captures": "The subject matter of the problem the respondent names, or that they name no problem.",
+   "distinct_test": "If you can change the subject named without changing its geographic level or the cause given, it belongs to this facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "Cost of living / inflation",
+     "definition": "Rising prices, inflation, cost of everyday goods, gas, rent, or household expenses.",
+     "include": "inflation; prices; cost of living; gas prices; high cost of groceries",
+     "exclude": "jobs or unemployment as such; healthcare costs specifically",
+     "nearest": [],
+     "distinct_test": "Not applicable; first starter."
+    },
+    {
+     "label": "Jobs / unemployment",
+     "definition": "Availability of work, unemployment, wages as income for jobs, or economic recession.",
+     "include": "unemployment; lack of jobs; layoffs; recession; low wages",
+     "exclude": "general price increases or inflation",
+     "nearest": [
+      "Cost of living / inflation"
+     ],
+     "distinct_test": "Jobs is about having or getting work; cost of living is about what things cost."
+    },
+    {
+     "label": "Healthcare",
+     "definition": "Access to, quality of, or cost of medical care and health insurance.",
+     "include": "health insurance; hospital costs; access to doctors; prescription drugs; COVID handling in health system",
+     "exclude": "general cost of living even if it mentions bills",
+     "nearest": [
+      "Cost of living / inflation"
+     ],
+     "distinct_test": "Healthcare names the medical system; cost of living names general prices."
+    },
+    {
+     "label": "Government / polarization",
+     "definition": "Political dysfunction, partisanship, corruption, leadership quality, or division between groups.",
+     "include": "politicians not working together; corruption; partisanship; division; bad leadership",
+     "exclude": "specific policy areas such as immigration or healthcare",
+     "nearest": [
+      "Cost of living / inflation",
+      "Healthcare"
+     ],
+     "distinct_test": "Government names the political process or people; the other topics name a policy area."
+    },
+    {
+     "label": "Immigration / border",
+     "definition": "Illegal immigration, border security, or the admission and treatment of immigrants.",
+     "include": "border security; illegal immigrants; immigration policy",
+     "exclude": "general diversity or race relations",
+     "nearest": [
+      "Government / polarization"
+     ],
+     "distinct_test": "Immigration concerns who enters or lives in the country; government concerns how politics works."
+    },
+    {
+     "label": "No problem / don't know",
+     "definition": "The respondent names no problem, says they do not know, or refuses.",
+     "include": "none; nothing; don't know; can't think of any; no answer",
+     "exclude": "any named problem, even a vague one",
+     "nearest": [
+      "Government / polarization"
+     ],
+     "distinct_test": "This value means no problem is named; every other value names a problem."
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "name": "Scope of problem",
+   "captures": "The level at which the named problem is said to operate: the whole nation, a state or local community, the respondent's own household, or the wider world.",
+   "distinct_test": "If you can change only the geographic or personal level at which the problem is placed, without changing its subject or cause, it belongs to this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "National",
+     "definition": "The problem is described as affecting the whole country or the nation's government.",
+     "include": "the country; America; the nation; Congress; the federal government",
+     "exclude": "a named state, city, or the respondent's own family",
+     "nearest": [],
+     "distinct_test": "Not applicable; first starter."
+    },
+    {
+     "label": "State / local community",
+     "definition": "The problem is placed in a particular state, city, town, or neighborhood.",
+     "include": "my state; my city; local schools; our town",
+     "exclude": "the nation as a whole",
+     "nearest": [
+      "National"
+     ],
+     "distinct_test": "State/local names a smaller place within the country; national names the whole country."
+    },
+    {
+     "label": "Personal / household",
+     "definition": "The problem is placed in the respondent's own life or family.",
+     "include": "my bills; my job; my family's finances",
+     "exclude": "problems described as affecting people in general",
+     "nearest": [
+      "National"
+     ],
+     "distinct_test": "Personal names the respondent's own circumstances; national names the country."
+    },
+    {
+     "label": "Global / international",
+     "definition": "The problem is placed outside the country, in the world or abroad.",
+     "include": "foreign wars; world hunger; other countries",
+     "exclude": "domestic problems that involve foreigners within the US",
+     "nearest": [
+      "National"
+     ],
+     "distinct_test": "Global names problems outside the country; national names problems inside it."
+    }
+   ]
+  },
+  {
+   "id": "attributed_cause",
+   "name": "Attributed cause",
+   "captures": "Who or what the respondent says is responsible for or producing the named problem.",
+   "distinct_test": "If you can change only who or what the respondent blames for the problem, while the problem itself stays the same, it belongs to this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Government action",
+     "definition": "The problem is blamed on policies, spending, or actions of government.",
+     "include": "bad policies; government spending; the administration's decisions",
+     "exclude": "blame on opposing politicians rather than on policy",
+     "nearest": [],
+     "distinct_test": "Not applicable; first starter."
+    },
+    {
+     "label": "Opposing politicians / party",
+     "definition": "The problem is blamed on a political party, its leaders, or its supporters.",
+     "include": "the Democrats; Republicans; the other party; radical politicians",
+     "exclude": "blame on government policy as an institution",
+     "nearest": [
+      "Government action"
+     ],
+     "distinct_test": "This names a party or people; government action names what was done."
+    },
+    {
+     "label": "Outside forces",
+     "definition": "The problem is blamed on events or forces beyond control, such as a pandemic, other countries, or nature.",
+     "include": "COVID; China; natural disasters; global events",
+     "exclude": "blame on American government or people",
+     "nearest": [
+      "Government action"
+     ],
+     "distinct_test": "Outside forces names external events; government action names domestic decisions."
+    },
+    {
+     "label": "Moral / cultural decline",
+     "definition": "The problem is blamed on declining values, religion, family, or culture.",
+     "include": "loss of religion; moral decay; breakdown of family",
+     "exclude": "blame on specific people or parties",
+     "nearest": [
+      "Opposing politicians / party"
+     ],
+     "distinct_test": "Moral decline names diffuse values; opposing politicians names identifiable people."
+    },
+    {
+     "label": "Individual behavior",
+     "definition": "The problem is blamed on the choices or behavior of ordinary people.",
+     "include": "people not taking responsibility; laziness; people's own choices",
+     "exclude": "blame on politicians or institutions",
+     "nearest": [
+      "Moral / cultural decline"
+     ],
+     "distinct_test": "Individual behavior names everyday people's actions; moral decline names shared values."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "cause_explains_topic",
+   "from": "attributed_cause",
+   "to": "problem_topic",
+   "name": "is blamed for",
+   "meaning": "A named cause is the respondent's stated explanation for a named problem topic."
+  },
+  {
+   "id": "scope_applies_to_topic",
+   "from": "scope",
+   "to": "problem_topic",
+   "name": "applies to",
+   "meaning": "A stated scope places a named problem topic at a particular level of the country or the respondent's life."
+  }
+ ],
+ "statement_rule": "Each distinct problem named counts as one statement, so an answer naming up to three problems yields one statement per problem, and a phrase joining two problems with 'and' is split. An answer naming no problem (none, nothing, don't know) is one statement with the 'No problem / don't know' value.",
+ "replicate": 5
+}

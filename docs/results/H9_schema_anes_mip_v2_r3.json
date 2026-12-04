@@ -1,0 +1,200 @@
+{
+ "dataset": "anes_mip",
+ "schema_version": "v2",
+ "question": "What do you think are the most important problems facing this country? (Asked after the 2020 presidential election in the American National Election Study, a survey of US adults. Respondents could name up to three problems.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify which problems the public considers most important facing the United States in late 2020, so the researcher can see the salient issues and how respondents frame them.",
+ "facets": [
+  {
+   "id": "problem_topic",
+   "name": "Problem topic",
+   "captures": "The subject matter of the problem the respondent names (what the problem is about).",
+   "distinct_test": "If you can change the subject named without changing who is blamed or where the problem is located, it is this facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "economy and cost of living",
+     "definition": "Problems with jobs, unemployment, wages, inflation, prices, or financial hardship.",
+     "include": "unemployment, jobs, inflation, prices, wages, poverty, economic recovery, debt",
+     "exclude": "taxes framed purely as a government-spending dispute; health costs framed as health care access",
+     "nearest": [],
+     "distinct_test": "(first starter in this facet)"
+    },
+    {
+     "label": "health care and pandemic",
+     "definition": "Problems with health care access or cost, illness, or the COVID-19 pandemic and its response.",
+     "include": "COVID-19, coronavirus, vaccines, hospitals, health insurance, medical costs",
+     "exclude": "economic losses from lockdowns framed mainly as jobs (use economy and cost of living)",
+     "nearest": [
+      "economy and cost of living"
+     ],
+     "distinct_test": "Its subject is illness or medical care, not money or jobs."
+    },
+    {
+     "label": "government and politics",
+     "definition": "Problems with how government works, political conflict, polarization, corruption, or leadership.",
+     "include": "partisanship, division, corruption, election integrity, dishonest politicians, gridlock",
+     "exclude": "a named policy area (health, immigration) even if politicians are mentioned",
+     "nearest": [
+      "health care and pandemic"
+     ],
+     "distinct_test": "Its subject is the political process or political conflict itself, not a policy area."
+    },
+    {
+     "label": "race and inequality",
+     "definition": "Problems of racism, discrimination, or unequal treatment of groups.",
+     "include": "racism, police violence against Black Americans, discrimination, social injustice",
+     "exclude": "crime or policing framed as public safety rather than as racial injustice",
+     "nearest": [
+      "government and politics"
+     ],
+     "distinct_test": "Its subject is discrimination or unequal treatment by group."
+    },
+    {
+     "label": "immigration",
+     "definition": "Problems related to immigrants, borders, or asylum.",
+     "include": "border security, illegal immigration, asylum, deportation",
+     "exclude": "race-based discrimination against people already in the country (use race and inequality)",
+     "nearest": [
+      "race and inequality"
+     ],
+     "distinct_test": "Its subject is people crossing or seeking to enter the country."
+    },
+    {
+     "label": "none or don't know",
+     "definition": "The respondent names no problem, says there are none, or says they do not know.",
+     "include": "nothing, none, don't know, can't think of any, everything is fine",
+     "exclude": "any named problem, even a vague one such as 'the country is going downhill' (assign a topic if one is implied, otherwise use this value)",
+     "nearest": [
+      "immigration"
+     ],
+     "distinct_test": "No problem is named at all."
+    }
+   ]
+  },
+  {
+   "id": "attributed_cause",
+   "name": "Attributed cause or actor",
+   "captures": "Who or what the respondent blames for the problem, if anyone.",
+   "distinct_test": "If you can change the blamed party without changing the subject of the problem, it is this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "federal government and leaders",
+     "definition": "Blame placed on the president, Congress, federal agencies, or national leaders.",
+     "include": "the president, Congress, the administration, government officials",
+     "exclude": "blame on parties as organizations (use political parties)",
+     "nearest": [],
+     "distinct_test": "(first starter in this facet)"
+    },
+    {
+     "label": "political parties and partisanship",
+     "definition": "Blame placed on Democrats, Republicans, or the partisan divide.",
+     "include": "Democrats, Republicans, liberals, conservatives, the left, the right",
+     "exclude": "blame on individual officials by name without party reference",
+     "nearest": [
+      "federal government and leaders"
+     ],
+     "distinct_test": "The blame targets the parties or partisan groups as such."
+    },
+    {
+     "label": "corporations and wealthy",
+     "definition": "Blame placed on businesses, big companies, banks, or the rich.",
+     "include": "big business, corporations, Wall Street, billionaires, the wealthy",
+     "exclude": "blame on employers in a personal sense (use other people or society)",
+     "nearest": [
+      "political parties and partisanship"
+     ],
+     "distinct_test": "The blamed party is economic elites or companies."
+    },
+    {
+     "label": "immigrants and outsiders",
+     "definition": "Blame placed on immigrants, foreigners, or other countries.",
+     "include": "illegal aliens, foreign countries, China as a cause",
+     "exclude": "border policy blamed on government (use federal government and leaders)",
+     "nearest": [
+      "corporations and wealthy"
+     ],
+     "distinct_test": "The blamed party is people or nations outside the country's citizens or institutions."
+    },
+    {
+     "label": "people and society in general",
+     "definition": "Blame placed on the public, citizens, or society's attitudes or values.",
+     "include": "people's attitudes, lack of values, selfishness, society has changed",
+     "exclude": "a specific group named as the cause (use the matching group value)",
+     "nearest": [
+      "immigrants and outsiders",
+      "corporations and wealthy"
+     ],
+     "distinct_test": "The blame is diffuse and aimed at the public or culture, not a named group."
+    }
+   ]
+  },
+  {
+   "id": "problem_locus",
+   "name": "Locus of the problem",
+   "captures": "The level at which the respondent places the problem: national system, local community, global, or personal.",
+   "distinct_test": "If you can move the problem to a different level (national to local, say) without changing its subject, it is this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "national system",
+     "definition": "The problem is placed at the level of the nation or its national institutions.",
+     "include": "the country as a whole, the nation, national policy, the system",
+     "exclude": "a problem in a specific state or city",
+     "nearest": [],
+     "distinct_test": "(first starter in this facet)"
+    },
+    {
+     "label": "local community",
+     "definition": "The problem is placed in a state, city, town, or neighborhood.",
+     "include": "my city, my state, local schools, local police",
+     "exclude": "national programs administered locally",
+     "nearest": [
+      "national system"
+     ],
+     "distinct_test": "The problem is placed at a sub-national or neighborhood scale."
+    },
+    {
+     "label": "global or international",
+     "definition": "The problem is placed outside the country or in world affairs.",
+     "include": "other countries, the world, global warming, foreign conflicts",
+     "exclude": "immigration into the US (use immigration as a topic)",
+     "nearest": [
+      "national system"
+     ],
+     "distinct_test": "The problem is placed beyond US borders."
+    },
+    {
+     "label": "personal or household",
+     "definition": "The problem is placed in the respondent's own life or family.",
+     "include": "my job, my family's bills, my health",
+     "exclude": "a national trend that happens to affect the respondent",
+     "nearest": [
+      "local community",
+      "global or international"
+     ],
+     "distinct_test": "The problem is placed in the respondent's own life or household."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "topic_attributed_to_cause",
+   "from": "problem_topic",
+   "to": "attributed_cause",
+   "name": "is attributed to",
+   "meaning": "A named problem is blamed on a particular actor or group."
+  },
+  {
+   "id": "topic_located_at_level",
+   "from": "problem_topic",
+   "to": "problem_locus",
+   "name": "is placed at",
+   "meaning": "A named problem is framed as occurring at a particular level (national, local, global, personal)."
+  }
+ ],
+ "statement_rule": "Each distinct problem named counts as one statement, so a respondent who names three problems yields three statements, each with its own topic, cause, and locus. A reply such as 'none' or 'don't know' yields one statement with the none-or-don't-know topic and no cause or locus.",
+ "replicate": 3
+}

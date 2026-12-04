@@ -1,0 +1,166 @@
+{
+ "dataset": "anes_mip",
+ "schema_version": "v2",
+ "question": "What do you think are the most important problems facing this country? (Asked after the 2020 presidential election in the American National Election Study, a survey of US adults. Respondents could name up to three problems.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which problems respondents consider most important for the country, so that the issues people prioritize after the 2020 election can be identified and compared across respondents.",
+ "facets": [
+  {
+   "id": "problem_topic",
+   "name": "Problem topic",
+   "captures": "The issue or subject area the respondent names as a problem, or that no problem is named.",
+   "distinct_test": "If you can change the named issue without changing who is blamed or how urgent it is, the topic is a separate facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "economy_cost_of_living",
+     "definition": "Economic conditions affecting people's finances, such as inflation, prices, jobs, wages, debt, or taxes.",
+     "include": "Inflation, high prices, unemployment, the economy in general, jobs, wages, deficits, taxes.",
+     "exclude": "Income inequality framed mainly as racial or group injustice; housing framed only as homelessness.",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "government_politics",
+     "definition": "How government and politicians function, including polarization, corruption, leadership quality, and partisan conflict.",
+     "include": "Partisanship, political division, gridlock, corruption, distrust of politicians, the election or its integrity.",
+     "exclude": "Specific policy areas such as health care or immigration, even when they are discussed in political terms.",
+     "nearest": [
+      "economy_cost_of_living"
+     ],
+     "distinct_test": "Names the political system or its actors as the problem, not a economic outcome."
+    },
+    {
+     "label": "health_care",
+     "definition": "Access to, cost of, or quality of medical care and public health.",
+     "include": "Health insurance, medical costs, hospitals, drug prices, COVID-19 health response.",
+     "exclude": "General economic costs not tied to health care.",
+     "nearest": [
+      "economy_cost_of_living"
+     ],
+     "distinct_test": "The subject is medical care or health, not money in general."
+    },
+    {
+     "label": "race_discrimination",
+     "definition": "Racism, racial or group inequality, and discrimination against minority groups.",
+     "include": "Racism, police bias toward minorities, civil rights, unequal treatment by group.",
+     "exclude": "Crime or policing framed only as public safety without reference to race or group bias.",
+     "nearest": [
+      "government_politics"
+     ],
+     "distinct_test": "The problem is unequal treatment of groups, not the conduct of government in general."
+    },
+    {
+     "label": "crime_public_safety",
+     "definition": "Crime levels, violence, and personal safety.",
+     "include": "Crime, violence, shootings, riots, lawlessness, drug problems as crime.",
+     "exclude": "Police bias or racial injustice framed as discrimination.",
+     "nearest": [
+      "race_discrimination"
+     ],
+     "distinct_test": "The concern is the level of crime or danger, not unfair treatment of groups."
+    },
+    {
+     "label": "no_problem_named",
+     "definition": "The respondent names no problem, or says they do not know.",
+     "include": "Nothing, none, don't know, can't think of any, no problems.",
+     "exclude": "Any answer naming a problem, even vaguely, such as 'things are bad'.",
+     "nearest": [],
+     "distinct_test": ""
+    }
+   ]
+  },
+  {
+   "id": "problem_level",
+   "name": "Level or scope affected",
+   "captures": "Whether the named problem is described as affecting society broadly, a particular group, or the respondent's own life.",
+   "distinct_test": "If you can change how widely the problem is said to reach without changing its topic, the level is a separate facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "society_wide",
+     "definition": "The problem is described as affecting the whole country or most people.",
+     "include": "The country, everyone, the nation, the public in general.",
+     "exclude": "Problems said to hit one group or the respondent personally.",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "specific_group",
+     "definition": "The problem is described as affecting a particular group of people.",
+     "include": "Named groups such as the poor, minorities, workers, farmers, seniors, or a political side.",
+     "exclude": "Problems described as affecting everyone.",
+     "nearest": [
+      "society_wide"
+     ],
+     "distinct_test": "A named subgroup is the focus, not the whole public."
+    },
+    {
+     "label": "personal_household",
+     "definition": "The problem is described as affecting the respondent or their family directly.",
+     "include": "My bills, my job, my family, my own situation.",
+     "exclude": "Statements about others or the country.",
+     "nearest": [
+      "specific_group"
+     ],
+     "distinct_test": "The affected party is the respondent or their household."
+    }
+   ]
+  },
+  {
+   "id": "perceived_cause",
+   "name": "Perceived cause or blame",
+   "captures": "Who or what the respondent holds responsible for the problem.",
+   "distinct_test": "If you can change the blamed party without changing the topic, the cause is a separate facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "government_leaders",
+     "definition": "Blame falls on elected officials, government, or specific politicians.",
+     "include": "Politicians, Congress, the president, government policy failures.",
+     "exclude": "Blame on voters, other groups, or outside forces.",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "opposing_party_voters",
+     "definition": "Blame falls on the opposing political side or its supporters.",
+     "include": "Democrats, Republicans, liberals, conservatives, the other party's voters.",
+     "exclude": "Blame on the government as an institution without reference to a party.",
+     "nearest": [
+      "government_leaders"
+     ],
+     "distinct_test": "The blamed party is a political side, not the officeholders in power."
+    },
+    {
+     "label": "outside_forces",
+     "definition": "Blame falls on factors outside the country's control or outside the country.",
+     "include": "China, foreign countries, pandemic, global markets, natural causes.",
+     "exclude": "Blame on domestic institutions or people.",
+     "nearest": [
+      "government_leaders"
+     ],
+     "distinct_test": "The cause is external to the country or beyond human control."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "topic_blamed_on_cause",
+   "from": "problem_topic",
+   "to": "perceived_cause",
+   "name": "is blamed on",
+   "meaning": "Links a named problem topic to the party the respondent holds responsible for it."
+  },
+  {
+   "id": "topic_affects_level",
+   "from": "problem_topic",
+   "to": "problem_level",
+   "name": "is described as affecting",
+   "meaning": "Links a named problem to the breadth of people it is said to affect."
+  }
+ ],
+ "statement_rule": "Each distinct problem a respondent names is one statement, so an answer naming three problems becomes three statements. An answer naming no problem, or saying don't know, is one statement with problem_topic set to no_problem_named.",
+ "replicate": 2
+}

@@ -1,0 +1,148 @@
+{
+ "dataset": "anes_mip",
+ "schema_version": "v2",
+ "question": "What do you think are the most important problems facing this country? (Asked after the 2020 presidential election in the American National Election Study, a survey of US adults. Respondents could name up to three problems.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which problems respondents consider most important facing the United States, after the 2020 election, so the researcher can tally the issues people name (and their rough categories and any evaluative framing), including respondents who name nothing.",
+ "facets": [
+  {
+   "id": "problem_domain",
+   "name": "Problem domain",
+   "captures": "The subject area of the problem the respondent names (e.g., economy, health care, race relations, government, the environment).",
+   "distinct_test": "If you can change the subject area without changing the underlying issue named, it is a different domain value; if the wording changes but the same subject area remains, it is the same value.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "economy_jobs",
+     "definition": "Problems about the economy in general, jobs, unemployment, wages, inflation, cost of living, or the national debt.",
+     "include": "Unemployment, inflation, prices, wages, recession, debt, taxes on income or business, cost of living.",
+     "exclude": "Specific industries framed as healthcare costs (use health_care) or housing affordability as a housing market issue (use housing).",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "health_care",
+     "definition": "Problems about medical care, health insurance, prescription drug costs, or public health.",
+     "include": "Health insurance, cost of medicine or hospitals, access to doctors, COVID-19 handling as a health issue, Medicare or Medicaid.",
+     "exclude": "General cost of living not tied to health (use economy_jobs).",
+     "nearest": [
+      "economy_jobs"
+     ],
+     "distinct_test": "Its subject is medical care or health coverage rather than the general economy."
+    },
+    {
+     "label": "government_politics",
+     "definition": "Problems about political institutions, leadership, partisanship, corruption, elections, or the functioning of government.",
+     "include": "Corrupt politicians, political polarization, election integrity, Congress gridlock, lack of leadership, government spending.",
+     "exclude": "Specific policy goals such as immigration or crime (use those domains).",
+     "nearest": [
+      "economy_jobs"
+     ],
+     "distinct_test": "Its subject is how government and politicians operate, not a policy area."
+    },
+    {
+     "label": "race_discrimination",
+     "definition": "Problems about racism, racial inequality, police treatment of minorities, or discrimination against groups.",
+     "include": "Systemic racism, racial injustice, discrimination against minorities, police violence against Black Americans.",
+     "exclude": "General crime or policing without a racial or discrimination element (use crime_safety).",
+     "nearest": [
+      "government_politics"
+     ],
+     "distinct_test": "Its subject is unequal treatment based on race or group identity."
+    },
+    {
+     "label": "crime_safety",
+     "definition": "Problems about crime, violence, drugs, police, or public safety.",
+     "include": "Violent crime, gun violence, drug abuse, rising crime rates, lawlessness, police funding.",
+     "exclude": "Racial discrimination in policing (use race_discrimination).",
+     "nearest": [
+      "race_discrimination"
+     ],
+     "distinct_test": "Its subject is criminal activity or public safety in general."
+    },
+    {
+     "label": "immigration",
+     "definition": "Problems about immigration policy, border security, or immigrants.",
+     "include": "Illegal immigration, border security, asylum, refugee policy.",
+     "exclude": "General discrimination against minorities (use race_discrimination).",
+     "nearest": [
+      "crime_safety"
+     ],
+     "distinct_test": "Its subject is the movement of people across national borders."
+    }
+   ]
+  },
+  {
+   "id": "problem_evaluation",
+   "name": "Evaluative framing",
+   "captures": "Whether the respondent describes the problem as a worsening or current crisis, a generally positive state, or simply names it neutrally.",
+   "distinct_test": "If you can change the respondent's stated attitude toward the problem without changing the named subject, it belongs to this facet rather than problem_domain.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "worsening_crisis",
+     "definition": "The respondent says the problem is getting worse, is severe, or is a crisis.",
+     "include": "Phrases like 'getting worse', 'out of control', 'a crisis', 'a disaster'.",
+     "exclude": "Neutral naming with no intensity or direction stated.",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "neutral_mention",
+     "definition": "The respondent names the problem without stating a direction or intensity.",
+     "include": "Bare mentions such as 'the economy' or 'healthcare'.",
+     "exclude": "Any stated severity or direction.",
+     "nearest": [
+      "worsening_crisis"
+     ],
+     "distinct_test": "No evaluative direction or intensity is stated."
+    }
+   ]
+  },
+  {
+   "id": "remedy_action",
+   "name": "Proposed remedy",
+   "captures": "The kind of action the respondent says should be taken to address the problem, if any.",
+   "distinct_test": "If you can change the proposed action without changing the subject of the problem, this facet is separate from problem_domain.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "more_government_action",
+     "definition": "The respondent says government should spend, regulate, or do more.",
+     "include": "Calls for more funding, new programs, or stronger regulation.",
+     "exclude": "Calls to reduce government role (use less_government_action).",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "less_government_action",
+     "definition": "The respondent says government should spend less, regulate less, or step back.",
+     "include": "Calls to cut spending, reduce regulation, or cut taxes.",
+     "exclude": "Calls for more government action.",
+     "nearest": [
+      "more_government_action"
+     ],
+     "distinct_test": "The proposed action is to reduce government involvement."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "domain_to_remedy",
+   "from": "problem_domain",
+   "to": "remedy_action",
+   "name": "is addressed by",
+   "meaning": "Links a named problem domain to the kind of action the respondent proposes for it."
+  },
+  {
+   "id": "domain_to_evaluation",
+   "from": "problem_domain",
+   "to": "problem_evaluation",
+   "name": "is described as",
+   "meaning": "Links a named problem to the respondent's stated severity or direction for it."
+  }
+ ],
+ "statement_rule": "Each distinct problem a respondent names is one statement, so an answer naming two problems (for example 'the economy and immigration') becomes two statements. A 'nothing' or 'don't know' answer is one statement with no problem_domain value, using the neutral 'no problem named' case.",
+ "replicate": 4
+}
