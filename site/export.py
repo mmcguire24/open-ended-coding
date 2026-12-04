@@ -133,6 +133,7 @@ def main():
     for qid, name, note, stem, doc in [
         ("mip_rev", "ANES most important problem · revised schema · 200 held-out", "ANES 2020 \"most important problems facing the country\": one question asked of everyone. Schema revised once after the dev facet review; 200 test answers (plan section 11).", "H9_anes_mip_test200_revised", "h9mipE"),
         ("mip_q", "ANES most important problem · question-only schema · 200 held-out", "The same 200 test answers under the schema derived from the question alone (medoid of 5).", "H9_anes_mip_test200_qonly", "h9mipE"),
+        ("mip_dev", "ANES most important problem · question-only schema · 300 dev", "The 300 dev answers the facet review was based on (plan section 11, step B). The schema was revised after this run.", "H9_anes_mip_dev300", "h9mip"),
         ("anes_2000", "ANES · revised schema · 2,000 answers", "ANES 2020 \"dislike about the party\": run 3 continued to 2,000 test answers with a cheaper encoder (plan 10.5). Per-party shares carry 95 % respondent-bootstrap intervals.", "H9_anes_test2000", "h9anes2000"),
         ("anes_rev", "ANES · revised schema · 200 held-out", "ANES 2020 \"dislike about the party\", both parties. Schema revised once after the dev facet review; 200 test answers.", "H9_anes_test200_revised", "h9anesE"),
         ("anes_q", "ANES · question-only schema · 200 held-out", "The same 200 test answers under the schema derived from the question alone (medoid of 5).", "H9_anes_test200_qonly", "h9anesE"),

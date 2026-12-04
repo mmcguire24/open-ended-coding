@@ -1,5 +1,5 @@
 {
-"commit": "82b7ed2 2026-12-04",
+"commit": "b945009 2026-12-04",
 "runs": [
 {
 "id": "nhs",
@@ -4144,6 +4144,2428 @@
 }
 ],
 "qgraph": [
+{
+"id": "mip_dev",
+"name": "ANES most important problem · question-only schema · 300 dev",
+"note": "The 300 dev answers the facet review was based on (plan section 11, step B). The schema was revised after this run.",
+"doc": "h9mip",
+"answers": 300,
+"schema": {
+"dataset": "anes_mip",
+"schema_version": "v2",
+"question": "What do you think are the most important problems facing this country? (Asked after the 2020 presidential election in the American National Election Study, a survey of US adults. Respondents could name up to three problems.)",
+"derived_from": "question text only (docs/plan_question_graph.md section 3)",
+"intent": "Identify which problems American adults believe are the most important facing the country after the 2020 election, so researchers can tally which issues are salient and how respondents frame them.",
+"facets": [
+{
+"id": "problem_domain",
+"name": "Problem domain",
+"captures": "The broad subject area of the problem the respondent names (e.g., economy, health, government, social issues).",
+"distinct_test": "If you can change the subject area of a named problem without changing its stated cause, remedy, or evaluation, they are different facets.",
+"cardinality": "optional",
+"starter_values": [
+{
+"label": "economy_jobs",
+"definition": "Problems about the general economy, jobs, unemployment, wages, or cost of living.",
+"include": "Unemployment, job losses, inflation, prices, wages, recession, economic inequality framed economically.",
+"exclude": "Specific government budget or spending debates framed as government competence (use government_institutions).",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"label": "healthcare",
+"definition": "Problems about health care access, cost, insurance, or public health.",
+"include": "Health insurance costs, access to doctors, drug prices, COVID-19 handling as a health problem.",
+"exclude": "General cost of living not tied to health costs (use economy_jobs).",
+"nearest": [
+"economy_jobs"
+],
+"distinct_test": "The problem concerns medical care or health, not wages or prices in general."
+},
+{
+"label": "immigration",
+"definition": "Problems about immigration levels, border security, or treatment of immigrants.",
+"include": "Illegal immigration, border walls, refugee policy, deportation.",
+"exclude": "Race relations or discrimination against minorities generally (use social_division).",
+"nearest": [
+"healthcare"
+],
+"distinct_test": "The problem concerns people crossing or residing in the country as migrants."
+},
+{
+"label": "government_institutions",
+"definition": "Problems about the functioning, honesty, or leadership of government and political institutions.",
+"include": "Corruption, partisanship, gridlock, election integrity, distrust of Congress or the presidency.",
+"exclude": "Specific policy outcomes such as taxes or spending (use the policy's domain).",
+"nearest": [
+"immigration"
+],
+"distinct_test": "The problem is about how government operates or is run, not about a policy outcome."
+},
+{
+"label": "social_division",
+"definition": "Problems about divisions among groups, polarization, race, or moral and cultural conflict.",
+"include": "Racism, political polarization among citizens, hatred, violence between groups, cultural decline.",
+"exclude": "Partisanship inside government (use government_institutions).",
+"nearest": [
+"government_institutions"
+],
+"distinct_test": "The conflict is between citizens or groups in society rather than inside government."
+}
+]
+},
+{
+"id": "problem_direction",
+"name": "Stated direction or evaluation",
+"captures": "Whether the respondent's framing indicates the problem is getting worse, better, or is merely named as a concern, and whether they evaluate it as too much or too little of something.",
+"distinct_test": "If you can change the evaluation of a problem (e.g., worsening vs. stable) without changing its subject area, they are different facets.",
+"cardinality": "optional",
+"starter_values": [
+{
+"label": "getting_worse",
+"definition": "The respondent states the problem is increasing, deteriorating, or out of control.",
+"include": "Words like 'rising', 'getting worse', 'out of control', 'spiraling'.",
+"exclude": "Simple naming of a problem with no trend or evaluative word.",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"label": "too_much_or_too_little",
+"definition": "The respondent frames the problem as an excess or deficit of something.",
+"include": "'Too much spending', 'not enough police', 'lack of leadership'.",
+"exclude": "Trend words alone such as 'rising' (use getting_worse).",
+"nearest": [
+"getting_worse"
+],
+"distinct_test": "The framing names a quantity or amount that is too high or too low, not a change over time."
+},
+{
+"label": "named_only",
+"definition": "The respondent names the problem with no trend, degree, or evaluative framing.",
+"include": "A bare noun phrase such as 'the economy' or 'healthcare'.",
+"exclude": "Any statement of trend or degree.",
+"nearest": [
+"getting_worse",
+"too_much_or_too_little"
+],
+"distinct_test": "The statement contains no direction, trend, or degree word at all."
+}
+]
+},
+{
+"id": "stated_cause",
+"name": "Attributed cause",
+"captures": "The reason or actor the respondent blames for the problem, if any.",
+"distinct_test": "If you can change the blamed cause without changing the named problem, they are different facets.",
+"cardinality": "optional",
+"starter_values": [
+{
+"label": "named_party_or_politician",
+"definition": "The respondent blames a specific political party, politician, or administration.",
+"include": "'Democrats', 'Trump', 'the Biden administration', 'Congress'.",
+"exclude": "Generic 'the government' without a party or person (use unspecified_government).",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"label": "unspecified_government",
+"definition": "The respondent blames government or leaders generally without naming a party or person.",
+"include": "'The government', 'politicians', 'lawmakers'.",
+"exclude": "A named party or person (use named_party_or_politician).",
+"nearest": [
+"named_party_or_politician"
+],
+"distinct_test": "The blame targets government in general, with no identified actor."
+},
+{
+"label": "outside_actor",
+"definition": "The respondent blames a foreign country, a group of people, or an external force.",
+"include": "'China', 'immigrants', 'big corporations', 'foreign enemies'.",
+"exclude": "Blame placed on government (use unspecified_government or named_party_or_politician).",
+"nearest": [
+"unspecified_government"
+],
+"distinct_test": "The blamed actor is outside government and not a political party."
+}
+]
+},
+{
+"id": "stated_remedy",
+"name": "Action or remedy proposed",
+"captures": "What the respondent says should be done about the problem.",
+"distinct_test": "If you can change the proposed action without changing the named problem, they are different facets.",
+"cardinality": "optional",
+"starter_values": [
+{
+"label": "more_government_action",
+"definition": "The respondent calls for government to act, spend, or regulate more.",
+"include": "'Government should fund', 'more regulation', 'create programs'.",
+"exclude": "Calls for individual or private action (use private_action).",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"label": "less_government_action",
+"definition": "The respondent calls for government to act less, cut spending, or reduce regulation.",
+"include": "'Cut taxes', 'get government out of', 'reduce spending'.",
+"exclude": "Calls for government to act more (use more_government_action).",
+"nearest": [
+"more_government_action"
+],
+"distinct_test": "The remedy asks government to reduce its role or activity."
+},
+{
+"label": "private_action",
+"definition": "The respondent calls for individuals, families, or private organizations to act.",
+"include": "'People should be more responsible', 'churches should help', 'vote'.",
+"exclude": "Calls for government action (use more_government_action).",
+"nearest": [
+"less_government_action"
+],
+"distinct_test": "The remedy is carried out by people or private bodies rather than government."
+}
+]
+},
+{
+"id": "nothing_to_report",
+"name": "Nothing to report",
+"captures": "Whether the respondent names no problem at all, indicating they do not know, have none, or decline to answer.",
+"distinct_test": "If a statement names any problem or remedy, it is not in this facet; this facet holds only statements that name no problem.",
+"cardinality": "optional",
+"starter_values": [
+{
+"label": "dont_know_or_none",
+"definition": "The respondent says they do not know, cannot think of any problem, or that there are none.",
+"include": "'None', 'don't know', 'nothing', 'can't think of any'.",
+"exclude": "Any named problem, even a vague one.",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"label": "refusal_or_non_answer",
+"definition": "The respondent declines to answer or gives an answer unrelated to problems facing the country.",
+"include": "'Pass', 'not going to answer', 'not sure what you mean'.",
+"exclude": "Statements claiming there are no problems (use dont_know_or_none).",
+"nearest": [
+"dont_know_or_none"
+],
+"distinct_test": "The respondent refuses or deflects rather than claiming there are no problems."
+}
+]
+}
+],
+"relations": [
+{
+"id": "problem_to_remedy",
+"from": "problem_domain",
+"to": "stated_remedy",
+"name": "is addressed by",
+"meaning": "A named problem area is linked to the kind of action the respondent says should be taken about it."
+},
+{
+"id": "problem_to_cause",
+"from": "problem_domain",
+"to": "stated_cause",
+"name": "is blamed on",
+"meaning": "A named problem area is linked to the actor or cause the respondent attributes it to."
+},
+{
+"id": "direction_to_domain",
+"from": "problem_direction",
+"to": "problem_domain",
+"name": "is described as",
+"meaning": "A trend or evaluation is attached to a named problem area, showing how the respondent frames its severity."
+}
+],
+"statement_rule": "Each distinct problem named by the respondent is one statement, so an answer naming two problems yields two statements. A problem together with its stated cause, remedy, or trend belongs to the same statement, but a second problem mentioned in the same answer is a separate statement.",
+"replicate": 1,
+"chosen_as": "medoid of 5 replicates (plan section 10.3 A)"
+},
+"vocab": {
+"problem_domain": [
+{
+"id": "problem_domain:T001",
+"label": "economy_jobs",
+"definition": "Problems about the general economy, jobs, unemployment, wages, or cost of living.",
+"include": "Unemployment, job losses, inflation, prices, wages, recession, economic inequality framed economically.",
+"exclude": "Specific government budget or spending debates framed as government competence (use government_institutions).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"id": "problem_domain:T002",
+"label": "healthcare",
+"definition": "Problems about health care access, cost, insurance, or public health.",
+"include": "Health insurance costs, access to doctors, drug prices, COVID-19 handling as a health problem.",
+"exclude": "General cost of living not tied to health costs (use economy_jobs).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T001"
+],
+"distinct_test": "The problem concerns medical care or health, not wages or prices in general."
+},
+{
+"id": "problem_domain:T003",
+"label": "immigration",
+"definition": "Problems about immigration levels, border security, or treatment of immigrants.",
+"include": "Illegal immigration, border walls, refugee policy, deportation.",
+"exclude": "Race relations or discrimination against minorities generally (use social_division).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T002"
+],
+"distinct_test": "The problem concerns people crossing or residing in the country as migrants."
+},
+{
+"id": "problem_domain:T004",
+"label": "government_institutions",
+"definition": "Problems about the functioning, honesty, or leadership of government and political institutions.",
+"include": "Corruption, partisanship, gridlock, election integrity, distrust of Congress or the presidency.",
+"exclude": "Specific policy outcomes such as taxes or spending (use the policy's domain).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T003"
+],
+"distinct_test": "The problem is about how government operates or is run, not about a policy outcome."
+},
+{
+"id": "problem_domain:T005",
+"label": "social_division",
+"definition": "Problems about divisions among groups, polarization, race, or moral and cultural conflict.",
+"include": "Racism, political polarization among citizens, hatred, violence between groups, cultural decline.",
+"exclude": "Partisanship inside government (use government_institutions).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T004"
+],
+"distinct_test": "The conflict is between citizens or groups in society rather than inside government."
+},
+{
+"id": "problem_domain:T006",
+"label": "Environment and energy",
+"definition": "Problems about climate change, global warming, environmental protection, or energy supply and options.",
+"include": "Climate change, global warming, pollution, environmental neglect, energy options.",
+"exclude": "Health effects of pollution framed as health (use healthcare). Energy costs framed as jobs or prices (use economy_jobs).",
+"status": "active",
+"introduced_by": "001_encode",
+"nearest": [
+"T001",
+"T004"
+],
+"distinct_test": "Is the named problem about the natural environment or energy supply itself, rather than its economic or governmental consequences?"
+},
+{
+"id": "problem_domain:T007",
+"label": "Crime, policing, and firearms",
+"definition": "Problems about police conduct, militarized policing, firearm laws, or gun violence.",
+"include": "Police brutality, militarized police, gun control laws, gun violence.",
+"exclude": "Racial discrimination generally (use social_division). Government corruption (use government_institutions).",
+"status": "active",
+"introduced_by": "001_encode",
+"nearest": [
+"T005",
+"T004"
+],
+"distinct_test": "Is the problem about law enforcement or firearm policy specifically, rather than group division or government honesty?"
+},
+{
+"id": "problem_domain:T008",
+"label": "Foreign relations",
+"definition": "Problems about the country's relations with other nations, foreign adversaries, or international standing.",
+"include": "Relations with China, foreign enemies, international conflict.",
+"exclude": "Immigration into the country (use immigration). Trade effects framed as jobs or prices (use economy_jobs).",
+"status": "active",
+"introduced_by": "001_encode",
+"nearest": [
+"T004",
+"T001"
+],
+"distinct_test": "Is the problem about the country's relations with other nations rather than domestic government conduct or the domestic economy?"
+},
+{
+"id": "problem_domain:T009",
+"label": "Education",
+"definition": "Problems about schools, the education system, or learning outcomes.",
+"include": "Outdated school system, education quality.",
+"exclude": "Health or child care (use healthcare). Job training framed as employment (use economy_jobs).",
+"status": "active",
+"introduced_by": "001_encode",
+"nearest": [
+"T001",
+"T005"
+],
+"distinct_test": "Is the named problem about the schooling or learning system specifically, rather than general economic conditions or social conflict?"
+},
+{
+"id": "problem_domain:T010",
+"label": "Media and information trust",
+"definition": "Problems about the honesty, bias, or reliability of news media and expert sources, and public trust in them.",
+"include": "Biased media, no accurate news sources, untrustworthy or inconsistent experts.",
+"exclude": "Polarization that media is blamed for (use social_division). Distrust of government officials or institutions (use government_institutions).",
+"status": "active",
+"introduced_by": "001_encode",
+"nearest": [
+"T004",
+"T005"
+],
+"distinct_test": "Is the problem about the reliability or bias of news and expert information sources rather than government officials' conduct or relations between groups?"
+},
+{
+"id": "problem_domain:T011",
+"label": "crime_and_justice",
+"definition": "Problems about criminal activity and the criminal justice system, including theft, looting, property destruction, human or child trafficking, drug policy, and incarceration.",
+"include": "Looting, trafficking, drug war, mass incarceration, property crime.",
+"exclude": "Police conduct, militarized policing, firearm laws, or gun violence (use problem_domain:T007); violence between groups framed as division (use problem_domain:T005).",
+"status": "active",
+"introduced_by": "002_encode",
+"nearest": [
+"T007",
+"T005"
+],
+"distinct_test": "T007 covers police conduct and firearms; NEW1 covers criminal acts themselves and justice-system outcomes such as trafficking, looting, drug enforcement, and incarceration."
+},
+{
+"id": "problem_domain:T012",
+"label": "social_welfare",
+"definition": "Problems about social assistance programs and services for vulnerable groups, such as welfare, disability services, and benefits.",
+"include": "Welfare cheating or fraud, services for disabled people, benefit programs.",
+"exclude": "Wages, jobs, or general cost of living (use problem_domain:T001); medical care access or insurance (use problem_domain:T002).",
+"status": "active",
+"introduced_by": "002_encode",
+"nearest": [
+"T001",
+"T002"
+],
+"distinct_test": "T001 covers jobs and wages and T002 covers medical care; NEW2 covers assistance programs and services for vulnerable groups."
+},
+{
+"id": "problem_domain:T013",
+"label": "infrastructure",
+"definition": "Problems about the condition of public physical infrastructure such as roads, bridges, water systems, and public works.",
+"include": "Failing infrastructure, crumbling roads or bridges, rebuilding infrastructure.",
+"exclude": "Infrastructure framed as jobs or prices (use problem_domain:T001); government spending debates framed as government competence (use problem_domain:T004).",
+"status": "active",
+"introduced_by": "003_encode",
+"nearest": [
+"T001",
+"T004"
+],
+"distinct_test": "Would the respondent's concern be about the physical condition of public works (roads, bridges, utilities) rather than about jobs, prices, or how government functions?"
+},
+{
+"id": "problem_domain:T014",
+"label": "housing_and_homelessness",
+"definition": "Problems about housing availability, affordability, or homelessness.",
+"include": "Homelessness, people without homes, housing shortages or costs framed as a shelter problem.",
+"exclude": "Benefit programs generally (use problem_domain:T012); general cost of living (use problem_domain:T001).",
+"status": "active",
+"introduced_by": "004_encode",
+"nearest": [
+"T012",
+"T001"
+],
+"distinct_test": "Is the named problem the lack or condition of shelter itself (NEW1), or the design or delivery of assistance programs (T012)?"
+},
+{
+"id": "problem_domain:T015",
+"label": "civil_liberties_and_rights",
+"definition": "Problems about individual legal rights and freedoms, such as freedom of speech, religious freedom, abortion rights, and voting rights.",
+"include": "Lack of free speech, religious freedoms, abortion rights, voting rights.",
+"exclude": "Government functioning or election integrity (use problem_domain:T004); group conflict or discrimination (use problem_domain:T005).",
+"status": "active",
+"introduced_by": "005_encode",
+"nearest": [
+"T004",
+"T005"
+],
+"distinct_test": "The problem is the state of a legal right or freedom itself, not how government operates or how groups conflict."
+},
+{
+"id": "problem_domain:T016",
+"label": "arts_and_culture",
+"definition": "Problems about support for the arts, cultural institutions, and cultural life.",
+"include": "Support for the arts and culture, arts funding, cultural institutions.",
+"exclude": "Arts education framed as schooling (use problem_domain:T009); general economic conditions (use problem_domain:T001).",
+"status": "provisional",
+"introduced_by": "005_encode",
+"nearest": [
+"T009",
+"T001"
+],
+"distinct_test": "The problem is the condition of arts and cultural support, not the school system or the economy."
+},
+{
+"id": "problem_domain:T017",
+"label": "cybersecurity",
+"definition": "Problems about protecting computer systems, networks, and digital data from hacking, attack, or theft.",
+"include": "Cyber security, hacking, cyberattacks, data breaches.",
+"exclude": "Individual privacy rights and limits on government surveillance (use problem_domain:T015); foreign-state IP theft or adversary conduct framed as international relations (use problem_domain:T008).",
+"status": "provisional",
+"introduced_by": "006_encode",
+"nearest": [
+"T015",
+"T008"
+],
+"distinct_test": "Is the named problem the security of digital systems and data against attack, rather than individual rights over data (T015) or diplomatic relations with an adversary (T008)?"
+}
+],
+"problem_direction": [
+{
+"id": "problem_direction:T001",
+"label": "getting_worse",
+"definition": "The respondent states the problem is increasing, deteriorating, or out of control.",
+"include": "Words like 'rising', 'getting worse', 'out of control', 'spiraling'.",
+"exclude": "Simple naming of a problem with no trend or evaluative word.",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"id": "problem_direction:T002",
+"label": "too_much_or_too_little",
+"definition": "The respondent frames the problem as an excess or deficit of something.",
+"include": "'Too much spending', 'not enough police', 'lack of leadership'.",
+"exclude": "Trend words alone such as 'rising' (use getting_worse).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T001"
+],
+"distinct_test": "The framing names a quantity or amount that is too high or too low, not a change over time."
+},
+{
+"id": "problem_direction:T003",
+"label": "named_only",
+"definition": "The respondent names the problem with no trend, degree, or evaluative framing.",
+"include": "A bare noun phrase such as 'the economy' or 'healthcare'.",
+"exclude": "Any statement of trend or degree.",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T001",
+"T002"
+],
+"distinct_test": "The statement contains no direction, trend, or degree word at all."
+}
+],
+"stated_cause": [
+{
+"id": "stated_cause:T001",
+"label": "named_party_or_politician",
+"definition": "The respondent blames a specific political party, politician, or administration.",
+"include": "'Democrats', 'Trump', 'the Biden administration', 'Congress'.",
+"exclude": "Generic 'the government' without a party or person (use unspecified_government).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"id": "stated_cause:T002",
+"label": "unspecified_government",
+"definition": "The respondent blames government or leaders generally without naming a party or person.",
+"include": "'The government', 'politicians', 'lawmakers'.",
+"exclude": "A named party or person (use named_party_or_politician).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T001"
+],
+"distinct_test": "The blame targets government in general, with no identified actor."
+},
+{
+"id": "stated_cause:T003",
+"label": "outside_actor",
+"definition": "The respondent blames a foreign country, a group of people, or an external force.",
+"include": "'China', 'immigrants', 'big corporations', 'foreign enemies'.",
+"exclude": "Blame placed on government (use unspecified_government or named_party_or_politician).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T002"
+],
+"distinct_test": "The blamed actor is outside government and not a political party."
+}
+],
+"stated_remedy": [
+{
+"id": "stated_remedy:T001",
+"label": "more_government_action",
+"definition": "The respondent calls for government to act, spend, or regulate more.",
+"include": "'Government should fund', 'more regulation', 'create programs'.",
+"exclude": "Calls for individual or private action (use private_action).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"id": "stated_remedy:T002",
+"label": "less_government_action",
+"definition": "The respondent calls for government to act less, cut spending, or reduce regulation.",
+"include": "'Cut taxes', 'get government out of', 'reduce spending'.",
+"exclude": "Calls for government to act more (use more_government_action).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T001"
+],
+"distinct_test": "The remedy asks government to reduce its role or activity."
+},
+{
+"id": "stated_remedy:T003",
+"label": "private_action",
+"definition": "The respondent calls for individuals, families, or private organizations to act.",
+"include": "'People should be more responsible', 'churches should help', 'vote'.",
+"exclude": "Calls for government action (use more_government_action).",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [
+"T002"
+],
+"distinct_test": "The remedy is carried out by people or private bodies rather than government."
+},
+{
+"id": "stated_remedy:T004",
+"label": "institutional_reform",
+"definition": "The respondent calls for changing the rules, structure, oversight, or term limits of government or political institutions, without saying government should overall act or do less.",
+"include": "Audits of agencies, term limits, replacing officials, changing how institutions operate or are held accountable.",
+"exclude": "Calls for government to spend, regulate, or act more (use stated_remedy:T001); calls to cut spending or reduce government (use stated_remedy:T002).",
+"status": "active",
+"introduced_by": "004_encode",
+"nearest": [
+"T001",
+"T002"
+],
+"distinct_test": "Does the remedy change how an institution is structured or held accountable (NEW2), rather than increasing or decreasing the scope of government action?"
+}
+],
+"nothing_to_report": [
+{
+"id": "nothing_to_report:T001",
+"label": "dont_know_or_none",
+"definition": "The respondent says they do not know, cannot think of any problem, or that there are none.",
+"include": "'None', 'don't know', 'nothing', 'can't think of any'.",
+"exclude": "Any named problem, even a vague one.",
+"status": "active",
+"introduced_by": "schema",
+"nearest": [],
+"distinct_test": "Not applicable (first starter)."
+},
+{
+"id": "nothing_to_report:T002",
+"label": "refusal_or_non_answer",
+"definition": "The respondent declines to answer or gives an answer unrelated to problems facing the country.",
+"include": "'Pass', 'not going to answer', 'not sure what you mean'.",
+"exclude": "Statements claiming there are no problems (use dont_know_or_none).",
+"status": "provisional",
+"introduced_by": "schema",
+"nearest": [
+"T001"
+],
+"distinct_test": "The respondent refuses or deflects rather than claiming there are no problems."
+}
+]
+},
+"graph": {
+"answers": 300,
+"uncodable": 1,
+"groups": null,
+"statements": 1006,
+"nodes": [
+{
+"facet": "nothing_to_report",
+"term": "T001",
+"label": "dont_know_or_none",
+"status": "active",
+"respondents": 4
+},
+{
+"facet": "nothing_to_report",
+"term": "T002",
+"label": "refusal_or_non_answer",
+"status": "provisional",
+"respondents": 1
+},
+{
+"facet": "problem_direction",
+"term": "T003",
+"label": "named_only",
+"status": "active",
+"respondents": 195
+},
+{
+"facet": "problem_direction",
+"term": "T002",
+"label": "too_much_or_too_little",
+"status": "active",
+"respondents": 128
+},
+{
+"facet": "problem_direction",
+"term": "T001",
+"label": "getting_worse",
+"status": "active",
+"respondents": 65
+},
+{
+"facet": "problem_domain",
+"term": "T002",
+"label": "healthcare",
+"status": "active",
+"respondents": 175
+},
+{
+"facet": "problem_domain",
+"term": "T005",
+"label": "social_division",
+"status": "active",
+"respondents": 169
+},
+{
+"facet": "problem_domain",
+"term": "T001",
+"label": "economy_jobs",
+"status": "active",
+"respondents": 145
+},
+{
+"facet": "problem_domain",
+"term": "T004",
+"label": "government_institutions",
+"status": "active",
+"respondents": 94
+},
+{
+"facet": "problem_domain",
+"term": "T006",
+"label": "Environment and energy",
+"status": "active",
+"respondents": 47
+},
+{
+"facet": "problem_domain",
+"term": "T007",
+"label": "Crime, policing, and firearms",
+"status": "active",
+"respondents": 38
+},
+{
+"facet": "problem_domain",
+"term": "T003",
+"label": "immigration",
+"status": "active",
+"respondents": 28
+},
+{
+"facet": "problem_domain",
+"term": "T010",
+"label": "Media and information trust",
+"status": "active",
+"respondents": 27
+},
+{
+"facet": "problem_domain",
+"term": "T008",
+"label": "Foreign relations",
+"status": "active",
+"respondents": 25
+},
+{
+"facet": "problem_domain",
+"term": "T009",
+"label": "Education",
+"status": "active",
+"respondents": 24
+},
+{
+"facet": "problem_domain",
+"term": "T011",
+"label": "crime_and_justice",
+"status": "active",
+"respondents": 24
+},
+{
+"facet": "problem_domain",
+"term": "T012",
+"label": "social_welfare",
+"status": "active",
+"respondents": 22
+},
+{
+"facet": "problem_domain",
+"term": "T015",
+"label": "civil_liberties_and_rights",
+"status": "active",
+"respondents": 15
+},
+{
+"facet": "problem_domain",
+"term": "T014",
+"label": "housing_and_homelessness",
+"status": "active",
+"respondents": 9
+},
+{
+"facet": "problem_domain",
+"term": "T013",
+"label": "infrastructure",
+"status": "active",
+"respondents": 3
+},
+{
+"facet": "problem_domain",
+"term": "T016",
+"label": "arts_and_culture",
+"status": "provisional",
+"respondents": 1
+},
+{
+"facet": "problem_domain",
+"term": "T017",
+"label": "cybersecurity",
+"status": "provisional",
+"respondents": 1
+},
+{
+"facet": "stated_cause",
+"term": "T003",
+"label": "outside_actor",
+"status": "active",
+"respondents": 48
+},
+{
+"facet": "stated_cause",
+"term": "T001",
+"label": "named_party_or_politician",
+"status": "active",
+"respondents": 45
+},
+{
+"facet": "stated_cause",
+"term": "T002",
+"label": "unspecified_government",
+"status": "active",
+"respondents": 33
+},
+{
+"facet": "stated_remedy",
+"term": "T001",
+"label": "more_government_action",
+"status": "active",
+"respondents": 28
+},
+{
+"facet": "stated_remedy",
+"term": "T004",
+"label": "institutional_reform",
+"status": "active",
+"respondents": 15
+},
+{
+"facet": "stated_remedy",
+"term": "T002",
+"label": "less_government_action",
+"status": "active",
+"respondents": 8
+},
+{
+"facet": "stated_remedy",
+"term": "T003",
+"label": "private_action",
+"status": "active",
+"respondents": 8
+}
+],
+"edges": [
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T005",
+"source_label": "named_only",
+"target_label": "social_division",
+"respondents": 101
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T002",
+"source_label": "named_only",
+"target_label": "healthcare",
+"respondents": 100
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T001",
+"source_label": "named_only",
+"target_label": "economy_jobs",
+"respondents": 72
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T004",
+"source_label": "named_only",
+"target_label": "government_institutions",
+"respondents": 46
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T004",
+"source_label": "too_much_or_too_little",
+"target_label": "government_institutions",
+"respondents": 32
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T001",
+"source_label": "too_much_or_too_little",
+"target_label": "economy_jobs",
+"respondents": 29
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T004",
+"target": "stated_cause:T001",
+"source_label": "government_institutions",
+"target_label": "named_party_or_politician",
+"respondents": 29
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T001",
+"source_label": "getting_worse",
+"target_label": "economy_jobs",
+"respondents": 29
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T002",
+"source_label": "too_much_or_too_little",
+"target_label": "healthcare",
+"respondents": 25
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T005",
+"source_label": "too_much_or_too_little",
+"target_label": "social_division",
+"respondents": 24
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T006",
+"source_label": "named_only",
+"target_label": "Environment and energy",
+"respondents": 23
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T007",
+"source_label": "named_only",
+"target_label": "Crime, policing, and firearms",
+"respondents": 17
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T004",
+"target": "stated_cause:T002",
+"source_label": "government_institutions",
+"target_label": "unspecified_government",
+"respondents": 16
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T008",
+"source_label": "named_only",
+"target_label": "Foreign relations",
+"respondents": 15
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T010",
+"source_label": "named_only",
+"target_label": "Media and information trust",
+"respondents": 15
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T005",
+"source_label": "getting_worse",
+"target_label": "social_division",
+"respondents": 14
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T003",
+"source_label": "named_only",
+"target_label": "immigration",
+"respondents": 14
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T001",
+"target": "stated_cause:T003",
+"source_label": "economy_jobs",
+"target_label": "outside_actor",
+"respondents": 14
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T005",
+"target": "stated_cause:T003",
+"source_label": "social_division",
+"target_label": "outside_actor",
+"respondents": 12
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T009",
+"source_label": "named_only",
+"target_label": "Education",
+"respondents": 12
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T007",
+"source_label": "too_much_or_too_little",
+"target_label": "Crime, policing, and firearms",
+"respondents": 11
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T011",
+"source_label": "named_only",
+"target_label": "crime_and_justice",
+"respondents": 11
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T002",
+"source_label": "getting_worse",
+"target_label": "healthcare",
+"respondents": 10
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T005",
+"target": "stated_cause:T001",
+"source_label": "social_division",
+"target_label": "named_party_or_politician",
+"respondents": 9
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T012",
+"source_label": "too_much_or_too_little",
+"target_label": "social_welfare",
+"respondents": 9
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T004",
+"source_label": "getting_worse",
+"target_label": "government_institutions",
+"respondents": 9
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T004",
+"target": "stated_cause:T003",
+"source_label": "government_institutions",
+"target_label": "outside_actor",
+"respondents": 8
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T001",
+"target": "stated_remedy:T001",
+"source_label": "economy_jobs",
+"target_label": "more_government_action",
+"respondents": 8
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T012",
+"source_label": "named_only",
+"target_label": "social_welfare",
+"respondents": 8
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T004",
+"target": "stated_remedy:T004",
+"source_label": "government_institutions",
+"target_label": "institutional_reform",
+"respondents": 8
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T002",
+"target": "stated_cause:T002",
+"source_label": "healthcare",
+"target_label": "unspecified_government",
+"respondents": 7
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T002",
+"target": "stated_remedy:T001",
+"source_label": "healthcare",
+"target_label": "more_government_action",
+"respondents": 7
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T015",
+"source_label": "named_only",
+"target_label": "civil_liberties_and_rights",
+"respondents": 7
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T002",
+"target": "stated_cause:T001",
+"source_label": "healthcare",
+"target_label": "named_party_or_politician",
+"respondents": 6
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T006",
+"source_label": "too_much_or_too_little",
+"target_label": "Environment and energy",
+"respondents": 6
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T007",
+"target": "stated_remedy:T001",
+"source_label": "Crime, policing, and firearms",
+"target_label": "more_government_action",
+"respondents": 6
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T010",
+"target": "stated_cause:T003",
+"source_label": "Media and information trust",
+"target_label": "outside_actor",
+"respondents": 6
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T009",
+"source_label": "too_much_or_too_little",
+"target_label": "Education",
+"respondents": 6
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T002",
+"target": "stated_cause:T003",
+"source_label": "healthcare",
+"target_label": "outside_actor",
+"respondents": 6
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T010",
+"source_label": "too_much_or_too_little",
+"target_label": "Media and information trust",
+"respondents": 5
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T003",
+"target": "stated_remedy:T001",
+"source_label": "immigration",
+"target_label": "more_government_action",
+"respondents": 5
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T011",
+"source_label": "too_much_or_too_little",
+"target_label": "crime_and_justice",
+"respondents": 5
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T001",
+"target": "stated_cause:T001",
+"source_label": "economy_jobs",
+"target_label": "named_party_or_politician",
+"respondents": 5
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T005",
+"target": "stated_remedy:T003",
+"source_label": "social_division",
+"target_label": "private_action",
+"respondents": 5
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T006",
+"source_label": "getting_worse",
+"target_label": "Environment and energy",
+"respondents": 4
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T008",
+"target": "stated_cause:T003",
+"source_label": "Foreign relations",
+"target_label": "outside_actor",
+"respondents": 4
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T012",
+"target": "stated_cause:T003",
+"source_label": "social_welfare",
+"target_label": "outside_actor",
+"respondents": 4
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T003",
+"source_label": "too_much_or_too_little",
+"target_label": "immigration",
+"respondents": 4
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T001",
+"target": "stated_cause:T002",
+"source_label": "economy_jobs",
+"target_label": "unspecified_government",
+"respondents": 4
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T015",
+"source_label": "too_much_or_too_little",
+"target_label": "civil_liberties_and_rights",
+"respondents": 4
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T014",
+"source_label": "named_only",
+"target_label": "housing_and_homelessness",
+"respondents": 4
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T011",
+"target": "stated_cause:T003",
+"source_label": "crime_and_justice",
+"target_label": "outside_actor",
+"respondents": 3
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T006",
+"target": "stated_remedy:T001",
+"source_label": "Environment and energy",
+"target_label": "more_government_action",
+"respondents": 3
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T011",
+"source_label": "getting_worse",
+"target_label": "crime_and_justice",
+"respondents": 3
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T009",
+"target": "stated_cause:T003",
+"source_label": "Education",
+"target_label": "outside_actor",
+"respondents": 3
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T007",
+"target": "stated_remedy:T004",
+"source_label": "Crime, policing, and firearms",
+"target_label": "institutional_reform",
+"respondents": 3
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T008",
+"source_label": "too_much_or_too_little",
+"target_label": "Foreign relations",
+"respondents": 3
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T006",
+"target": "stated_cause:T002",
+"source_label": "Environment and energy",
+"target_label": "unspecified_government",
+"respondents": 2
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T005",
+"target": "stated_cause:T002",
+"source_label": "social_division",
+"target_label": "unspecified_government",
+"respondents": 2
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T002",
+"target": "stated_remedy:T003",
+"source_label": "healthcare",
+"target_label": "private_action",
+"respondents": 2
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T003",
+"target": "stated_cause:T003",
+"source_label": "immigration",
+"target_label": "outside_actor",
+"respondents": 2
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T010",
+"source_label": "getting_worse",
+"target_label": "Media and information trust",
+"respondents": 2
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T001",
+"target": "stated_remedy:T002",
+"source_label": "economy_jobs",
+"target_label": "less_government_action",
+"respondents": 2
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T012",
+"target": "stated_remedy:T002",
+"source_label": "social_welfare",
+"target_label": "less_government_action",
+"respondents": 2
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T011",
+"target": "stated_remedy:T004",
+"source_label": "crime_and_justice",
+"target_label": "institutional_reform",
+"respondents": 2
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T008",
+"target": "stated_cause:T001",
+"source_label": "Foreign relations",
+"target_label": "named_party_or_politician",
+"respondents": 2
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T015",
+"target": "stated_cause:T002",
+"source_label": "civil_liberties_and_rights",
+"target_label": "unspecified_government",
+"respondents": 2
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T007",
+"target": "stated_remedy:T002",
+"source_label": "Crime, policing, and firearms",
+"target_label": "less_government_action",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T004",
+"target": "stated_remedy:T001",
+"source_label": "government_institutions",
+"target_label": "more_government_action",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T007",
+"target": "stated_cause:T003",
+"source_label": "Crime, policing, and firearms",
+"target_label": "outside_actor",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T011",
+"target": "stated_remedy:T002",
+"source_label": "crime_and_justice",
+"target_label": "less_government_action",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T006",
+"target": "stated_cause:T001",
+"source_label": "Environment and energy",
+"target_label": "named_party_or_politician",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T007",
+"target": "stated_cause:T002",
+"source_label": "Crime, policing, and firearms",
+"target_label": "unspecified_government",
+"respondents": 1
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T002",
+"target": "problem_domain:T013",
+"source_label": "too_much_or_too_little",
+"target_label": "infrastructure",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T009",
+"target": "stated_remedy:T001",
+"source_label": "Education",
+"target_label": "more_government_action",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T012",
+"target": "stated_cause:T001",
+"source_label": "social_welfare",
+"target_label": "named_party_or_politician",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T015",
+"target": "stated_remedy:T004",
+"source_label": "civil_liberties_and_rights",
+"target_label": "institutional_reform",
+"respondents": 1
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T003",
+"target": "problem_domain:T017",
+"source_label": "named_only",
+"target_label": "cybersecurity",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T012",
+"target": "stated_cause:T002",
+"source_label": "social_welfare",
+"target_label": "unspecified_government",
+"respondents": 1
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T012",
+"source_label": "getting_worse",
+"target_label": "social_welfare",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T015",
+"target": "stated_remedy:T001",
+"source_label": "civil_liberties_and_rights",
+"target_label": "more_government_action",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T015",
+"target": "stated_cause:T003",
+"source_label": "civil_liberties_and_rights",
+"target_label": "outside_actor",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T003",
+"target": "stated_cause:T001",
+"source_label": "immigration",
+"target_label": "named_party_or_politician",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T002",
+"target": "stated_remedy:T002",
+"source_label": "healthcare",
+"target_label": "less_government_action",
+"respondents": 1
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T003",
+"source_label": "getting_worse",
+"target_label": "immigration",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T004",
+"target": "stated_remedy:T003",
+"source_label": "government_institutions",
+"target_label": "private_action",
+"respondents": 1
+},
+{
+"relation": "direction_to_domain",
+"name": "is described as",
+"source": "problem_direction:T001",
+"target": "problem_domain:T008",
+"source_label": "getting_worse",
+"target_label": "Foreign relations",
+"respondents": 1
+},
+{
+"relation": "problem_to_cause",
+"name": "is blamed on",
+"source": "problem_domain:T014",
+"target": "stated_cause:T003",
+"source_label": "housing_and_homelessness",
+"target_label": "outside_actor",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T008",
+"target": "stated_remedy:T001",
+"source_label": "Foreign relations",
+"target_label": "more_government_action",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T011",
+"target": "stated_remedy:T001",
+"source_label": "crime_and_justice",
+"target_label": "more_government_action",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T010",
+"target": "stated_remedy:T004",
+"source_label": "Media and information trust",
+"target_label": "institutional_reform",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T001",
+"target": "stated_remedy:T004",
+"source_label": "economy_jobs",
+"target_label": "institutional_reform",
+"respondents": 1
+},
+{
+"relation": "problem_to_remedy",
+"name": "is addressed by",
+"source": "problem_domain:T015",
+"target": "stated_remedy:T002",
+"source_label": "civil_liberties_and_rights",
+"target_label": "less_government_action",
+"respondents": 1
+}
+]
+},
+"examples": {
+"problem_domain:T002": [
+"effects of covid",
+"covid 19/ leftest",
+"covid, poor, hatred"
+],
+"problem_direction:T001": [
+"the spread of covid",
+"broken economydivided population",
+"covid-19 need to get it under control"
+],
+"problem_direction:T003": [
+"effects of covid",
+"money disrobution",
+"racism// health//"
+],
+"problem_domain:T005": [
+"lack of equality",
+"division by media",
+"racism// health//"
+],
+"stated_cause:T001": [
+"democrat leadership socialism, marxism",
+"a bad ex president donald trump and his devisiviness",
+"the total corruption of the republican party extreme inequality of incomes the environment"
+],
+"problem_direction:T002": [
+"lack of equality",
+"no unity between people",
+"healthcareextremely overpriced"
+],
+"stated_cause:T002": [
+"our freedom with these lockdowns",
+"lock downs, keeping people from working and traveling. mandatory vaccines. government spending",
+"abandoning the rule of law abandoning the bill of rights thru activist judges claim to follow science when this is far from what is done."
+],
+"problem_domain:T001": [
+"money disrobution",
+"economy/unemploymentcovid19",
+"broken economydivided population"
+],
+"problem_domain:T004": [
+"presidential election",
+"underhanded election results",
+"distrust in the election process"
+],
+"problem_domain:T006": [
+"climate change, exploiting our natural resorces for monitary value division of political parties",
+"climate change, internal divisions, russia and china, covid-19 equitable access to healthcare racial justice and equity",
+"climate change, pandemic, racism, police brutality, growing divide between people due to their beliefs listed them all above"
+],
+"problem_domain:T011": [
+"the corrections system affordable access to healthcare",
+"marijuana legalization social media, people just seeing each other as avatars on a screen",
+"of course there are more than one problem. biggest and more important is human and child trafficking economychild abortionhuman trafficking child trafficking"
+],
+"problem_domain:T007": [
+"second amendment right",
+"not sure police brutality, and covid i believe that the democrats will be more i just believe that things will get better now that trump is leaving",
+"progressives who want to defund the police, pack the us supreme court, allow illegal immigration, allow looting/destroying of property, misleading media and big tech censorship."
+],
+"stated_remedy:T001": [
+"covid relief help from the government the cost of health careminimum wage need to be increased equal rights for all",
+"immigration, help for daca; services for disabled people, economy, foreign policy, i consider myself a democrat but i am not far left or socialist. i worry too many of our democrat politicians are too far left",
+"unemployment - families are hurting. something needs to be done to help them. perhaps another stimulus pay out. immigration needs to be controlled. the virus. we need to pay heed to the medical and scientific mandates."
+],
+"problem_domain:T003": [
+"unfair inmigration",
+"the most important is immigration and health care system",
+"immigration, help for daca; services for disabled people, economy, foreign policy, i consider myself a democrat but i am not far left or socialist. i worry too many of our democrat politicians are too far left"
+],
+"stated_cause:T003": [
+"division by media",
+"people need to mind there own business and realx",
+"income inequality, billionaires racism - america is full of racists health care for all"
+],
+"problem_domain:T012": [
+"social entitlement national debt social racism",
+"retirement benefits coronavirus uniting america",
+"the most important problem facing this country is the amount of government assistance that is being handed out, because it is putting us into far too much debt for upcoming generations to handle.//"
+],
+"nothing_to_report:T001": [
+"i dont know any problems",
+"indont knwomwhag im notbsyre",
+"dont know right off don't know anything don't know anything"
+],
+"problem_domain:T008": [
+"national security. mostly all government agencies are corrupt. illegal immigration. poor infrastructure. schools system is poorly run. small businesses affected by covid-19. abortion, sex change operations for children, sex trafficking, drugs..."
+],
+"problem_domain:T010": [
+"news media they are not truthful covid 19 need to work on a vaccine law enforcement needs needs better backing",
+"the media creating more issues than what really exist. the democratic party is not the same that it was 30 years ago.",
+"the spread of false information corruption in coorporate america and government equal rights and opportunities for all"
+],
+"stated_remedy:T003": [
+"people need to mind there own business and realx",
+"the pandemic...people need to stay home more, make wearing a mask mandatory",
+"unity. we alp need to work together foe rhe food of the usa itgi k the mediaisa problem"
+],
+"problem_domain:T015": [
+"our freedom with these lockdowns",
+"securing voting rights and stopping voter disenfranchisement systemic racism, climate change, political corruption, tax avoidance by the wealthiest percents of americans"
+],
+"problem_domain:T014": [
+"homeless people",
+"homelessness, segregation and racism! economy crash, unemployment, country not making or spending money"
+],
+"nothing_to_report:T002": [
+"not sure, theres to many to name. seems its being covered and handled and alot of mixed reviews on how it should be nachoose to not elaborate nechoose not to elaborate"
+]
+},
+"log": [
+{
+"facet": "problem_domain",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T001",
+"label": "economy_jobs",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_domain",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T002",
+"label": "healthcare",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_domain",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T003",
+"label": "immigration",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_domain",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T004",
+"label": "government_institutions",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_domain",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T005",
+"label": "social_division",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "version",
+"at": "2026-12-04T06:26:34",
+"note": "schema"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:28:07",
+"term": "T006",
+"label": "Environment and energy",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "001_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:28:07",
+"term": "T007",
+"label": "Crime, policing, and firearms",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "001_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:28:07",
+"term": "T008",
+"label": "Foreign relations",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "001_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:28:07",
+"term": "T009",
+"label": "Education",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "001_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:28:07",
+"term": "T010",
+"label": "Media and information trust",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "001_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T002",
+"evidence": {
+"respondents": 17
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T005",
+"evidence": {
+"respondents": 19
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T007",
+"evidence": {
+"respondents": 5
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T001",
+"evidence": {
+"respondents": 12
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T006",
+"evidence": {
+"respondents": 5
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T004",
+"evidence": {
+"respondents": 7
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:29:32",
+"term": "T011",
+"label": "crime_and_justice",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:29:32",
+"term": "T012",
+"label": "social_welfare",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "002_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:29:32",
+"term": "T010",
+"evidence": {
+"respondents": 6
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:29:32",
+"term": "T003",
+"evidence": {
+"respondents": 9
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:29:32",
+"term": "T008",
+"evidence": {
+"respondents": 4
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:29:32",
+"term": "T009",
+"evidence": {
+"respondents": 3
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:29:32",
+"term": "T011",
+"evidence": {
+"respondents": 3
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:30:38",
+"term": "T013",
+"label": "infrastructure",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "003_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:30:38",
+"term": "T012",
+"evidence": {
+"respondents": 5
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:31:53",
+"term": "T014",
+"label": "housing_and_homelessness",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "004_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:31:53",
+"term": "T013",
+"evidence": {
+"respondents": 3
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:32:44",
+"term": "T015",
+"label": "civil_liberties_and_rights",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "005_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:32:44",
+"term": "T016",
+"label": "arts_and_culture",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "005_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:32:44",
+"term": "T015",
+"evidence": {
+"respondents": 4
+}
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:34:01",
+"term": "T017",
+"label": "cybersecurity",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "006_encode"
+},
+{
+"facet": "problem_domain",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:37:35",
+"term": "T014",
+"evidence": {
+"respondents": 6
+}
+},
+{
+"facet": "problem_direction",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T001",
+"label": "getting_worse",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_direction",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T002",
+"label": "too_much_or_too_little",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_direction",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T003",
+"label": "named_only",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "problem_direction",
+"version": 1,
+"action": "version",
+"at": "2026-12-04T06:26:34",
+"note": "schema"
+},
+{
+"facet": "problem_direction",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T001",
+"evidence": {
+"respondents": 9
+}
+},
+{
+"facet": "problem_direction",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T003",
+"evidence": {
+"respondents": 23
+}
+},
+{
+"facet": "problem_direction",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T002",
+"evidence": {
+"respondents": 14
+}
+},
+{
+"facet": "stated_cause",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T001",
+"label": "named_party_or_politician",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "stated_cause",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T002",
+"label": "unspecified_government",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "stated_cause",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T003",
+"label": "outside_actor",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "stated_cause",
+"version": 1,
+"action": "version",
+"at": "2026-12-04T06:26:34",
+"note": "schema"
+},
+{
+"facet": "stated_cause",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T002",
+"evidence": {
+"respondents": 3
+}
+},
+{
+"facet": "stated_cause",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T001",
+"evidence": {
+"respondents": 4
+}
+},
+{
+"facet": "stated_cause",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:28:07",
+"term": "T003",
+"evidence": {
+"respondents": 5
+}
+},
+{
+"facet": "stated_remedy",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T001",
+"label": "more_government_action",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "stated_remedy",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T002",
+"label": "less_government_action",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "stated_remedy",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T003",
+"label": "private_action",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "stated_remedy",
+"version": 1,
+"action": "version",
+"at": "2026-12-04T06:26:34",
+"note": "schema"
+},
+{
+"facet": "stated_remedy",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:29:32",
+"term": "T001",
+"evidence": {
+"respondents": 8
+}
+},
+{
+"facet": "stated_remedy",
+"version": 1,
+"action": "add",
+"at": "2026-12-04T06:31:53",
+"term": "T004",
+"label": "institutional_reform",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "004_encode"
+},
+{
+"facet": "stated_remedy",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:34:01",
+"term": "T002",
+"evidence": {
+"respondents": 4
+}
+},
+{
+"facet": "stated_remedy",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:35:22",
+"term": "T003",
+"evidence": {
+"respondents": 3
+}
+},
+{
+"facet": "stated_remedy",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:35:22",
+"term": "T004",
+"evidence": {
+"respondents": 3
+}
+},
+{
+"facet": "nothing_to_report",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T001",
+"label": "dont_know_or_none",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "nothing_to_report",
+"version": 0,
+"action": "add",
+"at": "2026-12-04T06:26:34",
+"term": "T002",
+"label": "refusal_or_non_answer",
+"parent": "ROOT",
+"status": "provisional",
+"introduced_by": "schema"
+},
+{
+"facet": "nothing_to_report",
+"version": 1,
+"action": "version",
+"at": "2026-12-04T06:26:34",
+"note": "schema"
+},
+{
+"facet": "nothing_to_report",
+"version": 1,
+"action": "promote",
+"at": "2026-12-04T06:37:35",
+"term": "T001",
+"evidence": {
+"respondents": 3
+}
+}
+],
+"per_answer": {
+"1": 44,
+"2": 62,
+"3": 87,
+"4": 43,
+"5": 25,
+"6": 20,
+"7": 5,
+"8": 6,
+"9": 4,
+"10": 1,
+"14": 1,
+"17": 1
+}
+},
 {
 "id": "anes_rev",
 "name": "ANES · revised schema · 200 held-out",

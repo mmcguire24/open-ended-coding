@@ -3,8 +3,10 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
-    paths:
+    paths:            # the site data is rebuilt from these on every push (site/export.py)
       - 'site/**'
+      - 'docs/**'
+      - 'lit/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,6 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Rebuild site data from the committed results
+        run: python3 site/export.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
