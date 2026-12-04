@@ -11,6 +11,37 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from analysis.h8_examples import MAX_WORDS, SENSITIVE, possible_name, unpublishable_ids  # noqa: E402
+import re  # noqa: E402
+from analysis.h8_examples import ALLOWED_CAPS  # noqa: E402
+
+# ANES: answers carry a "[Democratic Party] " prefix and routinely name national parties, politicians and
+# institutions. Those public names may appear in an example; any other capitalised word mid-sentence still
+# excludes the answer (it could be a private person or place).
+# Caveat: the ANES text in the Hobbs & Green release is lower-cased, so this check catches little. The ANES
+# examples published so far (test runs 2 and 3) were read by hand before publishing (2026-12-04).
+ANES_PREFIX = re.compile(r"^\[(Democratic|Republican) Party\]\s*")
+ANES_PUBLIC = {
+    "Democrat", "Democrats", "Democratic", "Dem", "Dems", "Republican", "Republicans", "GOP", "Party", "Parties",
+    "Trump", "Donald", "Biden", "Joe", "Harris", "Kamala", "Obama", "Barack", "Clinton", "Hillary", "Bill", "Pelosi",
+    "Nancy", "McConnell", "Mitch", "Schumer", "Sanders", "Bernie", "AOC", "Ocasio-Cortez", "Cheney", "Romney", "Bush",
+    "Reagan", "Congress", "Senate", "House", "Supreme", "Court", "Constitution", "Amendment", "President",
+    "America", "American", "Americans", "United", "States", "US", "USA", "Washington", "Wall", "Street",
+    "Medicare", "Medicaid", "Obamacare", "Social", "Security", "Covid", "COVID", "Coronavirus", "God", "Christian",
+    "Christians", "Black", "White", "Hispanic", "Hispanics", "Latino", "Latinos", "Mexican", "Mexico", "China",
+    "Chinese", "Russia", "Russian", "Ukraine", "Israel", "Iran", "Muslim", "Muslims", "Jewish", "MAGA", "BLM",
+    "Antifa", "Green", "New", "Deal", "Socialism", "Socialist", "Socialists", "Communist", "Communism", "Liberal",
+    "Liberals", "Conservative", "Conservatives", "Fox", "CNN", "Tea", "QAnon", "Capitol", "January"}
+
+
+def _possible_name(raw):
+    if os.environ.get("INDUCE_DATASET") != "anes":
+        return possible_name(raw)
+    for sent in re.split(r"(?<=[.!?])\s+|\n", ANES_PREFIX.sub("", raw)):
+        for w in re.findall(r"[A-Za-z][A-Za-z'&-]*", sent)[1:]:
+            w = re.sub(r"'s$", "", w)
+            if w[0].isupper() and w not in ALLOWED_CAPS and w not in ANES_PUBLIC and not w.isupper():
+                return True
+    return False
 from induce.data import norm_text  # noqa: E402
 from .build import UNCODABLE, Run, _dev, graph  # noqa: E402
 
@@ -35,7 +66,7 @@ def main():
         if enc == UNCODABLE or aid in bad:
             continue
         raw = str(text[aid]).strip()
-        if len(raw.split()) > MAX_WORDS or possible_name(raw) or SENSITIVE.search(raw):
+        if len(raw.split()) > MAX_WORDS or _possible_name(raw) or SENSITIVE.search(raw):
             continue
         for f, t in enc[0].items():
             t = run.cbs[f].resolve(t)

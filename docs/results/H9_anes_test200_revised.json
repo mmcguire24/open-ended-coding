@@ -880,8 +880,8 @@
     "status": "active",
     "respondents": 18,
     "by_group": {
-     "Democratic Party": 8,
-     "Republican Party": 10
+     "Republican Party": 10,
+     "Democratic Party": 8
     }
    },
    {
@@ -891,8 +891,8 @@
     "status": "active",
     "respondents": 15,
     "by_group": {
-     "Republican Party": 9,
-     "Democratic Party": 6
+     "Democratic Party": 6,
+     "Republican Party": 9
     }
    },
    {
@@ -902,8 +902,8 @@
     "status": "active",
     "respondents": 5,
     "by_group": {
-     "Democratic Party": 2,
-     "Republican Party": 3
+     "Republican Party": 3,
+     "Democratic Party": 2
     }
    },
    {
@@ -913,8 +913,8 @@
     "status": "active",
     "respondents": 5,
     "by_group": {
-     "Republican Party": 3,
-     "Democratic Party": 2
+     "Democratic Party": 2,
+     "Republican Party": 3
     }
    },
    {
@@ -945,8 +945,8 @@
     "status": "active",
     "respondents": 20,
     "by_group": {
-     "Republican Party": 13,
-     "Democratic Party": 7
+     "Democratic Party": 7,
+     "Republican Party": 13
     }
    },
    {
@@ -978,8 +978,8 @@
     "status": "active",
     "respondents": 9,
     "by_group": {
-     "Republican Party": 5,
-     "Democratic Party": 4
+     "Democratic Party": 4,
+     "Republican Party": 5
     }
    },
    {
@@ -989,8 +989,8 @@
     "status": "active",
     "respondents": 6,
     "by_group": {
-     "Democratic Party": 5,
-     "Republican Party": 1
+     "Republican Party": 1,
+     "Democratic Party": 5
     }
    },
    {
@@ -1055,8 +1055,8 @@
     "status": "active",
     "respondents": 11,
     "by_group": {
-     "Democratic Party": 8,
-     "Republican Party": 3
+     "Republican Party": 3,
+     "Democratic Party": 8
     }
    },
    {
@@ -1120,8 +1120,8 @@
     "status": "active",
     "respondents": 17,
     "by_group": {
-     "Democratic Party": 8,
-     "Republican Party": 9
+     "Republican Party": 9,
+     "Democratic Party": 8
     }
    },
    {
@@ -1162,8 +1162,8 @@
     "status": "active",
     "respondents": 157,
     "by_group": {
-     "Democratic Party": 81,
-     "Republican Party": 78
+     "Republican Party": 78,
+     "Democratic Party": 81
     }
    },
    {
@@ -1195,8 +1195,8 @@
     "status": "active",
     "respondents": 9,
     "by_group": {
-     "Democratic Party": 6,
-     "Republican Party": 3
+     "Republican Party": 3,
+     "Democratic Party": 6
     }
    }
   ],
@@ -1262,8 +1262,8 @@
     "target_label": "health care and social programs",
     "respondents": 26,
     "by_group": {
-     "Democratic Party": 19,
-     "Republican Party": 7
+     "Republican Party": 7,
+     "Democratic Party": 19
     }
    },
    {
@@ -1288,8 +1288,8 @@
     "target_label": "dishonest, corrupt or incompetent",
     "respondents": 18,
     "by_group": {
-     "Democratic Party": 8,
-     "Republican Party": 10
+     "Republican Party": 10,
+     "Democratic Party": 8
     }
    },
    {
@@ -1327,8 +1327,8 @@
     "target_label": "dishonest, corrupt or incompetent",
     "respondents": 16,
     "by_group": {
-     "Democratic Party": 6,
-     "Republican Party": 10
+     "Republican Party": 10,
+     "Democratic Party": 6
     }
    },
    {
@@ -1340,8 +1340,8 @@
     "target_label": "inflexible or unwilling to compromise",
     "respondents": 15,
     "by_group": {
-     "Democratic Party": 7,
-     "Republican Party": 8
+     "Republican Party": 8,
+     "Democratic Party": 7
     }
    },
    {
@@ -1379,8 +1379,8 @@
     "target_label": "opposes its policy positions",
     "respondents": 13,
     "by_group": {
-     "Democratic Party": 8,
-     "Republican Party": 5
+     "Republican Party": 5,
+     "Democratic Party": 8
     }
    },
    {
@@ -1405,8 +1405,8 @@
     "target_label": "foreign policy and defence",
     "respondents": 11,
     "by_group": {
-     "Democratic Party": 6,
-     "Republican Party": 5
+     "Republican Party": 5,
+     "Democratic Party": 6
     }
    },
    {
@@ -1418,8 +1418,8 @@
     "target_label": "opposes its policy positions",
     "respondents": 10,
     "by_group": {
-     "Democratic Party": 7,
-     "Republican Party": 3
+     "Republican Party": 3,
+     "Democratic Party": 7
     }
    },
    {
@@ -1444,8 +1444,8 @@
     "target_label": "immigration",
     "respondents": 10,
     "by_group": {
-     "Democratic Party": 7,
-     "Republican Party": 3
+     "Republican Party": 3,
+     "Democratic Party": 7
     }
    },
    {
@@ -1521,8 +1521,8 @@
     "target_label": "dishonest, corrupt or incompetent",
     "respondents": 6,
     "by_group": {
-     "Democratic Party": 5,
-     "Republican Party": 1
+     "Republican Party": 1,
+     "Democratic Party": 5
     }
    },
    {
@@ -1547,8 +1547,8 @@
     "target_label": "dishonest, corrupt or incompetent",
     "respondents": 5,
     "by_group": {
-     "Republican Party": 2,
-     "Democratic Party": 3
+     "Democratic Party": 3,
+     "Republican Party": 2
     }
    },
    {
@@ -1560,8 +1560,8 @@
     "target_label": "too extreme",
     "respondents": 5,
     "by_group": {
-     "Republican Party": 1,
-     "Democratic Party": 4
+     "Democratic Party": 4,
+     "Republican Party": 1
     }
    },
    {
@@ -1611,8 +1611,8 @@
     "target_label": "internally divided or fractious",
     "respondents": 4,
     "by_group": {
-     "Democratic Party": 2,
-     "Republican Party": 2
+     "Republican Party": 2,
+     "Democratic Party": 2
     }
    },
    {
@@ -1624,8 +1624,8 @@
     "target_label": "tolerates or excuses wrongdoing or bigotry",
     "respondents": 4,
     "by_group": {
-     "Democratic Party": 2,
-     "Republican Party": 2
+     "Republican Party": 2,
+     "Democratic Party": 2
     }
    },
    {
@@ -1637,8 +1637,8 @@
     "target_label": "too extreme",
     "respondents": 3,
     "by_group": {
-     "Democratic Party": 2,
-     "Republican Party": 1
+     "Republican Party": 1,
+     "Democratic Party": 2
     }
    },
    {
@@ -1662,8 +1662,8 @@
     "target_label": "too weak or moderate",
     "respondents": 3,
     "by_group": {
-     "Democratic Party": 1,
-     "Republican Party": 2
+     "Republican Party": 2,
+     "Democratic Party": 1
     }
    },
    {
@@ -2030,7 +2030,156 @@
    }
   ]
  },
- "examples": {},
+ "examples": {
+  "stance_fault:T003": [
+   "[Republican Party] abortion stance",
+   "[Republican Party] stance on abortion.",
+   "[Democratic Party] they are pro-choice."
+  ],
+  "target:T003": [
+   "[Republican Party] everything",
+   "[Republican Party] abortion stance",
+   "[Democratic Party] lazy and crooked"
+  ],
+  "conduct_fault:T002": [
+   "[Republican Party] partisan politics",
+   "[Republican Party] xenophobia, trumpism",
+   "[Democratic Party] they're history they used to be for slavery"
+  ],
+  "group_served_or_harmed:T004": [
+   "[Republican Party] xenophobia, trumpism",
+   "[Republican Party] they do not help the oppressed",
+   "[Democratic Party] they're history they used to be for slavery"
+  ],
+  "stance_fault:T005": [
+   "[Republican Party] they done speak up enouth",
+   "[Republican Party] week and to much old bulshit",
+   "[Democratic Party] uncertainity to make decision"
+  ],
+  "conduct_fault:T001": [
+   "[Democratic Party] lazy and crooked",
+   "[Democratic Party] lack of leadership",
+   "[Republican Party] victory at all cost"
+  ],
+  "group_served_or_harmed:T006": [
+   "[Democratic Party] party mindset- all out to get reelected",
+   "[Republican Party] any career politicianthat is self serving and does not work for the people",
+   "[Democratic Party] they appear to be more for themselves, then what they can do for our country"
+  ],
+  "stance_fault:T002": [
+   "[Republican Party] everything",
+   "[Republican Party] terrible candidates",
+   "[Democratic Party] they are 1 of only two political parties"
+  ],
+  "conduct_fault:T006": [
+   "[Democratic Party] willingness to work across party lines",
+   "[Democratic Party] not being open to negotiation without their own personal agenda.",
+   "[Democratic Party] also challenging to get them to work with republicans and see eye to eye on matters that impact everyone."
+  ],
+  "issue_area:T005": [
+   "[Republican Party] abortion stance",
+   "[Republican Party] stance on abortion.",
+   "[Democratic Party] they are pro-choice."
+  ],
+  "issue_area:T002": [
+   "[Democratic Party] liberal.  health care.",
+   "[Democratic Party] handouts and restrictions.",
+   "[Democratic Party] medical policy aborition policy"
+  ],
+  "group_served_or_harmed:T003": [
+   "[Democratic Party] they give too much to those that don't help themselves",
+   "[Democratic Party] too giving........ too many people on welfare....go to work, when the world is right side up, their will be jobs.",
+   "[Democratic Party] too many people take advantage of welfare program such as in california etc. actually those people do not need government help.  it costs a lot of financial burdens to the state government."
+  ],
+  "group_served_or_harmed:T001": [
+   "[Republican Party] tax loopholes for corporations.",
+   "[Republican Party] that it is the party of big business.",
+   "[Republican Party] only support the wealthy caucasian people"
+  ],
+  "conduct_fault:T004": [
+   "[Democratic Party] they have become illiberal.",
+   "[Republican Party] suppression of voting rights",
+   "[Republican Party] there are those who are republican in name (rino) only!  they don't stand for the constitution."
+  ],
+  "group_served_or_harmed:T002": [
+   "[Democratic Party] need to work on ability to connect with those in the working class.",
+   "[Democratic Party] lack of response to fix the aca to make it affordable for middle income people."
+  ],
+  "target:T004": [
+   "[Democratic Party] they just need to do more. the goverment as a whole.",
+   "[Democratic Party] lack of response to fix the aca to make it affordable for middle income people.",
+   "[Republican Party] they have not gotten things passed quickly through the senate when they have control."
+  ],
+  "issue_area:T001": [
+   "[Democratic Party] too much taxes on businesses.",
+   "[Republican Party] tax loopholes for corporations.",
+   "[Democratic Party] i think they are not pro business anti-gun and more recently anti-police"
+  ],
+  "conduct_fault:T003": [
+   "[Republican Party] the religious right,",
+   "[Republican Party] stop following the party line !!!",
+   "[Republican Party] they won't stand up to donald trump."
+  ],
+  "target:T001": [
+   "[Democratic Party] lack of leadership",
+   "[Republican Party] terrible candidates",
+   "[Republican Party] all politicians lie."
+  ],
+  "stance_fault:T004": [
+   "[Democratic Party] too liberal for me.",
+   "[Democratic Party] liberal.  health care.",
+   "[Republican Party] they are very extreme."
+  ],
+  "issue_area:T006": [
+   "[Democratic Party] traitors bought off by china",
+   "[Republican Party] they still want to send troops in other countries to be their police.",
+   "[Republican Party] su política exterior, me parece muy agresiva y conflictiva con países como china, rusia korea y algunos otros países..."
+  ],
+  "conduct_fault:T007": [
+   "[Republican Party] too many ride the fence and don't support their party",
+   "[Republican Party] that they do not stick together as one as often as i would like.",
+   "[Republican Party] they are not united behind president trump; he deserves and needs their respect as our president."
+  ],
+  "issue_area:T004": [
+   "[Democratic Party] race baiting tactics, woman's right to choose, anti police.",
+   "[Republican Party] like i said earlier, i think the majority of the republicans are racist.",
+   "[Republican Party] trends toward racism and discrimination, alignment with donald trump, social policies"
+  ],
+  "stance_fault:T001": [
+   "[Republican Party] they are a can-do party, looking out for the people first. president trump is a business person who knows how to negotiate and get work done"
+  ],
+  "issue_area:T007": [
+   "[Democratic Party] against second amendment",
+   "[Democratic Party] gun control and unable to work across the isle."
+  ],
+  "target:T002": [
+   "[Republican Party] stop following the party line !!!",
+   "[Republican Party] the new surge of red pill conspiracy theories.",
+   "[Republican Party] too many ride the fence and don't support their party"
+  ],
+  "conduct_fault:T008": [
+   "[Democratic Party] they need to be better at getting their message out there",
+   "[Democratic Party] need to work on ability to connect with those in the working class."
+  ],
+  "group_served_or_harmed:T005": [
+   "[Democratic Party] traders to the citizens of this country",
+   "[Democratic Party] they also dont do anything to help the people. while we wait for money they take vacation",
+   "[Democratic Party] they concentrate too much time on fringe groups. we understand that all americans should be treated equally but they need to stop continuing to highlight this. they are leaving behind the majority-or so it appears."
+  ],
+  "issue_area:T008": [
+   "[Republican Party] i believe global warming needs to be investigated and that man can make a difference.",
+   "[Republican Party] environmental issues, lack of healthcare solutions or proposals, at times there is a lack of flexibility in financial support"
+  ],
+  "issue_area:T003": [
+   "[Democratic Party] less strict immigration laws,progressive tax"
+  ],
+  "issue_area:T009": [
+   "[Republican Party] their president, their vice president, the way they are handling the pandemic"
+  ],
+  "stance_fault:T006": [
+   "[Democratic Party] it's all over the place when it comes to the extent of their beliefs."
+  ]
+ },
  "uncodable_top": [
   {
    "text": "[republican party] see my previous answer.",
