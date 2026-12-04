@@ -204,6 +204,32 @@ The orchestrator has seen a few answers and the top-level headings of the 1984�
 
 **Cost:** tokens per 100 answers, for each step.
 
+### 10.5 Scale-up for descriptive party graphs (addendum)
+
+Written 2026-12-04, after step E was reported and before any of these answers was encoded.
+
+**Why.** At 200 answers most edges in the per-party graphs rest on 2–3 respondents, too few to read the two parties' relational patterns.
+
+**What stays fixed.** The primary outcome of step E (10.4) is not recomputed or changed. Nothing here is used to revise the schema.
+
+**Run 4 = run 3 continued.**
+- Command: `qgraph.build extend 4 --from 3 --limit 2000 --batch 50`.
+- Same revised schema (`v2_rev`), same codebook state, same open-vocabulary rule and the same answer order (test split, seed 1). The first 200 answers are run 3's, already encoded. Answers 201–2,000 are new.
+- Encoder: a lean, tool-less Haiku call through the headless Claude Code CLI (`qgraph/encode_cli.sh`), given the same encoding prompt as before. See deviation 3.
+- Deviations from E: the encoder, and batches of 50 distinct texts instead of 25. Both are there to cut token cost.
+
+**Gates, in order.**
+1. *Cost pilot.* One batch of 50. Report tokens per answer against step E. Go on only if the reply parses and tokens per answer are lower.
+2. *Agent comparability.* The same lean agent re-encodes 50 of run 3's 200 answers (random, seed 20261204) with the vocabulary frozen. Report α (MASI) per facet between the lean agent and run 3's codes. If any facet is below 0.667, stop and report before encoding further.
+3. *Reliability at scale.* After the run, the lean agent re-encodes a random 100 of answers 201–2,000 (seed 20261204) with the vocabulary frozen. Report α per facet next to run 3's.
+
+**Outputs (descriptive).**
+- Per-party share of answers using each value, and using each relation edge, with 95 % bootstrap intervals. Resampling is by respondent: 2,000 resamples, seed 20261204.
+- Republican-vs-Democratic contrasts of those shares: Fisher exact, Benjamini–Hochberg q = 0.1, as in step E. They are labelled exploratory because the vocabulary keeps growing during the run.
+- Cost: tokens per 100 answers.
+
+**Not claimed.** No graph-vs-flat result is claimed from this run; the H8 baseline comparison is still open.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
@@ -218,3 +244,19 @@ The orchestrator has seen a few answers and the top-level headings of the 1984�
    - **What was checked:** the ANES 2020 full-release codebook (Berkeley SDA, `nes2020full`, variables V201160PRE–V201165PRE) confirms the structure the schema prompt describes. A yes/no item ("Is there anything R dislikes about the Democratic / Republican Party") is followed by an open answer ("What does R dislike about the … party"), asked only of those who said yes.
    - **What remains unconfirmed:** the phrase "anything in particular", taken from the cumulative-file wording, is not confirmed for 2020.
    - **Consequence:** the schemas are already frozen, so nothing changes. `QUESTION_VERIFIED` stays `False`.
+3. **Scale-up encoder: headless CLI instead of a custom sub-agent** (2026-12-04, during gate 1 of 10.5).
+   - **Change:** 10.5 first named a custom sub-agent `h9-encoder` with only Read and Write. Agent types are loaded when a session starts, so it was not available. The encoder is instead `qgraph/encode_cli.sh`: `claude -p --model haiku` with no tools, no MCP servers and no settings, a one-line system prompt, run from an empty folder. The request goes in on stdin and the JSON reply is written to a file. Only the token usage is printed.
+   - **Unchanged:** the encoding prompt, the schema, the codebook, the answer order and the gates.
+   - **Gate 1 (cost), passed:** one call of 50 answers, one turn, 31,667 tokens (10,483 prompt, 21,182 reply), about 630 tokens per answer. Step E was about 3.7 k per answer (about 3 M tokens over 32 calls of about 25 answers). All 50 answers coded, none returned for retry.
+   - **Gate 2 (agent comparability), failed on the pre-stated rule:** 50 of run 3's answers (seed 20261204), re-encoded by the CLI encoder with run 3's vocabulary frozen. α (MASI) against run 3's codes, with a 95 % bootstrap interval over answers:
+
+     | Facet | CLI encoder, n = 50 | Step E agents, n = 100 |
+     |---|---|---|
+     | stance_fault | 0.75 [0.58, 0.89] | 0.73 [0.62, 0.82] |
+     | conduct_fault | 0.73 [0.57, 0.87] | 0.72 [0.62, 0.81] |
+     | target | **0.62** [0.36, 0.83] | 0.68 [0.51, 0.80] |
+     | issue_area | 0.82 [0.70, 0.93] | 0.93 [0.87, 0.98] |
+     | group_served_or_harmed | **0.62** [0.43, 0.79] | 0.78 [0.67, 0.89] |
+
+     Target and group fall below 0.667. The intervals overlap with step E's on every facet, and the two checks use different answers. Encoding beyond the first 50 new answers is stopped pending the user's decision.
+

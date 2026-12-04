@@ -134,9 +134,10 @@ def metrics(run):
 
 
 # ------------------------------------------------------------------ C: reliability (re-encode, frozen vocabulary)
-def reencode_requests(run, out_dir):
+def reencode_requests(run, out_dir, n=N_REENCODE, seed=1, tag=""):
+    """Re-encode a sample with the vocabulary frozen. `tag` keeps a second check's files apart (plan 10.5)."""
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    aids = _sample(run, N_REENCODE, seed=1)
+    aids = _sample(run, n, seed=seed)
     keys = list(dict.fromkeys(norm_text(text[a]) for a in aids))
     first = {}
     for a in aids:
@@ -153,12 +154,12 @@ def reencode_requests(run, out_dir):
                                            relations=rel, vocab=_vocab_text(run), answers=ans))
         meta["batches"].append(local)
         paths.append(p)
-    json.dump(meta, open(os.path.join(_review_dir(run), "reencode_meta.json"), "w"), indent=1)
+    json.dump(meta, open(os.path.join(_review_dir(run), f"reencode_meta{tag}.json"), "w"), indent=1)
     return paths
 
 
-def reencode_apply(run, replies):
-    meta = json.load(open(os.path.join(_review_dir(run), "reencode_meta.json")))
+def reencode_apply(run, replies, tag=""):
+    meta = json.load(open(os.path.join(_review_dir(run), f"reencode_meta{tag}.json")))
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
     second, bad = {}, 0
     for local, path in zip(meta["batches"], replies):
@@ -190,13 +191,13 @@ def reencode_apply(run, replies):
              for a in meta["aids"] if norm_text(text[a]) in second]
     out["answers"] = len(pairs)
     json.dump({f: [[sorted(p[0][f]), sorted(p[1][f])] for p in pairs] for f in run.cbs},
-              open(os.path.join(_review_dir(run), "reliability_pairs.json"), "w"))
+              open(os.path.join(_review_dir(run), f"reliability_pairs{tag}.json"), "w"))
     for f in run.cbs:
         units = [[frozenset(p[0][f]), frozenset(p[1][f])] for p in pairs]
         out["alpha"][f] = round(kalpha(units, masi), 3)
         out["exact_agreement"][f] = round(np.mean([u[0] == u[1] for u in units]), 3)
     out["flags"] = [f"facet {f}: alpha {a} (< {ALPHA_MIN})" for f, a in out["alpha"].items() if a < ALPHA_MIN]
-    json.dump(out, open(os.path.join(_review_dir(run), "reliability.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(_review_dir(run), f"reliability{tag}.json"), "w"), indent=1)
     return out
 
 
@@ -296,6 +297,9 @@ def main(argv=None):
                                     "report", "revise-request", "revise-apply"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--out")
+    ap.add_argument("--n", type=int, default=N_REENCODE, help="reencode-requests: sample size")
+    ap.add_argument("--seed", type=int, default=1, help="reencode-requests: sample seed")
+    ap.add_argument("--tag", default="", help="reencode-*: suffix that keeps a second check's files apart")
     ap.add_argument("--all", action="store_true", help="missing-request: audit every encoded answer")
     a = ap.parse_args(argv)
     if a.cmd == "revise-apply":
@@ -305,9 +309,9 @@ def main(argv=None):
     if a.cmd == "metrics":
         print(json.dumps(metrics(run), indent=1, ensure_ascii=False))
     elif a.cmd == "reencode-requests":
-        print("\n".join(reencode_requests(run, a.out)))
+        print("\n".join(reencode_requests(run, a.out, a.n, a.seed, a.tag)))
     elif a.cmd == "reencode-apply":
-        print(json.dumps(reencode_apply(run, a.args[1:]), indent=1))
+        print(json.dumps(reencode_apply(run, a.args[1:], a.tag), indent=1))
     elif a.cmd == "missing-request":
         print("\n".join(missing_request(run, a.out, None if a.all else N_MISSING)))
     elif a.cmd == "missing-apply":

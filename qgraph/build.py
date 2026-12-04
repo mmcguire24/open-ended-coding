@@ -159,6 +159,25 @@ def init(n, limit, batch, version="v2", order_seed=None, split="dev"):
     print(f"run {n}: {len(order)} {split} answers, batch {batch} distinct texts; starter refusals: {len(events)}")
 
 
+def extend(n, src, limit, batch):
+    """Run n = run src continued: same schema, codebook and answer order (same seed), order lengthened to `limit`.
+    The first answers are the ones src already encoded, so they are kept, not encoded again."""
+    old = Run(src).load()
+    st = json.loads(json.dumps(old.state))
+    dev = _dev()
+    order = dev.aid.to_numpy()[np.random.default_rng(st["order_seed"]).permutation(len(dev))].tolist()[:limit]
+    assert order[:len(st["order"])] == st["order"], "order prefix differs from the source run"
+    assert not st["pending"], "source run has a pending request"
+    run = Run(n)
+    os.makedirs(run.req_dir, exist_ok=True)
+    os.makedirs(run.rsp_dir, exist_ok=True)
+    run.schema, run.cbs = old.schema, old.cbs
+    st.update(run=n, extended_from=src, order=order, batch=batch)
+    run.state = st
+    run.save()
+    print(f"run {n}: run {src} continued, {len(order)} {st['split']} answers ({st['pos']} already encoded), batch {batch}")
+
+
 # ------------------------------------------------------------------ requests
 def _fid(run, x, facet):
     """External id 'facet:T001' or bare 'T001' -> (facet, tid) resolved through merges."""
@@ -393,7 +412,7 @@ def status(run):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["schema-request", "schema-apply", "init", "next", "apply", "status"])
+    ap.add_argument("cmd", choices=["schema-request", "schema-apply", "init", "extend", "next", "apply", "status"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("arg2", nargs="?")
     ap.add_argument("--limit", type=int, default=300)
@@ -401,6 +420,7 @@ def main(argv=None):
     ap.add_argument("--schema", default="v2", choices=["v1", "v2", "v2_rev"])
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
     ap.add_argument("--rep", type=int, default=None, help="schema replicate number (stability step)")
+    ap.add_argument("--from", dest="src", type=int, default=None, help="extend: the run to continue")
     ap.add_argument("--order-seed", type=int, default=None, help="answer order seed (default: the run number)")
     a = ap.parse_args(argv)
     if a.cmd == "schema-request":
@@ -409,6 +429,8 @@ def main(argv=None):
         print(schema_apply(a.arg, a.schema, a.rep))
     elif a.cmd == "init":
         init(int(a.arg), a.limit, a.batch, a.schema, a.order_seed, a.split)
+    elif a.cmd == "extend":
+        extend(int(a.arg), a.src, a.limit, a.batch)
     elif a.cmd == "next":
         p = next_request(Run(int(a.arg)).load())
         print(p or "DONE")
