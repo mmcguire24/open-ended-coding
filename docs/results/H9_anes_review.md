@@ -100,11 +100,8 @@ Relations in the revised schema: issue → stance fault, target → conduct faul
 - **Self-interest moved facets.** The reviser removed *self-interested or indifferent to the public* as a fault (the most common fault for the Republican Party) and moved its content into the group facet (*the party itself or its leaders*).
 - **Five facets instead of three.** The schema now has five facets, which may lower agreement.
 
-## Next: step E (not run)
+## Step E
 
-Step E, as fixed in the plan:
-- encode 200 `test` answers twice: run 2 with the question-only schema, run 3 with the revised schema;
-- primary outcome: the missed-point rate (Wilson intervals, paired McNemar);
-- secondary: α per facet, uncodable rate, new values per 100 answers.
+Done. The results are in `H9_anes_heldout200.md`.
 
-Estimated cost is about 32 Haiku calls (about 3 M tokens). Before it runs, the question wording must be checked against the ANES 2020 questionnaire.
+On 200 held-out answers, the revised schema missed a point in 45 % of answers, against 63 % for the question-only schema. The difference is −18 points (95 % CI −25 to −10).

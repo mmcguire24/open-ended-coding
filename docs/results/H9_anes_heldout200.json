@@ -1,0 +1,471 @@
+{
+ "plan": "docs/plan_question_graph.md section 10.4",
+ "split": "test",
+ "runs": {
+  "question_only": 2,
+  "revised": 3
+ },
+ "primary": {
+  "answers": 200,
+  "question_only": {
+   "missed": 126,
+   "rate": 0.63,
+   "ci": [
+    0.561,
+    0.694
+   ]
+  },
+  "revised": {
+   "missed": 90,
+   "rate": 0.45,
+   "ci": [
+    0.383,
+    0.519
+   ]
+  },
+  "paired_table": {
+   "both": 75,
+   "question_only_only": 51,
+   "revised_only": 15,
+   "neither": 59
+  },
+  "difference_revised_minus_question_only": {
+   "estimate": -0.18,
+   "ci": [
+    -0.253,
+    -0.103
+   ]
+  },
+  "mcnemar_exact_p": 1.0096127351113507e-05
+ },
+ "secondary": {
+  "question_only": {
+   "answers": 200,
+   "uncodable": 2,
+   "uncodable_rate": 0.01,
+   "statements_per_answer": 1.9,
+   "values_added": 9,
+   "values_added_per_100": 4.5,
+   "alpha": {
+    "fault_type": {
+     "alpha": 0.703,
+     "ci": [
+      0.618,
+      0.781
+     ]
+    },
+    "target": {
+     "alpha": 0.55,
+     "ci": [
+      0.418,
+      0.668
+     ]
+    },
+    "issue_area": {
+     "alpha": 0.878,
+     "ci": [
+      0.797,
+      0.949
+     ]
+    }
+   }
+  },
+  "revised": {
+   "answers": 200,
+   "uncodable": 2,
+   "uncodable_rate": 0.01,
+   "statements_per_answer": 1.95,
+   "values_added": 6,
+   "values_added_per_100": 3.0,
+   "alpha": {
+    "stance_fault": {
+     "alpha": 0.729,
+     "ci": [
+      0.621,
+      0.824
+     ]
+    },
+    "conduct_fault": {
+     "alpha": 0.722,
+     "ci": [
+      0.623,
+      0.809
+     ]
+    },
+    "target": {
+     "alpha": 0.678,
+     "ci": [
+      0.512,
+      0.803
+     ]
+    },
+    "issue_area": {
+     "alpha": 0.927,
+     "ci": [
+      0.866,
+      0.979
+     ]
+    },
+    "group_served_or_harmed": {
+     "alpha": 0.78,
+     "ci": [
+      0.673,
+      0.885
+     ]
+    }
+   }
+  }
+ },
+ "recurring_missing": {
+  "question_only": [
+   "which group the party is said to serve or neglect (M4, M5, M10, M11, M15, M47)",
+   "how the party deals with the other party: refuses to negotiate or work across the aisle (M3, M9, M21, M30)",
+   "whether the fault is unique to this party or shared with both parties (M22, M25, M30)",
+   "relationship to the president or a leader: deference, dependence or failure to check (M3, M8, M19, M21, M50)",
+   "coercion or restriction of liberty, and unrest or disorder (M6, M32, M36, M39)",
+   "policy areas missing from issue_area: housing, size of government, communications (M2, M30, M33)",
+   "which named group the party is said to serve, neglect or harm (M5, M6, M14, M20, M22, M48)",
+   "which leader or faction directs, captures or uses the party (M22, M24, M28, M29, M35, M49)",
+   "democratic and constitutional principles or institutions (M19, M40, M46)",
+   "crime, public order and law enforcement (M5, M24, M25)",
+   "gender and women's rights (M9, M22, M26, M49)",
+   "whether the party's ideas or proposals are unrealistic or impractical (M3, M4, M41)",
+   "which group the party is said to serve, neglect or harm (M4, M13, M14, M34, M37, M43, M46)",
+   "motive or priority behind conduct: re-election, partisanship, power, religion (M14, M15, M33, M41, M48)",
+   "change over time or departure from the party's own principles (M1, M5, M19, M21, M50)",
+   "manner and tone of conduct: childishness, compassion, rhetoric (M3, M28, M33, M47)",
+   "scope of blame: individual members, a leader or faction, or the whole system (M21, M25, M29, M31, M33)",
+   "policy domains the issue list lacks: voting rights and elections, public health, housing, science (M9, M17, M27, M32, M40)",
+   "which group the party is said to serve or be beholden to (M13, M19, M30, M48)",
+   "deference or loyalty to Trump as leader (M14, M28, M43)",
+   "positive or comparative evaluation alongside the complaint (M7, M18, M22)",
+   "attitude toward people: callousness, arrogance, cruelty, lack of morals (M14, M19, M28)",
+   "elections and money in politics as an issue area (M47, M49)",
+   "relation to facts and outside groups: denial of evidence, ties to extremist groups, disloyalty to nation (M25, M35, M37)"
+  ],
+  "revised": [
+   "whether the complaint is aimed at all politicians or both parties rather than this party (M15, M18, M22, M25, M30)",
+   "which group the party is said to serve beyond the listed groups, such as ethnic, racial, religious, elite or foreign-state groups (M4, M5, M10, M24, M29, M42)",
+   "which issue is tied to which beneficiary group (M33, M4, M10)",
+   "positive remarks or concessions that are not faults (M27, M28, M40, M41)",
+   "manner or style of conduct: disorder, immaturity, culture-war tone (M6, M29, M37, M39)",
+   "issue areas or agenda emphasis the scheme does not name, such as housing or agenda priority (M30, M47, M29)",
+   "crime and public-safety policy, distinct from policing of minorities (M5, M24, M25)",
+   "power-seeking and electoral opportunism (M10, M25, M33)",
+   "leadership quality, decisiveness or style of leaders (M2, M15, M23)",
+   "rejection of evidence or detachment from reality (M3, M9)",
+   "elite disconnect from ordinary people (M14, M40)",
+   "performative style, tone and negativity (M29, M50)",
+   "temporal or historical framing: past versus present, historical judgment, out of step with the times (M1, M17, M20)",
+   "prescribed alternative or normative standard for what the party should do (M4, M7, M43)",
+   "religious or educational group the party is said to serve or be used by (M2, M17, M21, M48)",
+   "missing issue areas: education, housing and homelessness, crime and public order, voting rights (M24, M40, M27)",
+   "epistemic stance: rejects evidence or science, relies on conspiracy theories (M17, M33)",
+   "comparison to or praise of the other party (M9, M15, M23, M29)",
+   "law enforcement and crime policy as an issue area (M13, M29)",
+   "attitude toward ordinary people: callous, cruel or out of touch (M14, M19, M36)",
+   "praise or favourable views of the party (M7, M18)",
+   "political-system issues such as money in politics and primaries (M22, M49)",
+   "loyalty to its own leader or cult-like following (M2, M3)"
+  ]
+ },
+ "party_contrasts_revised": {
+  "n": {
+   "Republican": 108,
+   "Democratic": 92
+  },
+  "q": 0.1,
+  "rows": [
+   {
+    "facet": "issue_area",
+    "value": "health care and social programs",
+    "republican": 8,
+    "democratic": 25,
+    "rep_share": 0.074,
+    "dem_share": 0.272,
+    "p": 0.00021750927954146775,
+    "bh_reject": true
+   },
+   {
+    "facet": "conduct_fault",
+    "value": "subservient to a leader or faction",
+    "republican": 21,
+    "democratic": 3,
+    "rep_share": 0.194,
+    "dem_share": 0.033,
+    "p": 0.0003545555891375468,
+    "bh_reject": true
+   },
+   {
+    "facet": "group_served_or_harmed",
+    "value": "the wealthy, corporations or donors",
+    "republican": 20,
+    "democratic": 4,
+    "rep_share": 0.185,
+    "dem_share": 0.043,
+    "p": 0.0020285418737513456,
+    "bh_reject": true
+   },
+   {
+    "facet": "group_served_or_harmed",
+    "value": "minorities, women or immigrants",
+    "republican": 12,
+    "democratic": 1,
+    "rep_share": 0.111,
+    "dem_share": 0.011,
+    "p": 0.0036066698700815496,
+    "bh_reject": true
+   },
+   {
+    "facet": "target",
+    "value": "party as an organisation or image",
+    "republican": 78,
+    "democratic": 81,
+    "rep_share": 0.722,
+    "dem_share": 0.88,
+    "p": 0.007917984451485088,
+    "bh_reject": true
+   },
+   {
+    "facet": "stance_fault",
+    "value": "too extreme",
+    "republican": 8,
+    "democratic": 18,
+    "rep_share": 0.074,
+    "dem_share": 0.196,
+    "p": 0.012055870919084201,
+    "bh_reject": true
+   },
+   {
+    "facet": "conduct_fault",
+    "value": "divisive, hostile or arrogant",
+    "republican": 29,
+    "democratic": 11,
+    "rep_share": 0.269,
+    "dem_share": 0.12,
+    "p": 0.012409617240759487,
+    "bh_reject": true
+   },
+   {
+    "facet": "issue_area",
+    "value": "race and civil rights",
+    "republican": 4,
+    "democratic": 11,
+    "rep_share": 0.037,
+    "dem_share": 0.12,
+    "p": 0.032564371997906676,
+    "bh_reject": false
+   },
+   {
+    "facet": "target",
+    "value": "party supporters or voters",
+    "republican": 10,
+    "democratic": 2,
+    "rep_share": 0.093,
+    "dem_share": 0.022,
+    "p": 0.040023664029992,
+    "bh_reject": false
+   },
+   {
+    "facet": "issue_area",
+    "value": "guns and gun control",
+    "republican": 1,
+    "democratic": 6,
+    "rep_share": 0.009,
+    "dem_share": 0.065,
+    "p": 0.04976371254413829,
+    "bh_reject": false
+   },
+   {
+    "facet": "target",
+    "value": "party leaders or candidates",
+    "republican": 22,
+    "democratic": 10,
+    "rep_share": 0.204,
+    "dem_share": 0.109,
+    "p": 0.08224004264427477,
+    "bh_reject": false
+   },
+   {
+    "facet": "group_served_or_harmed",
+    "value": "the country or the public as a whole",
+    "republican": 1,
+    "democratic": 5,
+    "rep_share": 0.009,
+    "dem_share": 0.054,
+    "p": 0.09632186246016818,
+    "bh_reject": false
+   },
+   {
+    "facet": "stance_fault",
+    "value": "opposes its policy positions",
+    "republican": 30,
+    "democratic": 36,
+    "rep_share": 0.278,
+    "dem_share": 0.391,
+    "p": 0.09860238216115104,
+    "bh_reject": false
+   },
+   {
+    "facet": "issue_area",
+    "value": "immigration",
+    "republican": 3,
+    "democratic": 8,
+    "rep_share": 0.028,
+    "dem_share": 0.087,
+    "p": 0.11639230213636706,
+    "bh_reject": false
+   },
+   {
+    "facet": "conduct_fault",
+    "value": "dishonest, corrupt or incompetent",
+    "republican": 46,
+    "democratic": 30,
+    "rep_share": 0.426,
+    "dem_share": 0.326,
+    "p": 0.18827209578952264,
+    "bh_reject": false
+   },
+   {
+    "facet": "group_served_or_harmed",
+    "value": "the poor or dependent on benefits",
+    "republican": 3,
+    "democratic": 7,
+    "rep_share": 0.028,
+    "dem_share": 0.076,
+    "p": 0.1915071465232513,
+    "bh_reject": false
+   },
+   {
+    "facet": "target",
+    "value": "conduct in government",
+    "republican": 3,
+    "democratic": 6,
+    "rep_share": 0.028,
+    "dem_share": 0.065,
+    "p": 0.3063809735593528,
+    "bh_reject": false
+   },
+   {
+    "facet": "group_served_or_harmed",
+    "value": "the party itself or its leaders",
+    "republican": 13,
+    "democratic": 7,
+    "rep_share": 0.12,
+    "dem_share": 0.076,
+    "p": 0.3500575171526836,
+    "bh_reject": false
+   },
+   {
+    "facet": "issue_area",
+    "value": "environment and climate change",
+    "republican": 4,
+    "democratic": 1,
+    "rep_share": 0.037,
+    "dem_share": 0.011,
+    "p": 0.3768074335683957,
+    "bh_reject": false
+   },
+   {
+    "facet": "issue_area",
+    "value": "economy and taxes",
+    "republican": 14,
+    "democratic": 10,
+    "rep_share": 0.13,
+    "dem_share": 0.109,
+    "p": 0.67013134976988,
+    "bh_reject": false
+   },
+   {
+    "facet": "issue_area",
+    "value": "social and moral issues",
+    "republican": 23,
+    "democratic": 17,
+    "rep_share": 0.213,
+    "dem_share": 0.185,
+    "p": 0.7234013255320083,
+    "bh_reject": false
+   },
+   {
+    "facet": "issue_area",
+    "value": "foreign policy and defence",
+    "republican": 6,
+    "democratic": 6,
+    "rep_share": 0.056,
+    "dem_share": 0.065,
+    "p": 0.7754935557540673,
+    "bh_reject": false
+   },
+   {
+    "facet": "conduct_fault",
+    "value": "undermines democracy or freedom",
+    "republican": 9,
+    "democratic": 6,
+    "rep_share": 0.083,
+    "dem_share": 0.065,
+    "p": 0.7891959944347406,
+    "bh_reject": false
+   },
+   {
+    "facet": "stance_fault",
+    "value": "general dislike, no stated fault",
+    "republican": 4,
+    "democratic": 4,
+    "rep_share": 0.037,
+    "dem_share": 0.043,
+    "p": 1.0,
+    "bh_reject": false
+   },
+   {
+    "facet": "stance_fault",
+    "value": "too weak or moderate",
+    "republican": 9,
+    "democratic": 8,
+    "rep_share": 0.083,
+    "dem_share": 0.087,
+    "p": 1.0,
+    "bh_reject": false
+   },
+   {
+    "facet": "conduct_fault",
+    "value": "inflexible or unwilling to compromise",
+    "republican": 10,
+    "democratic": 8,
+    "rep_share": 0.093,
+    "dem_share": 0.087,
+    "p": 1.0,
+    "bh_reject": false
+   },
+   {
+    "facet": "group_served_or_harmed",
+    "value": "working people or the middle class",
+    "republican": 5,
+    "democratic": 4,
+    "rep_share": 0.046,
+    "dem_share": 0.043,
+    "p": 1.0,
+    "bh_reject": false
+   },
+   {
+    "facet": "conduct_fault",
+    "value": "internally divided or fractious",
+    "republican": 3,
+    "democratic": 2,
+    "rep_share": 0.028,
+    "dem_share": 0.022,
+    "p": 1.0,
+    "bh_reject": false
+   },
+   {
+    "facet": "conduct_fault",
+    "value": "tolerates or excuses wrongdoing or bigotry",
+    "republican": 3,
+    "democratic": 2,
+    "rep_share": 0.028,
+    "dem_share": 0.022,
+    "p": 1.0,
+    "bh_reject": false
+   }
+  ]
+ }
+}

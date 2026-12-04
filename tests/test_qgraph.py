@@ -37,3 +37,13 @@ def test_review_maths():
     assert abs(masi({1}, {1, 2}) - 2 / 3) < 1e-12 and abs(masi({1, 2}, {2, 3}) - 8 / 9) < 1e-12
     assert abs(nmi(list("aabb"), list("xxyy")) - 1) < 1e-12 and abs(nmi(list("abab"), list("xxyy"))) < 1e-12
     assert medoid([[1, .5, .5], [.5, 1, .7], [.5, .7, 1]])[0] == 1                       # tie -> lower index
+
+
+def test_heldout_stats():
+    from qgraph.heldout import bh, mcnemar_exact, newcombe_paired, wilson
+    lo, hi = wilson(81, 263)                                   # Newcombe (1998) single-proportion example
+    assert abs(lo - 0.2553) < 1e-4 and abs(hi - 0.3662) < 1e-4
+    dd, lo, hi = newcombe_paired(10, 0, 0, 10)
+    assert dd == 0 and lo <= 0 <= hi
+    assert mcnemar_exact(0, 0) == 1.0 and mcnemar_exact(10, 0) < 0.01
+    assert bh([0.01, 0.02, 0.03, 0.5], 0.1) == [True, True, True, False]

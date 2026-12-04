@@ -39,12 +39,13 @@ def kalpha(units, dist):
     """Krippendorff's alpha. units: list of lists of values (one list per unit, values from the coders
     that coded it). Units with fewer than 2 values are dropped. Pairs within a unit are weighted 1/(m_u - 1)."""
     units = [u for u in units if len(u) >= 2]
-    vals = [v for u in units for v in u]
-    n = len(vals)
+    vals = Counter(v for u in units for v in u)
+    n = sum(vals.values())
     if n < 2:
         return float("nan")
     do = sum(sum(dist(x, y) for x, y in itertools.permutations(u, 2)) / (len(u) - 1) for u in units) / n
-    de = sum(dist(x, y) for x, y in itertools.permutations(vals, 2)) / (n * (n - 1))
+    kinds = list(vals)                         # expected disagreement from value counts (same as all pairs)
+    de = sum(vals[x] * vals[y] * dist(x, y) for x in kinds for y in kinds if x != y) / (n * (n - 1))
     return 1.0 if de == 0 else 1 - do / de
 
 
@@ -188,6 +189,8 @@ def reencode_apply(run, replies):
     pairs = [(_sets(run, run.state["enc"][a]), _sets(run, second[norm_text(text[a])]))
              for a in meta["aids"] if norm_text(text[a]) in second]
     out["answers"] = len(pairs)
+    json.dump({f: [[sorted(p[0][f]), sorted(p[1][f])] for p in pairs] for f in run.cbs},
+              open(os.path.join(_review_dir(run), "reliability_pairs.json"), "w"))
     for f in run.cbs:
         units = [[frozenset(p[0][f]), frozenset(p[1][f])] for p in pairs]
         out["alpha"][f] = round(kalpha(units, masi), 3)
