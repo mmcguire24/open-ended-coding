@@ -8,6 +8,8 @@
 .finding b{display:block;font:700 13px/1.4 Manrope;margin-bottom:7px}
 .finding p{margin:0;font-size:12px;line-height:1.6;color:#62737b}
 .finding .tier-pill{display:inline-block;margin-bottom:10px}
+.finding{display:flex;flex-direction:column}.finding p{flex:1}
+.finding-link{display:inline-block;margin-top:12px;font:600 12px/1.4 Manrope;color:var(--teal);text-decoration:none}.finding-link:hover{text-decoration:underline}
 .question-card{background:var(--navy);color:#fff;border-radius:8px;padding:20px 24px;margin-bottom:14px}
 .question-card .eyebrow{color:#a9c4c8}
 .question-card p{font:600 18px/1.45 Manrope;margin:8px 0 0}

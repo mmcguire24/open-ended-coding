@@ -3,15 +3,13 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let D, RUN = null, selectedTerm = null, currentDoc = 'nhs1500';
 
-const FINDINGS = [
-  ['H9 PILOT', 'A schema from the question, then a graph', 'An agent read only the NHS question and proposed facets (part of the service, what went wrong, what should change) and the relations between them. Each answer is split into statements; the graph counts respondents per value and per relation.'],
-  ['H9 RUN 2', 'Requiring "nothing to change" cut uncodable answers from 36 to 15', 'On the same 100 answers, schema v2 coded 22 of the 36 answers v1 could not place, and linked problems to fixes (rude or unhelpful, fixed by staff behaviour change). But v2 dropped the praise/criticism facet that v1 had.'],
-  ['NHS RUN', 'No saturation on longer answers', 'Over all 1,500 NHS dev answers, each 500-answer window added 11-13 new active terms (49 live terms at the end). The stopping rule needs fewer than 2 per 1,000.'],
-  ['NHS RUN', '37% of "improve" answers are praise', 'Once "no suggestion or praise" was split, praise grew its own subtree: staff manner, punctuality, communication, reliability. Many people explain their rating instead of suggesting a change.'],
-  ['FIXED', 'Review terms could not name each other', 'A review split was refused and 99 answers were sent to the wrong term. Fixed, and the run rebuilt by exactly replaying all saved agent replies.'],
-  ['OPEN', 'Same text under two terms', '"Did not answer" sits under two terms because a review assignment did not update the text cache. Fixed for future runs; this run keeps the split.'],
-  ['OPEN', 'Thresholds too loose for term centroids', 'On both datasets the merge and parent flags fire on nearly every pair of terms, because they are calibrated on single answers. Next fix: calibrate on centroids.'],
-  ['FINDING', 'The BES seed was US-centric', 'The question says "the country" without naming it, so the seed had Medicare and Congress but no Covid, Brexit or climate terms. The first batch of answers added all three.'],
+const FINDINGS = [   // [tag, headline, text, doc id]; newest first
+  ['H9 EXTENSION', 'New facets from missed points: reliable, but no help to the graph', 'An audit of missed points proposed three facets; two passed the use, overlap and reliability gates (perceived motive α 0.87, policy instrument α 0.92). On 200 fresh inflation answers the extended graph beat the star (+0.030, CI +0.008 to +0.052), but the original schema did too (+0.028): the extension added +0.007 (CI includes 0). The win reverses when the alignment maps "stimulus spending" to demand instead of government spending.', 'h9xstepf'],
+  ['H9 STEP F', 'The graph did not beat a star of causes', 'On 200 inflation narratives with hand-coded causal graphs, edge F1 graph − star = −0.013 (−0.029 to +0.002). The question-only schema has no cause → cause relation, so it cannot draw chains like Covid → supply.', 'h9stepf'],
+  ['H9 BES FRESH', 'H9\'s recall advantage replicates on fresh data', 'On 10,000 unused BES answers H9 recovered 24 of 46 categories against B1\'s 16 (+0.17), but its AMI stayed lower (−0.038). A split review split nothing: the merged "cost of living / economy" value was not flagged, and the model kept it when asked.', 'h9fresh'],
+  ['H9 / H8 BES', 'Confirmatory test: H8 rejected, H9 mixed', 'H9 beat every method on category recovery (23 of 44, rare 12 of 31) but lost to the one-shot codebook B1 on AMI (0.84 vs 0.88). H8 tied the baselines on recovery and did no better than a probe that saw no answers.', 'h89bes'],
+  ['FACETS', 'Weak facets fail on whether to fill them, not on which value', 'Where both codings fill ANES target, MIP direction or CFPB consequence, they agree at α 0.70–0.88; the drop to 0.43–0.69 comes from one coding filling the facet and the other not. Scoring only the first value lifts topic facets (+0.05 to +0.11) but not these.', 'h9alpha1'],
+  ['OPEN', 'Step F is fragile to the alignment call', 'One value-to-node choice decides whether the graph beats the star. A future graph test needs a mapping rule fixed in advance, such as two alignment calls having to agree.', 'h9xstepf'],
 ];
 
 async function init() {
@@ -68,7 +66,7 @@ function renderOverview() {
     [D.papers.length, 'papers, each checked against OpenAlex'],
   ];
   $('#stat-grid').innerHTML = stats.map(x => `<div class="stat-card"><strong>${esc(x[0])}</strong><span>${esc(x[1])}</span></div>`).join('');
-  $('#findings').innerHTML = FINDINGS.map(([k, b, p]) => `<div class="finding"><span class="tier-pill ${k === 'OPEN' ? 'pending' : k === 'FIXED' ? 'b' : ''}">${k}</span><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('')
+  $('#findings').innerHTML = FINDINGS.map(([k, b, p, d]) => `<div class="finding"><span class="tier-pill ${k === 'OPEN' ? 'pending' : k === 'FIXED' ? 'b' : ''}">${k}</span><b>${esc(b)}</b><p>${esc(p)}</p>${d ? `<a class="finding-link" href="#docs/${d}">Read the write-up →</a>` : ''}</div>`).join('')
     + `<div class="finding" style="grid-column:1/-1"><p>Write-ups: <a href="#graph">H9 question graph</a> · <a href="#docs/h9v2">H9 run 2</a> · <a href="#docs/h9pilot">H9 pilot</a> · <a href="#docs/h9plan">H9 plan</a> · <a href="#docs/nhs1500">NHS full dev run</a> · <a href="#docs/nhs">NHS pilot</a> · <a href="#docs/pilot">BES pilot</a> · Plan: <a href="#docs/plan">Codebook from the question alone</a></p></div>`;
 }
 
