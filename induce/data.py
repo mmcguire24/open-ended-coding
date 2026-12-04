@@ -21,7 +21,7 @@ SPLIT_SEED = 20261203
 # Dataset switch: INDUCE_DATASET=bes (default) or nhs. Each dataset has its own cache
 # directory (splits, embeddings, thresholds, runs), so the two can never mix.
 DATASET = os.environ.get("INDUCE_DATASET", "bes")
-if DATASET not in ("bes", "nhs"):
+if DATASET not in ("bes", "nhs", "anes"):
     raise SystemExit(f"unknown INDUCE_DATASET {DATASET!r}")
 CACHE = os.path.join(ROOT, "data", "raw", "induce" if DATASET == "bes" else f"induce_{DATASET}")
 
@@ -30,6 +30,15 @@ if DATASET == "bes":
     QUESTION = ("As far as you're concerned, what is the SINGLE MOST important issue "
                 "facing the country at the present time?")
     QUESTION_VERIFIED = False  # check against the BES wave 21-23 questionnaire before the first API run
+elif DATASET == "anes":
+    # ANES 2020 "dislike about the party" open-ends, both parties pooled (docs/plan_question_graph.md section 10).
+    # Each answer's text is prefixed with the party it is about, which the respondent was asked about.
+    SPLIT_TARGETS = {"dev": 1000, "map": 500}                   # rest -> "test"
+    QUESTION = ("Is there anything in particular that you don't like about the [Democratic / Republican] Party? "
+                "What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each "
+                "respondent was asked this about both major parties, and the open answer was asked only of those who "
+                "said there was something. Each answer is marked with the party it is about.)")
+    QUESTION_VERIFIED = False  # check the wording against the ANES 2020 questionnaire before any test-split use
 else:
     # NHS Friends and Family Test, "could improve" follow-up (pxtextmining v6 data; docs/plan_nhs_pilot.md).
     # Two wordings of the same follow-up are pooled, as pxtextmining's own q_map does.
@@ -38,6 +47,8 @@ else:
                 "the NHS Friends and Family Test rating; some services word it \"What could we do better?\")")
     QUESTION_VERIFIED = True   # exact wordings are in the data's "FFT question" column
 NHS_FILE = os.path.join(ROOT, "data", "raw", "px", "repo", "datasets", "v6framework_230831.csv")
+ANES_FILE = os.path.join(ROOT, "data", "raw", "anes_hg", "likes_dislikes_text_formatted_v2_with_08.csv")
+ANES_QUESTIONS = {"dislike_pty_dem": "Democratic", "dislike_pty_rep": "Republican"}
 NHS_QUESTIONS = ("How could we improve?", "What could we do better?")
 NHS_META = ("Comment ID", "Trust", "Respondent ID", "Date", "Service type 1", "Service type 2",
             "FFT categorical answer", "FFT question", "FFT answer", "Person identifiable info?", "Comment sentiment")
@@ -61,9 +72,22 @@ def _read_nhs():
     return d.reset_index(drop=True)
 
 
+def _read_anes():
+    d = pd.read_csv(ANES_FILE)
+    d = d[(d.survey_year == 2020) & d.question.isin(list(ANES_QUESTIONS)) & d.text.notna()]
+    d = d.drop_duplicates(["respondent_id", "question"]).reset_index(drop=True)
+    d["party"] = d.question.map(ANES_QUESTIONS)
+    return d
+
+
 def load_builder():
     """Answers without any code column. Columns: aid, respondent, wave, text.
     (For NHS, 'wave' is 0: the data has no waves.)"""
+    if DATASET == "anes":
+        d = _read_anes()
+        return pd.DataFrame({"aid": ("2020_" + d.respondent_id.astype(str) + "_" + d.question).to_numpy(),
+                             "respondent": d.respondent_id.astype(str).to_numpy(), "wave": 0,
+                             "text": ("[" + d.party + " Party] " + d.text.astype(str).str.strip()).to_numpy()})
     if DATASET == "nhs":
         d = _read_nhs()
         return pd.DataFrame({"aid": d["Comment ID"].astype(str).to_numpy(),

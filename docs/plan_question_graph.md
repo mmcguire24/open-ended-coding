@@ -123,6 +123,87 @@ These references were checked in OpenAlex but not yet read:
 
 What may be new is the combination: a facet schema derived from the question's intent, governed vocabularies for each facet with a logged history, and survey estimates of node and edge shares with uncertainty.
 
+## 10. ANES 2020 run: schema stability, facet review, held-out check (addendum)
+
+Written 2026-12-04, before any LLM call on ANES, at the user's request.
+
+### 10.1 Why
+
+The NHS runs fixed the schema from the question alone and found its gaps only by reading the output. This addendum adds two steps:
+- a **stability check** of the schema step;
+- a **facet review** after part of the answers are encoded.
+
+The review is allowed to change the schema. Building a scheme from the answers is how codebooks are normally made. What must be kept apart is the answers that shape the schema and the answers used to judge it (Egami et al. 2022). So the review uses only `dev`, and every outcome below is measured on `test`.
+
+### 10.2 Data
+
+- **Source:** ANES 2020 open-ended answers to "Is there anything in particular that you don't like about the Democratic / Republican Party?". The file is from the Hobbs & Green replication capsule (Harvard Dataverse doi:10.7910/DVN/FSK6NZ, CC0; it is ANES's public open-ended release, so the ANES terms of use also apply).
+- **Fetch:** `analysis/fetch_anes_text.py` writes it to `data/raw/anes_hg/` (gitignored), reading only the needed files from the 12.9 GB zip by HTTP range requests.
+- **Pooling:** both parties are pooled under one schema (`INDUCE_DATASET=anes`), so the two parties' graphs can be compared. Each answer's text is prefixed with the party it is about ("[Republican Party] …"). The schema agent sees the question with a "[Democratic / Republican]" slot.
+- **Size:** 9,547 answers from 6,203 respondents.
+- **Splits:** by respondent, seed 20261203: dev 1,001, map 500, test 8,046. Each split is about half each party.
+- **Wording:** not yet checked against the ANES 2020 questionnaire (`QUESTION_VERIFIED = False`); it must be checked before the test step.
+- **No human codes:** ANES's master codes cover 1984–2004 only, so nothing here is scored against a reference. A later 1984–2004 run can do that, after ANES registration.
+
+The orchestrator has seen a few answers and the top-level headings of the 1984–2004 code list. So, as before, every schema, review and encoding step is done by fresh sub-agents.
+
+### 10.3 Steps
+
+**A. Schema stability.**
+- Five fresh Haiku agents each derive a schema from the same v2 prompt (`H9_schema_anes_v2_r1..r5.json`).
+- Each facet is embedded as "name: captures" with the H8 embedding model (bge-small-en-v1.5).
+- For each pair of schemas, facets are matched one-to-one by cosine similarity (Hungarian assignment).
+- **Reported:**
+  - the number of facets per schema;
+  - for each facet of the medoid schema, its best-match similarity in each other schema;
+  - all five schemas side by side.
+- **Rule fixed now:** the schema used for the run (the "question-only schema", `H9_schema_anes_v2.json`) is the **medoid**, the replicate with the highest mean matched similarity to the other four. Ties go to the lower replicate number.
+
+**B. Encode dev.** The first 300 `dev` answers in run order (seed 1), batches of 25 distinct texts, run 1.
+
+**C. Facet review**, on those 300 answers. A metric beyond its threshold is a **flag** for the reviser, not an automatic change.
+
+| Metric | Flag when |
+|---|---|
+| Use: share of statements filling the facet | below 5 % |
+| Overflow: values added per facet during encoding; size and content of the uncodable group | listed, no threshold |
+| Redundancy: normalised mutual information between two facets' values over statements that fill both | above 0.8 |
+| Relation support: respondents per relation | no edge of the relation reaches 5 |
+| Reliability: a fresh agent re-encodes 100 of the 300 answers with the vocabulary frozen as it was after the first encoding (no new values allowed). Per facet, Krippendorff's α over answers, on the set of values each answer uses, with MASI distance. | α below 0.667 |
+| Missing points: a fresh agent reads 50 of the answers next to their encodings (as labels) and lists points the schema cannot express | listed |
+
+**D. Revise once.**
+- A fresh Haiku agent receives the question, the question-only schema, the review report (metrics, flags, missing points) and the 50 answers from the missing-points check.
+- It returns a revised schema in the same format, with a one-line reason per change.
+- The same code checks apply.
+- The revised schema is frozen as `H9_schema_anes_v2_rev.json`.
+- There is one revision only.
+
+**E. Held-out comparison on `test`.**
+- The first 200 `test` answers in a fixed order (seed 1) are encoded twice:
+  - run 2: with the question-only schema;
+  - run 3: with the revised schema.
+- Both runs start from the starter values only; neither reuses dev vocabulary.
+
+### 10.4 Outcomes for step E, fixed now
+
+**Primary: missed-point rate.**
+- For each schema, fresh agents read each answer next to its encoding (as labels) and judge whether the encoding misses any point the respondent made (yes/no per answer).
+- **Reported:** the rate per schema with a Wilson 95 % interval, and the paired difference (revised minus question-only) with an exact McNemar test.
+- The auditor necessarily sees which schema's labels it reads; that is a stated limitation.
+
+**Secondary:**
+- uncodable rate;
+- new values per 100 answers;
+- per-facet α from re-encoding 100 of the 200 answers (as in C);
+- statements per answer.
+
+**Descriptive, not tested here:**
+- Republican-vs-Democratic contrasts of value and edge shares (Benjamini–Hochberg q = 0.1), from run 3.
+- No graph-vs-flat claim is made from this run. The CLAUDE.md baseline for the relational part (the H8 flat codebook, the edge-reproducibility outcome of section 7) is left to a later run.
+
+**Cost:** tokens per 100 answers, for each step.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).

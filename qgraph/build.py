@@ -20,8 +20,10 @@ from induce.codebook import Codebook, Refused, ROOT_ID
 from induce.data import CACHE, DATASET, QUESTION, ROOT, load_builder, norm_text, splits
 from .prompts import ENCODE, ENCODE_V1, SCHEMA, SCHEMA_V1
 
-def schema_path(version="v2"):
-    return os.path.join(ROOT, "docs", "results", f"H9_schema_{DATASET}{'' if version == 'v1' else '_' + version}.json")
+def schema_path(version="v2", rep=None):
+    """rep: replicate number for the schema-stability step (plan section 10); None is the schema a run uses."""
+    v = "" if version == "v1" else "_" + version
+    return os.path.join(ROOT, "docs", "results", f"H9_schema_{DATASET}{v}{'' if rep is None else f'_r{rep}'}.json")
 WORK = os.path.join(CACHE, "qgraph")
 UNCODABLE = "UNCODABLE"
 # BES: add the survey context every respondent saw, as the NHS question already does (plan section 3).
@@ -67,22 +69,24 @@ def validate_schema(s):
     return errs
 
 
-def schema_request(out_dir, version="v2"):
+def schema_request(out_dir, version="v2", rep=None):
     os.makedirs(out_dir, exist_ok=True)
-    p = os.path.join(out_dir, f"schema_request{'' if version == 'v1' else '_' + version}.txt")
+    p = os.path.join(out_dir, f"schema_request{'' if version == 'v1' else '_' + version}{'' if rep is None else f'_r{rep}'}.txt")
     open(p, "w").write((SCHEMA_V1 if version == "v1" else SCHEMA).format(q=Q))
     return p
 
 
-def schema_apply(path, version="v2"):
+def schema_apply(path, version="v2", rep=None):
     raw = open(path).read()
     s = parse_reply(raw)
     errs = validate_schema(s)
     if errs:
         raise SystemExit("schema refused:\n- " + "\n- ".join(errs))
     s = dict(dataset=DATASET, schema_version=version, question=Q, derived_from="question text only (docs/plan_question_graph.md section 3)", **s)
-    json.dump(s, open(schema_path(version), "w"), indent=1, ensure_ascii=False)
-    return schema_path(version)
+    if rep is not None:
+        s["replicate"] = rep
+    json.dump(s, open(schema_path(version, rep), "w"), indent=1, ensure_ascii=False)
+    return schema_path(version, rep)
 
 
 # ------------------------------------------------------------------ run state
@@ -373,12 +377,13 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=300)
     ap.add_argument("--batch", type=int, default=25)
     ap.add_argument("--schema", default="v2", choices=["v1", "v2"])
+    ap.add_argument("--rep", type=int, default=None, help="schema replicate number (stability step)")
     ap.add_argument("--order-seed", type=int, default=None, help="answer order seed (default: the run number)")
     a = ap.parse_args(argv)
     if a.cmd == "schema-request":
-        print(schema_request(a.arg, a.schema))
+        print(schema_request(a.arg, a.schema, a.rep))
     elif a.cmd == "schema-apply":
-        print(schema_apply(a.arg, a.schema))
+        print(schema_apply(a.arg, a.schema, a.rep))
     elif a.cmd == "init":
         init(int(a.arg), a.limit, a.batch, a.schema, a.order_seed)
     elif a.cmd == "next":
