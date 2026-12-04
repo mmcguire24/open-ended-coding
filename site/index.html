@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="Open-Ended Coding home"><span class="brand-mark">OE</span><span>Open-Ended Coding<small>RESEARCH LOG</small></span></a>
-    <nav id="main-nav" aria-label="Sections"><button class="nav-btn active" data-view="overview">Overview</button><button class="nav-btn" data-view="codebook">Codebook experiment</button><button class="nav-btn" data-view="hypotheses">Hypotheses</button><button class="nav-btn" data-view="papers">Papers</button><button class="nav-btn" data-view="docs">Documents</button></nav>
+    <nav id="main-nav" aria-label="Sections"><button class="nav-btn active" data-view="overview">Overview</button><button class="nav-btn" data-view="codebook">Codebook experiment</button><button class="nav-btn" data-view="graph">Question graph</button><button class="nav-btn" data-view="hypotheses">Hypotheses</button><button class="nav-btn" data-view="papers">Papers</button><button class="nav-btn" data-view="docs">Documents</button></nav>
     <div class="top-meta"><span class="live-dot"></span><span id="snapshot">Repository snapshot</span></div>
   </header>
   <main>
@@ -26,7 +26,7 @@
         <div class="overview-tile static"><span class="tile-no">02 / CLASSIFICATION</span><strong>Which code fits each answer?</strong><p>Human, classifier or LLM. Errors are scored per category, not as overall accuracy alone.</p></div>
         <div class="overview-tile static"><span class="tile-no">03 / ESTIMATION</span><strong>What share gave each theme?</strong><p>H1 on 81,549 BES answers: with 500 human codes, prediction-powered inference cuts RMSE about 3x against using the human codes alone.</p></div>
       </div>
-      <div class="section-head mt"><div><div class="eyebrow">LATEST RESULT</div><h2>H8 milestone 2 pilot</h2></div><p>Seed from the question, tag the first 500 development answers, run one review, then pause.</p></div>
+      <div class="section-head mt"><div><div class="eyebrow">LATEST RESULTS</div><h2>H9 question graph and H8 codebooks</h2></div><p>H9 derives facets and relations from the question and encodes answers as statements. H8 grows one flat codebook.</p></div>
       <div class="findings" id="findings"></div>
       <div class="method-note"><div class="method-icon">i</div><div><strong>Rules this project keeps</strong><p>Every result must be provable mathematically, computationally or theoretically. Only existing public or permissioned data is used: no new surveys and no new human coding. Every hypothesis names its strongest non-graph baseline, and a graph component counts only if it beats that baseline on an outcome stated in advance.</p></div></div>
     </section>
@@ -42,6 +42,19 @@
       <div class="section-head mt"><div><div class="eyebrow">GOVERNANCE LOG</div><h2>Every change, with its reason</h2></div><p>Adds, refusals, promotions and re-parenting, in order. Refused proposals are mapped to an existing term and kept in the log.</p></div>
       <div class="list-toolbar"><select id="log-filter" class="field"><option value="all">All actions</option></select></div>
       <div id="log" class="log"></div>
+    </section>
+
+    <section id="graph" class="view">
+      <div class="page-heading"><div><div class="eyebrow">H9 / A RELATIONAL GRAPH FROM WHAT THE QUESTION ASKS · NHS PILOT</div><h1>The question graph</h1><p>An agent turns the question into facets and relations. Each answer becomes one or more statements, each statement fills some facets, and the graph counts respondents per value and per relation.</p></div><div class="heading-stat"><strong id="qg-answers">–</strong><span>answers encoded in this run</span></div></div>
+      <div class="run-bar"><div id="qg-switch" class="run-switch"></div><p id="qg-note" class="run-note"></p></div>
+      <div class="question-card"><span class="eyebrow">THE QUESTION · AND WHAT THE SCHEMA AGENT SAID IT IS TRYING TO DETERMINE</span><p id="qg-question"></p><p id="qg-intent" class="qg-intent"></p></div>
+      <div id="qg-facets" class="qg-facets"></div>
+      <div class="cb-layout mt-s">
+        <div class="tree-panel"><div class="graph-toolbar"><span>FACET VALUES · LINKED BY THE SCHEMA'S RELATIONS</span><label class="qg-min">Show relations with at least <select id="qg-min" class="field"><option>1</option><option selected>2</option><option>3</option><option>5</option></select> respondents</label></div><div id="qg-legend" class="qg-legend"></div><div id="qg-svg" class="qg-svg"></div><p class="qg-foot">Circle area: respondents using the value. Line width: respondents with a statement that holds both values. Counts come from this run's answers only: nothing is scored, and there are no uncertainty intervals yet.</p></div>
+        <aside class="detail-panel" id="qg-detail"></aside>
+      </div>
+      <div class="section-head mt"><div><div class="eyebrow">STRONGEST RELATIONS</div><h2>The same graph as a table</h2></div><p>Each row is one relation between two values, read as a sentence. Click a value to see its definition and examples.</p></div>
+      <div class="table-wrap"><table class="paper-table"><thead><tr><th>Respondents</th><th>Relation</th></tr></thead><tbody id="qg-rows"></tbody></table></div>
     </section>
 
     <section id="hypotheses" class="view">

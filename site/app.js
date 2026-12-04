@@ -4,6 +4,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 let D, RUN = null, selectedTerm = null, currentDoc = 'nhs1500';
 
 const FINDINGS = [
+  ['H9 PILOT', 'A schema from the question, then a graph', 'An agent read only the NHS question and proposed facets (part of the service, what went wrong, what should change) and the relations between them. Each answer is split into statements; the graph counts respondents per value and per relation.'],
+  ['H9 RUN 2', 'Requiring "nothing to change" cut uncodable answers from 36 to 15', 'On the same 100 answers, schema v2 coded 22 of the 36 answers v1 could not place, and linked problems to fixes (rude or unhelpful, fixed by staff behaviour change). But v2 dropped the praise/criticism facet that v1 had.'],
   ['NHS RUN', 'No saturation on longer answers', 'Over all 1,500 NHS dev answers, each 500-answer window added 11-13 new active terms (49 live terms at the end). The stopping rule needs fewer than 2 per 1,000.'],
   ['NHS RUN', '37% of "improve" answers are praise', 'Once "no suggestion or praise" was split, praise grew its own subtree: staff manner, punctuality, communication, reliability. Many people explain their rating instead of suggesting a change.'],
   ['FIXED', 'Review terms could not name each other', 'A review split was refused and 99 answers were sent to the wrong term. Fixed, and the run rebuilt by exactly replaying all saved agent replies.'],
@@ -19,7 +21,7 @@ async function init() {
   $('#commit').textContent = D.commit ? 'Commit ' + D.commit : '';
   $('#run-switch').innerHTML = D.runs.map(r => `<button class="nav-btn" data-run="${r.id}">${esc(r.name)}</button>`).join('');
   $$('#run-switch [data-run]').forEach(b => b.onclick = () => { location.hash = '#codebook/' + b.dataset.run; });
-  renderOverview(); renderCodebook(); renderHypotheses(); renderPapers(); renderDocNav();
+  renderOverview(); renderCodebook(); if (D.qgraph && D.qgraph.length) initGraph(); renderHypotheses(); renderPapers(); renderDocNav();
   $$('#main-nav .nav-btn').forEach(b => b.onclick = () => { location.hash = '#' + b.dataset.view; });
   $$('[data-go]').forEach(b => b.onclick = () => { location.hash = '#' + b.dataset.go; });
   window.addEventListener('hashchange', route); route();
@@ -32,6 +34,11 @@ function route() {
   $$('.view').forEach(v => v.classList.toggle('active', v.id === view));
   $$('#main-nav .nav-btn').forEach(b => { const on = b.dataset.view === view; b.classList.toggle('active', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
   if (view === 'docs') showDoc(arg || currentDoc);
+  if (view === 'graph' && D.qgraph && D.qgraph.length) {
+    const [r, f, t] = (arg || '').split(':');
+    if (r && r !== QG.id && D.qgraph.some(x => x.id === r)) { QG = D.qgraph.find(x => x.id === r); renderGraph(); }
+    if (f && t) selectValue(f + ':' + t, false); else if (r) selectValue(null, false);
+  }
   if (view === 'codebook') {
     const [r, t] = (arg || '').split(':');
     if (r && r !== RUN.id && D.runs.some(x => x.id === r)) { setRun(r); renderCodebook(); }
@@ -62,7 +69,7 @@ function renderOverview() {
   ];
   $('#stat-grid').innerHTML = stats.map(x => `<div class="stat-card"><strong>${esc(x[0])}</strong><span>${esc(x[1])}</span></div>`).join('');
   $('#findings').innerHTML = FINDINGS.map(([k, b, p]) => `<div class="finding"><span class="tier-pill ${k === 'OPEN' ? 'pending' : k === 'FIXED' ? 'b' : ''}">${k}</span><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('')
-    + `<div class="finding" style="grid-column:1/-1"><p>Write-ups: <a href="#docs/nhs1500">NHS full dev run</a> · <a href="#docs/nhs">NHS pilot</a> · <a href="#docs/pilot">BES pilot</a> · Plan: <a href="#docs/plan">Codebook from the question alone</a></p></div>`;
+    + `<div class="finding" style="grid-column:1/-1"><p>Write-ups: <a href="#graph">H9 question graph</a> · <a href="#docs/h9v2">H9 run 2</a> · <a href="#docs/h9pilot">H9 pilot</a> · <a href="#docs/h9plan">H9 plan</a> · <a href="#docs/nhs1500">NHS full dev run</a> · <a href="#docs/nhs">NHS pilot</a> · <a href="#docs/pilot">BES pilot</a> · Plan: <a href="#docs/plan">Codebook from the question alone</a></p></div>`;
 }
 
 function renderCodebook() {
@@ -146,6 +153,98 @@ function examplesHtml(id) {
   return `<div class="detail-section"><h4>EXAMPLE ANSWERS</h4><ul class="examples">${ex.map(e =>
     `<li>“${esc(e.text)}”${e.n > 1 ? `<span>×${e.n}</span>` : ''}</li>`).join('')}</ul>
     <p class="ex-note">Most common wordings among answers with this primary code, by a fixed rule; possible names and sensitive health content are excluded. <a href="#docs/${RUN.doc}">How they were chosen</a></p></div>`;
+}
+
+// ---------------------------------------------------------------- H9 question graph
+let QG = null, QSEL = null;
+const REL_COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#6a4ce2'];   // fixed categorical order
+function initGraph() {
+  QG = D.qgraph[0];
+  $('#qg-switch').innerHTML = D.qgraph.map(r => `<button class="nav-btn" data-qg="${r.id}">${esc(r.name)}</button>`).join('');
+  $$('#qg-switch [data-qg]').forEach(b => b.onclick = () => { location.hash = '#graph/' + b.dataset.qg; });
+  $('#qg-min').onchange = () => { drawGraph(); selectValue(QSEL, false); };
+  renderGraph();
+}
+const qVal = id => { const [f] = id.split(':'); return (QG.vocab[f] || []).find(v => v.id === id); };
+const qN = id => { const n = QG.graph.nodes.find(x => `${x.facet}:${x.term}` === id); return n ? n.respondents : 0; };
+const qLink = id => { const v = qVal(id); return v ? `<button class="vlink" data-v="${esc(id)}">${esc(v.label.replace(/_/g, ' '))}</button>` : esc(id); };
+const qLabel = s => String(s).replace(/_/g, ' ');
+
+function renderGraph() {
+  const s = QG.schema;
+  $$('#qg-switch [data-qg]').forEach(b => b.classList.toggle('active', b.dataset.qg === QG.id));
+  $('#qg-note').textContent = QG.note;
+  $('#qg-answers').textContent = QG.answers;
+  $('#qg-question').textContent = s.question;
+  $('#qg-intent').textContent = 'Intent: ' + s.intent;
+  $('#qg-facets').innerHTML = s.facets.map(f => `<div class="qg-facet"><b>${esc(f.name)}</b><span class="card-id">${esc(f.id)} · ${f.cardinality === 'one' ? 'every statement' : 'optional'}</span><p>${esc(f.captures)}</p><p><i>Distinct because:</i> ${esc(f.distinct_test)}</p></div>`).join('')
+    + `<div class="qg-rel"><strong>Relations:</strong> ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}<br><strong>One statement:</strong> ${esc(s.statement_rule)}<br><strong>This run:</strong> ${QG.graph.statements} statements from ${QG.answers - QG.graph.uncodable} coded answers; ${QG.graph.uncodable} answers uncodable.</div>`;
+  $('#qg-legend').innerHTML = s.relations.map((r, i) => `<span><i style="background:${REL_COLORS[i]}"></i>${esc(r.from)} ${esc(r.name)} ${esc(r.to)}</span>`).join('');
+  drawGraph();
+  $('#qg-rows').innerHTML = QG.graph.edges.slice(0, 40).map(e => `<tr><td>${e.respondents}</td><td>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</td></tr>`).join('');
+  bindValueLinks('#qg-rows');
+  selectValue(null, false);
+}
+
+function drawGraph() {
+  const s = QG.schema, min = +$('#qg-min').value;
+  // the facet with most relations goes in the middle column
+  const deg = f => s.relations.filter(r => r.from === f.id || r.to === f.id).length;
+  const fac = [...s.facets].sort((a, b) => deg(b) - deg(a));
+  const cols = fac.length === 3 ? [fac[1], fac[0], fac[2]] : fac;
+  const W = 1040, top = 40, step = 34, padX = 235;
+  const colX = i => cols.length === 1 ? W / 2 : padX + i * (W - 2 * padX) / (cols.length - 1);
+  const pos = {};
+  let H = 0;
+  cols.forEach((f, i) => {
+    const vals = (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0).sort((a, b) => qN(b.id) - qN(a.id));
+    vals.forEach((v, j) => { pos[v.id] = { x: colX(i), y: top + 16 + j * step, side: i === 0 ? -1 : i === cols.length - 1 ? 1 : 0 }; });
+    H = Math.max(H, top + 16 + vals.length * step);
+  });
+  const edges = QG.graph.edges.filter(e => e.respondents >= min && pos[e.source] && pos[e.target]);
+  const maxE = Math.max(1, ...QG.graph.edges.map(e => e.respondents)), maxN = Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
+  const relIdx = Object.fromEntries(s.relations.map((r, i) => [r.id, i]));
+  const path = (a, b) => { const mx = (a.x + b.x) / 2; return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`; };
+  let g = `<svg viewBox="0 0 ${W} ${H + 10}" width="100%" role="img" aria-label="Graph of facet values and relations">`;
+  cols.forEach((f, i) => { g += `<text class="col" x="${colX(i)}" y="18" text-anchor="middle">${esc(f.name.toUpperCase())}</text>`; });
+  edges.forEach(e => {
+    g += `<path class="e" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="${path(pos[e.source], pos[e.target])}" stroke="${REL_COLORS[relIdx[e.relation]] || '#999'}" stroke-width="${(1.5 + 9 * e.respondents / maxE).toFixed(1)}"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
+  });
+  Object.entries(pos).forEach(([id, p]) => {
+    const v = qVal(id), n = qN(id), r = 4 + 13 * Math.sqrt(n / maxN);
+    const tx = p.side < 0 ? p.x - r - 6 : p.x + r + 6, anchor = p.side < 0 ? 'end' : 'start';
+    g += `<g class="n" data-v="${esc(id)}" tabindex="0"><circle cx="${p.x}" cy="${p.y}" r="${r.toFixed(1)}" fill="${v.status === 'active' ? '#4c9385' : '#d1a45c'}" stroke="#fff" stroke-width="2"/><text x="${tx}" y="${p.y + 4}" text-anchor="${anchor}">${esc(qLabel(v.label))} · ${n}</text><title>${esc(qLabel(v.label))}: ${n} respondents (${v.status})</title></g>`;
+  });
+  $('#qg-svg').innerHTML = g + '</svg>';
+  $$('#qg-svg .n').forEach(n => { n.onclick = () => go(n.dataset.v); n.onkeydown = ev => { if (ev.key === 'Enter') go(n.dataset.v); }; });
+}
+const go = id => { location.hash = '#graph/' + QG.id + ':' + id; };
+function bindValueLinks(sel) { $$(sel + ' [data-v]').forEach(b => b.onclick = () => go(b.dataset.v)); }
+
+function selectValue(id, push = true) {
+  QSEL = id && qVal(id) ? id : null;
+  $$('#qg-svg .n').forEach(n => { n.classList.toggle('sel', n.dataset.v === QSEL); });
+  $$('#qg-svg .e').forEach(e => { const on = QSEL && (e.dataset.s === QSEL || e.dataset.t === QSEL); e.classList.toggle('hi', !!on); e.classList.toggle('dim', !!QSEL && !on); });
+  if (!QSEL) {
+    $('#qg-detail').innerHTML = '<div class="empty-detail"><div class="empty-glyph">◉</div><strong>Select a value</strong><p>Its definition, rules, the relations it takes part in, example answers and how it entered the vocabulary appear here.</p></div>';
+    return;
+  }
+  const v = qVal(QSEL), [f] = QSEL.split(':'), fac = QG.schema.facets.find(x => x.id === f);
+  const rel = QG.graph.edges.filter(e => e.source === QSEL || e.target === QSEL);
+  const ex = QG.examples[QSEL] || [];
+  const tid = QSEL.split(':')[1];
+  const log = QG.log.filter(e => e.facet === f && (e.term === tid || (e.action === 'refused' && e.mapped_to === tid)));
+  const near = (v.nearest || []).map(x => qLink(f + ':' + x)).join(', ');
+  $('#qg-detail').innerHTML = `<div class="detail-type">${esc(fac ? fac.name : f)} · ${esc(v.status)}</div><div class="detail-title">${esc(qLabel(v.label))}</div>
+    <p class="detail-copy">${esc(v.definition)}</p>
+    <div class="term-rule"><h4>INCLUDE</h4><p>${esc(v.include)}</p></div><div class="term-rule"><h4>EXCLUDE</h4><p>${esc(v.exclude)}</p></div>
+    <div class="detail-section"><h4>RESPONDENTS</h4><p class="detail-copy">${qN(QSEL)} of ${QG.answers} answers in this run.</p></div>
+    <div class="detail-section"><h4>RELATIONS (${rel.length})</h4>${rel.slice(0, 12).map(e => `<div class="qg-edge-row"><span>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</span><b>${e.respondents}</b></div>`).join('') || '<p class="detail-copy">None in this run.</p>'}</div>
+    ${ex.length ? `<div class="detail-section"><h4>EXAMPLE ANSWERS</h4><ul class="examples">${ex.map(t => `<li>“${esc(t)}”</li>`).join('')}</ul><p class="ex-note">Most common wordings among answers whose first statement uses this value, by a fixed rule; possible names and sensitive health content are excluded.</p></div>` : ''}
+    <div class="detail-section"><h4>HOW IT ENTERED</h4><p class="detail-copy">${v.introduced_by === 'schema' ? 'Starter value from the schema agent, which saw only the question.' : 'Proposed while encoding (' + esc(v.introduced_by) + ').'}${near ? ' Nearest values named: ' + near + '.' : ''}</p>${v.distinct_test && v.distinct_test !== 'first value' ? `<p class="detail-copy"><i>Distinctness test:</i> ${esc(v.distinct_test)}</p>` : ''}
+    <ul class="hist">${log.map(e => `<li><span class="mono">${esc(e.action)}${e.at ? ' · ' + esc(e.at.slice(0, 16).replace('T', ' ')) : ''}</span>${e.action === 'promote' ? 'Promoted to active (' + esc((e.evidence || {}).respondents) + ' respondents).' : e.action === 'add' ? 'Added as ' + esc(e.status) + '.' : esc(e.why || '')}</li>`).join('')}</ul></div>`;
+  bindValueLinks('#qg-detail');
+  if (push) go(QSEL);
 }
 
 function renderHypotheses() {

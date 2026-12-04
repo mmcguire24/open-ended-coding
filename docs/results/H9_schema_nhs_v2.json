@@ -1,0 +1,234 @@
+{
+ "dataset": "nhs",
+ "schema_version": "v2",
+ "question": "How could we improve? (Asked of patients after they used an NHS service, as the follow-up to the NHS Friends and Family Test rating; some services word it \"What could we do better?\")",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "What the respondent thinks went wrong with the NHS service they used, or what should be different about it, so that the service can be improved.",
+ "facets": [
+  {
+   "id": "aspect",
+   "name": "Part of the service",
+   "captures": "Which part of the service or of the patient's experience the point is about, named without saying what went wrong or what should change.",
+   "distinct_test": "If you can name the part of the service without saying whether anything went wrong or what should be done, it belongs here; if you can change the part without changing the problem or the remedy, it is a separate facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "waiting and timeliness",
+     "definition": "The time spent waiting for an appointment, a slot, a result or being seen once at the service.",
+     "include": "Waiting times, delays starting or finishing appointments, time to get a result or a referral.",
+     "exclude": "Who caused the wait or what should be done about it; the mere fact of being kept waiting with no mention of time is not this value.",
+     "nearest": [],
+     "distinct_test": "First starter in this facet; no earlier value to separate from."
+    },
+    {
+     "label": "staff attitude",
+     "definition": "How staff personally treat the patient: kindness, respect, courtesy, dignity and empathy.",
+     "include": "Comments on how staff behaved toward the patient as a person, positive or negative.",
+     "exclude": "How well staff explained things or communicated information (communication and information).",
+     "nearest": [
+      "waiting and timeliness"
+     ],
+     "distinct_test": "Concerns the manner of people, not timing of the service."
+    },
+    {
+     "label": "communication and information",
+     "definition": "What staff told the patient, how clearly, and what written or verbal information was provided.",
+     "include": "Explanations, clarity of advice, leaflets, letters, phone messages, being kept informed.",
+     "exclude": "Manner or kindness of the staff member (staff attitude) and whether the information was missing or wrong at the level of a process failure.",
+     "nearest": [
+      "staff attitude"
+     ],
+     "distinct_test": "Concerns the content and clarity of what is conveyed, not how the person behaves."
+    },
+    {
+     "label": "clinical care",
+     "definition": "The medical or nursing care itself: diagnosis, treatment, procedures and their outcomes.",
+     "include": "Quality or appropriateness of diagnosis, treatment, prescribing, procedures, aftercare clinically.",
+     "exclude": "Manner of staff (staff attitude) or how information was given (communication and information).",
+     "nearest": [
+      "communication and information"
+     ],
+     "distinct_test": "Concerns what was done clinically, not how it was explained or how staff behaved."
+    },
+    {
+     "label": "access and booking",
+     "definition": "Getting into the service at all: making contact, booking, cancelling, choosing a time or location, and entry conditions.",
+     "include": "Difficulty booking, phoning, getting through, transport or location for the patient, eligibility to be seen.",
+     "exclude": "Time spent waiting once in the system (waiting and timeliness).",
+     "nearest": [
+      "waiting and timeliness"
+     ],
+     "distinct_test": "Concerns getting in or booking, not the duration of the wait after entry."
+    },
+    {
+     "label": "facilities and environment",
+     "definition": "The physical place and its condition: cleanliness, comfort, privacy, signage, parking and equipment.",
+     "include": "Dirty rooms, noise, lack of privacy, uncomfortable seating, poor signage, broken equipment.",
+     "exclude": "Service delivery or staff behaviour that happens inside the place.",
+     "nearest": [
+      "access and booking"
+     ],
+     "distinct_test": "Concerns the physical surroundings and equipment, not people or procedures."
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "name": "What went wrong",
+   "captures": "The kind of failure or shortcoming the respondent reports, as an evaluation of what happened, independent of where it happened or what fix is proposed.",
+   "distinct_test": "If you can state the failure ('too slow', 'rude') without naming the part of the service it happened in, it is a problem; if you can change the failure without changing the part of the service, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "too slow",
+     "definition": "The service took longer than the patient expected or thought reasonable.",
+     "include": "Complaints that something took too long, was late, or was delayed.",
+     "exclude": "Complaints about being hard to reach or book in, which are access problems.",
+     "nearest": [],
+     "distinct_test": "First starter in this facet; no earlier value to separate from."
+    },
+    {
+     "label": "rude or unhelpful",
+     "definition": "Staff were unkind, dismissive, disrespectful or unwilling to help.",
+     "include": "Complaints that staff were rude, uncaring, unhelpful or dismissive.",
+     "exclude": "Failures to explain things clearly without any sign of unkindness.",
+     "nearest": [
+      "too slow"
+     ],
+     "distinct_test": "Judges the way people acted; 'too slow' judges how long something took."
+    },
+    {
+     "label": "unclear or missing information",
+     "definition": "The patient did not get, or could not understand, information they needed.",
+     "include": "Not told what was happening, unclear instructions, information missing or wrong.",
+     "exclude": "Staff being unkind while giving information.",
+     "nearest": [
+      "rude or unhelpful"
+     ],
+     "distinct_test": "Judges the absence or clarity of information, not the attitude of staff."
+    },
+    {
+     "label": "poor clinical outcome",
+     "definition": "The treatment or clinical handling was felt to be wrong, incomplete or harmful.",
+     "include": "Complaints about misdiagnosis, wrong treatment, errors, or care that did not help.",
+     "exclude": "Complaints only about waiting, manner or information.",
+     "nearest": [
+      "unclear or missing information"
+     ],
+     "distinct_test": "Judges the medical result or clinical handling, not how the patient was communicated with."
+    },
+    {
+     "label": "hard to access",
+     "definition": "The patient found it difficult to get in, to book or to reach the service.",
+     "include": "Problems booking, phoning, getting an appointment, distance or transport difficulties.",
+     "exclude": "Complaints about how long the wait was once inside.",
+     "nearest": [
+      "too slow"
+     ],
+     "distinct_test": "Judges the difficulty of getting in, not how long the time inside took."
+    },
+    {
+     "label": "poor environment",
+     "definition": "The physical surroundings were felt to be unpleasant, unsafe or unsuitable.",
+     "include": "Dirt, noise, lack of privacy, uncomfortable conditions, broken equipment.",
+     "exclude": "Staff behaviour or clinical problems that happened in the same place.",
+     "nearest": [
+      "hard to access"
+     ],
+     "distinct_test": "Judges the physical state of the surroundings, not access or people."
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "name": "What should change",
+   "captures": "The kind of action or remedy the respondent asks for or implies, including the answer that nothing should change.",
+   "distinct_test": "If you can change the action without changing the part of the service it concerns, the action is a separate facet; if the action means the same thing whichever part of the service it applies to, it belongs here and not in part of the service.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "nothing to change",
+     "definition": "The respondent says there is nothing to improve, can't think of anything, or gives no remedy because they are satisfied.",
+     "include": "'Nothing', 'none', 'can't think of anything', 'all fine', 'no', blank-like answers, praise with no suggested action.",
+     "exclude": "Any specific action or suggestion, however small.",
+     "nearest": [],
+     "distinct_test": "First starter in this facet; no earlier value to separate from."
+    },
+    {
+     "label": "more staff or capacity",
+     "definition": "Add more people, time or resources to the service so it can deal with demand.",
+     "include": "Asking for more staff, more appointments, more beds, more clinics, more time with clinicians.",
+     "exclude": "Asking staff to behave differently without more of them, or changing how work is organised.",
+     "nearest": [
+      "nothing to change"
+     ],
+     "distinct_test": "Adds more of the resource; does not change how the resource behaves or is organised."
+    },
+    {
+     "label": "staff behaviour change",
+     "definition": "Ask staff to treat people differently: kinder, more respectful, more patient, more attentive.",
+     "include": "Requests for staff to be friendlier, listen, show empathy, or training in manners.",
+     "exclude": "Asking for clearer information to be given (better information) or more staff.",
+     "nearest": [
+      "more staff or capacity"
+     ],
+     "distinct_test": "Changes how existing people behave, not how many there are or what they tell patients."
+    },
+    {
+     "label": "better information",
+     "definition": "Give patients clearer, fuller or earlier information, in writing or in conversation.",
+     "include": "Requests for explanations, leaflets, updates, letters, phone calls, clearer instructions.",
+     "exclude": "Changing the staff member's manner (staff behaviour change).",
+     "nearest": [
+      "staff behaviour change"
+     ],
+     "distinct_test": "Changes the content or timing of what patients are told, not how people act."
+    },
+    {
+     "label": "process or scheduling change",
+     "definition": "Change how the service is organised: booking systems, order of work, scheduling, referral routes, handovers.",
+     "include": "Requests to change booking systems, appointment times, triage, referrals, or the flow of patients.",
+     "exclude": "Adding more people or resources (more staff or capacity).",
+     "nearest": [
+      "more staff or capacity"
+     ],
+     "distinct_test": "Changes how work is arranged, not how much resource is available."
+    },
+    {
+     "label": "facilities or environment improvement",
+     "definition": "Improve the physical premises, equipment or comfort.",
+     "include": "Requests for cleaner rooms, better seating, privacy, parking, signage, updated equipment.",
+     "exclude": "Changing how people or procedures work.",
+     "nearest": [
+      "process or scheduling change"
+     ],
+     "distinct_test": "Changes the physical place or equipment, not procedures or people."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "problem_fixed_by_change",
+   "from": "problem",
+   "to": "change",
+   "name": "is fixed by",
+   "meaning": "A change of the given kind would remedy the failure reported, so a researcher can count how often a complaint points to its own remedy."
+  },
+  {
+   "id": "change_aimed_at_aspect",
+   "from": "change",
+   "to": "aspect",
+   "name": "is aimed at",
+   "meaning": "The requested change concerns the given part of the service or experience."
+  },
+  {
+   "id": "problem_occurs_in_aspect",
+   "from": "problem",
+   "to": "aspect",
+   "name": "occurs in",
+   "meaning": "The reported failure happened in the given part of the service or experience."
+  }
+ ],
+ "statement_rule": "One statement is one distinct point about what went wrong or what should change, located in one part of the service; an answer that makes two separate points becomes two statements. An answer such as 'nothing' or 'can't think of anything' is one statement whose change value is 'nothing to change'."
+}

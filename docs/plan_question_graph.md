@@ -125,4 +125,10 @@ What may be new is the combination: a facet schema derived from the question's i
 
 ## Deviation log
 
-(empty)
+1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
+   - **Schema prompt:** two required checks are added. The schema must give a place to "nothing to report" answers, and if the question asks for an action, *what* should be done must be a facet of its own. Facets that not every statement speaks to must be optional.
+   - **Encoding prompt:** "nothing"-type answers are coded with such a value when one exists. `UNCODABLE` is kept for blank or empty answers.
+   - **Re-derivation:** both schemas are derived again by fresh agents (`H9_schema_<ds>_v2.json`). The v1 prompts and schemas are kept (`SCHEMA_V1`, `ENCODE_V1`, `H9_schema_<ds>.json`).
+   - **Run 2:** encodes the first 100 answers of the same NHS dev order as run 1 (seed 1), so the two schemas can be compared on the same 100 answers. The user asked for 100.
+   - **Why:** the pilot left 24 % of answers uncodable, most of them "Nothing", and had no facet for the requested change.
+   - **Risk:** the change was prompted by seeing NHS answers, though not the reference codes. NHS therefore stays secondary, and BES stays the confirmatory dataset.

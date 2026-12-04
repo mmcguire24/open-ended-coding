@@ -18,9 +18,10 @@ import numpy as np
 
 from induce.codebook import Codebook, Refused, ROOT_ID
 from induce.data import CACHE, DATASET, QUESTION, ROOT, load_builder, norm_text, splits
-from .prompts import ENCODE, SCHEMA
+from .prompts import ENCODE, ENCODE_V1, SCHEMA, SCHEMA_V1
 
-SCHEMA_PATH = os.path.join(ROOT, "docs", "results", f"H9_schema_{DATASET}.json")
+def schema_path(version="v2"):
+    return os.path.join(ROOT, "docs", "results", f"H9_schema_{DATASET}{'' if version == 'v1' else '_' + version}.json")
 WORK = os.path.join(CACHE, "qgraph")
 UNCODABLE = "UNCODABLE"
 # BES: add the survey context every respondent saw, as the NHS question already does (plan section 3).
@@ -66,22 +67,22 @@ def validate_schema(s):
     return errs
 
 
-def schema_request(out_dir):
+def schema_request(out_dir, version="v2"):
     os.makedirs(out_dir, exist_ok=True)
-    p = os.path.join(out_dir, "schema_request.txt")
-    open(p, "w").write(SCHEMA.format(q=Q))
+    p = os.path.join(out_dir, f"schema_request{'' if version == 'v1' else '_' + version}.txt")
+    open(p, "w").write((SCHEMA_V1 if version == "v1" else SCHEMA).format(q=Q))
     return p
 
 
-def schema_apply(path):
+def schema_apply(path, version="v2"):
     raw = open(path).read()
     s = parse_reply(raw)
     errs = validate_schema(s)
     if errs:
         raise SystemExit("schema refused:\n- " + "\n- ".join(errs))
-    s = dict(dataset=DATASET, question=Q, derived_from="question text only (docs/plan_question_graph.md section 3)", **s)
-    json.dump(s, open(SCHEMA_PATH, "w"), indent=1, ensure_ascii=False)
-    return SCHEMA_PATH
+    s = dict(dataset=DATASET, schema_version=version, question=Q, derived_from="question text only (docs/plan_question_graph.md section 3)", **s)
+    json.dump(s, open(schema_path(version), "w"), indent=1, ensure_ascii=False)
+    return schema_path(version)
 
 
 # ------------------------------------------------------------------ run state
@@ -118,13 +119,13 @@ def _new_cb(f):
     return cb
 
 
-def init(n, limit, batch):
-    schema = json.load(open(SCHEMA_PATH))
+def init(n, limit, batch, version="v2", order_seed=None):
+    schema = json.load(open(schema_path(version)))
     run = Run(n)
     os.makedirs(run.req_dir, exist_ok=True)
     os.makedirs(run.rsp_dir, exist_ok=True)
     dev = _dev()
-    order = dev.aid.to_numpy()[np.random.default_rng(n).permutation(len(dev))].tolist()[:limit]
+    order = dev.aid.to_numpy()[np.random.default_rng(n if order_seed is None else order_seed).permutation(len(dev))].tolist()[:limit]
     run.schema = schema
     run.cbs = {f["id"]: _new_cb(f) for f in schema["facets"]}
     events = []
@@ -138,7 +139,7 @@ def init(n, limit, batch):
             except Refused as e:
                 events.append(dict(facet=f["id"], label=sv.get("label"), refused=str(e)))
         cb.bump("schema") if hasattr(cb, "bump") else None
-    run.state = dict(run=n, schema=schema, order=order, pos=0, step=0, batch=batch, pending=None,
+    run.state = dict(run=n, order_seed=n if order_seed is None else order_seed, schema_version=version, schema=schema, order=order, pos=0, step=0, batch=batch, pending=None,
                      text_enc={}, enc={}, retry=[], usage=[], schema_events=events)
     run.save()
     print(f"run {n}: {len(order)} dev answers, batch {batch} distinct texts; starter refusals: {len(events)}")
@@ -174,7 +175,7 @@ def _prompt(run, items):
     fac = "\n".join(f"- {f['id']} ({f['cardinality']}): {f['name']}. {f['captures']} Test: {f['distinct_test']}" for f in s["facets"])
     rel = "\n".join(f"- {r['from']} --{r['name']}--> {r['to']}: {r['meaning']}" for r in s.get("relations", [])) or "(none)"
     ans = "\n".join(f"{lid}: {json.dumps(t, ensure_ascii=False)}" for lid, t in items)
-    return ENCODE.format(q=Q, intent=s["intent"], statement_rule=s["statement_rule"], facets=fac,
+    return (ENCODE_V1 if run.state.get("schema_version", "v1") == "v1" else ENCODE).format(q=Q, intent=s["intent"], statement_rule=s["statement_rule"], facets=fac,
                          relations=rel, vocab=_vocab_text(run), answers=ans)
 
 
@@ -371,13 +372,15 @@ def main(argv=None):
     ap.add_argument("arg2", nargs="?")
     ap.add_argument("--limit", type=int, default=300)
     ap.add_argument("--batch", type=int, default=25)
+    ap.add_argument("--schema", default="v2", choices=["v1", "v2"])
+    ap.add_argument("--order-seed", type=int, default=None, help="answer order seed (default: the run number)")
     a = ap.parse_args(argv)
     if a.cmd == "schema-request":
-        print(schema_request(a.arg))
+        print(schema_request(a.arg, a.schema))
     elif a.cmd == "schema-apply":
-        print(schema_apply(a.arg))
+        print(schema_apply(a.arg, a.schema))
     elif a.cmd == "init":
-        init(int(a.arg), a.limit, a.batch)
+        init(int(a.arg), a.limit, a.batch, a.schema, a.order_seed)
     elif a.cmd == "next":
         p = next_request(Run(int(a.arg)).load())
         print(p or "DONE")

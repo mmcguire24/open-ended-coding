@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
+    ("h9v2", "docs/results/H9_nhs_v2_run100.md", "H9 question graph", "H9 run 2: schema v2 on the same 100 answers"),
     ("h9pilot", "docs/results/H9_nhs_pilot300.md", "H9 question graph", "H9 pilot: graph from the question, 300 NHS answers"),
     ("h9plan", "docs/plan_question_graph.md", "H9 question graph", "Plan H9: a relational graph from what the question asks"),
     ("reflect", "docs/reflection_2026-12-04.md", "Project", "Reflection: what would help survey researchers?"),
@@ -123,6 +124,16 @@ def main():
                              examples=json.loads(ex.read_text())["examples"] if ex.exists() else {},
                              codebook=json.loads(f.read_text()),
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
+    qgraph = []   # H9 runs (docs/plan_question_graph.md)
+    for qid, name, note, stem, doc in [
+        ("v2", "Schema v2 · 100 answers", "Revised schema prompt (plan deviation 1): a place for 'nothing to change' and a facet for what should change. Same first 100 answers as v1.", "H9_nhs_v2_run100", "h9v2"),
+        ("v1", "Schema v1 · 300 answers", "First schema derived from the question; 24% of answers had no place in it.", "H9_nhs_pilot300", "h9pilot")]:
+        f = ROOT / "docs/results" / f"{stem}.json"
+        if f.exists():
+            r = json.loads(f.read_text())
+            qgraph.append(dict(id=qid, name=name, note=note, doc=doc, answers=r["answers"], schema=r["schema"], vocab=r["vocab"],
+                               graph=r["graph"], examples=r["examples"], log=r["governance_log"],
+                               per_answer=r["statements_per_answer"]))
     papers = json.loads((ROOT / "lit/papers.json").read_text())
     try:
         commit = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%h %cs"], text=True).strip()
@@ -130,7 +141,7 @@ def main():
         commit = ""
     docs = [dict(id=i, group=g, title=t, path=p, url=REPO + p, html=md((ROOT / p).read_text()))
             for i, p, g, t in DOCS if (ROOT / p).exists()]
-    data = dict(commit=commit, runs=runs, hypotheses=hypotheses(),
+    data = dict(commit=commit, runs=runs, qgraph=qgraph, hypotheses=hypotheses(),
                 papers=papers["papers"], strands=papers["strands"], papers_checked=papers["checked"], docs=docs)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=0))

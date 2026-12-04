@@ -1,0 +1,249 @@
+{
+ "dataset": "bes",
+ "schema_version": "v2",
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time? (Asked in the British Election Study internet panel; respondents live in Great Britain.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify which issue the respondent names as the most important facing the country now, so a researcher can count which issues are raised, what aspect of each is stressed, and who or what is blamed.",
+ "facets": [
+  {
+   "id": "topic",
+   "name": "Policy area named",
+   "captures": "The area of national life the respondent names as the most important issue (for example the economy, health, immigration).",
+   "distinct_test": "If you can change the policy area named without changing what is said to be wrong, whose problem it is, or who is blamed, it is this facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "economy and cost of living",
+     "definition": "General economic conditions, prices, inflation, wages, taxes and bills.",
+     "include": "cost of living, inflation, prices, the economy, wages, taxes, bills, recession, poverty.",
+     "exclude": "rent, house prices or mortgages (housing); NHS costs or waiting lists (health)."
+    },
+    {
+     "label": "health and NHS",
+     "definition": "Health services and the people who provide and use them.",
+     "include": "NHS, hospitals, GPs, waiting lists, doctors, nurses, social care.",
+     "exclude": "general prices or the cost of living (economy and cost of living).",
+     "nearest": [
+      "economy and cost of living"
+     ],
+     "distinct_test": "Concerns the provision of health services, not money in general."
+    },
+    {
+     "label": "immigration and asylum",
+     "definition": "Who comes into the country and how they are admitted or housed.",
+     "include": "immigration, migrants, asylum seekers, small boats, borders, visas.",
+     "exclude": "ethnic or religious diversity with no reference to migration.",
+     "nearest": [
+      "economy and cost of living",
+      "health and NHS"
+     ],
+     "distinct_test": "Concerns who enters or stays in the country, not its money or its services."
+    },
+    {
+     "label": "housing",
+     "definition": "Homes, rent, house prices and homelessness.",
+     "include": "housing, rent, house prices, mortgages, homelessness, social housing.",
+     "exclude": "general cost of living with no housing reference.",
+     "nearest": [
+      "economy and cost of living"
+     ],
+     "distinct_test": "Concerns homes and property, not general prices."
+    },
+    {
+     "label": "crime and policing",
+     "definition": "Public safety, crime, policing, the courts and prisons.",
+     "include": "crime, police, antisocial behaviour, knife crime, courts, prisons.",
+     "exclude": "war or terrorism abroad; benefit fraud (economy and cost of living).",
+     "nearest": [
+      "health and NHS",
+      "housing"
+     ],
+     "distinct_test": "Concerns public safety and the justice system, not health services or homes."
+    },
+    {
+     "label": "no issue named or don't know",
+     "definition": "The respondent names no issue, or says they do not know or that there is none.",
+     "include": "don't know, none, nothing, no idea, can't think of one.",
+     "exclude": "any answer naming an area, even vaguely (for example everything is going wrong with the NHS).",
+     "nearest": [
+      "economy and cost of living",
+      "health and NHS"
+     ],
+     "distinct_test": "Contains no issue at all, so it names no area."
+    }
+   ]
+  },
+  {
+   "id": "aspect",
+   "name": "What is wrong",
+   "captures": "What the respondent says is wrong or at stake in the area: cost, shortage, scale, unfairness, or general decline.",
+   "distinct_test": "If you can change what is said to be wrong about an area without changing the area, or change who is blamed without changing what is wrong, it differs from topic and from cause.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "cost or affordability",
+     "definition": "Something is too expensive, or people cannot afford it.",
+     "include": "too expensive, prices, cannot afford, rising costs.",
+     "exclude": "a shortage of the thing (shortage or poor quality)."
+    },
+    {
+     "label": "shortage or poor quality",
+     "definition": "Not enough of a service or thing, or it is badly run.",
+     "include": "waiting lists, not enough places, shortages, understaffed, poor service, run down.",
+     "exclude": "the price of the thing (cost or affordability); too much of it (scale or volume).",
+     "nearest": [
+      "cost or affordability"
+     ],
+     "distinct_test": "Concerns the amount or standard of provision, not its price."
+    },
+    {
+     "label": "scale or volume",
+     "definition": "There is too much or too many of something, or it is rising.",
+     "include": "too many, too much, rising levels, numbers.",
+     "exclude": "too few or not enough of something (shortage or poor quality).",
+     "nearest": [
+      "shortage or poor quality"
+     ],
+     "distinct_test": "Concerns how much of a thing there is, not whether provision is adequate."
+    },
+    {
+     "label": "unfairness or inequality",
+     "definition": "Some people or groups are treated unfairly or get more than others.",
+     "include": "unfair, inequality, rich and poor, favouritism, not fair.",
+     "exclude": "cost alone with no fairness claim (cost or affordability).",
+     "nearest": [
+      "cost or affordability"
+     ],
+     "distinct_test": "Concerns how treatment is shared between people, not the level of a cost or supply."
+    },
+    {
+     "label": "general decline",
+     "definition": "The country is going downhill or in a mess, without a specific aspect named.",
+     "include": "going downhill, a mess, in decline, no direction, everything is wrong.",
+     "exclude": "any named aspect (cost, shortage, scale, unfairness).",
+     "nearest": [
+      "cost or affordability",
+      "shortage or poor quality"
+     ],
+     "distinct_test": "Names no specific aspect of any area."
+    }
+   ]
+  },
+  {
+   "id": "attributed_cause",
+   "name": "Who or what is blamed",
+   "captures": "The agent or force the respondent says produces the problem or could address it.",
+   "distinct_test": "If you can change who is blamed without changing what is wrong, or change what is wrong without changing who is blamed, the two are separate facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "government or policy",
+     "definition": "Government, ministers, Parliament, a party or a policy decision is said to cause the problem.",
+     "include": "government, ministers, the Tories, Labour, austerity, a policy, Brexit, politicians.",
+     "exclude": "businesses, landlords or banks blamed as the cause (businesses or markets); events abroad (external events)."
+    },
+    {
+     "label": "external events",
+     "definition": "Wars, the pandemic, world events or global forces are said to cause the problem.",
+     "include": "war, Ukraine, Covid, pandemic, global economy, international events.",
+     "exclude": "EU or Brexit decisions (government or policy).",
+     "nearest": [
+      "government or policy"
+     ],
+     "distinct_test": "Points at events or forces outside the country's own decisions, not at a decision."
+    },
+    {
+     "label": "people or groups",
+     "definition": "Particular people or groups in society are said to cause the problem.",
+     "include": "migrants, benefit claimants, young people, the public, greedy people.",
+     "exclude": "firms, landlords or banks (businesses or markets).",
+     "nearest": [
+      "government or policy",
+      "external events"
+     ],
+     "distinct_test": "Blames people or groups rather than institutions, events or firms."
+    },
+    {
+     "label": "businesses or markets",
+     "definition": "Companies, landlords, banks or market forces are said to cause the problem.",
+     "include": "energy companies, landlords, banks, profiteering, the market, private firms.",
+     "exclude": "government failing to regulate them (government or policy).",
+     "nearest": [
+      "people or groups"
+     ],
+     "distinct_test": "Blames firms or market forces, not individual people or government."
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "name": "Whose problem",
+   "captures": "The level at which the respondent places the problem: personal, local, the whole country, or beyond the country.",
+   "distinct_test": "If you can change whose problem it is (for example from my bills to the whole country) without changing the area, what is wrong or who is blamed, it is a separate facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "personal or household",
+     "definition": "The problem is the respondent's own or their family's situation.",
+     "include": "my bills, my job, my family, we cannot afford, my own circumstances.",
+     "exclude": "people in general or the country as a whole."
+    },
+    {
+     "label": "local or regional",
+     "definition": "The problem is in the respondent's area, town or region.",
+     "include": "my area, my town, the north, Wales, Scotland, the council.",
+     "exclude": "the country as a whole (whole country).",
+     "nearest": [
+      "personal or household"
+     ],
+     "distinct_test": "Places the problem in a place smaller than the whole country but larger than one's own household."
+    },
+    {
+     "label": "whole country",
+     "definition": "The problem is for the country, Britain or the UK, or for society as a whole.",
+     "include": "the country, Britain, the UK, society, everyone.",
+     "exclude": "one place within the country (local or regional).",
+     "nearest": [
+      "personal or household",
+      "local or regional"
+     ],
+     "distinct_test": "Places the problem across the nation as a whole."
+    },
+    {
+     "label": "beyond the country",
+     "definition": "The problem is located abroad or in the world at large.",
+     "include": "the world, global, international, Europe, abroad, other countries.",
+     "exclude": "problems at home that are caused by events abroad (external events).",
+     "nearest": [
+      "whole country"
+     ],
+     "distinct_test": "Places the problem outside the country's own borders."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "topic_attributed_cause",
+   "from": "topic",
+   "to": "attributed_cause",
+   "name": "is attributed to",
+   "meaning": "Which causes respondents blame for each policy area, so researchers can count blame by area."
+  },
+  {
+   "id": "topic_aspect",
+   "from": "topic",
+   "to": "aspect",
+   "name": "is framed as",
+   "meaning": "Which aspect of an area respondents stress, for example cost versus shortage in health or housing."
+  },
+  {
+   "id": "scope_attributed_cause",
+   "from": "scope",
+   "to": "attributed_cause",
+   "name": "is blamed on",
+   "meaning": "Whether personal problems are blamed on different causes from national or global ones."
+  }
+ ],
+ "statement_rule": "One statement is one distinct point about one issue. An answer naming two separate issues (for example 'the economy and the NHS') gives two statements, each with its own policy area; a bare 'don't know' or 'none' is one statement with the no-issue value. Restatements of one point, and a reason given for it, stay in the same statement."
+}

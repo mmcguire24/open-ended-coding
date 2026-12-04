@@ -1,0 +1,1339 @@
+{
+ "dataset": "nhs",
+ "run": 2,
+ "answers": 100,
+ "schema": {
+  "dataset": "nhs",
+  "schema_version": "v2",
+  "question": "How could we improve? (Asked of patients after they used an NHS service, as the follow-up to the NHS Friends and Family Test rating; some services word it \"What could we do better?\")",
+  "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+  "intent": "What the respondent thinks went wrong with the NHS service they used, or what should be different about it, so that the service can be improved.",
+  "facets": [
+   {
+    "id": "aspect",
+    "name": "Part of the service",
+    "captures": "Which part of the service or of the patient's experience the point is about, named without saying what went wrong or what should change.",
+    "distinct_test": "If you can name the part of the service without saying whether anything went wrong or what should be done, it belongs here; if you can change the part without changing the problem or the remedy, it is a separate facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "waiting and timeliness",
+      "definition": "The time spent waiting for an appointment, a slot, a result or being seen once at the service.",
+      "include": "Waiting times, delays starting or finishing appointments, time to get a result or a referral.",
+      "exclude": "Who caused the wait or what should be done about it; the mere fact of being kept waiting with no mention of time is not this value.",
+      "nearest": [],
+      "distinct_test": "First starter in this facet; no earlier value to separate from."
+     },
+     {
+      "label": "staff attitude",
+      "definition": "How staff personally treat the patient: kindness, respect, courtesy, dignity and empathy.",
+      "include": "Comments on how staff behaved toward the patient as a person, positive or negative.",
+      "exclude": "How well staff explained things or communicated information (communication and information).",
+      "nearest": [
+       "waiting and timeliness"
+      ],
+      "distinct_test": "Concerns the manner of people, not timing of the service."
+     },
+     {
+      "label": "communication and information",
+      "definition": "What staff told the patient, how clearly, and what written or verbal information was provided.",
+      "include": "Explanations, clarity of advice, leaflets, letters, phone messages, being kept informed.",
+      "exclude": "Manner or kindness of the staff member (staff attitude) and whether the information was missing or wrong at the level of a process failure.",
+      "nearest": [
+       "staff attitude"
+      ],
+      "distinct_test": "Concerns the content and clarity of what is conveyed, not how the person behaves."
+     },
+     {
+      "label": "clinical care",
+      "definition": "The medical or nursing care itself: diagnosis, treatment, procedures and their outcomes.",
+      "include": "Quality or appropriateness of diagnosis, treatment, prescribing, procedures, aftercare clinically.",
+      "exclude": "Manner of staff (staff attitude) or how information was given (communication and information).",
+      "nearest": [
+       "communication and information"
+      ],
+      "distinct_test": "Concerns what was done clinically, not how it was explained or how staff behaved."
+     },
+     {
+      "label": "access and booking",
+      "definition": "Getting into the service at all: making contact, booking, cancelling, choosing a time or location, and entry conditions.",
+      "include": "Difficulty booking, phoning, getting through, transport or location for the patient, eligibility to be seen.",
+      "exclude": "Time spent waiting once in the system (waiting and timeliness).",
+      "nearest": [
+       "waiting and timeliness"
+      ],
+      "distinct_test": "Concerns getting in or booking, not the duration of the wait after entry."
+     },
+     {
+      "label": "facilities and environment",
+      "definition": "The physical place and its condition: cleanliness, comfort, privacy, signage, parking and equipment.",
+      "include": "Dirty rooms, noise, lack of privacy, uncomfortable seating, poor signage, broken equipment.",
+      "exclude": "Service delivery or staff behaviour that happens inside the place.",
+      "nearest": [
+       "access and booking"
+      ],
+      "distinct_test": "Concerns the physical surroundings and equipment, not people or procedures."
+     }
+    ]
+   },
+   {
+    "id": "problem",
+    "name": "What went wrong",
+    "captures": "The kind of failure or shortcoming the respondent reports, as an evaluation of what happened, independent of where it happened or what fix is proposed.",
+    "distinct_test": "If you can state the failure ('too slow', 'rude') without naming the part of the service it happened in, it is a problem; if you can change the failure without changing the part of the service, they are different facets.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "too slow",
+      "definition": "The service took longer than the patient expected or thought reasonable.",
+      "include": "Complaints that something took too long, was late, or was delayed.",
+      "exclude": "Complaints about being hard to reach or book in, which are access problems.",
+      "nearest": [],
+      "distinct_test": "First starter in this facet; no earlier value to separate from."
+     },
+     {
+      "label": "rude or unhelpful",
+      "definition": "Staff were unkind, dismissive, disrespectful or unwilling to help.",
+      "include": "Complaints that staff were rude, uncaring, unhelpful or dismissive.",
+      "exclude": "Failures to explain things clearly without any sign of unkindness.",
+      "nearest": [
+       "too slow"
+      ],
+      "distinct_test": "Judges the way people acted; 'too slow' judges how long something took."
+     },
+     {
+      "label": "unclear or missing information",
+      "definition": "The patient did not get, or could not understand, information they needed.",
+      "include": "Not told what was happening, unclear instructions, information missing or wrong.",
+      "exclude": "Staff being unkind while giving information.",
+      "nearest": [
+       "rude or unhelpful"
+      ],
+      "distinct_test": "Judges the absence or clarity of information, not the attitude of staff."
+     },
+     {
+      "label": "poor clinical outcome",
+      "definition": "The treatment or clinical handling was felt to be wrong, incomplete or harmful.",
+      "include": "Complaints about misdiagnosis, wrong treatment, errors, or care that did not help.",
+      "exclude": "Complaints only about waiting, manner or information.",
+      "nearest": [
+       "unclear or missing information"
+      ],
+      "distinct_test": "Judges the medical result or clinical handling, not how the patient was communicated with."
+     },
+     {
+      "label": "hard to access",
+      "definition": "The patient found it difficult to get in, to book or to reach the service.",
+      "include": "Problems booking, phoning, getting an appointment, distance or transport difficulties.",
+      "exclude": "Complaints about how long the wait was once inside.",
+      "nearest": [
+       "too slow"
+      ],
+      "distinct_test": "Judges the difficulty of getting in, not how long the time inside took."
+     },
+     {
+      "label": "poor environment",
+      "definition": "The physical surroundings were felt to be unpleasant, unsafe or unsuitable.",
+      "include": "Dirt, noise, lack of privacy, uncomfortable conditions, broken equipment.",
+      "exclude": "Staff behaviour or clinical problems that happened in the same place.",
+      "nearest": [
+       "hard to access"
+      ],
+      "distinct_test": "Judges the physical state of the surroundings, not access or people."
+     }
+    ]
+   },
+   {
+    "id": "change",
+    "name": "What should change",
+    "captures": "The kind of action or remedy the respondent asks for or implies, including the answer that nothing should change.",
+    "distinct_test": "If you can change the action without changing the part of the service it concerns, the action is a separate facet; if the action means the same thing whichever part of the service it applies to, it belongs here and not in part of the service.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "nothing to change",
+      "definition": "The respondent says there is nothing to improve, can't think of anything, or gives no remedy because they are satisfied.",
+      "include": "'Nothing', 'none', 'can't think of anything', 'all fine', 'no', blank-like answers, praise with no suggested action.",
+      "exclude": "Any specific action or suggestion, however small.",
+      "nearest": [],
+      "distinct_test": "First starter in this facet; no earlier value to separate from."
+     },
+     {
+      "label": "more staff or capacity",
+      "definition": "Add more people, time or resources to the service so it can deal with demand.",
+      "include": "Asking for more staff, more appointments, more beds, more clinics, more time with clinicians.",
+      "exclude": "Asking staff to behave differently without more of them, or changing how work is organised.",
+      "nearest": [
+       "nothing to change"
+      ],
+      "distinct_test": "Adds more of the resource; does not change how the resource behaves or is organised."
+     },
+     {
+      "label": "staff behaviour change",
+      "definition": "Ask staff to treat people differently: kinder, more respectful, more patient, more attentive.",
+      "include": "Requests for staff to be friendlier, listen, show empathy, or training in manners.",
+      "exclude": "Asking for clearer information to be given (better information) or more staff.",
+      "nearest": [
+       "more staff or capacity"
+      ],
+      "distinct_test": "Changes how existing people behave, not how many there are or what they tell patients."
+     },
+     {
+      "label": "better information",
+      "definition": "Give patients clearer, fuller or earlier information, in writing or in conversation.",
+      "include": "Requests for explanations, leaflets, updates, letters, phone calls, clearer instructions.",
+      "exclude": "Changing the staff member's manner (staff behaviour change).",
+      "nearest": [
+       "staff behaviour change"
+      ],
+      "distinct_test": "Changes the content or timing of what patients are told, not how people act."
+     },
+     {
+      "label": "process or scheduling change",
+      "definition": "Change how the service is organised: booking systems, order of work, scheduling, referral routes, handovers.",
+      "include": "Requests to change booking systems, appointment times, triage, referrals, or the flow of patients.",
+      "exclude": "Adding more people or resources (more staff or capacity).",
+      "nearest": [
+       "more staff or capacity"
+      ],
+      "distinct_test": "Changes how work is arranged, not how much resource is available."
+     },
+     {
+      "label": "facilities or environment improvement",
+      "definition": "Improve the physical premises, equipment or comfort.",
+      "include": "Requests for cleaner rooms, better seating, privacy, parking, signage, updated equipment.",
+      "exclude": "Changing how people or procedures work.",
+      "nearest": [
+       "process or scheduling change"
+      ],
+      "distinct_test": "Changes the physical place or equipment, not procedures or people."
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "problem_fixed_by_change",
+    "from": "problem",
+    "to": "change",
+    "name": "is fixed by",
+    "meaning": "A change of the given kind would remedy the failure reported, so a researcher can count how often a complaint points to its own remedy."
+   },
+   {
+    "id": "change_aimed_at_aspect",
+    "from": "change",
+    "to": "aspect",
+    "name": "is aimed at",
+    "meaning": "The requested change concerns the given part of the service or experience."
+   },
+   {
+    "id": "problem_occurs_in_aspect",
+    "from": "problem",
+    "to": "aspect",
+    "name": "occurs in",
+    "meaning": "The reported failure happened in the given part of the service or experience."
+   }
+  ],
+  "statement_rule": "One statement is one distinct point about what went wrong or what should change, located in one part of the service; an answer that makes two separate points becomes two statements. An answer such as 'nothing' or 'can't think of anything' is one statement whose change value is 'nothing to change'."
+ },
+ "vocab": {
+  "aspect": [
+   {
+    "id": "aspect:T001",
+    "label": "waiting and timeliness",
+    "definition": "The time spent waiting for an appointment, a slot, a result or being seen once at the service.",
+    "include": "Waiting times, delays starting or finishing appointments, time to get a result or a referral.",
+    "exclude": "Who caused the wait or what should be done about it; the mere fact of being kept waiting with no mention of time is not this value.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "First starter in this facet; no earlier value to separate from."
+   },
+   {
+    "id": "aspect:T002",
+    "label": "staff attitude",
+    "definition": "How staff personally treat the patient: kindness, respect, courtesy, dignity and empathy.",
+    "include": "Comments on how staff behaved toward the patient as a person, positive or negative.",
+    "exclude": "How well staff explained things or communicated information (communication and information).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Concerns the manner of people, not timing of the service."
+   },
+   {
+    "id": "aspect:T003",
+    "label": "communication and information",
+    "definition": "What staff told the patient, how clearly, and what written or verbal information was provided.",
+    "include": "Explanations, clarity of advice, leaflets, letters, phone messages, being kept informed.",
+    "exclude": "Manner or kindness of the staff member (staff attitude) and whether the information was missing or wrong at the level of a process failure.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "Concerns the content and clarity of what is conveyed, not how the person behaves."
+   },
+   {
+    "id": "aspect:T004",
+    "label": "clinical care",
+    "definition": "The medical or nursing care itself: diagnosis, treatment, procedures and their outcomes.",
+    "include": "Quality or appropriateness of diagnosis, treatment, prescribing, procedures, aftercare clinically.",
+    "exclude": "Manner of staff (staff attitude) or how information was given (communication and information).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Concerns what was done clinically, not how it was explained or how staff behaved."
+   },
+   {
+    "id": "aspect:T005",
+    "label": "access and booking",
+    "definition": "Getting into the service at all: making contact, booking, cancelling, choosing a time or location, and entry conditions.",
+    "include": "Difficulty booking, phoning, getting through, transport or location for the patient, eligibility to be seen.",
+    "exclude": "Time spent waiting once in the system (waiting and timeliness).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Concerns getting in or booking, not the duration of the wait after entry."
+   },
+   {
+    "id": "aspect:T006",
+    "label": "facilities and environment",
+    "definition": "The physical place and its condition: cleanliness, comfort, privacy, signage, parking and equipment.",
+    "include": "Dirty rooms, noise, lack of privacy, uncomfortable seating, poor signage, broken equipment.",
+    "exclude": "Service delivery or staff behaviour that happens inside the place.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T005"
+    ],
+    "distinct_test": "Concerns the physical surroundings and equipment, not people or procedures."
+   }
+  ],
+  "problem": [
+   {
+    "id": "problem:T001",
+    "label": "too slow",
+    "definition": "The service took longer than the patient expected or thought reasonable.",
+    "include": "Complaints that something took too long, was late, or was delayed.",
+    "exclude": "Complaints about being hard to reach or book in, which are access problems.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "First starter in this facet; no earlier value to separate from."
+   },
+   {
+    "id": "problem:T002",
+    "label": "rude or unhelpful",
+    "definition": "Staff were unkind, dismissive, disrespectful or unwilling to help.",
+    "include": "Complaints that staff were rude, uncaring, unhelpful or dismissive.",
+    "exclude": "Failures to explain things clearly without any sign of unkindness.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Judges the way people acted; 'too slow' judges how long something took."
+   },
+   {
+    "id": "problem:T003",
+    "label": "unclear or missing information",
+    "definition": "The patient did not get, or could not understand, information they needed.",
+    "include": "Not told what was happening, unclear instructions, information missing or wrong.",
+    "exclude": "Staff being unkind while giving information.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "Judges the absence or clarity of information, not the attitude of staff."
+   },
+   {
+    "id": "problem:T004",
+    "label": "poor clinical outcome",
+    "definition": "The treatment or clinical handling was felt to be wrong, incomplete or harmful.",
+    "include": "Complaints about misdiagnosis, wrong treatment, errors, or care that did not help.",
+    "exclude": "Complaints only about waiting, manner or information.",
+    "status": "provisional",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Judges the medical result or clinical handling, not how the patient was communicated with."
+   },
+   {
+    "id": "problem:T005",
+    "label": "hard to access",
+    "definition": "The patient found it difficult to get in, to book or to reach the service.",
+    "include": "Problems booking, phoning, getting an appointment, distance or transport difficulties.",
+    "exclude": "Complaints about how long the wait was once inside.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Judges the difficulty of getting in, not how long the time inside took."
+   },
+   {
+    "id": "problem:T006",
+    "label": "poor environment",
+    "definition": "The physical surroundings were felt to be unpleasant, unsafe or unsuitable.",
+    "include": "Dirt, noise, lack of privacy, uncomfortable conditions, broken equipment.",
+    "exclude": "Staff behaviour or clinical problems that happened in the same place.",
+    "status": "provisional",
+    "introduced_by": "schema",
+    "nearest": [
+     "T005"
+    ],
+    "distinct_test": "Judges the physical state of the surroundings, not access or people."
+   },
+   {
+    "id": "problem:T007",
+    "label": "short-staffed or under-resourced",
+    "definition": "The service did not have enough staff, time or capacity to meet demand, as the respondent reports it.",
+    "include": "Staff shortages, wards or clinics short-staffed, the service stretched or overloaded.",
+    "exclude": "A delay the respondent reports without naming a shortage of people or capacity (too slow).",
+    "status": "provisional",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T001",
+     "T005"
+    ],
+    "distinct_test": "Coded when the respondent names a shortage of people or capacity as the failure; too slow is coded when only the delay itself is reported."
+   }
+  ],
+  "change": [
+   {
+    "id": "change:T001",
+    "label": "nothing to change",
+    "definition": "The respondent says there is nothing to improve, can't think of anything, or gives no remedy because they are satisfied.",
+    "include": "'Nothing', 'none', 'can't think of anything', 'all fine', 'no', blank-like answers, praise with no suggested action.",
+    "exclude": "Any specific action or suggestion, however small.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "First starter in this facet; no earlier value to separate from."
+   },
+   {
+    "id": "change:T002",
+    "label": "more staff or capacity",
+    "definition": "Add more people, time or resources to the service so it can deal with demand.",
+    "include": "Asking for more staff, more appointments, more beds, more clinics, more time with clinicians.",
+    "exclude": "Asking staff to behave differently without more of them, or changing how work is organised.",
+    "status": "provisional",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Adds more of the resource; does not change how the resource behaves or is organised."
+   },
+   {
+    "id": "change:T003",
+    "label": "staff behaviour change",
+    "definition": "Ask staff to treat people differently: kinder, more respectful, more patient, more attentive.",
+    "include": "Requests for staff to be friendlier, listen, show empathy, or training in manners.",
+    "exclude": "Asking for clearer information to be given (better information) or more staff.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "Changes how existing people behave, not how many there are or what they tell patients."
+   },
+   {
+    "id": "change:T004",
+    "label": "better information",
+    "definition": "Give patients clearer, fuller or earlier information, in writing or in conversation.",
+    "include": "Requests for explanations, leaflets, updates, letters, phone calls, clearer instructions.",
+    "exclude": "Changing the staff member's manner (staff behaviour change).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Changes the content or timing of what patients are told, not how people act."
+   },
+   {
+    "id": "change:T005",
+    "label": "process or scheduling change",
+    "definition": "Change how the service is organised: booking systems, order of work, scheduling, referral routes, handovers.",
+    "include": "Requests to change booking systems, appointment times, triage, referrals, or the flow of patients.",
+    "exclude": "Adding more people or resources (more staff or capacity).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "Changes how work is arranged, not how much resource is available."
+   },
+   {
+    "id": "change:T006",
+    "label": "facilities or environment improvement",
+    "definition": "Improve the physical premises, equipment or comfort.",
+    "include": "Requests for cleaner rooms, better seating, privacy, parking, signage, updated equipment.",
+    "exclude": "Changing how people or procedures work.",
+    "status": "provisional",
+    "introduced_by": "schema",
+    "nearest": [
+     "T005"
+    ],
+    "distinct_test": "Changes the physical place or equipment, not procedures or people."
+   }
+  ]
+ },
+ "graph": {
+  "answers": 100,
+  "uncodable": 15,
+  "statements": 105,
+  "nodes": [
+   {
+    "facet": "aspect",
+    "term": "T002",
+    "label": "staff attitude",
+    "status": "active",
+    "respondents": 18
+   },
+   {
+    "facet": "aspect",
+    "term": "T001",
+    "label": "waiting and timeliness",
+    "status": "active",
+    "respondents": 16
+   },
+   {
+    "facet": "aspect",
+    "term": "T005",
+    "label": "access and booking",
+    "status": "active",
+    "respondents": 15
+   },
+   {
+    "facet": "aspect",
+    "term": "T004",
+    "label": "clinical care",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "aspect",
+    "term": "T003",
+    "label": "communication and information",
+    "status": "active",
+    "respondents": 3
+   },
+   {
+    "facet": "aspect",
+    "term": "T006",
+    "label": "facilities and environment",
+    "status": "active",
+    "respondents": 3
+   },
+   {
+    "facet": "change",
+    "term": "T001",
+    "label": "nothing to change",
+    "status": "active",
+    "respondents": 54
+   },
+   {
+    "facet": "change",
+    "term": "T005",
+    "label": "process or scheduling change",
+    "status": "active",
+    "respondents": 7
+   },
+   {
+    "facet": "change",
+    "term": "T003",
+    "label": "staff behaviour change",
+    "status": "active",
+    "respondents": 5
+   },
+   {
+    "facet": "change",
+    "term": "T004",
+    "label": "better information",
+    "status": "active",
+    "respondents": 3
+   },
+   {
+    "facet": "change",
+    "term": "T006",
+    "label": "facilities or environment improvement",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "change",
+    "term": "T002",
+    "label": "more staff or capacity",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "problem",
+    "term": "T001",
+    "label": "too slow",
+    "status": "active",
+    "respondents": 10
+   },
+   {
+    "facet": "problem",
+    "term": "T005",
+    "label": "hard to access",
+    "status": "active",
+    "respondents": 7
+   },
+   {
+    "facet": "problem",
+    "term": "T002",
+    "label": "rude or unhelpful",
+    "status": "active",
+    "respondents": 5
+   },
+   {
+    "facet": "problem",
+    "term": "T003",
+    "label": "unclear or missing information",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "problem",
+    "term": "T007",
+    "label": "short-staffed or under-resourced",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "problem",
+    "term": "T006",
+    "label": "poor environment",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "problem",
+    "term": "T004",
+    "label": "poor clinical outcome",
+    "status": "provisional",
+    "respondents": 1
+   }
+  ],
+  "edges": [
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T001",
+    "target": "aspect:T002",
+    "source_label": "nothing to change",
+    "target_label": "staff attitude",
+    "respondents": 13
+   },
+   {
+    "relation": "problem_occurs_in_aspect",
+    "name": "occurs in",
+    "source": "problem:T001",
+    "target": "aspect:T001",
+    "source_label": "too slow",
+    "target_label": "waiting and timeliness",
+    "respondents": 10
+   },
+   {
+    "relation": "problem_occurs_in_aspect",
+    "name": "occurs in",
+    "source": "problem:T005",
+    "target": "aspect:T005",
+    "source_label": "hard to access",
+    "target_label": "access and booking",
+    "respondents": 7
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T001",
+    "target": "aspect:T001",
+    "source_label": "nothing to change",
+    "target_label": "waiting and timeliness",
+    "respondents": 6
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T003",
+    "target": "aspect:T002",
+    "source_label": "staff behaviour change",
+    "target_label": "staff attitude",
+    "respondents": 5
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T002",
+    "target": "change:T003",
+    "source_label": "rude or unhelpful",
+    "target_label": "staff behaviour change",
+    "respondents": 4
+   },
+   {
+    "relation": "problem_occurs_in_aspect",
+    "name": "occurs in",
+    "source": "problem:T002",
+    "target": "aspect:T002",
+    "source_label": "rude or unhelpful",
+    "target_label": "staff attitude",
+    "respondents": 4
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T001",
+    "target": "aspect:T005",
+    "source_label": "nothing to change",
+    "target_label": "access and booking",
+    "respondents": 3
+   },
+   {
+    "relation": "problem_occurs_in_aspect",
+    "name": "occurs in",
+    "source": "problem:T003",
+    "target": "aspect:T003",
+    "source_label": "unclear or missing information",
+    "target_label": "communication and information",
+    "respondents": 3
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T005",
+    "target": "aspect:T005",
+    "source_label": "process or scheduling change",
+    "target_label": "access and booking",
+    "respondents": 3
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T003",
+    "target": "change:T004",
+    "source_label": "unclear or missing information",
+    "target_label": "better information",
+    "respondents": 2
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T004",
+    "target": "aspect:T003",
+    "source_label": "better information",
+    "target_label": "communication and information",
+    "respondents": 2
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T005",
+    "target": "aspect:T004",
+    "source_label": "process or scheduling change",
+    "target_label": "clinical care",
+    "respondents": 2
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T006",
+    "target": "change:T006",
+    "source_label": "poor environment",
+    "target_label": "facilities or environment improvement",
+    "respondents": 2
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T006",
+    "target": "aspect:T006",
+    "source_label": "facilities or environment improvement",
+    "target_label": "facilities and environment",
+    "respondents": 2
+   },
+   {
+    "relation": "problem_occurs_in_aspect",
+    "name": "occurs in",
+    "source": "problem:T006",
+    "target": "aspect:T006",
+    "source_label": "poor environment",
+    "target_label": "facilities and environment",
+    "respondents": 2
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T001",
+    "target": "aspect:T004",
+    "source_label": "nothing to change",
+    "target_label": "clinical care",
+    "respondents": 2
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T001",
+    "target": "change:T005",
+    "source_label": "too slow",
+    "target_label": "process or scheduling change",
+    "respondents": 1
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T005",
+    "target": "aspect:T001",
+    "source_label": "process or scheduling change",
+    "target_label": "waiting and timeliness",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T007",
+    "target": "change:T002",
+    "source_label": "short-staffed or under-resourced",
+    "target_label": "more staff or capacity",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_occurs_in_aspect",
+    "name": "occurs in",
+    "source": "problem:T004",
+    "target": "aspect:T004",
+    "source_label": "poor clinical outcome",
+    "target_label": "clinical care",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T004",
+    "target": "change:T005",
+    "source_label": "poor clinical outcome",
+    "target_label": "process or scheduling change",
+    "respondents": 1
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T001",
+    "target": "aspect:T006",
+    "source_label": "nothing to change",
+    "target_label": "facilities and environment",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T005",
+    "target": "change:T004",
+    "source_label": "hard to access",
+    "target_label": "better information",
+    "respondents": 1
+   },
+   {
+    "relation": "change_aimed_at_aspect",
+    "name": "is aimed at",
+    "source": "change:T004",
+    "target": "aspect:T005",
+    "source_label": "better information",
+    "target_label": "access and booking",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_fixed_by_change",
+    "name": "is fixed by",
+    "source": "problem:T003",
+    "target": "change:T005",
+    "source_label": "unclear or missing information",
+    "target_label": "process or scheduling change",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_occurs_in_aspect",
+    "name": "occurs in",
+    "source": "problem:T003",
+    "target": "aspect:T005",
+    "source_label": "unclear or missing information",
+    "target_label": "access and booking",
+    "respondents": 1
+   }
+  ]
+ },
+ "examples": {
+  "aspect:T002": [
+   "Respect the patient",
+   "Pleasant helpful staff.",
+   "Helpful and empathetic ambulance crew/staff."
+  ],
+  "change:T001": [
+   "Nothing.",
+   "Nothing",
+   "None"
+  ],
+  "aspect:T001": [
+   "Got the ambulance there quicker",
+   "Having to be ready two hours before pick up.",
+   "Always arrived out of times. Polite and helpful."
+  ],
+  "problem:T001": [
+   "Got the ambulance there quicker",
+   "Having to be ready two hours before pick up.",
+   "Late arrival (1 and 1/2 hours) over 2 hours to depart."
+  ],
+  "change:T005": [
+   "Change the LTS system so we can get used to mixing with others having spent so long in isolation.",
+   "Not sure if there is a submit button for my referral, so not sure if it has gone through or not online.",
+   "The transition from the crisis team to being seen by someone from the local community mental health team was too long (8 weeks), during which my mental health began to worsen."
+  ],
+  "problem:T007": [
+   "More staff on the ward, they are so short staffed at times."
+  ],
+  "change:T002": [
+   "More staff on the ward, they are so short staffed at times."
+  ],
+  "change:T003": [
+   "Respect the patient",
+   "Tended not to listen. Kept repeating same question.",
+   "Maybe don’t ask if he can write when lying on the floor with a head cut and bleeding"
+  ],
+  "aspect:T003": [
+   "They tried their hardest but didn't explain it well."
+  ],
+  "problem:T003": [
+   "They tried their hardest but didn't explain it well.",
+   "Not sure if there is a submit button for my referral, so not sure if it has gone through or not online."
+  ],
+  "change:T004": [
+   "They tried their hardest but didn't explain it well."
+  ],
+  "aspect:T006": [
+   "Maybe have a softer ride lol. 😊",
+   "The vehicle was clean, the crew were nice and got me there on time."
+  ],
+  "problem:T002": [
+   "Tended not to listen. Kept repeating same question.",
+   "Maybe don’t ask if he can write when lying on the floor with a head cut and bleeding",
+   "The ambulance men on this occasion were not listening fully and one made a comment which was inappropriate"
+  ],
+  "aspect:T005": [
+   "It took half an hour before I spoke to someone in",
+   "I was on hold for an hour before I got to speak to someone",
+   "I will be lost if I did not have transport to take me to the hospital."
+  ],
+  "problem:T005": [
+   "It took half an hour before I spoke to someone in",
+   "I was on hold for an hour before I got to speak to someone",
+   "Was unable to actually book an appointment at dental hospital through 111"
+  ],
+  "aspect:T004": [
+   "The person asked all the right question and listened to my answers."
+  ],
+  "problem:T006": [
+   "Maybe have a softer ride lol. 😊"
+  ],
+  "change:T006": [
+   "Maybe have a softer ride lol. 😊"
+  ]
+ },
+ "uncodable_top": [
+  {
+   "text": "did not answer",
+   "n": 13
+  },
+  {
+   "text": "because it's true.",
+   "n": 1
+  }
+ ],
+ "statements_per_answer": {
+  "1": 69,
+  "2": 13,
+  "3": 2,
+  "4": 1
+ },
+ "governance_log": [
+  {
+   "facet": "aspect",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T001",
+   "label": "waiting and timeliness",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "aspect",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T002",
+   "label": "staff attitude",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "aspect",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T003",
+   "label": "communication and information",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "aspect",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T004",
+   "label": "clinical care",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "aspect",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T005",
+   "label": "access and booking",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "aspect",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T006",
+   "label": "facilities and environment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "aspect",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:27:05",
+   "note": "schema"
+  },
+  {
+   "facet": "aspect",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:27:59",
+   "term": "T002",
+   "evidence": {
+    "respondents": 6
+   }
+  },
+  {
+   "facet": "aspect",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:27:59",
+   "term": "T001",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "aspect",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T005",
+   "evidence": {
+    "respondents": 11
+   }
+  },
+  {
+   "facet": "aspect",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T003",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "aspect",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T004",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "aspect",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T006",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "problem",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T001",
+   "label": "too slow",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "problem",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T002",
+   "label": "rude or unhelpful",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "problem",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T003",
+   "label": "unclear or missing information",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "problem",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T004",
+   "label": "poor clinical outcome",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "problem",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T005",
+   "label": "hard to access",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "problem",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T006",
+   "label": "poor environment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "problem",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:27:05",
+   "note": "schema"
+  },
+  {
+   "facet": "problem",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:27:58",
+   "term": "T007",
+   "label": "short-staffed or under-resourced",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "problem",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T001",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "problem",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T003",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "problem",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T005",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "problem",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:29:30",
+   "term": "T002",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "change",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T001",
+   "label": "nothing to change",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "change",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T002",
+   "label": "more staff or capacity",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "change",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T003",
+   "label": "staff behaviour change",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "change",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T004",
+   "label": "better information",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "change",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T005",
+   "label": "process or scheduling change",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "change",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:27:05",
+   "term": "T006",
+   "label": "facilities or environment improvement",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "change",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:27:05",
+   "note": "schema"
+  },
+  {
+   "facet": "change",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:27:59",
+   "term": "T001",
+   "evidence": {
+    "respondents": 14
+   }
+  },
+  {
+   "facet": "change",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T005",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "change",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:28:52",
+   "term": "T004",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "change",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:29:30",
+   "term": "T003",
+   "evidence": {
+    "respondents": 5
+   }
+  }
+ ],
+ "steps": 4
+}
