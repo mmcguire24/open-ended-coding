@@ -21,7 +21,7 @@ SPLIT_SEED = 20261203
 # Dataset switch: INDUCE_DATASET=bes (default) or nhs. Each dataset has its own cache
 # directory (splits, embeddings, thresholds, runs), so the two can never mix.
 DATASET = os.environ.get("INDUCE_DATASET", "bes")
-if DATASET not in ("bes", "nhs", "anes", "anes_mip"):
+if DATASET not in ("bes", "nhs", "anes", "anes_mip", "cfpb_sl"):
     raise SystemExit(f"unknown INDUCE_DATASET {DATASET!r}")
 CACHE = os.path.join(ROOT, "data", "raw", "induce" if DATASET == "bes" else f"induce_{DATASET}")
 
@@ -48,6 +48,16 @@ elif DATASET == "anes_mip":
                 "presidential election in the American National Election Study, a survey of US adults. Respondents "
                 "could name up to three problems.)")
     QUESTION_VERIFIED = False  # SDA codebook confirms the item (post-election, up to 3 mentions), not the wording
+elif DATASET == "cfpb_sl":
+    # CFPB consumer complaints about student loans, Nov-Dec 2024 (docs/plan_question_graph.md section 12).
+    # Only the narrative is read. The consumer's own product, issue and sub-issue choices are in a separate
+    # reference file that no builder step reads; the question names the product only because all complaints share it.
+    SPLIT_TARGETS = {"dev": 500, "map": 200}                    # rest -> "test"
+    QUESTION = ("What happened? (The free-text box of a consumer complaint to the US Consumer Financial Protection "
+                "Bureau. Every complaint here is about a student loan. The consumer describes the problem in their "
+                "own words; the Bureau replaces names, dates and some amounts with XXXX before publishing.)")
+    QUESTION_VERIFIED = False  # the form's prompt wording is from the CFPB database documentation, not checked live
+    CFPB_MAX_WORDS = 600       # longer narratives (5.6 %) are excluded, fixed before any model call
 else:
     # NHS Friends and Family Test, "could improve" follow-up (pxtextmining v6 data; docs/plan_nhs_pilot.md).
     # Two wordings of the same follow-up are pooled, as pxtextmining's own q_map does.
@@ -57,6 +67,7 @@ else:
     QUESTION_VERIFIED = True   # exact wordings are in the data's "FFT question" column
 NHS_FILE = os.path.join(ROOT, "data", "raw", "px", "repo", "datasets", "v6framework_230831.csv")
 ANES_FILE = os.path.join(ROOT, "data", "raw", "anes_hg", "likes_dislikes_text_formatted_v2_with_08.csv")
+CFPB_FILE = os.path.join(ROOT, "data", "raw", "cfpb_sl", "narratives.csv")   # python3 -m induce.fetch_cfpb
 ANES_QUESTIONS = {"dislike_pty_dem": "Democratic", "dislike_pty_rep": "Republican"}
 ANES_MIP_FILE = os.path.join(ROOT, "data", "raw", "anes_hg", "mips_text_formatted_v2.csv")
 NHS_QUESTIONS = ("How could we improve?", "What could we do better?")
@@ -96,6 +107,12 @@ def _read_anes_mip():
     return d.drop_duplicates("respondent_id").reset_index(drop=True)
 
 
+def _read_cfpb():
+    d = pd.read_csv(CFPB_FILE, dtype={"complaint_id": str})
+    d = d[d.text.notna() & (d.text.str.split().str.len() <= CFPB_MAX_WORDS)]
+    return d.drop_duplicates("complaint_id").reset_index(drop=True)
+
+
 def load_builder():
     """Answers without any code column. Columns: aid, respondent, wave, text.
     (For NHS, 'wave' is 0: the data has no waves.)"""
@@ -109,6 +126,10 @@ def load_builder():
         return pd.DataFrame({"aid": ("2020_" + d.respondent_id.astype(str) + "_mip").to_numpy(),
                              "respondent": d.respondent_id.astype(str).to_numpy(), "wave": 0,
                              "text": d.text.astype(str).str.strip().to_numpy()})
+    if DATASET == "cfpb_sl":
+        d = _read_cfpb()      # narrative only: no product, issue, sub-issue or company column reaches a model
+        return pd.DataFrame({"aid": ("cfpb_" + d.complaint_id).to_numpy(), "respondent": d.complaint_id.to_numpy(),
+                             "wave": 0, "text": d.text.astype(str).to_numpy()})
     if DATASET == "nhs":
         d = _read_nhs()
         return pd.DataFrame({"aid": d["Comment ID"].astype(str).to_numpy(),

@@ -256,6 +256,31 @@ The party-dislike question (section 10) is really two questions, one per party, 
 - **Everything else as in 10.3 and 10.4:** the five replicates and the medoid rule; 300 dev answers (run 1); the review metrics and flags; one revision; 200 test answers encoded twice (run 2 question-only, run 3 revised, order seed 1). The primary outcome is the missed-point rate, with Wilson intervals, the Newcombe paired difference and exact McNemar; the same secondary outcomes; cost per 100 answers.
 - **Not claimed:** no graph-vs-flat result. The H8 baseline comparison is still open.
 
+## 12. CFPB student-loan complaints: steps A–C on long free-text narratives (addendum)
+
+Written 2026-12-04, before any model call on these texts, at the user's request.
+
+### 12.1 Why
+
+A third question, outside surveys, with much longer answers (median 158 words against 16 for "most important problem"). Every complaint is scoped to one product the consumer picked on the form, so restricting to one product makes it a single question about one kind of thing (unlike the pooled party question).
+
+### 12.2 Data
+
+- **Source:** CFPB Consumer Complaint Database Narratives Archive, export 8 (complaints received 1 November – 31 December 2024). Public. Fetched by `python3 -m induce.fetch_cfpb` into `data/raw/cfpb_sl/` (gitignored).
+- **Scope:** product "Student loan", non-empty narrative: 1,227 complaints. No exact duplicates.
+- **Length rule, fixed now:** narratives over 600 words (69, 5.6 %) are excluded, so a batch fits in one request. 1,158 remain.
+- **Unit and splits:** one narrative per complaint (the data has no consumer id). Seed 20261203: dev 500, map 200, test 458.
+- **Question given to every model step:** "What happened?", with context that it is a CFPB complaint about a student loan and that the Bureau redacts details as XXXX (`induce/data.py`). The product is named because all texts share it.
+- **Preset labels withheld:** the consumer's sub-product, issue and sub-issue choices, and the company, are written to a separate `reference.csv` that no builder step reads. No prompt, schema or example is written from them. They may be used later only as a reference for scoring, under a plan written before that use.
+
+### 12.3 Steps
+
+- **A. Schema stability:** five replicates from the question alone; the medoid is the question-only schema (rule of 10.3).
+- **B. Encode dev:** the first 200 `dev` answers in run order (seed 1), run 1, **batches of 10** distinct texts (the texts are about 10 times longer than the MIP answers).
+- **C. Facet review** on those 200, with the metrics and flags of 10.3: re-encoding 100 answers with the vocabulary frozen (α, MASI), missed points on 50 answers, content-free prompt (deviation 4).
+- **Encoder:** the tool-less Haiku call through the headless CLI for every step (11.3).
+- **Not in this section:** the revision (D) and the held-out comparison (E). They need a new go-ahead and get their own outcomes written first. No graph-vs-flat claim.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
