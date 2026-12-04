@@ -230,6 +230,32 @@ Written 2026-12-04, after step E was reported and before any of these answers wa
 
 **Not claimed.** No graph-vs-flat result is claimed from this run; the H8 baseline comparison is still open.
 
+## 11. ANES 2020 "most important problem": the same procedure on a single question (addendum)
+
+Written 2026-12-04, before any model call on these answers, at the user's request.
+
+### 11.1 Why
+
+The party-dislike question (section 10) is really two questions, one per party, pooled under one schema with a party prefix. "Most important problem" is a single question asked of every respondent after the election, and its answers are the longest of the ANES texts in the capsule (median 16 words; a quarter have 32 or more). This section runs steps A–E of section 10 on it unchanged, except where stated below.
+
+### 11.2 Data
+
+- **Source:** ANES 2020 post-election open-ended "most important problems facing the country" (SDA codebook `nes2020full`: V202205, V202207 and V202209, mentions 1–3), from the same Hobbs & Green capsule file `mips_text_formatted_v2.csv` (`INDUCE_DATASET=anes_mip`).
+- **Unit:** one text per respondent, as released in the capsule. The capsule does not document whether it is the first mention only or the mentions together. No join marker appears consistently (";" or "//" in under 3 % of texts).
+- **Size:** 7,299 respondents with a non-empty answer, of 8,280 post-election cases.
+- **Splits:** by respondent, seed 20261203: dev 1,000, map 500, test 5,799.
+- **Wording:** the SDA codebook confirms the item, its timing and the three mentions, but gives no wording, and the ANES questionnaire site refuses automated access. The schema prompt uses "What do you think are the most important problems facing this country?" with that context; `QUESTION_VERIFIED = False`.
+- **Reference codes:** the capsule includes an ANES MIP code file (`anes_1988_on_mip_codes.R`). It has not been opened and is not used here, so no step is shaped by it.
+
+### 11.3 Differences from section 10
+
+- **Encoder for every model step** (schema replicates, encoding, re-encoding, missed-point checks, revision, held-out audits): the tool-less Haiku call through the headless CLI (`qgraph/encode_cli.sh`, section 10.5, deviation 3), not sub-agents. Gate 2b found it no worse than the sub-agents on the same requests.
+- **Missed-point prompt:** content-free. Its example of a recurring missing point no longer names any dimension (deviation 4).
+- **Batches:** 25 distinct texts per encoding request, as in section 10, because these answers are longer.
+- **No groups:** the question defines no groups, so there are no party nodes or party contrasts. Descriptive outputs are the graph, the values and relations with counts, and examples.
+- **Everything else as in 10.3 and 10.4:** the five replicates and the medoid rule; 300 dev answers (run 1); the review metrics and flags; one revision; 200 test answers encoded twice (run 2 question-only, run 3 revised, order seed 1). The primary outcome is the missed-point rate, with Wilson intervals, the Newcombe paired difference and exact McNemar; the same secondary outcomes; cost per 100 answers.
+- **Not claimed:** no graph-vs-flat result. The H8 baseline comparison is still open.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
@@ -274,4 +300,8 @@ Written 2026-12-04, after step E was reported and before any of these answers wa
        | group_served_or_harmed | 0.78 | 0.71 | −0.07 (−0.18, 0.03) | 0.81 |
 
        No interval lies below zero. `target` is below 0.667 and is reported as low reliability.
-
+4. **An example written from the ANES answers was in the missed-point prompt** (found 2026-12-04 while preparing section 11).
+   - **What:** the `MISSING` prompt asked for recurring missing points "phrased as a dimension a researcher might want (for example \"which group the party is said to serve\")". The orchestrator wrote that example after seeing ANES answers. It was in the prompt for the dev review (step C) and for every held-out audit (step E, both schemas).
+   - **Why it matters:** "group served" was the top recurring missing point in the review (12 of 50), and it motivated the revised schema's `group_served_or_harmed` facet. In step E the same example may have led the auditor to count that point as missed more often under the question-only schema, which has no such facet. That would widen the primary difference (63 % vs 45 %).
+   - **Status:** the ANES section 10 results stand as reported but carry this caveat until re-audited. A re-audit of both step E runs with the content-free prompt would measure the effect.
+   - **Fix:** the example was replaced by content-free wording before any section 11 call. The old text is recorded in `qgraph/prompts.py`.

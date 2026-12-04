@@ -21,7 +21,7 @@ SPLIT_SEED = 20261203
 # Dataset switch: INDUCE_DATASET=bes (default) or nhs. Each dataset has its own cache
 # directory (splits, embeddings, thresholds, runs), so the two can never mix.
 DATASET = os.environ.get("INDUCE_DATASET", "bes")
-if DATASET not in ("bes", "nhs", "anes"):
+if DATASET not in ("bes", "nhs", "anes", "anes_mip"):
     raise SystemExit(f"unknown INDUCE_DATASET {DATASET!r}")
 CACHE = os.path.join(ROOT, "data", "raw", "induce" if DATASET == "bes" else f"induce_{DATASET}")
 
@@ -39,6 +39,15 @@ elif DATASET == "anes":
                 "respondent was asked this about both major parties, and the open answer was asked only of those who "
                 "said there was something. Each answer is marked with the party it is about.)")
     QUESTION_VERIFIED = False  # check the wording against the ANES 2020 questionnaire before any test-split use
+elif DATASET == "anes_mip":
+    # ANES 2020 "most important problems facing the country" open-ends (docs/plan_question_graph.md section 11).
+    # One text per respondent as released in the Hobbs & Green capsule; the capsule does not document whether it is
+    # the first mention only or the (up to three) mentions together.
+    SPLIT_TARGETS = {"dev": 1000, "map": 500}                   # rest -> "test"
+    QUESTION = ("What do you think are the most important problems facing this country? (Asked after the 2020 "
+                "presidential election in the American National Election Study, a survey of US adults. Respondents "
+                "could name up to three problems.)")
+    QUESTION_VERIFIED = False  # SDA codebook confirms the item (post-election, up to 3 mentions), not the wording
 else:
     # NHS Friends and Family Test, "could improve" follow-up (pxtextmining v6 data; docs/plan_nhs_pilot.md).
     # Two wordings of the same follow-up are pooled, as pxtextmining's own q_map does.
@@ -49,6 +58,7 @@ else:
 NHS_FILE = os.path.join(ROOT, "data", "raw", "px", "repo", "datasets", "v6framework_230831.csv")
 ANES_FILE = os.path.join(ROOT, "data", "raw", "anes_hg", "likes_dislikes_text_formatted_v2_with_08.csv")
 ANES_QUESTIONS = {"dislike_pty_dem": "Democratic", "dislike_pty_rep": "Republican"}
+ANES_MIP_FILE = os.path.join(ROOT, "data", "raw", "anes_hg", "mips_text_formatted_v2.csv")
 NHS_QUESTIONS = ("How could we improve?", "What could we do better?")
 NHS_META = ("Comment ID", "Trust", "Respondent ID", "Date", "Service type 1", "Service type 2",
             "FFT categorical answer", "FFT question", "FFT answer", "Person identifiable info?", "Comment sentiment")
@@ -80,6 +90,12 @@ def _read_anes():
     return d
 
 
+def _read_anes_mip():
+    d = pd.read_csv(ANES_MIP_FILE, low_memory=False)
+    d = d[(d.survey_year == 2020) & d.text.notna()]
+    return d.drop_duplicates("respondent_id").reset_index(drop=True)
+
+
 def load_builder():
     """Answers without any code column. Columns: aid, respondent, wave, text.
     (For NHS, 'wave' is 0: the data has no waves.)"""
@@ -88,6 +104,11 @@ def load_builder():
         return pd.DataFrame({"aid": ("2020_" + d.respondent_id.astype(str) + "_" + d.question).to_numpy(),
                              "respondent": d.respondent_id.astype(str).to_numpy(), "wave": 0,
                              "text": ("[" + d.party + " Party] " + d.text.astype(str).str.strip()).to_numpy()})
+    if DATASET == "anes_mip":
+        d = _read_anes_mip()
+        return pd.DataFrame({"aid": ("2020_" + d.respondent_id.astype(str) + "_mip").to_numpy(),
+                             "respondent": d.respondent_id.astype(str).to_numpy(), "wave": 0,
+                             "text": d.text.astype(str).str.strip().to_numpy()})
     if DATASET == "nhs":
         d = _read_nhs()
         return pd.DataFrame({"aid": d["Comment ID"].astype(str).to_numpy(),

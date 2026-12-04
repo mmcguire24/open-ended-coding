@@ -35,7 +35,7 @@ ANES_PUBLIC = {
 
 
 def _possible_name(raw, anes_names=False):
-    if os.environ.get("INDUCE_DATASET") != "anes":
+    if os.environ.get("INDUCE_DATASET") not in ("anes", "anes_mip"):
         return possible_name(raw)
     if anes_names:          # user decision 2026-12-04: ANES examples keep names (public figures; ANES redacts PII)
         return False

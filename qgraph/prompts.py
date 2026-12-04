@@ -191,13 +191,17 @@ Task: for each answer, list the points the respondent made that the encoding doe
 no facet captures that kind of point or because no value fits. Do not list points that a different choice of an
 existing value would express; only points the scheme cannot express. Use [] if nothing is missing. Be brief
 (a few words per point). Then list up to 6 RECURRING kinds of missing point across answers, each with the
-answer ids that show it, phrased as a dimension a researcher might want (for example "which group the party
-is said to serve").
+answer ids that show it, phrased as a dimension a researcher might want (a short noun phrase naming the kind of
+point, not a quotation from an answer).
 
 Reply with ONE JSON object and nothing else:
 {{"answers": {{"M1": ["missing point", ...], "M2": []}},
  "recurring": ["kind of missing point (M3, M7, M12)"]}}
 """
+
+# Until 2026-12-04 (ANES dev review and held-out audits, plan section 10) MISSING ended its example list with
+# (for example "which group the party is said to serve"), an example written from the ANES answers; see plan
+# deviation 4. It was replaced by the content-free wording above before the ANES "most important problem" run.
 
 REVISE = """You are revising, once, the coding scheme for ONE open-ended survey question. The scheme was first
 designed from the question alone; it has now been used to encode answers, and a review measured how it works.
