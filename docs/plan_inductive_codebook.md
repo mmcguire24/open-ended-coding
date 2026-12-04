@@ -146,3 +146,38 @@ Made during milestone 2 (pilot, run 1, first 500 dev answers; see `docs/results/
 
 4. **LLM steps run by fresh Claude Haiku sub-agents, not the Opus 5.5 API** (section 9), because no API key was set. One new agent per step reads a single request file and writes one JSON reply; any agent making more than two tool calls is discarded. The orchestrating session, which has seen BES labels, writes no tags, terms or decisions. No structured-output enforcement: replies are parsed and checked by `induce/build.py`.
 5. **Forward references within one reply allowed** (section 5, step 2), fixed after the pilot. A proposal naming a NEW ref defined later in the same reply was refused in the pilot; such proposals now wait for their refs. The pilot was not re-run; full builds will start from scratch with the fixed code.
+
+## 12. Confirmatory run on BES, with H9 (addendum, 2026-12-04)
+
+Written before any LLM call of this run and before any look at `map` or `test` codes. It runs the section 7 scoring for H8 and the plan_question_graph section 7 primary outcome for H9 on the same splits, codebooks tagged the same way.
+
+**Methods (all built on `dev` only):**
+- **H8:** governed builds over all 5,001 `dev` answers (window 500, batch 100 distinct texts), started from scratch with the current code. The pilot run is moved to `run_1_pilot` and not used. Build 1 (seed 1) is the scored H8 codebook; build 2 (seed 2) is for stability.
+- **B1:** one call with the question and 500 random `dev` answers (seed 20261204), asked for a hierarchical codebook in the section 4 schema.
+- **B2:** bge-small embeddings of `dev` distinct texts, weighted by count. HDBSCAN, k-means k = 12 and k-means k = 50 (seed 1). `map` and `test` answers are assigned to the nearest centroid. No LLM naming, because names do not change the scores. For each primary outcome, the best of the three counts as B2, which is generous to the baseline.
+- **H9:** five fresh schema calls from the question (with the BES context line) and the medoid, as in plan_question_graph section 4. All `dev` answers are encoded with open vocabulary (batches of 50 distinct texts), and there is no revision step. The facet that holds the issue is chosen from the schema's facet definitions and recorded here before any answer is encoded. An answer's primary H9 tag is that facet's value in the first statement that fills it, or `none`.
+- **Recall probe (section 8):** one call, with no answers, asked to list the BES "most important issue" coding categories. The list is used as a flat codebook and scored like the others.
+
+**Frozen tagging.** Every codebook tags `map` and `test` with classification only and no new terms. H8, B1 and the probe use one frozen prompt (1–3 ids, most important first, or UNCODABLE) with batches of 100 distinct texts. H9 uses the qgraph frozen encoding prompt. Missing or invalid ids are re-asked once; what is still missing is scored as UNCODABLE.
+
+**LLM (deviation).** Every step uses a fresh tool-less Claude Haiku call through the headless CLI (`qgraph/encode_cli.sh`), the same for all methods. This replaces section 9's API plan and deviation 4's sub-agents.
+
+**Scoring (section 7, made exact).**
+- Reference: BES `label` (50 categories) and `label_small` (12). An answer is "in" an induced predictor if its primary tag is that term, or (for H8, B1 and the probe) in that term's subtree. B2 and H9 are flat.
+- For each BES category, the predictor with the highest F1 on `map` is fixed. Its F1 on `test` decides recovery (F1 ≥ 0.5).
+- **Primary 1:** the share of categories recovered, among those with at least one `test` answer. It is reported overall and for categories under 1 % of `test`, at both levels.
+- **Primary 2:** AMI between the primary tag and `label` (and `label_small`) on `test`.
+- **Uncertainty:** 1,000 bootstrap resamples of `test` respondents (seed 20261204), with the mapping held fixed. Paired differences between methods use the same resamples.
+- **Secondary:** uncodable share; prevalence TVD after mapping; stability ARI (H8 build 1 vs 2 on `test` primary tags; B2 k-means k = 50 with seed 1 vs seed 2); calls and tokens.
+- **Ceiling:** `human2` against `label` on the double-coded `test` answers: per-category F1 with categories matched by identity, and AMI.
+
+**Decisions.**
+- **H8:** as in section 7. Supported if build 1 beats B1 and B2 on both primary outcomes at 50 categories (point estimates), with stability ARI no lower than B2's. With two builds there is one ARI pair, not three (deviation).
+- **H9 (plan_question_graph section 7):** supported on BES if the issue facet beats both the H8 codebook (build 1) and B1 on both primary outcomes at 50 categories.
+- For both: a win is called "clear" only if the paired 95 % interval of the difference excludes 0.
+
+**Not run here.**
+- The H9 graph-component secondary (edge reproducibility against flat co-tag pairs). BES answers are mostly one issue in one word, so there is almost nothing relational to test. It needs a dataset with relations (ANES) and two H9 builds.
+- The NHS secondaries.
+
+**Cost estimate.** About 3 M Haiku tokens in all.

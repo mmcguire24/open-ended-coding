@@ -100,6 +100,8 @@ The pilot (section 8) scores nothing. The full test uses these outcomes.
 
 **Cost:** tokens per 100 answers.
 
+**Run (2026-12-04).** The BES primary outcome and its H8 and B1 baselines are run under `docs/plan_inductive_codebook.md` section 12, written before the run.
+
 ## 8. Pilot (this plan's first run)
 
 1. Derive schemas for the NHS and BES questions (one fresh agent each).
