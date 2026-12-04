@@ -338,9 +338,16 @@ def _promote(run, events):
 
 
 # ------------------------------------------------------------------ graph
+GROUP = {"anes": ("Party asked about", lambda aid: "Republican Party" if aid.endswith("_rep") else "Democratic Party")}
+
+
 def graph(run):
+    """Weighted graph. Where the question itself splits answers into groups (ANES: the party asked about), every
+    node and edge also carries respondents per group ("by_group"). The group comes from the question asked, not
+    from coding."""
     st, s = run.state, run.schema
     resp = dict(zip(*[_dev()[c] for c in ("aid", "respondent")]))
+    gname, gof = GROUP.get(DATASET, (None, None))
     node, edge = {}, {}
     rels = s.get("relations", [])
     n_unc = 0
@@ -352,18 +359,23 @@ def graph(run):
             v = {f: run.cbs[f].resolve(t) for f, t in stt.items()}
             v = {f: t for f, t in v.items() if t}
             for f, t in v.items():
-                node.setdefault((f, t), set()).add(resp[a])
+                node.setdefault((f, t), set()).add((resp[a], gof(a) if gof else None))
             for r in rels:
                 if r["from"] in v and r["to"] in v:
-                    edge.setdefault((r["id"], v[r["from"]], v[r["to"]]), set()).add(resp[a])
+                    edge.setdefault((r["id"], v[r["from"]], v[r["to"]]), set()).add((resp[a], gof(a) if gof else None))
     lab = lambda f, t: run.cbs[f].terms[t]["label"]
-    nodes = [dict(facet=f, term=t, label=lab(f, t), status=run.cbs[f].terms[t]["status"], respondents=len(r))
-             for (f, t), r in node.items()]
+    nresp = lambda r: len({x for x, _ in r})                    # respondents, whatever the group
+    bygrp = lambda r: dict(Counter(g for _, g in r)) if gof else None
+    nodes = [dict(facet=f, term=t, label=lab(f, t), status=run.cbs[f].terms[t]["status"], respondents=nresp(r),
+                  **({"by_group": bygrp(r)} if gof else {})) for (f, t), r in node.items()]
     rel = {r["id"]: r for r in rels}
     edges = [dict(relation=k, name=rel[k]["name"], source=f"{rel[k]['from']}:{a}", target=f"{rel[k]['to']}:{b}",
-                  source_label=lab(rel[k]["from"], a), target_label=lab(rel[k]["to"], b), respondents=len(r))
-             for (k, a, b), r in edge.items()]
-    return dict(answers=len(st["enc"]), uncodable=n_unc,
+                  source_label=lab(rel[k]["from"], a), target_label=lab(rel[k]["to"], b), respondents=nresp(r),
+                  **({"by_group": bygrp(r)} if gof else {})) for (k, a, b), r in edge.items()]
+    groups = None
+    if gof:
+        groups = dict(name=gname, answers=dict(Counter(gof(a) for a in st["enc"])))
+    return dict(answers=len(st["enc"]), uncodable=n_unc, groups=groups,
                 statements=sum(len(e) for e in st["enc"].values() if e != UNCODABLE),
                 nodes=sorted(nodes, key=lambda x: (x["facet"], -x["respondents"])),
                 edges=sorted(edges, key=lambda x: -x["respondents"]))

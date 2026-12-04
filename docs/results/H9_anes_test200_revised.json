@@ -831,6 +831,13 @@
  "graph": {
   "answers": 200,
   "uncodable": 2,
+  "groups": {
+   "name": "Party asked about",
+   "answers": {
+    "Democratic Party": 92,
+    "Republican Party": 108
+   }
+  },
   "statements": 389,
   "nodes": [
    {
@@ -838,231 +845,359 @@
     "term": "T001",
     "label": "dishonest, corrupt or incompetent",
     "status": "active",
-    "respondents": 75
+    "respondents": 75,
+    "by_group": {
+     "Republican Party": 46,
+     "Democratic Party": 30
+    }
    },
    {
     "facet": "conduct_fault",
     "term": "T002",
     "label": "divisive, hostile or arrogant",
     "status": "active",
-    "respondents": 40
+    "respondents": 40,
+    "by_group": {
+     "Republican Party": 29,
+     "Democratic Party": 11
+    }
    },
    {
     "facet": "conduct_fault",
     "term": "T003",
     "label": "subservient to a leader or faction",
     "status": "active",
-    "respondents": 24
+    "respondents": 24,
+    "by_group": {
+     "Republican Party": 21,
+     "Democratic Party": 3
+    }
    },
    {
     "facet": "conduct_fault",
     "term": "T006",
     "label": "inflexible or unwilling to compromise",
     "status": "active",
-    "respondents": 18
+    "respondents": 18,
+    "by_group": {
+     "Democratic Party": 8,
+     "Republican Party": 10
+    }
    },
    {
     "facet": "conduct_fault",
     "term": "T004",
     "label": "undermines democracy or freedom",
     "status": "active",
-    "respondents": 15
+    "respondents": 15,
+    "by_group": {
+     "Republican Party": 9,
+     "Democratic Party": 6
+    }
    },
    {
     "facet": "conduct_fault",
     "term": "T007",
     "label": "internally divided or fractious",
     "status": "active",
-    "respondents": 5
+    "respondents": 5,
+    "by_group": {
+     "Democratic Party": 2,
+     "Republican Party": 3
+    }
    },
    {
     "facet": "conduct_fault",
     "term": "T005",
     "label": "tolerates or excuses wrongdoing or bigotry",
     "status": "active",
-    "respondents": 5
+    "respondents": 5,
+    "by_group": {
+     "Republican Party": 3,
+     "Democratic Party": 2
+    }
    },
    {
     "facet": "conduct_fault",
     "term": "T008",
     "label": "poor messaging or communication",
     "status": "provisional",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 2
+    }
    },
    {
     "facet": "group_served_or_harmed",
     "term": "T001",
     "label": "the wealthy, corporations or donors",
     "status": "active",
-    "respondents": 24
+    "respondents": 24,
+    "by_group": {
+     "Republican Party": 20,
+     "Democratic Party": 4
+    }
    },
    {
     "facet": "group_served_or_harmed",
     "term": "T006",
     "label": "the party itself or its leaders",
     "status": "active",
-    "respondents": 20
+    "respondents": 20,
+    "by_group": {
+     "Republican Party": 13,
+     "Democratic Party": 7
+    }
    },
    {
     "facet": "group_served_or_harmed",
     "term": "T004",
     "label": "minorities, women or immigrants",
     "status": "active",
-    "respondents": 13
+    "respondents": 13,
+    "by_group": {
+     "Republican Party": 12,
+     "Democratic Party": 1
+    }
    },
    {
     "facet": "group_served_or_harmed",
     "term": "T003",
     "label": "the poor or dependent on benefits",
     "status": "active",
-    "respondents": 10
+    "respondents": 10,
+    "by_group": {
+     "Democratic Party": 7,
+     "Republican Party": 3
+    }
    },
    {
     "facet": "group_served_or_harmed",
     "term": "T002",
     "label": "working people or the middle class",
     "status": "active",
-    "respondents": 9
+    "respondents": 9,
+    "by_group": {
+     "Republican Party": 5,
+     "Democratic Party": 4
+    }
    },
    {
     "facet": "group_served_or_harmed",
     "term": "T005",
     "label": "the country or the public as a whole",
     "status": "active",
-    "respondents": 6
+    "respondents": 6,
+    "by_group": {
+     "Democratic Party": 5,
+     "Republican Party": 1
+    }
    },
    {
     "facet": "issue_area",
     "term": "T005",
     "label": "social and moral issues",
     "status": "active",
-    "respondents": 40
+    "respondents": 40,
+    "by_group": {
+     "Republican Party": 23,
+     "Democratic Party": 17
+    }
    },
    {
     "facet": "issue_area",
     "term": "T002",
     "label": "health care and social programs",
     "status": "active",
-    "respondents": 33
+    "respondents": 33,
+    "by_group": {
+     "Democratic Party": 25,
+     "Republican Party": 8
+    }
    },
    {
     "facet": "issue_area",
     "term": "T001",
     "label": "economy and taxes",
     "status": "active",
-    "respondents": 24
+    "respondents": 24,
+    "by_group": {
+     "Republican Party": 14,
+     "Democratic Party": 10
+    }
    },
    {
     "facet": "issue_area",
     "term": "T004",
     "label": "race and civil rights",
     "status": "active",
-    "respondents": 15
+    "respondents": 15,
+    "by_group": {
+     "Democratic Party": 11,
+     "Republican Party": 4
+    }
    },
    {
     "facet": "issue_area",
     "term": "T006",
     "label": "foreign policy and defence",
     "status": "active",
-    "respondents": 12
+    "respondents": 12,
+    "by_group": {
+     "Republican Party": 6,
+     "Democratic Party": 6
+    }
    },
    {
     "facet": "issue_area",
     "term": "T003",
     "label": "immigration",
     "status": "active",
-    "respondents": 11
+    "respondents": 11,
+    "by_group": {
+     "Democratic Party": 8,
+     "Republican Party": 3
+    }
    },
    {
     "facet": "issue_area",
     "term": "T007",
     "label": "guns and gun control",
     "status": "active",
-    "respondents": 7
+    "respondents": 7,
+    "by_group": {
+     "Democratic Party": 6,
+     "Republican Party": 1
+    }
    },
    {
     "facet": "issue_area",
     "term": "T008",
     "label": "environment and climate change",
     "status": "active",
-    "respondents": 5
+    "respondents": 5,
+    "by_group": {
+     "Republican Party": 4,
+     "Democratic Party": 1
+    }
    },
    {
     "facet": "issue_area",
     "term": "T009",
     "label": "pandemic and public health",
     "status": "provisional",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "facet": "stance_fault",
     "term": "T003",
     "label": "opposes its policy positions",
     "status": "active",
-    "respondents": 65
+    "respondents": 65,
+    "by_group": {
+     "Democratic Party": 36,
+     "Republican Party": 30
+    }
    },
    {
     "facet": "stance_fault",
     "term": "T004",
     "label": "too extreme",
     "status": "active",
-    "respondents": 26
+    "respondents": 26,
+    "by_group": {
+     "Democratic Party": 18,
+     "Republican Party": 8
+    }
    },
    {
     "facet": "stance_fault",
     "term": "T005",
     "label": "too weak or moderate",
     "status": "active",
-    "respondents": 17
+    "respondents": 17,
+    "by_group": {
+     "Democratic Party": 8,
+     "Republican Party": 9
+    }
    },
    {
     "facet": "stance_fault",
     "term": "T002",
     "label": "general dislike, no stated fault",
     "status": "active",
-    "respondents": 8
+    "respondents": 8,
+    "by_group": {
+     "Democratic Party": 4,
+     "Republican Party": 4
+    }
    },
    {
     "facet": "stance_fault",
     "term": "T001",
     "label": "no complaint given",
     "status": "provisional",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "facet": "stance_fault",
     "term": "T006",
     "label": "inconsistent or unclear positions",
     "status": "provisional",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Democratic Party": 1
+    }
    },
    {
     "facet": "target",
     "term": "T003",
     "label": "party as an organisation or image",
     "status": "active",
-    "respondents": 157
+    "respondents": 157,
+    "by_group": {
+     "Democratic Party": 81,
+     "Republican Party": 78
+    }
    },
    {
     "facet": "target",
     "term": "T001",
     "label": "party leaders or candidates",
     "status": "active",
-    "respondents": 32
+    "respondents": 32,
+    "by_group": {
+     "Democratic Party": 10,
+     "Republican Party": 22
+    }
    },
    {
     "facet": "target",
     "term": "T002",
     "label": "party supporters or voters",
     "status": "active",
-    "respondents": 12
+    "respondents": 12,
+    "by_group": {
+     "Republican Party": 10,
+     "Democratic Party": 2
+    }
    },
    {
     "facet": "target",
     "term": "T004",
     "label": "conduct in government",
     "status": "active",
-    "respondents": 9
+    "respondents": 9,
+    "by_group": {
+     "Democratic Party": 6,
+     "Republican Party": 3
+    }
    }
   ],
   "edges": [
@@ -1073,7 +1208,11 @@
     "target": "conduct_fault:T001",
     "source_label": "party as an organisation or image",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 52
+    "respondents": 52,
+    "by_group": {
+     "Republican Party": 31,
+     "Democratic Party": 21
+    }
    },
    {
     "relation": "issue_stance",
@@ -1082,7 +1221,11 @@
     "target": "stance_fault:T003",
     "source_label": "social and moral issues",
     "target_label": "opposes its policy positions",
-    "respondents": 36
+    "respondents": 36,
+    "by_group": {
+     "Republican Party": 19,
+     "Democratic Party": 17
+    }
    },
    {
     "relation": "target_issue",
@@ -1091,7 +1234,11 @@
     "target": "issue_area:T005",
     "source_label": "party as an organisation or image",
     "target_label": "social and moral issues",
-    "respondents": 34
+    "respondents": 34,
+    "by_group": {
+     "Republican Party": 19,
+     "Democratic Party": 15
+    }
    },
    {
     "relation": "target_conduct",
@@ -1100,7 +1247,11 @@
     "target": "conduct_fault:T002",
     "source_label": "party as an organisation or image",
     "target_label": "divisive, hostile or arrogant",
-    "respondents": 32
+    "respondents": 32,
+    "by_group": {
+     "Republican Party": 22,
+     "Democratic Party": 10
+    }
    },
    {
     "relation": "target_issue",
@@ -1109,7 +1260,11 @@
     "target": "issue_area:T002",
     "source_label": "party as an organisation or image",
     "target_label": "health care and social programs",
-    "respondents": 26
+    "respondents": 26,
+    "by_group": {
+     "Democratic Party": 19,
+     "Republican Party": 7
+    }
    },
    {
     "relation": "target_issue",
@@ -1118,7 +1273,11 @@
     "target": "issue_area:T001",
     "source_label": "party as an organisation or image",
     "target_label": "economy and taxes",
-    "respondents": 19
+    "respondents": 19,
+    "by_group": {
+     "Republican Party": 10,
+     "Democratic Party": 9
+    }
    },
    {
     "relation": "target_conduct",
@@ -1127,7 +1286,11 @@
     "target": "conduct_fault:T001",
     "source_label": "party leaders or candidates",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 18
+    "respondents": 18,
+    "by_group": {
+     "Democratic Party": 8,
+     "Republican Party": 10
+    }
    },
    {
     "relation": "issue_stance",
@@ -1136,7 +1299,11 @@
     "target": "stance_fault:T003",
     "source_label": "health care and social programs",
     "target_label": "opposes its policy positions",
-    "respondents": 17
+    "respondents": 17,
+    "by_group": {
+     "Democratic Party": 12,
+     "Republican Party": 5
+    }
    },
    {
     "relation": "group_conduct",
@@ -1145,7 +1312,11 @@
     "target": "conduct_fault:T001",
     "source_label": "the wealthy, corporations or donors",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 17
+    "respondents": 17,
+    "by_group": {
+     "Republican Party": 13,
+     "Democratic Party": 4
+    }
    },
    {
     "relation": "group_conduct",
@@ -1154,7 +1325,11 @@
     "target": "conduct_fault:T001",
     "source_label": "the party itself or its leaders",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 16
+    "respondents": 16,
+    "by_group": {
+     "Democratic Party": 6,
+     "Republican Party": 10
+    }
    },
    {
     "relation": "target_conduct",
@@ -1163,7 +1338,11 @@
     "target": "conduct_fault:T006",
     "source_label": "party as an organisation or image",
     "target_label": "inflexible or unwilling to compromise",
-    "respondents": 15
+    "respondents": 15,
+    "by_group": {
+     "Democratic Party": 7,
+     "Republican Party": 8
+    }
    },
    {
     "relation": "target_conduct",
@@ -1172,7 +1351,11 @@
     "target": "conduct_fault:T003",
     "source_label": "party as an organisation or image",
     "target_label": "subservient to a leader or faction",
-    "respondents": 15
+    "respondents": 15,
+    "by_group": {
+     "Republican Party": 12,
+     "Democratic Party": 3
+    }
    },
    {
     "relation": "target_issue",
@@ -1181,7 +1364,11 @@
     "target": "issue_area:T004",
     "source_label": "party as an organisation or image",
     "target_label": "race and civil rights",
-    "respondents": 14
+    "respondents": 14,
+    "by_group": {
+     "Democratic Party": 11,
+     "Republican Party": 3
+    }
    },
    {
     "relation": "issue_stance",
@@ -1190,7 +1377,11 @@
     "target": "stance_fault:T003",
     "source_label": "economy and taxes",
     "target_label": "opposes its policy positions",
-    "respondents": 13
+    "respondents": 13,
+    "by_group": {
+     "Democratic Party": 8,
+     "Republican Party": 5
+    }
    },
    {
     "relation": "target_conduct",
@@ -1199,7 +1390,11 @@
     "target": "conduct_fault:T004",
     "source_label": "party as an organisation or image",
     "target_label": "undermines democracy or freedom",
-    "respondents": 11
+    "respondents": 11,
+    "by_group": {
+     "Republican Party": 8,
+     "Democratic Party": 3
+    }
    },
    {
     "relation": "target_issue",
@@ -1208,7 +1403,11 @@
     "target": "issue_area:T006",
     "source_label": "party as an organisation or image",
     "target_label": "foreign policy and defence",
-    "respondents": 11
+    "respondents": 11,
+    "by_group": {
+     "Democratic Party": 6,
+     "Republican Party": 5
+    }
    },
    {
     "relation": "issue_stance",
@@ -1217,7 +1416,11 @@
     "target": "stance_fault:T003",
     "source_label": "immigration",
     "target_label": "opposes its policy positions",
-    "respondents": 10
+    "respondents": 10,
+    "by_group": {
+     "Democratic Party": 7,
+     "Republican Party": 3
+    }
    },
    {
     "relation": "group_conduct",
@@ -1226,7 +1429,11 @@
     "target": "conduct_fault:T002",
     "source_label": "minorities, women or immigrants",
     "target_label": "divisive, hostile or arrogant",
-    "respondents": 10
+    "respondents": 10,
+    "by_group": {
+     "Republican Party": 9,
+     "Democratic Party": 1
+    }
    },
    {
     "relation": "target_issue",
@@ -1235,7 +1442,11 @@
     "target": "issue_area:T003",
     "source_label": "party as an organisation or image",
     "target_label": "immigration",
-    "respondents": 10
+    "respondents": 10,
+    "by_group": {
+     "Democratic Party": 7,
+     "Republican Party": 3
+    }
    },
    {
     "relation": "issue_stance",
@@ -1244,7 +1455,11 @@
     "target": "stance_fault:T003",
     "source_label": "race and civil rights",
     "target_label": "opposes its policy positions",
-    "respondents": 9
+    "respondents": 9,
+    "by_group": {
+     "Democratic Party": 8,
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1253,7 +1468,10 @@
     "target": "conduct_fault:T003",
     "source_label": "party leaders or candidates",
     "target_label": "subservient to a leader or faction",
-    "respondents": 8
+    "respondents": 8,
+    "by_group": {
+     "Republican Party": 8
+    }
    },
    {
     "relation": "issue_stance",
@@ -1262,7 +1480,11 @@
     "target": "stance_fault:T003",
     "source_label": "guns and gun control",
     "target_label": "opposes its policy positions",
-    "respondents": 7
+    "respondents": 7,
+    "by_group": {
+     "Democratic Party": 6,
+     "Republican Party": 1
+    }
    },
    {
     "relation": "issue_stance",
@@ -1271,7 +1493,11 @@
     "target": "stance_fault:T003",
     "source_label": "foreign policy and defence",
     "target_label": "opposes its policy positions",
-    "respondents": 7
+    "respondents": 7,
+    "by_group": {
+     "Republican Party": 4,
+     "Democratic Party": 3
+    }
    },
    {
     "relation": "target_conduct",
@@ -1280,7 +1506,11 @@
     "target": "conduct_fault:T002",
     "source_label": "party supporters or voters",
     "target_label": "divisive, hostile or arrogant",
-    "respondents": 6
+    "respondents": 6,
+    "by_group": {
+     "Republican Party": 4,
+     "Democratic Party": 2
+    }
    },
    {
     "relation": "target_conduct",
@@ -1289,7 +1519,11 @@
     "target": "conduct_fault:T001",
     "source_label": "conduct in government",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 6
+    "respondents": 6,
+    "by_group": {
+     "Democratic Party": 5,
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_issue",
@@ -1298,7 +1532,11 @@
     "target": "issue_area:T007",
     "source_label": "party as an organisation or image",
     "target_label": "guns and gun control",
-    "respondents": 6
+    "respondents": 6,
+    "by_group": {
+     "Democratic Party": 5,
+     "Republican Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1307,7 +1545,11 @@
     "target": "conduct_fault:T001",
     "source_label": "working people or the middle class",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 5
+    "respondents": 5,
+    "by_group": {
+     "Republican Party": 2,
+     "Democratic Party": 3
+    }
    },
    {
     "relation": "issue_stance",
@@ -1316,7 +1558,11 @@
     "target": "stance_fault:T004",
     "source_label": "health care and social programs",
     "target_label": "too extreme",
-    "respondents": 5
+    "respondents": 5,
+    "by_group": {
+     "Republican Party": 1,
+     "Democratic Party": 4
+    }
    },
    {
     "relation": "target_issue",
@@ -1325,7 +1571,11 @@
     "target": "issue_area:T008",
     "source_label": "party as an organisation or image",
     "target_label": "environment and climate change",
-    "respondents": 5
+    "respondents": 5,
+    "by_group": {
+     "Republican Party": 4,
+     "Democratic Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1334,7 +1584,10 @@
     "target": "conduct_fault:T004",
     "source_label": "party leaders or candidates",
     "target_label": "undermines democracy or freedom",
-    "respondents": 4
+    "respondents": 4,
+    "by_group": {
+     "Democratic Party": 4
+    }
    },
    {
     "relation": "group_conduct",
@@ -1343,7 +1596,11 @@
     "target": "conduct_fault:T001",
     "source_label": "the poor or dependent on benefits",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 4
+    "respondents": 4,
+    "by_group": {
+     "Democratic Party": 3,
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1352,7 +1609,11 @@
     "target": "conduct_fault:T007",
     "source_label": "party as an organisation or image",
     "target_label": "internally divided or fractious",
-    "respondents": 4
+    "respondents": 4,
+    "by_group": {
+     "Democratic Party": 2,
+     "Republican Party": 2
+    }
    },
    {
     "relation": "target_conduct",
@@ -1361,7 +1622,11 @@
     "target": "conduct_fault:T005",
     "source_label": "party as an organisation or image",
     "target_label": "tolerates or excuses wrongdoing or bigotry",
-    "respondents": 4
+    "respondents": 4,
+    "by_group": {
+     "Democratic Party": 2,
+     "Republican Party": 2
+    }
    },
    {
     "relation": "issue_stance",
@@ -1370,7 +1635,11 @@
     "target": "stance_fault:T004",
     "source_label": "economy and taxes",
     "target_label": "too extreme",
-    "respondents": 3
+    "respondents": 3,
+    "by_group": {
+     "Democratic Party": 2,
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1379,7 +1648,10 @@
     "target": "conduct_fault:T001",
     "source_label": "party supporters or voters",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 3
+    "respondents": 3,
+    "by_group": {
+     "Republican Party": 3
+    }
    },
    {
     "relation": "issue_stance",
@@ -1388,7 +1660,11 @@
     "target": "stance_fault:T005",
     "source_label": "environment and climate change",
     "target_label": "too weak or moderate",
-    "respondents": 3
+    "respondents": 3,
+    "by_group": {
+     "Democratic Party": 1,
+     "Republican Party": 2
+    }
    },
    {
     "relation": "target_issue",
@@ -1397,7 +1673,10 @@
     "target": "issue_area:T002",
     "source_label": "conduct in government",
     "target_label": "health care and social programs",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 2
+    }
    },
    {
     "relation": "issue_stance",
@@ -1406,7 +1685,10 @@
     "target": "stance_fault:T005",
     "source_label": "immigration",
     "target_label": "too weak or moderate",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 2
+    }
    },
    {
     "relation": "target_conduct",
@@ -1415,7 +1697,10 @@
     "target": "conduct_fault:T008",
     "source_label": "party as an organisation or image",
     "target_label": "poor messaging or communication",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 2
+    }
    },
    {
     "relation": "issue_stance",
@@ -1424,7 +1709,10 @@
     "target": "stance_fault:T005",
     "source_label": "health care and social programs",
     "target_label": "too weak or moderate",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 2
+    }
    },
    {
     "relation": "issue_stance",
@@ -1433,7 +1721,10 @@
     "target": "stance_fault:T005",
     "source_label": "foreign policy and defence",
     "target_label": "too weak or moderate",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 2
+    }
    },
    {
     "relation": "issue_stance",
@@ -1442,7 +1733,10 @@
     "target": "stance_fault:T003",
     "source_label": "environment and climate change",
     "target_label": "opposes its policy positions",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Republican Party": 2
+    }
    },
    {
     "relation": "group_conduct",
@@ -1451,7 +1745,11 @@
     "target": "conduct_fault:T002",
     "source_label": "the country or the public as a whole",
     "target_label": "divisive, hostile or arrogant",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Republican Party": 1,
+     "Democratic Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1460,7 +1758,10 @@
     "target": "conduct_fault:T001",
     "source_label": "the country or the public as a whole",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 2
+    }
    },
    {
     "relation": "group_conduct",
@@ -1469,7 +1770,11 @@
     "target": "conduct_fault:T004",
     "source_label": "the party itself or its leaders",
     "target_label": "undermines democracy or freedom",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Democratic Party": 1,
+     "Republican Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1478,7 +1783,10 @@
     "target": "conduct_fault:T001",
     "source_label": "minorities, women or immigrants",
     "target_label": "dishonest, corrupt or incompetent",
-    "respondents": 2
+    "respondents": 2,
+    "by_group": {
+     "Republican Party": 2
+    }
    },
    {
     "relation": "issue_stance",
@@ -1487,7 +1795,10 @@
     "target": "stance_fault:T005",
     "source_label": "social and moral issues",
     "target_label": "too weak or moderate",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1496,7 +1807,10 @@
     "target": "conduct_fault:T003",
     "source_label": "the wealthy, corporations or donors",
     "target_label": "subservient to a leader or faction",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1505,7 +1819,10 @@
     "target": "conduct_fault:T002",
     "source_label": "working people or the middle class",
     "target_label": "divisive, hostile or arrogant",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "issue_stance",
@@ -1514,7 +1831,10 @@
     "target": "stance_fault:T004",
     "source_label": "foreign policy and defence",
     "target_label": "too extreme",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1523,7 +1843,10 @@
     "target": "conduct_fault:T002",
     "source_label": "the poor or dependent on benefits",
     "target_label": "divisive, hostile or arrogant",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1532,7 +1855,10 @@
     "target": "conduct_fault:T004",
     "source_label": "the country or the public as a whole",
     "target_label": "undermines democracy or freedom",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Democratic Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1541,7 +1867,10 @@
     "target": "conduct_fault:T003",
     "source_label": "party supporters or voters",
     "target_label": "subservient to a leader or faction",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "issue_stance",
@@ -1550,7 +1879,10 @@
     "target": "stance_fault:T005",
     "source_label": "race and civil rights",
     "target_label": "too weak or moderate",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Democratic Party": 1
+    }
    },
    {
     "relation": "issue_stance",
@@ -1559,7 +1891,10 @@
     "target": "stance_fault:T004",
     "source_label": "social and moral issues",
     "target_label": "too extreme",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1568,7 +1903,10 @@
     "target": "conduct_fault:T006",
     "source_label": "conduct in government",
     "target_label": "inflexible or unwilling to compromise",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1577,7 +1915,10 @@
     "target": "conduct_fault:T006",
     "source_label": "party leaders or candidates",
     "target_label": "inflexible or unwilling to compromise",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1586,7 +1927,10 @@
     "target": "conduct_fault:T005",
     "source_label": "party leaders or candidates",
     "target_label": "tolerates or excuses wrongdoing or bigotry",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_issue",
@@ -1595,7 +1939,10 @@
     "target": "issue_area:T005",
     "source_label": "party supporters or voters",
     "target_label": "social and moral issues",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_issue",
@@ -1604,7 +1951,10 @@
     "target": "issue_area:T004",
     "source_label": "party supporters or voters",
     "target_label": "race and civil rights",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1613,7 +1963,10 @@
     "target": "conduct_fault:T007",
     "source_label": "party supporters or voters",
     "target_label": "internally divided or fractious",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_issue",
@@ -1622,7 +1975,10 @@
     "target": "issue_area:T005",
     "source_label": "party leaders or candidates",
     "target_label": "social and moral issues",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_issue",
@@ -1631,7 +1987,10 @@
     "target": "issue_area:T009",
     "source_label": "party leaders or candidates",
     "target_label": "pandemic and public health",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "group_conduct",
@@ -1640,7 +1999,10 @@
     "target": "conduct_fault:T008",
     "source_label": "working people or the middle class",
     "target_label": "poor messaging or communication",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Democratic Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1649,7 +2011,10 @@
     "target": "conduct_fault:T004",
     "source_label": "party supporters or voters",
     "target_label": "undermines democracy or freedom",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    },
    {
     "relation": "target_conduct",
@@ -1658,7 +2023,10 @@
     "target": "conduct_fault:T002",
     "source_label": "party leaders or candidates",
     "target_label": "divisive, hostile or arrogant",
-    "respondents": 1
+    "respondents": 1,
+    "by_group": {
+     "Republican Party": 1
+    }
    }
   ]
  },

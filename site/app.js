@@ -162,6 +162,7 @@ function initGraph() {
   QG = D.qgraph[0];
   $('#qg-switch').innerHTML = D.qgraph.map(r => `<button class="nav-btn" data-qg="${r.id}">${esc(r.name)}</button>`).join('');
   $$('#qg-switch [data-qg]').forEach(b => b.onclick = () => { location.hash = '#graph/' + b.dataset.qg; });
+  $$('#qg-color [data-c]').forEach(b => b.onclick = () => { QCOLOR = b.dataset.c; renderGraph(); });
   $('#qg-min').onchange = () => { drawGraph(); selectValue(QSEL, false); };
   renderGraph();
 }
@@ -179,7 +180,14 @@ function renderGraph() {
   $('#qg-intent').textContent = 'Intent: ' + s.intent;
   $('#qg-facets').innerHTML = s.facets.map(f => `<div class="qg-facet"><b>${esc(f.name)}</b><span class="card-id">${esc(f.id)} · ${f.cardinality === 'one' ? 'every statement' : 'optional'}</span><p>${esc(f.captures)}</p><p><i>Distinct because:</i> ${esc(f.distinct_test)}</p></div>`).join('')
     + `<div class="qg-rel"><strong>Relations:</strong> ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}<br><strong>One statement:</strong> ${esc(s.statement_rule)}<br><strong>This run:</strong> ${QG.graph.statements} statements from ${QG.answers - QG.graph.uncodable} coded answers; ${QG.graph.uncodable} answers uncodable.</div>`;
-  $('#qg-legend').innerHTML = s.facets.map((f, i) => `<span><i class="dot" style="background:${REL_COLORS[i % REL_COLORS.length]}"></i>${esc(f.name)}</span>`).join('')
+  const G = QG.graph.groups;
+  $('#qg-color').style.display = G ? '' : 'none';
+  if (!G) QCOLOR = 'facet';
+  $$('#qg-color [data-c]').forEach(b => b.classList.toggle('active', b.dataset.c === QCOLOR));
+  $('#qg-legend').innerHTML = (QCOLOR === 'lean' && G
+    ? `<span><i class="dot" style="background:${leanColor(1)}"></i>said mostly about the ${esc(Object.keys(G.answers).sort().reverse()[0])}</span><span><i class="dot" style="background:${leanColor(0)}"></i>about both equally</span><span><i class="dot" style="background:${leanColor(-1)}"></i>mostly about the ${esc(Object.keys(G.answers).sort().reverse()[1])}</span><span class="rel-note">Lean: share of one party's answers using the value against the other party's share, so the two parties' different numbers of answers do not tilt it.</span>`
+    : s.facets.map((f, i) => `<span><i class="dot" style="background:${REL_COLORS[i % REL_COLORS.length]}"></i>${esc(f.name)}</span>`).join(''))
+    + (G ? `<span class="rel-note">Ringed nodes: the ${esc(G.name.toLowerCase())}. Each value is pulled toward a party in proportion to the share of that party's answers using it; dashed lines show those shares.</span>` : '')
     + `<span class="rel-note">Lines: ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}</span>`;
   drawGraph();
   $('#qg-rows').innerHTML = QG.graph.edges.slice(0, 40).map(e => `<tr><td>${e.respondents}</td><td>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</td></tr>`).join('');
@@ -187,6 +195,16 @@ function renderGraph() {
   selectValue(null, false);
 }
 
+let QCOLOR = 'facet';
+const PARTY = { 'Republican Party': '#c4473a', 'Democratic Party': '#2f6db5' };
+// diverging: Republican red <- grey midpoint -> Democratic blue (t = +1 Republican, -1 Democratic)
+function leanColor(t) {
+  const mix = (a, b, u) => a.map((x, i) => Math.round(x + (b[i] - x) * u));
+  const R = [196, 71, 58], M = [185, 192, 196], D = [47, 109, 181];
+  const c = t >= 0 ? mix(M, R, Math.min(1, t)) : mix(M, D, Math.min(1, -t));
+  return `rgb(${c.join(',')})`;
+}
+function qNode(id) { const [f, t] = id.split(':'); return QG.graph.nodes.find(n => n.facet === f && n.term === t) || {}; }
 function drawGraph() {
   // Force-directed network: one dot per facet value, coloured by facet; lines join values held in the same
   // statement by a schema relation. The layout is deterministic (fixed start, fixed number of steps).
@@ -200,9 +218,22 @@ function drawGraph() {
     vals.forEach((v, j) => nodes.push({ id: v.id, f: f.id, n: qN(v.id), r: 4 + 15 * Math.sqrt(qN(v.id) / maxN),
       x: Math.cos(ang) * 260 + Math.cos(j * 2.4) * (20 + 9 * j), y: Math.sin(ang) * 200 + Math.sin(j * 2.4) * (20 + 9 * j) }));
   });
+  // groups the question itself defines (ANES: the party asked about) become nodes; each value is pulled toward a
+  // group in proportion to the share of that group's answers that use it, so group size does not bias the layout
+  const G = QG.graph.groups, gnames = G ? Object.keys(G.answers).sort().reverse() : [];
+  gnames.forEach((gname, k) => nodes.push({ id: 'group:' + gname, group: gname, n: G.answers[gname], r: 22,
+    x: (k ? 1 : -1) * 420, y: 0, pinned: true }));
+  if (G) nodes.forEach(n => { if (!n.group) n.x *= 0.5; });
   const idx = Object.fromEntries(nodes.map((n, i) => [n.id, i]));
   const all = QG.graph.edges.filter(e => e.source in idx && e.target in idx);
   const maxE = Math.max(1, ...all.map(e => e.respondents));
+  const glinks = [];
+  if (G) nodes.forEach(n => { if (!n.group) gnames.forEach(gname => {
+    const k = (qNode(n.id).by_group || {})[gname] || 0;
+    if (k) glinks.push({ v: n.id, g: 'group:' + gname, k, rate: k / G.answers[gname] });
+  }); });
+  const maxRate = Math.max(1e-9, ...glinks.map(l => l.rate));
+  const lean = id => { const b = qNode(id).by_group || {}, [ga, gb] = gnames, ra = (b[ga] || 0) / G.answers[ga], rb = (b[gb] || 0) / G.answers[gb]; return ra + rb ? (ra - rb) / (ra + rb) : 0; };
   for (let it = 0, T = 40; it < 500; it++, T *= 0.992) {
     const dx = nodes.map(() => 0), dy = nodes.map(() => 0);
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
@@ -216,8 +247,14 @@ function drawGraph() {
       const f = (d - 90) * 0.02 * (0.4 + Math.log1p(e.respondents) / Math.log1p(maxE));
       dx[i] += x / d * f; dy[i] += y / d * f; dx[j] -= x / d * f; dy[j] -= y / d * f;
     });
+    glinks.forEach(l => {
+      const i = idx[l.v], j = idx[l.g], a = nodes[i], b = nodes[j];
+      const x = b.x - a.x, d = Math.max(1, Math.abs(x)), f = (d - 60) * 0.05 * (l.rate / maxRate);
+      dx[i] += x / d * f;              // the party pulls sideways only, so left-right position reads as party lean
+    });
     nodes.forEach((n, i) => {
-      dx[i] -= n.x * 0.012; dy[i] -= n.y * 0.016;
+      if (n.pinned) return;
+      dx[i] -= n.x * (G ? 0.004 : 0.012); dy[i] -= n.y * 0.016;
       const m = Math.hypot(dx[i], dy[i]), k = m > T ? T / m : 1;
       n.x += dx[i] * k; n.y += dy[i] * k;
     });
@@ -225,33 +262,44 @@ function drawGraph() {
   // fit into the frame, leaving room for labels on the right
   const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  // with party nodes the two axes are scaled separately: left-right reads as party lean, up-down only spreads labels
   const sc = Math.min((W - 260) / Math.max(1, x1 - x0), (H - 60) / Math.max(1, y1 - y0));
-  nodes.forEach(n => { n.x = 40 + (n.x - x0) * sc; n.y = 30 + (n.y - y0) * sc; });
+  const sx = G ? (W - 200) / Math.max(1, x1 - x0) : sc, sy = G ? (H - 90) / Math.max(1, y1 - y0) : sc;
+  nodes.forEach(n => { n.x = (G ? 100 : 40) + (n.x - x0) * sx; n.y = (G ? 50 : 30) + (n.y - y0) * sy; });
   const edges = all.filter(e => e.respondents >= min);
   const path = (a, b) => {
     const mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.12;
     return `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
   };
   let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Network of facet values: dots coloured by facet, lines join values that respondents put in the same statement">`;
+  glinks.filter(l => l.k >= min).forEach(l => {
+    const a = nodes[idx[l.v]], b = nodes[idx[l.g]];
+    g += `<path class="e g" data-s="${esc(l.v)}" data-t="${esc(l.g)}" d="${path(a, b)}" stroke="${PARTY[l.g.slice(6)] || '#5b6d77'}" stroke-dasharray="3 4" stroke-width="${(0.8 + 4 * l.rate / maxRate).toFixed(1)}"><title>${esc(qLabel(qVal(l.v).label))}: ${l.k} of ${G.answers[l.g.slice(6)]} answers about the ${esc(l.g.slice(6))}</title></path>`;
+  });
   edges.forEach(e => {
     const a = nodes[idx[e.source]], b = nodes[idx[e.target]];
     g += `<path class="e" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="${path(a, b)}" stroke="#8a9aa3" stroke-width="${(1 + 8 * e.respondents / maxE).toFixed(1)}"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
   });
   // labels: largest values first; skip a label that would overlap one already placed or a dot (name stays in the tooltip)
   const boxes = [], lab = {};
-  [...nodes].sort((a, b) => b.n - a.n).forEach(n => {
-    const t = `${qLabel(qVal(n.id).label)} · ${n.n}`, w = t.length * 6.1;
-    for (const side of [1, -1, 2, -2]) {      // right of the dot, left, above, below
-      const bx = Math.abs(side) === 2 ? { x: n.x - w / 2, y: side > 0 ? n.y - n.r - 18 : n.y + n.r + 3, w, h: 15 }
+  [...nodes].sort((a, b) => (b.group ? 1e9 : b.n) - (a.group ? 1e9 : a.n)).forEach(n => {
+    const t = n.group ? `${n.group} · ${n.n}` : `${qLabel(qVal(n.id).label)} · ${n.n}`, w = t.length * (n.group ? 7 : 6.1);
+    for (const side of n.group ? [2] : [1, -1, 2, -2]) {      // right of the dot, left, above, below (groups: above)
+      const bx = Math.abs(side) === 2 ? { x: n.group ? (n.x < W / 2 ? n.x - n.r : n.x + n.r - w) : n.x - w / 2, y: side > 0 ? n.y - n.r - 18 : n.y + n.r + 3, w, h: 15 }
         : { x: side > 0 ? n.x + n.r + 4 : n.x - n.r - 4 - w, y: n.y - 8, w, h: 15 };
       const hitBox = boxes.some(o => bx.x < o.x + o.w && o.x < bx.x + bx.w && bx.y < o.y + o.h && o.y < bx.y + bx.h);
       const hitDot = nodes.some(m => m !== n && Math.hypot(m.x - Math.max(bx.x, Math.min(m.x, bx.x + w)), m.y - Math.max(bx.y, Math.min(m.y, bx.y + 15))) < m.r + 2);
       if (!hitBox && !hitDot && bx.x > 0 && bx.x + w < W) { boxes.push(bx); lab[n.id] = { t, side }; break; }
     }
   });
-  nodes.forEach(n => {
-    const v = qVal(n.id);
-    g += `<g class="n" data-v="${esc(n.id)}" tabindex="0"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${fcol[n.f]}" fill-opacity="${v.status === 'active' ? 1 : 0.45}" stroke="#fff" stroke-width="2"/>`
+  nodes.filter(n => n.group).forEach(n => {
+    const lb = lab[n.id] || { t: n.group, side: 2 };
+    g += `<g class="grp"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r}" fill="#fff" stroke="${PARTY[n.group] || '#172b3a'}" stroke-width="4"/><text class="gl" x="${n.x.toFixed(1)}" y="${(n.y + 5).toFixed(1)}" text-anchor="middle">${esc(n.group[0])}</text>`
+      + `<text class="gname" x="${(n.x < W / 2 ? n.x - n.r : n.x + n.r).toFixed(1)}" y="${(n.y - n.r - 8).toFixed(1)}" text-anchor="${n.x < W / 2 ? 'start' : 'end'}">${esc(lb.t)}</text></g>`;
+  });
+  nodes.filter(n => !n.group).forEach(n => {
+    const v = qVal(n.id), fill = QCOLOR === 'lean' && G ? leanColor(lean(n.id)) : fcol[n.f];
+    g += `<g class="n" data-v="${esc(n.id)}" tabindex="0"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${fill}" fill-opacity="${v.status === 'active' ? 1 : 0.45}" stroke="#fff" stroke-width="2"/>`
       + (lab[n.id] ? (({ t, side }) => Math.abs(side) === 2
           ? `<text x="${n.x.toFixed(1)}" y="${(side > 0 ? n.y - n.r - 6 : n.y + n.r + 14).toFixed(1)}" text-anchor="middle">${esc(t)}</text>`
           : `<text x="${(n.x + side * (n.r + 4)).toFixed(1)}" y="${(n.y + 4).toFixed(1)}" text-anchor="${side > 0 ? 'start' : 'end'}">${esc(t)}</text>`)(lab[n.id]) : '')
@@ -280,7 +328,7 @@ function selectValue(id, push = true) {
   $('#qg-detail').innerHTML = `<div class="detail-type">${esc(fac ? fac.name : f)} · ${esc(v.status)}</div><div class="detail-title">${esc(qLabel(v.label))}</div>
     <p class="detail-copy">${esc(v.definition)}</p>
     <div class="term-rule"><h4>INCLUDE</h4><p>${esc(v.include)}</p></div><div class="term-rule"><h4>EXCLUDE</h4><p>${esc(v.exclude)}</p></div>
-    <div class="detail-section"><h4>RESPONDENTS</h4><p class="detail-copy">${qN(QSEL)} of ${QG.answers} answers in this run.</p></div>
+    <div class="detail-section"><h4>RESPONDENTS</h4><p class="detail-copy">${qN(QSEL)} of ${QG.answers} answers in this run.${QG.graph.groups ? ' ' + Object.keys(QG.graph.groups.answers).sort().reverse().map(gn => `${esc(gn)}: ${(qNode(QSEL).by_group || {})[gn] || 0} of ${QG.graph.groups.answers[gn]} answers (${Math.round(100 * ((qNode(QSEL).by_group || {})[gn] || 0) / QG.graph.groups.answers[gn])} %)`).join('; ') + '.' : ''}</p></div>
     <div class="detail-section"><h4>RELATIONS (${rel.length})</h4>${rel.slice(0, 12).map(e => `<div class="qg-edge-row"><span>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</span><b>${e.respondents}</b></div>`).join('') || '<p class="detail-copy">None in this run.</p>'}</div>
     ${ex.length ? `<div class="detail-section"><h4>EXAMPLE ANSWERS</h4><ul class="examples">${ex.map(t => `<li>“${esc(t)}”</li>`).join('')}</ul><p class="ex-note">Most common wordings among answers whose first statement uses this value, by a fixed rule; possible names and sensitive health content are excluded.</p></div>` : ''}
     <div class="detail-section"><h4>HOW IT ENTERED</h4><p class="detail-copy">${v.introduced_by === 'schema' ? 'Starter value from the schema agent, which saw only the question.' : 'Proposed while encoding (' + esc(v.introduced_by) + ').'}${near ? ' Nearest values named: ' + near + '.' : ''}</p>${v.distinct_test && v.distinct_test !== 'first value' ? `<p class="detail-copy"><i>Distinctness test:</i> ${esc(v.distinct_test)}</p>` : ''}

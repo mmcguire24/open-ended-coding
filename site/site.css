@@ -80,3 +80,6 @@
 .qg-foot{font-size:10.5px;line-height:1.5;color:#8a989d;margin:0;padding:8px 14px 12px}
 .qg-edge-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:5px 0;border-bottom:1px solid #edf0f1;color:#4f6470}.qg-edge-row b{font:500 11px 'DM Mono';color:#172b3a}
 .vlink{border:0;background:none;padding:0;color:var(--teal);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:2px}
+
+.qg-color{display:inline-flex;gap:4px;align-items:center;font-size:11px;color:#4f6470;margin-right:14px}.qg-color .nav-btn{padding:3px 9px;font-size:11px}
+.qg-svg .e.g{opacity:.35}.qg-svg .grp text.gl{font:700 16px 'DM Sans';fill:#172b3a;stroke:none}.qg-svg .grp text.gname{font:600 12.5px 'DM Sans'}
