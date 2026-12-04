@@ -1,0 +1,393 @@
+"""H9 builder: question -> facet schema -> per-answer statements -> weighted relational graph.
+
+Plan: docs/plan_question_graph.md. LLM steps are done by fresh sub-agents through files, as in H8:
+
+    INDUCE_DATASET=nhs python -m qgraph.build schema-request          # writes the schema request
+    INDUCE_DATASET=nhs python -m qgraph.build schema-apply REPLY      # validates, writes docs/results/H9_schema_<ds>.json
+    INDUCE_DATASET=nhs python -m qgraph.build init 1 --limit 300
+    INDUCE_DATASET=nhs python -m qgraph.build next 1                  # writes the next request, prints its path
+    INDUCE_DATASET=nhs python -m qgraph.build apply 1 REPLY
+    INDUCE_DATASET=nhs python -m qgraph.build status 1
+
+Only answer id, respondent and text are read (induce.data.load_builder); never reference codes.
+"""
+import argparse, json, os, re, sys
+from collections import Counter
+
+import numpy as np
+
+from induce.codebook import Codebook, Refused, ROOT_ID
+from induce.data import CACHE, DATASET, QUESTION, ROOT, load_builder, norm_text, splits
+from .prompts import ENCODE, SCHEMA
+
+SCHEMA_PATH = os.path.join(ROOT, "docs", "results", f"H9_schema_{DATASET}.json")
+WORK = os.path.join(CACHE, "qgraph")
+UNCODABLE = "UNCODABLE"
+# BES: add the survey context every respondent saw, as the NHS question already does (plan section 3).
+Q = QUESTION if DATASET != "bes" else QUESTION + " (Asked in the British Election Study internet panel; respondents live in Great Britain.)"
+PROMOTE_AT = 3      # respondents
+
+
+def parse_reply(raw):
+    s = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+    i, j = s.find("{"), s.rfind("}")
+    if i < 0 or j < 0:
+        raise ValueError("no JSON object in reply")
+    return json.loads(s[i:j + 1])
+
+
+# ------------------------------------------------------------------ schema
+def validate_schema(s):
+    errs = []
+    fac = s.get("facets") or []
+    ids = [f.get("id") for f in fac]
+    if not 2 <= len(fac) <= 6:
+        errs.append(f"need 2-6 facets, got {len(fac)}")
+    if len(set(ids)) != len(ids) or not all(ids):
+        errs.append("facet ids must be unique and non-empty")
+    for f in fac:
+        for k in ("name", "captures", "distinct_test"):
+            if not str(f.get(k, "")).strip():
+                errs.append(f"facet {f.get('id')}: missing {k}")
+        if f.get("cardinality") not in ("one", "optional"):
+            errs.append(f"facet {f.get('id')}: cardinality must be one|optional")
+        if len(f.get("starter_values") or []) > 6:
+            errs.append(f"facet {f.get('id')}: more than 6 starter values")
+    rel = s.get("relations") or []
+    if len(rel) > 6:
+        errs.append("more than 6 relations")
+    for r in rel:
+        if r.get("from") not in ids or r.get("to") not in ids or r.get("from") == r.get("to"):
+            errs.append(f"relation {r.get('id')}: must join two different existing facets")
+        if not str(r.get("name", "")).strip():
+            errs.append(f"relation {r.get('id')}: missing name")
+    if not str(s.get("statement_rule", "")).strip() or not str(s.get("intent", "")).strip():
+        errs.append("missing intent or statement_rule")
+    return errs
+
+
+def schema_request(out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    p = os.path.join(out_dir, "schema_request.txt")
+    open(p, "w").write(SCHEMA.format(q=Q))
+    return p
+
+
+def schema_apply(path):
+    raw = open(path).read()
+    s = parse_reply(raw)
+    errs = validate_schema(s)
+    if errs:
+        raise SystemExit("schema refused:\n- " + "\n- ".join(errs))
+    s = dict(dataset=DATASET, question=Q, derived_from="question text only (docs/plan_question_graph.md section 3)", **s)
+    json.dump(s, open(SCHEMA_PATH, "w"), indent=1, ensure_ascii=False)
+    return SCHEMA_PATH
+
+
+# ------------------------------------------------------------------ run state
+class Run:
+    def __init__(self, n):
+        self.dir = os.path.join(WORK, f"run_{n}")
+        self.req_dir, self.rsp_dir = os.path.join(self.dir, "requests"), os.path.join(self.dir, "replies")
+
+    def load(self):
+        st = json.load(open(os.path.join(self.dir, "state.json")))
+        self.state = st
+        self.schema = st["schema"]
+        self.cbs = {}
+        for fid, d in st["codebooks"].items():
+            cb = Codebook(QUESTION)
+            cb.__dict__.update(d)
+            self.cbs[fid] = cb
+        return self
+
+    def save(self):
+        self.state["codebooks"] = {fid: cb.__dict__ for fid, cb in self.cbs.items()}
+        json.dump(self.state, open(os.path.join(self.dir, "state.json"), "w"), indent=1, ensure_ascii=False)
+
+
+def _dev():
+    df = load_builder()
+    s = splits(df)
+    return df[s.loc[df.aid].to_numpy() == "dev"].reset_index(drop=True)
+
+
+def _new_cb(f):
+    cb = Codebook(QUESTION)
+    cb.terms[ROOT_ID].update(label=f["name"], definition=f["captures"])
+    return cb
+
+
+def init(n, limit, batch):
+    schema = json.load(open(SCHEMA_PATH))
+    run = Run(n)
+    os.makedirs(run.req_dir, exist_ok=True)
+    os.makedirs(run.rsp_dir, exist_ok=True)
+    dev = _dev()
+    order = dev.aid.to_numpy()[np.random.default_rng(n).permutation(len(dev))].tolist()[:limit]
+    run.schema = schema
+    run.cbs = {f["id"]: _new_cb(f) for f in schema["facets"]}
+    events = []
+    for f in schema["facets"]:          # starter values, audited like any proposal
+        cb, refs = run.cbs[f["id"]], {}
+        for sv in f.get("starter_values") or []:
+            near = [refs[x] for x in sv.get("nearest", []) if x in refs]
+            p = dict(sv, nearest=near, distinct_test=sv.get("distinct_test") or ("first value" if not refs else ""))
+            try:
+                refs[sv["label"]] = cb.add(p, introduced_by="schema")
+            except Refused as e:
+                events.append(dict(facet=f["id"], label=sv.get("label"), refused=str(e)))
+        cb.bump("schema") if hasattr(cb, "bump") else None
+    run.state = dict(run=n, schema=schema, order=order, pos=0, step=0, batch=batch, pending=None,
+                     text_enc={}, enc={}, retry=[], usage=[], schema_events=events)
+    run.save()
+    print(f"run {n}: {len(order)} dev answers, batch {batch} distinct texts; starter refusals: {len(events)}")
+
+
+# ------------------------------------------------------------------ requests
+def _fid(run, x, facet):
+    """External id 'facet:T001' or bare 'T001' -> (facet, tid) resolved through merges."""
+    if not isinstance(x, str):
+        return None
+    f, _, t = x.partition(":") if ":" in x else (facet, None, x)
+    if f != facet or f not in run.cbs:
+        return None
+    r = run.cbs[f].resolve(t)
+    return r if r and r != ROOT_ID else None
+
+
+def _vocab_text(run):
+    out = []
+    for f in run.schema["facets"]:
+        cb = run.cbs[f["id"]]
+        out.append(f"[{f['id']}]")
+        live = cb.live()
+        if not live:
+            out.append("  (no values yet)")
+        for t in live:
+            out.append(f"  {f['id']}:{t['id']} {t['label']}: {t['definition']} | include: {t['include']} | exclude: {t['exclude']}")
+    return "\n".join(out)
+
+
+def _prompt(run, items):
+    s = run.schema
+    fac = "\n".join(f"- {f['id']} ({f['cardinality']}): {f['name']}. {f['captures']} Test: {f['distinct_test']}" for f in s["facets"])
+    rel = "\n".join(f"- {r['from']} --{r['name']}--> {r['to']}: {r['meaning']}" for r in s.get("relations", [])) or "(none)"
+    ans = "\n".join(f"{lid}: {json.dumps(t, ensure_ascii=False)}" for lid, t in items)
+    return ENCODE.format(q=Q, intent=s["intent"], statement_rule=s["statement_rule"], facets=fac,
+                         relations=rel, vocab=_vocab_text(run), answers=ans)
+
+
+def next_request(run):
+    st = run.state
+    if st["pending"]:
+        return os.path.join(run.req_dir, st["pending"]["name"] + ".txt")
+    text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
+    keys = []
+    for k in st["retry"]:
+        if k not in keys and len(keys) < st["batch"]:
+            keys.append(k)
+    pos = st["pos"]
+    while pos < len(st["order"]) and len(keys) < st["batch"]:
+        a = st["order"][pos]
+        k = norm_text(text[a])
+        if k not in st["text_enc"] and k not in keys:
+            keys.append(k)
+        pos += 1
+    st["pos"] = pos
+    _assign_cached(run, text)
+    if not keys:
+        run.save()
+        return None
+    first = {}
+    for a in st["order"][:pos]:
+        first.setdefault(norm_text(text[a]), text[a])
+    for k in st["retry"]:
+        first.setdefault(k, next(text[a] for a in st["order"] if norm_text(text[a]) == k))
+    local = {f"A{i + 1}": k for i, k in enumerate(keys)}
+    st["step"] += 1
+    name = f"{st['step']:03d}_encode"
+    open(os.path.join(run.req_dir, name + ".txt"), "w").write(_prompt(run, [(l, first[k]) for l, k in local.items()]))
+    st["pending"] = dict(name=name, local=local)
+    run.save()
+    return os.path.join(run.req_dir, name + ".txt")
+
+
+def _assign_cached(run, text):
+    st = run.state
+    for a in st["order"][:st["pos"]]:
+        k = norm_text(text[a])
+        if k in st["text_enc"]:
+            st["enc"][a] = st["text_enc"][k]
+
+
+# ------------------------------------------------------------------ applying replies
+def _add_new_values(run, new, name, events):
+    refmap, queue = {}, list(new)
+    for p in queue:
+        f = p.get("facet")
+        if f not in run.cbs:
+            events.append(dict(event="refused", ref=p.get("ref"), why=f"unknown facet {f}"))
+            continue
+        cb = run.cbs[f]
+        near = [r for r in (_fid(run, x, f) or refmap.get(x, (None, None))[1] for x in p.get("nearest", [])) if r]
+        q = dict(p, nearest=near[:3], parent=ROOT_ID, aliases=[])
+        try:
+            tid = cb.add(q, introduced_by=name)
+            refmap[p.get("ref")] = (f, tid)
+            events.append(dict(event="added", facet=f, ref=p.get("ref"), term=tid, label=p.get("label")))
+        except Refused as e:
+            owner = cb._label_owner(p.get("label", "")) if p.get("label") else None
+            fb = owner or (near[0] if near else None)
+            refmap[p.get("ref")] = (f, cb.resolve(fb) if fb else None)
+            cb._log("refused", label=p.get("label"), why=str(e), mapped_to=refmap[p.get("ref")][1], introduced_by=name)
+            events.append(dict(event="refused", facet=f, ref=p.get("ref"), label=p.get("label"), why=str(e),
+                               mapped_to=refmap[p.get("ref")][1]))
+    return refmap
+
+
+def apply_reply(run, raw):
+    st = run.state
+    pend = st["pending"]
+    if not pend:
+        raise SystemExit("nothing pending")
+    open(os.path.join(run.rsp_dir, pend["name"] + ".txt"), "w").write(raw)
+    data = parse_reply(raw)
+    events = []
+    refmap = _add_new_values(run, data.get("new_values") or [], pend["name"], events)
+    facets = {f["id"]: f for f in run.schema["facets"]}
+    out = data.get("answers") or {}
+    for lid, key in pend["local"].items():
+        stmts = out.get(lid)
+        if stmts is None:
+            events.append(dict(event="missing", answer=lid))
+            if key not in st["retry"]:
+                st["retry"].append(key)
+            continue
+        if stmts == UNCODABLE or (isinstance(stmts, list) and stmts and stmts[0] == UNCODABLE):
+            st["text_enc"][key] = UNCODABLE
+        else:
+            enc = []
+            for s in stmts if isinstance(stmts, list) else [stmts]:
+                if not isinstance(s, dict):
+                    continue
+                vals = {}
+                for f, x in s.items():
+                    if f not in facets or x in (None, "", "null"):
+                        continue
+                    r = refmap.get(x, (None, None))[1] if isinstance(x, str) and x.upper().startswith("NEW") else _fid(run, x, f)
+                    if r:
+                        vals[f] = r
+                    else:
+                        events.append(dict(event="bad_value", answer=lid, facet=f, value=x))
+                if vals:
+                    enc.append(vals)
+            if not enc:
+                events.append(dict(event="empty", answer=lid))
+                if key not in st["retry"]:
+                    st["retry"].append(key)
+                continue
+            st["text_enc"][key] = enc
+        if key in st["retry"]:
+            st["retry"].remove(key)
+    text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
+    _assign_cached(run, text)
+    _promote(run, events)
+    st["usage"].append(dict(step=pend["name"], events=len(events)))
+    json.dump(events, open(os.path.join(run.rsp_dir, pend["name"] + "_events.json"), "w"), indent=1)
+    st["pending"] = None
+    run.save()
+    return events
+
+
+def _uses(run):
+    """respondents per (facet, term)."""
+    resp = dict(zip(*[_dev()[c] for c in ("aid", "respondent")]))
+    seen = {}
+    for a, enc in run.state["enc"].items():
+        if enc == UNCODABLE:
+            continue
+        for s in enc:
+            for f, t in s.items():
+                t = run.cbs[f].resolve(t)
+                if t:
+                    seen.setdefault((f, t), set()).add(resp[a])
+    return {k: len(v) for k, v in seen.items()}
+
+
+def _promote(run, events):
+    for (f, t), n in _uses(run).items():
+        if n >= PROMOTE_AT and run.cbs[f].terms[t]["status"] == "provisional":
+            run.cbs[f].promote(t, evidence=dict(respondents=n))
+            events.append(dict(event="promoted", facet=f, term=t, respondents=n))
+
+
+# ------------------------------------------------------------------ graph
+def graph(run):
+    st, s = run.state, run.schema
+    resp = dict(zip(*[_dev()[c] for c in ("aid", "respondent")]))
+    node, edge = {}, {}
+    rels = s.get("relations", [])
+    n_unc = 0
+    for a, enc in st["enc"].items():
+        if enc == UNCODABLE:
+            n_unc += 1
+            continue
+        for stt in enc:
+            v = {f: run.cbs[f].resolve(t) for f, t in stt.items()}
+            v = {f: t for f, t in v.items() if t}
+            for f, t in v.items():
+                node.setdefault((f, t), set()).add(resp[a])
+            for r in rels:
+                if r["from"] in v and r["to"] in v:
+                    edge.setdefault((r["id"], v[r["from"]], v[r["to"]]), set()).add(resp[a])
+    lab = lambda f, t: run.cbs[f].terms[t]["label"]
+    nodes = [dict(facet=f, term=t, label=lab(f, t), status=run.cbs[f].terms[t]["status"], respondents=len(r))
+             for (f, t), r in node.items()]
+    rel = {r["id"]: r for r in rels}
+    edges = [dict(relation=k, name=rel[k]["name"], source=f"{rel[k]['from']}:{a}", target=f"{rel[k]['to']}:{b}",
+                  source_label=lab(rel[k]["from"], a), target_label=lab(rel[k]["to"], b), respondents=len(r))
+             for (k, a, b), r in edge.items()]
+    return dict(answers=len(st["enc"]), uncodable=n_unc,
+                statements=sum(len(e) for e in st["enc"].values() if e != UNCODABLE),
+                nodes=sorted(nodes, key=lambda x: (x["facet"], -x["respondents"])),
+                edges=sorted(edges, key=lambda x: -x["respondents"]))
+
+
+def status(run):
+    st = run.state
+    g = graph(run)
+    print(json.dumps(dict(pos=st["pos"], of=len(st["order"]), encoded=len(st["enc"]), retry=len(st["retry"]),
+                          pending=bool(st["pending"]), statements=g["statements"], uncodable=g["uncodable"],
+                          values={f: len(cb.live()) for f, cb in run.cbs.items()},
+                          active={f: sum(t["status"] == "active" for t in cb.live()) for f, cb in run.cbs.items()},
+                          edges=len(g["edges"])), indent=1))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["schema-request", "schema-apply", "init", "next", "apply", "status"])
+    ap.add_argument("arg", nargs="?")
+    ap.add_argument("arg2", nargs="?")
+    ap.add_argument("--limit", type=int, default=300)
+    ap.add_argument("--batch", type=int, default=25)
+    a = ap.parse_args(argv)
+    if a.cmd == "schema-request":
+        print(schema_request(a.arg))
+    elif a.cmd == "schema-apply":
+        print(schema_apply(a.arg))
+    elif a.cmd == "init":
+        init(int(a.arg), a.limit, a.batch)
+    elif a.cmd == "next":
+        p = next_request(Run(int(a.arg)).load())
+        print(p or "DONE")
+    elif a.cmd == "apply":
+        run = Run(int(a.arg)).load()
+        ev = apply_reply(run, open(a.arg2).read())
+        print(json.dumps(Counter(e["event"] for e in ev)))
+    elif a.cmd == "status":
+        status(Run(int(a.arg)).load())
+
+
+if __name__ == "__main__":
+    main()

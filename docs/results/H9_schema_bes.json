@@ -1,0 +1,192 @@
+{
+ "dataset": "bes",
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time? (Asked in the British Election Study internet panel; respondents live in Great Britain.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Find out which national issue the respondent personally judges to be the single most important one facing Great Britain at present, so that the answer can be classified by the issue named and by how the respondent frames it.",
+ "facets": [
+  {
+   "id": "topic",
+   "name": "Issue named",
+   "captures": "The policy area or problem the respondent names as the most important issue facing the country.",
+   "distinct_test": "If you can change the policy area named without changing the blame given or the verdict on it, they are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "Cost of living",
+     "definition": "Rising prices, inflation, energy and fuel bills, or the general expense of everyday goods.",
+     "include": "inflation, prices, bills, cost of living, food prices, energy costs",
+     "exclude": "wages or jobs named as the main problem with no mention of prices or bills",
+     "nearest": [],
+     "distinct_test": "First starter in this facet."
+    },
+    {
+     "label": "Health and social care",
+     "definition": "The NHS, waiting lists, hospitals, GPs, social care, or health services in general.",
+     "include": "NHS, waiting lists, hospitals, doctors, nurses, care homes, social care",
+     "exclude": "illness named as a personal worry with no reference to services or the health system",
+     "nearest": [
+      "Cost of living"
+     ],
+     "distinct_test": "Differs from Cost of living because the object is the health service, not the price of goods."
+    },
+    {
+     "label": "Immigration and asylum",
+     "definition": "The number of migrants, border control, small boats, asylum seekers, or immigration policy.",
+     "include": "immigration, migrants, asylum, small boats, border, refugees",
+     "exclude": "race or ethnicity named without reference to immigration or asylum",
+     "nearest": [
+      "Cost of living",
+      "Health and social care"
+     ],
+     "distinct_test": "Differs from the other starters because the object is who enters or stays in the country."
+    },
+    {
+     "label": "Housing",
+     "definition": "House prices, rents, housing supply, homelessness, or access to a home.",
+     "include": "housing, rent, house prices, homelessness, mortgages, council housing",
+     "exclude": "mortgage interest named only as part of general cost of living",
+     "nearest": [
+      "Cost of living"
+     ],
+     "distinct_test": "Differs from Cost of living because the object is the homes market, not prices in general."
+    },
+    {
+     "label": "Economy and jobs",
+     "definition": "Economic growth, unemployment, wages, productivity, public debt, or the state of the economy as a whole.",
+     "include": "economy, jobs, unemployment, wages, recession, debt, growth, deficit",
+     "exclude": "prices or bills as the main complaint, which belong to Cost of living",
+     "nearest": [
+      "Cost of living",
+      "Housing"
+     ],
+     "distinct_test": "Differs from Cost of living because the object is output and employment, not what things cost."
+    },
+    {
+     "label": "Brexit and EU relations",
+     "definition": "Leaving the European Union, the trade deal, or the state of Britain's relations with the EU.",
+     "include": "Brexit, EU, the European Union, trade deal with Europe, Northern Ireland protocol",
+     "exclude": "trade or foreign affairs named without any reference to the EU or Brexit",
+     "nearest": [
+      "Economy and jobs",
+      "Immigration and asylum"
+     ],
+     "distinct_test": "Differs from Economy and jobs because the object is Britain's constitutional and trading relationship with the EU."
+    }
+   ]
+  },
+  {
+   "id": "attribution",
+   "name": "Cause or blame named",
+   "captures": "The actor, event or force the respondent says is responsible for the issue or makes it worse, if they say anything about cause.",
+   "distinct_test": "If you can change who or what is blamed without changing the issue named, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Government or politicians",
+     "definition": "The current or previous government, ministers, parties, or politicians are said to be responsible for the issue.",
+     "include": "government, Tories, Labour, politicians, ministers, the Conservatives, the Prime Minister",
+     "exclude": "a general complaint that nobody is doing anything, with no named actor",
+     "nearest": [],
+     "distinct_test": "First starter in this facet."
+    },
+    {
+     "label": "External events or global forces",
+     "definition": "A world event, a pandemic, a war, or global markets are said to be responsible for the issue.",
+     "include": "Ukraine war, pandemic, global economy, energy crisis, world events",
+     "exclude": "a government's response to such an event, which is Government or politicians",
+     "nearest": [
+      "Government or politicians"
+     ],
+     "distinct_test": "Differs from Government or politicians because the cause sits outside British political control."
+    },
+    {
+     "label": "Brexit",
+     "definition": "Leaving the European Union is named as the cause of the issue.",
+     "include": "blames Brexit, leaving the EU, the Brexit deal",
+     "exclude": "Brexit named as the issue itself, which belongs to the topic facet",
+     "nearest": [
+      "External events or global forces"
+     ],
+     "distinct_test": "Differs from External events because the cause is a domestic decision, not an outside event."
+    },
+    {
+     "label": "Immigration or migrants",
+     "definition": "Migration or migrants are named as the cause of the issue.",
+     "include": "too many migrants are blamed for housing or service pressure, immigration causes the problem",
+     "exclude": "immigration named as the issue itself, which belongs to the topic facet",
+     "nearest": [
+      "Brexit",
+      "Government or politicians"
+     ],
+     "distinct_test": "Differs from Brexit because the cause is the movement of people, not the leaving of the EU."
+    }
+   ]
+  },
+  {
+   "id": "verdict",
+   "name": "Verdict on the issue",
+   "captures": "The respondent's evaluation of the issue's state or of the response to it, such as whether it is getting worse, needs urgent action, or is being handled badly.",
+   "distinct_test": "If you can change the verdict given without changing the issue named or the cause blamed, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Getting worse",
+     "definition": "The issue is said to be deteriorating or growing.",
+     "include": "worsening, getting worse, out of control, rising",
+     "exclude": "a bare statement that the issue exists, with no change or direction",
+     "nearest": [],
+     "distinct_test": "First starter in this facet."
+    },
+    {
+     "label": "Needs urgent action",
+     "definition": "The respondent stresses that the issue must be dealt with now or as a top priority.",
+     "include": "urgent, must be tackled, top priority, needs fixing now",
+     "exclude": "a claim that the situation is bad without a call for action",
+     "nearest": [
+      "Getting worse"
+     ],
+     "distinct_test": "Differs from Getting worse because the verdict is about priority and demand for action, not the trend."
+    },
+    {
+     "label": "Being handled badly",
+     "definition": "The respondent says the response by those in charge is failing, incompetent or inadequate.",
+     "include": "mishandled, failing, incompetent, not being dealt with, no plan",
+     "exclude": "naming a politician as the cause, which belongs to the attribution facet unless a verdict on the response is also given",
+     "nearest": [
+      "Needs urgent action",
+      "Getting worse"
+     ],
+     "distinct_test": "Differs from Needs urgent action because it judges the quality of the response, not the need for one."
+    },
+    {
+     "label": "Unfair or unjust",
+     "definition": "The respondent says the issue treats some groups unfairly or is a matter of injustice or inequality.",
+     "include": "unfair, unjust, inequality, some people left behind, the rich",
+     "exclude": "a complaint about cost with no fairness or inequality claim",
+     "nearest": [
+      "Being handled badly",
+      "Needs urgent action"
+     ],
+     "distinct_test": "Differs from the others because the verdict is about fairness between people, not the trend, urgency or the response."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "blamed_for",
+   "from": "attribution",
+   "to": "topic",
+   "name": "is blamed for",
+   "meaning": "The cause or actor named is held responsible for the issue named."
+  },
+  {
+   "id": "verdict_of",
+   "from": "verdict",
+   "to": "topic",
+   "name": "is a verdict on",
+   "meaning": "The evaluation given applies to the issue named as most important."
+  }
+ ],
+ "statement_rule": "One statement is one issue named as the most important, together with any cause or verdict the respondent attaches to that issue. If the answer names two separate issues as the most important, count each issue as its own statement, and attach to each only the cause or verdict that is given for it."
+}

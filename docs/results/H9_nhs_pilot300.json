@@ -1,0 +1,1799 @@
+{
+ "dataset": "nhs",
+ "run": 1,
+ "answers": 300,
+ "schema": {
+  "dataset": "nhs",
+  "question": "How could we improve? (Asked of patients after they used an NHS service, as the follow-up to the NHS Friends and Family Test rating; some services word it \"What could we do better?\")",
+  "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+  "intent": "Find out what aspects of an NHS service patients think should change, and in what form they say it (a problem they experienced, or a concrete suggestion), so the service can see where to act.",
+  "facets": [
+   {
+    "id": "area",
+    "name": "Area of service",
+    "captures": "Which part of the service or experience the point is about (for example waiting, staff, information, clinical care, environment, access).",
+    "distinct_test": "If you can change the part of the service a point refers to without changing how the point is worded or whether it is a complaint or a suggestion, the two are different facets.",
+    "cardinality": "one",
+    "starter_values": [
+     {
+      "label": "waiting_times",
+      "definition": "How long the patient waited, for an appointment, in a queue, or for treatment or results.",
+      "include": "Delays, long waits, cancelled or rescheduled slots, waiting to be seen.",
+      "exclude": "Complaints about how staff spoke while the patient waited (staff_attitude).",
+      "distinct_test": "Not applicable: first starter in this facet."
+     },
+     {
+      "label": "staff_attitude",
+      "definition": "How staff behaved towards the patient: manner, respect, kindness, patience.",
+      "include": "Rude, dismissive, kind, caring or impatient staff; being listened to or not.",
+      "exclude": "What staff told the patient or how clearly (communication_information); how long the patient waited (waiting_times).",
+      "nearest": [
+       "waiting_times"
+      ],
+      "distinct_test": "Concerns the person's manner, not the length of time or the content of the information given."
+     },
+     {
+      "label": "communication_information",
+      "definition": "What patients were told and how clearly: explanations, instructions, letters, follow-up information.",
+      "include": "Unclear instructions, missing information, confusing letters, poor explanation of diagnosis or next steps.",
+      "exclude": "Rudeness or warmth of staff (staff_attitude).",
+      "nearest": [
+       "staff_attitude"
+      ],
+      "distinct_test": "Concerns the content and clarity of information, not the manner in which it was delivered."
+     },
+     {
+      "label": "clinical_care",
+      "definition": "The medical quality of treatment or diagnosis.",
+      "include": "Mistakes, misdiagnosis, treatment quality, clinical decisions, medication issues.",
+      "exclude": "Non-clinical handling of the visit such as waiting or manner.",
+      "nearest": [
+       "communication_information"
+      ],
+      "distinct_test": "Concerns what was done medically, not what was said about it."
+     },
+     {
+      "label": "facilities_environment",
+      "definition": "The physical setting: cleanliness, comfort, room, parking, signage, equipment.",
+      "include": "Dirty rooms, uncomfortable chairs, poor signs, lack of parking, noisy or cramped space.",
+      "exclude": "Access by phone or booking systems (access_booking).",
+      "nearest": [
+       "clinical_care"
+      ],
+      "distinct_test": "Concerns the physical place, not the medical care delivered in it."
+     },
+     {
+      "label": "access_booking",
+      "definition": "How patients get to the service: booking, referral, phone lines, opening hours, online systems.",
+      "include": "Difficulty booking, phone not answered, limited opening hours, hard-to-use online systems.",
+      "exclude": "Time spent waiting once already seen (waiting_times).",
+      "nearest": [
+       "facilities_environment",
+       "waiting_times"
+      ],
+      "distinct_test": "Concerns getting into the service, not the time spent inside it."
+     }
+    ]
+   },
+   {
+    "id": "evaluation",
+    "name": "Evaluation",
+    "captures": "Whether the point is critical, approving, or neutral and mixed about the thing it refers to.",
+    "distinct_test": "If you can keep the same topic and the same kind of point while flipping only whether the patient approves of it, the two are different facets.",
+    "cardinality": "one",
+    "starter_values": [
+     {
+      "label": "criticism",
+      "definition": "The point expresses dissatisfaction or says something was wrong or poor.",
+      "include": "Negative words, complaints, something that failed or should have been better.",
+      "exclude": "Praise, or a neutral factual remark with no judgement.",
+      "distinct_test": "Not applicable: first starter in this facet."
+     },
+     {
+      "label": "praise",
+      "definition": "The point expresses approval or says something went well.",
+      "include": "Thanks, positive judgement, something that worked well and should be kept.",
+      "exclude": "A criticism even if it is softened, e.g. 'nice staff but long wait' contains a criticism.",
+      "nearest": [
+       "criticism"
+      ],
+      "distinct_test": "Expresses approval, the opposite of criticism on the same topic."
+     },
+     {
+      "label": "neutral_or_mixed",
+      "definition": "The point states a fact or neither approves nor disapproves.",
+      "include": "Plain factual statements, requests with no judgement, balanced remarks.",
+      "exclude": "Any clear approval or disapproval.",
+      "nearest": [
+       "criticism",
+       "praise"
+      ],
+      "distinct_test": "Carries no clear approval or disapproval, unlike criticism or praise."
+     }
+    ]
+   },
+   {
+    "id": "point_form",
+    "name": "Form of point",
+    "captures": "Whether the respondent describes a problem they had or proposes a concrete change to be made.",
+    "distinct_test": "If you can turn a point from a description of what went wrong into a proposal for what should be done, with the same topic, the two are different facets.",
+    "cardinality": "one",
+    "starter_values": [
+     {
+      "label": "problem_described",
+      "definition": "The respondent reports something that happened or was experienced, without proposing a fix.",
+      "include": "Accounts of an event, condition or experience; 'the waiting room was cold'.",
+      "exclude": "A sentence that says what should be done instead ('there should be a heater').",
+      "distinct_test": "Not applicable: first starter in this facet."
+     },
+     {
+      "label": "change_proposed",
+      "definition": "The respondent suggests a specific action or change the service should make.",
+      "include": "'Should', 'could', 'would be better if', a concrete recommendation.",
+      "exclude": "A bare complaint with no suggested action.",
+      "nearest": [
+       "problem_described"
+      ],
+      "distinct_test": "Names an action to take, whereas problem_described names only an event or experience."
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "suggestion_targets_area",
+    "from": "point_form",
+    "to": "area",
+    "name": "targets",
+    "meaning": "A proposed change targets the service area it would change, for example 'change_proposed targets waiting_times'. Counting these shows which areas patients want acted on."
+   },
+   {
+    "id": "criticism_of_area",
+    "from": "evaluation",
+    "to": "area",
+    "name": "is about",
+    "meaning": "A criticism is about a service area, for example 'criticism is about access_booking'. Counting these shows which areas attract complaints, and separately which areas attract praise."
+   }
+  ],
+  "statement_rule": "One statement is one distinct point the respondent makes about one thing: a separate complaint, suggestion or praise about a different aspect of the service becomes a separate statement. A single complaint with its suggested fix counts as one statement only if both concern the same aspect; if the fix concerns a different aspect, count it as a second statement."
+ },
+ "vocab": {
+  "area": [
+   {
+    "id": "area:T001",
+    "label": "waiting_times",
+    "definition": "How long the patient waited, for an appointment, in a queue, or for treatment or results.",
+    "include": "Delays, long waits, cancelled or rescheduled slots, waiting to be seen.",
+    "exclude": "Complaints about how staff spoke while the patient waited (staff_attitude).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "Not applicable: first starter in this facet."
+   },
+   {
+    "id": "area:T002",
+    "label": "staff_attitude",
+    "definition": "How staff behaved towards the patient: manner, respect, kindness, patience.",
+    "include": "Rude, dismissive, kind, caring or impatient staff; being listened to or not.",
+    "exclude": "What staff told the patient or how clearly (communication_information); how long the patient waited (waiting_times).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Concerns the person's manner, not the length of time or the content of the information given."
+   },
+   {
+    "id": "area:T003",
+    "label": "communication_information",
+    "definition": "What patients were told and how clearly: explanations, instructions, letters, follow-up information.",
+    "include": "Unclear instructions, missing information, confusing letters, poor explanation of diagnosis or next steps.",
+    "exclude": "Rudeness or warmth of staff (staff_attitude).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "Concerns the content and clarity of information, not the manner in which it was delivered."
+   },
+   {
+    "id": "area:T004",
+    "label": "clinical_care",
+    "definition": "The medical quality of treatment or diagnosis.",
+    "include": "Mistakes, misdiagnosis, treatment quality, clinical decisions, medication issues.",
+    "exclude": "Non-clinical handling of the visit such as waiting or manner.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Concerns what was done medically, not what was said about it."
+   },
+   {
+    "id": "area:T005",
+    "label": "facilities_environment",
+    "definition": "The physical setting: cleanliness, comfort, room, parking, signage, equipment.",
+    "include": "Dirty rooms, uncomfortable chairs, poor signs, lack of parking, noisy or cramped space.",
+    "exclude": "Access by phone or booking systems (access_booking).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T004"
+    ],
+    "distinct_test": "Concerns the physical place, not the medical care delivered in it."
+   },
+   {
+    "id": "area:T006",
+    "label": "access_booking",
+    "definition": "How patients get to the service: booking, referral, phone lines, opening hours, online systems.",
+    "include": "Difficulty booking, phone not answered, limited opening hours, hard-to-use online systems.",
+    "exclude": "Time spent waiting once already seen (waiting_times).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T005",
+     "T001"
+    ],
+    "distinct_test": "Concerns getting into the service, not the time spent inside it."
+   },
+   {
+    "id": "area:T007",
+    "label": "staffing_levels",
+    "definition": "How many staff are available to patients, such as enough staff on a ward or shift.",
+    "include": "Short staffing, too few staff on duty, requests for more staff.",
+    "exclude": "How staff behave towards the patient (staff_attitude); how long the patient waited (waiting_times).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T002",
+     "T001"
+    ],
+    "distinct_test": "staff_attitude is how staff behave; staffing_levels is how many staff are available, so the fix could be more staff without changing manner."
+   },
+   {
+    "id": "area:T008",
+    "label": "overall_service",
+    "definition": "The service or experience as a whole, judged without naming any particular part of it.",
+    "include": "General praise or criticism of the service overall (e.g. 'very good', 'find the service very good', 'no need for improvement') with no aspect named.",
+    "exclude": "Any point that names a specific aspect of the service (waiting, staff, information, access, etc.); that point takes the matching area instead.",
+    "status": "active",
+    "introduced_by": "002_encode",
+    "nearest": [
+     "T002",
+     "T004"
+    ],
+    "distinct_test": "Use overall_service only when the judgement attaches to the service as a whole; if it attaches to a named part of the service, use that area."
+   },
+   {
+    "id": "area:T009",
+    "label": "support_or_assessment_provided",
+    "definition": "Whether the support, assessment or care arrangements the patient or their family needs are provided at all.",
+    "include": "Failure to provide support or carry out an assessment; care left to family members; requests for more support, including support around stigma or distress.",
+    "exclude": "Not being contacted or told about support (communication_information); the medical quality of treatment (clinical_care).",
+    "status": "active",
+    "introduced_by": "004_encode",
+    "nearest": [
+     "T003",
+     "T004"
+    ],
+    "distinct_test": "Is the complaint that support or an assessment was not provided at all (NEW1), rather than that the patient was not informed about it (communication_information) or that the medical treatment was poor (clinical_care)?"
+   },
+   {
+    "id": "area:T010",
+    "label": "patient_activities",
+    "definition": "What patients can do to occupy themselves during their stay, such as activities, entertainment or things to do at weekends.",
+    "include": "Lack of things to do, boredom, requests for activities or entertainment.",
+    "exclude": "The physical room or setting (facilities_environment); the food served (NEW3).",
+    "status": "active",
+    "introduced_by": "004_encode",
+    "nearest": [
+     "T005",
+     "T008"
+    ],
+    "distinct_test": "Is the point about activities or occupation available to the patient (NEW2), rather than the physical setting itself (facilities_environment)?"
+   },
+   {
+    "id": "area:T011",
+    "label": "food_and_meals",
+    "definition": "The food and drink provided to the patient, including its quality and temperature.",
+    "include": "Meals served cold or of poor quality; comments on food provided.",
+    "exclude": "The physical room or environment in which food is eaten (facilities_environment); activities (NEW2).",
+    "status": "provisional",
+    "introduced_by": "004_encode",
+    "nearest": [
+     "T005",
+     "T008"
+    ],
+    "distinct_test": "Is the point about the food served to the patient (NEW3), rather than the physical setting in which it is eaten (facilities_environment)?"
+   },
+   {
+    "id": "area:T012",
+    "label": "patient_transport",
+    "definition": "Transport the service provides or arranges to take patients to and from appointments or treatment: the journey itself and how it went.",
+    "include": "Journeys that were difficult or made the patient ill, trips arranged for patients, comments on transport arrangements.",
+    "exclude": "Booking or arranging transport by phone or online (access_booking); the physical premises of the service (facilities_environment); how drivers or crew behave towards the patient (staff_attitude).",
+    "status": "active",
+    "introduced_by": "007_encode",
+    "nearest": [
+     "T006",
+     "T005"
+    ],
+    "distinct_test": "Does the point concern the journey the service provides or arranges to get the patient to or from care (patient_transport), rather than how the patient books or reaches the service by phone or online (access_booking) or the building itself (facilities_environment)?"
+   },
+   {
+    "id": "area:T013",
+    "label": "staff_pay_and_recognition",
+    "definition": "How staff are paid and valued for their work, including calls for better pay or recognition for the workforce as a whole.",
+    "include": "Requests for better pay for staff; saying staff deserve more recognition or thanks.",
+    "exclude": "How many staff are available (staffing_levels); how staff behave towards the patient (staff_attitude); praise of the service as a whole (overall_service).",
+    "status": "provisional",
+    "introduced_by": "007_encode",
+    "nearest": [
+     "T007",
+     "T002"
+    ],
+    "distinct_test": "Is the point about what staff are paid or how they are valued (staff_pay_and_recognition), rather than how many are on duty (staffing_levels) or how they treat the patient (staff_attitude)?"
+   },
+   {
+    "id": "area:T014",
+    "label": "feedback_response",
+    "definition": "How the service responds to, acts on, or shares patient feedback and complaints.",
+    "include": "Saying feedback is ignored or not acted on; calls to publish or use all feedback.",
+    "exclude": "Information given to patients about their own care (communication_information); general judgement of the service as a whole (overall_service).",
+    "status": "provisional",
+    "introduced_by": "008_encode",
+    "nearest": [
+     "T003",
+     "T008"
+    ],
+    "distinct_test": "communication_information is what the patient is told about their care; feedback_response is what the service does with feedback once it has been given."
+   },
+   {
+    "id": "area:T015",
+    "label": "continuity_of_care",
+    "definition": "Whether the same staff or team is involved in the patient's care over time.",
+    "include": "Requests for continuity of care, seeing the same staff, handovers between staff.",
+    "exclude": "How many staff are available (staffing_levels); whether a support or assessment is provided at all (support_or_assessment_provided).",
+    "status": "provisional",
+    "introduced_by": "008_encode",
+    "nearest": [
+     "T007",
+     "T009"
+    ],
+    "distinct_test": "staffing_levels counts how many staff are on duty; continuity_of_care asks whether the same people are involved over time."
+   },
+   {
+    "id": "area:T016",
+    "label": "staff_competence",
+    "definition": "The skill, knowledge and capability of staff to do their job, as distinct from their manner towards the patient or how many staff there are.",
+    "include": "Requests for more competent or skilled staff; staff described as not knowing what they are doing or as lacking expertise.",
+    "exclude": "Manner or kindness towards the patient (staff_attitude); medical quality of a treatment or diagnosis (clinical_care); how many staff are available (staffing_levels).",
+    "status": "provisional",
+    "introduced_by": "009_encode",
+    "nearest": [
+     "T002",
+     "T004",
+     "T007"
+    ],
+    "distinct_test": "Can a patient judge staff skill without any view on how staff treated them or how many there were? If yes, it is staff_competence, not staff_attitude, staffing_levels or clinical_care."
+   },
+   {
+    "id": "area:T017",
+    "label": "funding_resources",
+    "definition": "The amount of money or funding the service has overall, and calls for the service to be funded more.",
+    "include": "Requests to add or increase funding; saying the service is underfunded.",
+    "exclude": "Requests for more staff (staffing_levels); general judgement of the service (overall_service); pay of staff (staff_pay_and_recognition).",
+    "status": "provisional",
+    "introduced_by": "010_encode",
+    "nearest": [
+     "T007",
+     "T008"
+    ],
+    "distinct_test": "staffing_levels counts how many staff are available; funding_resources is about the money the service receives, whether or not it leads to more staff."
+   }
+  ],
+  "evaluation": [
+   {
+    "id": "evaluation:T001",
+    "label": "criticism",
+    "definition": "The point expresses dissatisfaction or says something was wrong or poor.",
+    "include": "Negative words, complaints, something that failed or should have been better.",
+    "exclude": "Praise, or a neutral factual remark with no judgement.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "Not applicable: first starter in this facet."
+   },
+   {
+    "id": "evaluation:T002",
+    "label": "praise",
+    "definition": "The point expresses approval or says something went well.",
+    "include": "Thanks, positive judgement, something that worked well and should be kept.",
+    "exclude": "A criticism even if it is softened, e.g. 'nice staff but long wait' contains a criticism.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Expresses approval, the opposite of criticism on the same topic."
+   },
+   {
+    "id": "evaluation:T003",
+    "label": "neutral_or_mixed",
+    "definition": "The point states a fact or neither approves nor disapproves.",
+    "include": "Plain factual statements, requests with no judgement, balanced remarks.",
+    "exclude": "Any clear approval or disapproval.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001",
+     "T002"
+    ],
+    "distinct_test": "Carries no clear approval or disapproval, unlike criticism or praise."
+   }
+  ],
+  "point_form": [
+   {
+    "id": "point_form:T001",
+    "label": "problem_described",
+    "definition": "The respondent reports something that happened or was experienced, without proposing a fix.",
+    "include": "Accounts of an event, condition or experience; 'the waiting room was cold'.",
+    "exclude": "A sentence that says what should be done instead ('there should be a heater').",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "Not applicable: first starter in this facet."
+   },
+   {
+    "id": "point_form:T002",
+    "label": "change_proposed",
+    "definition": "The respondent suggests a specific action or change the service should make.",
+    "include": "'Should', 'could', 'would be better if', a concrete recommendation.",
+    "exclude": "A bare complaint with no suggested action.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Names an action to take, whereas problem_described names only an event or experience."
+   }
+  ]
+ },
+ "graph": {
+  "answers": 300,
+  "uncodable": 73,
+  "statements": 337,
+  "nodes": [
+   {
+    "facet": "area",
+    "term": "T002",
+    "label": "staff_attitude",
+    "status": "active",
+    "respondents": 80
+   },
+   {
+    "facet": "area",
+    "term": "T008",
+    "label": "overall_service",
+    "status": "active",
+    "respondents": 60
+   },
+   {
+    "facet": "area",
+    "term": "T001",
+    "label": "waiting_times",
+    "status": "active",
+    "respondents": 58
+   },
+   {
+    "facet": "area",
+    "term": "T006",
+    "label": "access_booking",
+    "status": "active",
+    "respondents": 35
+   },
+   {
+    "facet": "area",
+    "term": "T004",
+    "label": "clinical_care",
+    "status": "active",
+    "respondents": 20
+   },
+   {
+    "facet": "area",
+    "term": "T003",
+    "label": "communication_information",
+    "status": "active",
+    "respondents": 19
+   },
+   {
+    "facet": "area",
+    "term": "T009",
+    "label": "support_or_assessment_provided",
+    "status": "active",
+    "respondents": 12
+   },
+   {
+    "facet": "area",
+    "term": "T012",
+    "label": "patient_transport",
+    "status": "active",
+    "respondents": 11
+   },
+   {
+    "facet": "area",
+    "term": "T007",
+    "label": "staffing_levels",
+    "status": "active",
+    "respondents": 8
+   },
+   {
+    "facet": "area",
+    "term": "T005",
+    "label": "facilities_environment",
+    "status": "active",
+    "respondents": 7
+   },
+   {
+    "facet": "area",
+    "term": "T010",
+    "label": "patient_activities",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "area",
+    "term": "T011",
+    "label": "food_and_meals",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "area",
+    "term": "T013",
+    "label": "staff_pay_and_recognition",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "area",
+    "term": "T014",
+    "label": "feedback_response",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "area",
+    "term": "T015",
+    "label": "continuity_of_care",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "area",
+    "term": "T016",
+    "label": "staff_competence",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "area",
+    "term": "T017",
+    "label": "funding_resources",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "evaluation",
+    "term": "T002",
+    "label": "praise",
+    "status": "active",
+    "respondents": 127
+   },
+   {
+    "facet": "evaluation",
+    "term": "T001",
+    "label": "criticism",
+    "status": "active",
+    "respondents": 92
+   },
+   {
+    "facet": "evaluation",
+    "term": "T003",
+    "label": "neutral_or_mixed",
+    "status": "active",
+    "respondents": 32
+   },
+   {
+    "facet": "point_form",
+    "term": "T001",
+    "label": "problem_described",
+    "status": "active",
+    "respondents": 197
+   },
+   {
+    "facet": "point_form",
+    "term": "T002",
+    "label": "change_proposed",
+    "status": "active",
+    "respondents": 45
+   }
+  ],
+  "edges": [
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T002",
+    "source_label": "problem_described",
+    "target_label": "staff_attitude",
+    "respondents": 74
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T002",
+    "source_label": "praise",
+    "target_label": "staff_attitude",
+    "respondents": 60
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T008",
+    "source_label": "problem_described",
+    "target_label": "overall_service",
+    "respondents": 57
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T001",
+    "source_label": "problem_described",
+    "target_label": "waiting_times",
+    "respondents": 51
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T008",
+    "source_label": "praise",
+    "target_label": "overall_service",
+    "respondents": 43
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T001",
+    "source_label": "criticism",
+    "target_label": "waiting_times",
+    "respondents": 32
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T006",
+    "source_label": "problem_described",
+    "target_label": "access_booking",
+    "respondents": 31
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T001",
+    "source_label": "praise",
+    "target_label": "waiting_times",
+    "respondents": 23
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T002",
+    "source_label": "criticism",
+    "target_label": "staff_attitude",
+    "respondents": 19
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T006",
+    "source_label": "criticism",
+    "target_label": "access_booking",
+    "respondents": 19
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T004",
+    "source_label": "problem_described",
+    "target_label": "clinical_care",
+    "respondents": 18
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T003",
+    "source_label": "problem_described",
+    "target_label": "communication_information",
+    "respondents": 15
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T003",
+    "source_label": "criticism",
+    "target_label": "communication_information",
+    "respondents": 12
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T006",
+    "source_label": "praise",
+    "target_label": "access_booking",
+    "respondents": 11
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T012",
+    "source_label": "problem_described",
+    "target_label": "patient_transport",
+    "respondents": 11
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T004",
+    "source_label": "criticism",
+    "target_label": "clinical_care",
+    "respondents": 10
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T009",
+    "source_label": "criticism",
+    "target_label": "support_or_assessment_provided",
+    "respondents": 10
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T012",
+    "source_label": "praise",
+    "target_label": "patient_transport",
+    "respondents": 10
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T008",
+    "source_label": "criticism",
+    "target_label": "overall_service",
+    "respondents": 9
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T009",
+    "source_label": "problem_described",
+    "target_label": "support_or_assessment_provided",
+    "respondents": 9
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T008",
+    "source_label": "neutral_or_mixed",
+    "target_label": "overall_service",
+    "respondents": 8
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T006",
+    "source_label": "neutral_or_mixed",
+    "target_label": "access_booking",
+    "respondents": 7
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T004",
+    "source_label": "praise",
+    "target_label": "clinical_care",
+    "respondents": 7
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T001",
+    "source_label": "change_proposed",
+    "target_label": "waiting_times",
+    "respondents": 7
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T002",
+    "source_label": "change_proposed",
+    "target_label": "staff_attitude",
+    "respondents": 6
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T003",
+    "source_label": "praise",
+    "target_label": "communication_information",
+    "respondents": 6
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T007",
+    "source_label": "criticism",
+    "target_label": "staffing_levels",
+    "respondents": 5
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T003",
+    "source_label": "change_proposed",
+    "target_label": "communication_information",
+    "respondents": 5
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T001",
+    "source_label": "neutral_or_mixed",
+    "target_label": "waiting_times",
+    "respondents": 5
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T006",
+    "source_label": "change_proposed",
+    "target_label": "access_booking",
+    "respondents": 5
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T007",
+    "source_label": "change_proposed",
+    "target_label": "staffing_levels",
+    "respondents": 4
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T005",
+    "source_label": "problem_described",
+    "target_label": "facilities_environment",
+    "respondents": 4
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T005",
+    "source_label": "criticism",
+    "target_label": "facilities_environment",
+    "respondents": 4
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T005",
+    "source_label": "change_proposed",
+    "target_label": "facilities_environment",
+    "respondents": 4
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T004",
+    "source_label": "change_proposed",
+    "target_label": "clinical_care",
+    "respondents": 4
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T004",
+    "source_label": "neutral_or_mixed",
+    "target_label": "clinical_care",
+    "respondents": 4
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T007",
+    "source_label": "problem_described",
+    "target_label": "staffing_levels",
+    "respondents": 4
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T008",
+    "source_label": "change_proposed",
+    "target_label": "overall_service",
+    "respondents": 3
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T007",
+    "source_label": "neutral_or_mixed",
+    "target_label": "staffing_levels",
+    "respondents": 3
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T010",
+    "source_label": "change_proposed",
+    "target_label": "patient_activities",
+    "respondents": 3
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T009",
+    "source_label": "change_proposed",
+    "target_label": "support_or_assessment_provided",
+    "respondents": 3
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T011",
+    "source_label": "criticism",
+    "target_label": "food_and_meals",
+    "respondents": 2
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T005",
+    "source_label": "neutral_or_mixed",
+    "target_label": "facilities_environment",
+    "respondents": 2
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T010",
+    "source_label": "neutral_or_mixed",
+    "target_label": "patient_activities",
+    "respondents": 2
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T003",
+    "source_label": "neutral_or_mixed",
+    "target_label": "communication_information",
+    "respondents": 2
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T009",
+    "source_label": "praise",
+    "target_label": "support_or_assessment_provided",
+    "respondents": 2
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T012",
+    "source_label": "criticism",
+    "target_label": "patient_transport",
+    "respondents": 2
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T005",
+    "source_label": "praise",
+    "target_label": "facilities_environment",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T010",
+    "source_label": "criticism",
+    "target_label": "patient_activities",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T011",
+    "source_label": "change_proposed",
+    "target_label": "food_and_meals",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T012",
+    "source_label": "neutral_or_mixed",
+    "target_label": "patient_transport",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T003",
+    "target": "area:T002",
+    "source_label": "neutral_or_mixed",
+    "target_label": "staff_attitude",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T013",
+    "source_label": "change_proposed",
+    "target_label": "staff_pay_and_recognition",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T013",
+    "source_label": "praise",
+    "target_label": "staff_pay_and_recognition",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T014",
+    "source_label": "problem_described",
+    "target_label": "feedback_response",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T014",
+    "source_label": "criticism",
+    "target_label": "feedback_response",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T014",
+    "source_label": "change_proposed",
+    "target_label": "feedback_response",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T015",
+    "source_label": "change_proposed",
+    "target_label": "continuity_of_care",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T015",
+    "source_label": "criticism",
+    "target_label": "continuity_of_care",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T011",
+    "source_label": "problem_described",
+    "target_label": "food_and_meals",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T016",
+    "source_label": "change_proposed",
+    "target_label": "staff_competence",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T016",
+    "source_label": "criticism",
+    "target_label": "staff_competence",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T002",
+    "target": "area:T017",
+    "source_label": "change_proposed",
+    "target_label": "funding_resources",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T001",
+    "target": "area:T017",
+    "source_label": "criticism",
+    "target_label": "funding_resources",
+    "respondents": 1
+   },
+   {
+    "relation": "suggestion_targets_area",
+    "name": "targets",
+    "source": "point_form:T001",
+    "target": "area:T010",
+    "source_label": "problem_described",
+    "target_label": "patient_activities",
+    "respondents": 1
+   },
+   {
+    "relation": "criticism_of_area",
+    "name": "is about",
+    "source": "evaluation:T002",
+    "target": "area:T010",
+    "source_label": "praise",
+    "target_label": "patient_activities",
+    "respondents": 1
+   }
+  ]
+ },
+ "examples": {
+  "area:T002": [
+   "Respect the patient",
+   "Driver very helpful.",
+   "Always lovely people."
+  ],
+  "evaluation:T002": [
+   "Good",
+   "Perfect.",
+   "Good advice."
+  ],
+  "point_form:T001": [
+   "Good",
+   "Parking",
+   "Perfect."
+  ],
+  "area:T006": [
+   "As I am old, disabled, no longer have a car.",
+   "Known I will be at the hospital at appointment time.",
+   "Quick and concise at the time of call however it was 2am"
+  ],
+  "evaluation:T003": [
+   "Parking",
+   "Everything.",
+   "Very little."
+  ],
+  "area:T001": [
+   "Came sooner",
+   "Quick response.",
+   "Quicker response"
+  ],
+  "evaluation:T001": [
+   "Came sooner",
+   "Staff shortages.",
+   "Add more funding."
+  ],
+  "area:T007": [
+   "Staff shortages.",
+   "Employ more staff.",
+   "More staff to come out of room more."
+  ],
+  "point_form:T002": [
+   "Came sooner",
+   "Off ward more.",
+   "Quicker response"
+  ],
+  "area:T005": [
+   "Parking",
+   "Maybe have a softer ride lol. 😊",
+   "The vehicle was clean, the crew were nice and got me there on time."
+  ],
+  "area:T008": [
+   "Good",
+   "Perfect.",
+   "Everything."
+  ],
+  "area:T004": [
+   "Yes, the treatment I have received has been poor.",
+   "Not give me wrong medication that makes my hand shake.",
+   "Medical advice was given and we were then advised to attend A&E."
+  ],
+  "area:T003": [
+   "Good advice.",
+   "Clear and concise call back as promised",
+   "Keep updated instead of having to chase."
+  ],
+  "area:T010": [
+   "Off ward more.",
+   "Activities that us as mum can take home.\nRoutine with baby & best practice solutions, sleep, good & nappy changes.",
+   "More things to do at the weekend, instead of being bored. The meals need to be hot instead of being cold. The doctors need to get some manners, instead of treating and speaking to the patients like babies."
+  ],
+  "area:T009": [
+   "I can honestly say nothing. Amazing support!",
+   "Don't do enough session with me.\nNo staffing.",
+   "Plan ??? ???? when going home but not yet, not seen any plans.\nNothing could do better."
+  ],
+  "area:T012": [
+   "Good transport.",
+   "Trips with OT dept.",
+   "Helped me into ambulance."
+  ],
+  "area:T011": [
+   "The food could have been better."
+  ],
+  "area:T016": [
+   "More competent staff"
+  ],
+  "area:T017": [
+   "Add more funding."
+  ]
+ },
+ "uncodable_top": [
+  {
+   "text": "did not answer",
+   "n": 31
+  },
+  {
+   "text": "nothing",
+   "n": 15
+  },
+  {
+   "text": "nothing.",
+   "n": 11
+  },
+  {
+   "text": "because it's true.",
+   "n": 2
+  },
+  {
+   "text": "nothing better.",
+   "n": 1
+  },
+  {
+   "text": "problem solved.",
+   "n": 1
+  },
+  {
+   "text": "can't think of anything.",
+   "n": 1
+  },
+  {
+   "text": "nothing really.",
+   "n": 1
+  },
+  {
+   "text": "put my mind at rest.",
+   "n": 1
+  },
+  {
+   "text": "nothing at all.",
+   "n": 1
+  },
+  {
+   "text": "none",
+   "n": 1
+  },
+  {
+   "text": "to support the system.",
+   "n": 1
+  },
+  {
+   "text": "not much.",
+   "n": 1
+  }
+ ],
+ "statements_per_answer": {
+  "1": 154,
+  "2": 53,
+  "3": 12,
+  "4": 4,
+  "5": 1,
+  "6": 1,
+  "7": 2
+ },
+ "governance_log": [
+  {
+   "facet": "area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T001",
+   "label": "waiting_times",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T002",
+   "label": "staff_attitude",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T003",
+   "label": "communication_information",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T004",
+   "label": "clinical_care",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T005",
+   "label": "facilities_environment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T006",
+   "label": "access_booking",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:06:43",
+   "note": "schema"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:07:36",
+   "term": "T007",
+   "label": "staffing_levels",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:07:37",
+   "term": "T002",
+   "evidence": {
+    "respondents": 10
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:07:37",
+   "term": "T001",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:08:35",
+   "term": "T008",
+   "label": "overall_service",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:08:35",
+   "term": "T006",
+   "evidence": {
+    "respondents": 10
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:08:35",
+   "term": "T003",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:08:35",
+   "term": "T004",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:08:35",
+   "term": "T005",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:09:13",
+   "term": "T008",
+   "evidence": {
+    "respondents": 10
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:10:05",
+   "term": "T009",
+   "label": "support_or_assessment_provided",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:10:05",
+   "term": "T010",
+   "label": "patient_activities",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:10:05",
+   "term": "T011",
+   "label": "food_and_meals",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:10:53",
+   "term": "T007",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:10:53",
+   "term": "T009",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:12:46",
+   "term": "T012",
+   "label": "patient_transport",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "007_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:12:46",
+   "term": "T013",
+   "label": "staff_pay_and_recognition",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "007_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:13:40",
+   "term": "T014",
+   "label": "feedback_response",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "008_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:13:40",
+   "term": "T015",
+   "label": "continuity_of_care",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "008_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:13:40",
+   "term": "T012",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:14:20",
+   "term": "T016",
+   "label": "staff_competence",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "009_encode"
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:14:20",
+   "term": "T010",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:15:20",
+   "term": "T017",
+   "label": "funding_resources",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "010_encode"
+  },
+  {
+   "facet": "evaluation",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T001",
+   "label": "criticism",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "evaluation",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T002",
+   "label": "praise",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "evaluation",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T003",
+   "label": "neutral_or_mixed",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "evaluation",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:06:43",
+   "note": "schema"
+  },
+  {
+   "facet": "evaluation",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:07:37",
+   "term": "T002",
+   "evidence": {
+    "respondents": 7
+   }
+  },
+  {
+   "facet": "evaluation",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:07:37",
+   "term": "T001",
+   "evidence": {
+    "respondents": 8
+   }
+  },
+  {
+   "facet": "evaluation",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:08:35",
+   "term": "T003",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "point_form",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T001",
+   "label": "problem_described",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "point_form",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:06:43",
+   "term": "T002",
+   "label": "change_proposed",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "point_form",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:06:43",
+   "note": "schema"
+  },
+  {
+   "facet": "point_form",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:07:37",
+   "term": "T001",
+   "evidence": {
+    "respondents": 13
+   }
+  },
+  {
+   "facet": "point_form",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:07:37",
+   "term": "T002",
+   "evidence": {
+    "respondents": 4
+   }
+  }
+ ],
+ "steps": 10
+}

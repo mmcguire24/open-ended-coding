@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 566" width="900" height="566" font-family="DM Sans, Arial, sans-serif">
+<rect width="900" height="566" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="700" fill="#191919">NHS "How could we improve?": what each statement is about, and how it is judged</text>
+<text x="16" y="44" font-size="11.5" fill="#666666">H9 pilot, first 300 dev answers. Respondents with at least one statement of that kind. Facets and values built by the method; not scored.</text>
+<text x="462" y="62" font-size="11" fill="#666666" text-anchor="end">◀ criticism</text>
+<text x="478" y="62" font-size="11" fill="#666666">praise ▶</text>
+<text x="750" y="62" font-size="11" fill="#666666" text-anchor="middle">neutral</text>
+<text x="830" y="62" font-size="11" fill="#666666" text-anchor="middle">change proposed</text>
+<line x1="470.0" x2="470.0" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<line x1="470.0" x2="470.0" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<line x1="396.7" x2="396.7" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<line x1="543.3" x2="543.3" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<text x="396.7" y="532" font-size="10" fill="#666666" text-anchor="middle">20</text>
+<text x="543.3" y="532" font-size="10" fill="#666666" text-anchor="middle">20</text>
+<line x1="323.3" x2="323.3" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<line x1="616.7" x2="616.7" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<text x="323.3" y="532" font-size="10" fill="#666666" text-anchor="middle">40</text>
+<text x="616.7" y="532" font-size="10" fill="#666666" text-anchor="middle">40</text>
+<line x1="250.0" x2="250.0" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<line x1="690.0" x2="690.0" y1="70" y2="516" stroke="#e6e6e6" stroke-width="1"/>
+<text x="250.0" y="532" font-size="10" fill="#666666" text-anchor="middle">60</text>
+<text x="690.0" y="532" font-size="10" fill="#666666" text-anchor="middle">60</text>
+<text x="230" y="90" font-size="12" fill="#191919" text-anchor="end">staff attitude</text>
+<rect x="399.3" y="80" width="69.7" height="14" rx="3" fill="#ec4647"><title>staff attitude: 19 criticising</title></rect>
+<text x="395.3" y="91" font-size="10.5" fill="#191919" text-anchor="end">19</text>
+<rect x="471" y="80" width="220.0" height="14" rx="3" fill="#257de0"><title>staff attitude: 60 praising</title></rect>
+<text x="695.0" y="91" font-size="10.5" fill="#191919">60</text>
+<text x="750" y="91" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<text x="830" y="91" font-size="11" fill="#191919" text-anchor="middle">6</text>
+<text x="230" y="116" font-size="12" fill="#191919" text-anchor="end">waiting times</text>
+<rect x="351.7" y="106" width="117.3" height="14" rx="3" fill="#ec4647"><title>waiting times: 32 criticising</title></rect>
+<text x="347.7" y="117" font-size="10.5" fill="#191919" text-anchor="end">32</text>
+<rect x="471" y="106" width="84.3" height="14" rx="3" fill="#257de0"><title>waiting times: 23 praising</title></rect>
+<text x="559.3" y="117" font-size="10.5" fill="#191919">23</text>
+<text x="750" y="117" font-size="11" fill="#191919" text-anchor="middle">5</text>
+<text x="830" y="117" font-size="11" fill="#191919" text-anchor="middle">7</text>
+<text x="230" y="142" font-size="12" fill="#191919" text-anchor="end">overall service</text>
+<rect x="436.0" y="132" width="33.0" height="14" rx="3" fill="#ec4647"><title>overall service: 9 criticising</title></rect>
+<text x="432.0" y="143" font-size="10.5" fill="#191919" text-anchor="end">9</text>
+<rect x="471" y="132" width="157.7" height="14" rx="3" fill="#257de0"><title>overall service: 43 praising</title></rect>
+<text x="632.7" y="143" font-size="10.5" fill="#191919">43</text>
+<text x="750" y="143" font-size="11" fill="#191919" text-anchor="middle">8</text>
+<text x="830" y="143" font-size="11" fill="#191919" text-anchor="middle">3</text>
+<text x="230" y="168" font-size="12" fill="#191919" text-anchor="end">access booking</text>
+<rect x="399.3" y="158" width="69.7" height="14" rx="3" fill="#ec4647"><title>access booking: 19 criticising</title></rect>
+<text x="395.3" y="169" font-size="10.5" fill="#191919" text-anchor="end">19</text>
+<rect x="471" y="158" width="40.3" height="14" rx="3" fill="#257de0"><title>access booking: 11 praising</title></rect>
+<text x="515.3" y="169" font-size="10.5" fill="#191919">11</text>
+<text x="750" y="169" font-size="11" fill="#191919" text-anchor="middle">7</text>
+<text x="830" y="169" font-size="11" fill="#191919" text-anchor="middle">5</text>
+<text x="230" y="194" font-size="12" fill="#191919" text-anchor="end">clinical care</text>
+<rect x="432.3" y="184" width="36.7" height="14" rx="3" fill="#ec4647"><title>clinical care: 10 criticising</title></rect>
+<text x="428.3" y="195" font-size="10.5" fill="#191919" text-anchor="end">10</text>
+<rect x="471" y="184" width="25.7" height="14" rx="3" fill="#257de0"><title>clinical care: 7 praising</title></rect>
+<text x="500.7" y="195" font-size="10.5" fill="#191919">7</text>
+<text x="750" y="195" font-size="11" fill="#191919" text-anchor="middle">4</text>
+<text x="830" y="195" font-size="11" fill="#191919" text-anchor="middle">4</text>
+<text x="230" y="220" font-size="12" fill="#191919" text-anchor="end">communication information</text>
+<rect x="425.0" y="210" width="44.0" height="14" rx="3" fill="#ec4647"><title>communication information: 12 criticising</title></rect>
+<text x="421.0" y="221" font-size="10.5" fill="#191919" text-anchor="end">12</text>
+<rect x="471" y="210" width="22.0" height="14" rx="3" fill="#257de0"><title>communication information: 6 praising</title></rect>
+<text x="497.0" y="221" font-size="10.5" fill="#191919">6</text>
+<text x="750" y="221" font-size="11" fill="#191919" text-anchor="middle">2</text>
+<text x="830" y="221" font-size="11" fill="#191919" text-anchor="middle">5</text>
+<text x="230" y="246" font-size="12" fill="#191919" text-anchor="end">patient transport</text>
+<rect x="461.7" y="236" width="7.3" height="14" rx="3" fill="#ec4647"><title>patient transport: 2 criticising</title></rect>
+<text x="457.7" y="247" font-size="10.5" fill="#191919" text-anchor="end">2</text>
+<rect x="471" y="236" width="36.7" height="14" rx="3" fill="#257de0"><title>patient transport: 10 praising</title></rect>
+<text x="511.7" y="247" font-size="10.5" fill="#191919">10</text>
+<text x="750" y="247" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<text x="830" y="247" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="230" y="272" font-size="12" fill="#191919" text-anchor="end">support or assessment provided</text>
+<rect x="432.3" y="262" width="36.7" height="14" rx="3" fill="#ec4647"><title>support or assessment provided: 10 criticising</title></rect>
+<text x="428.3" y="273" font-size="10.5" fill="#191919" text-anchor="end">10</text>
+<rect x="471" y="262" width="7.3" height="14" rx="3" fill="#257de0"><title>support or assessment provided: 2 praising</title></rect>
+<text x="482.3" y="273" font-size="10.5" fill="#191919">2</text>
+<text x="750" y="273" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="830" y="273" font-size="11" fill="#191919" text-anchor="middle">3</text>
+<text x="230" y="298" font-size="12" fill="#191919" text-anchor="end">staffing levels</text>
+<rect x="450.7" y="288" width="18.3" height="14" rx="3" fill="#ec4647"><title>staffing levels: 5 criticising</title></rect>
+<text x="446.7" y="299" font-size="10.5" fill="#191919" text-anchor="end">5</text>
+<text x="750" y="299" font-size="11" fill="#191919" text-anchor="middle">3</text>
+<text x="830" y="299" font-size="11" fill="#191919" text-anchor="middle">4</text>
+<text x="230" y="324" font-size="12" fill="#191919" text-anchor="end">facilities environment</text>
+<rect x="454.3" y="314" width="14.7" height="14" rx="3" fill="#ec4647"><title>facilities environment: 4 criticising</title></rect>
+<text x="450.3" y="325" font-size="10.5" fill="#191919" text-anchor="end">4</text>
+<rect x="471" y="314" width="3.7" height="14" rx="3" fill="#257de0"><title>facilities environment: 1 praising</title></rect>
+<text x="478.7" y="325" font-size="10.5" fill="#191919">1</text>
+<text x="750" y="325" font-size="11" fill="#191919" text-anchor="middle">2</text>
+<text x="830" y="325" font-size="11" fill="#191919" text-anchor="middle">4</text>
+<text x="230" y="350" font-size="12" fill="#191919" text-anchor="end">patient activities</text>
+<rect x="465.3" y="340" width="3.7" height="14" rx="3" fill="#ec4647"><title>patient activities: 1 criticising</title></rect>
+<text x="461.3" y="351" font-size="10.5" fill="#191919" text-anchor="end">1</text>
+<rect x="471" y="340" width="3.7" height="14" rx="3" fill="#257de0"><title>patient activities: 1 praising</title></rect>
+<text x="478.7" y="351" font-size="10.5" fill="#191919">1</text>
+<text x="750" y="351" font-size="11" fill="#191919" text-anchor="middle">2</text>
+<text x="830" y="351" font-size="11" fill="#191919" text-anchor="middle">3</text>
+<text x="230" y="376" font-size="12" fill="#191919" text-anchor="end">food and meals</text>
+<rect x="461.7" y="366" width="7.3" height="14" rx="3" fill="#ec4647"><title>food and meals: 2 criticising</title></rect>
+<text x="457.7" y="377" font-size="10.5" fill="#191919" text-anchor="end">2</text>
+<text x="750" y="377" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="830" y="377" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<text x="230" y="402" font-size="12" fill="#191919" text-anchor="end">staff pay and recognition</text>
+<rect x="471" y="392" width="3.7" height="14" rx="3" fill="#257de0"><title>staff pay and recognition: 1 praising</title></rect>
+<text x="478.7" y="403" font-size="10.5" fill="#191919">1</text>
+<text x="750" y="403" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="830" y="403" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<text x="230" y="428" font-size="12" fill="#191919" text-anchor="end">feedback response</text>
+<rect x="465.3" y="418" width="3.7" height="14" rx="3" fill="#ec4647"><title>feedback response: 1 criticising</title></rect>
+<text x="461.3" y="429" font-size="10.5" fill="#191919" text-anchor="end">1</text>
+<text x="750" y="429" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="830" y="429" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<text x="230" y="454" font-size="12" fill="#191919" text-anchor="end">continuity of care</text>
+<rect x="465.3" y="444" width="3.7" height="14" rx="3" fill="#ec4647"><title>continuity of care: 1 criticising</title></rect>
+<text x="461.3" y="455" font-size="10.5" fill="#191919" text-anchor="end">1</text>
+<text x="750" y="455" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="830" y="455" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<text x="230" y="480" font-size="12" fill="#191919" text-anchor="end">staff competence</text>
+<rect x="465.3" y="470" width="3.7" height="14" rx="3" fill="#ec4647"><title>staff competence: 1 criticising</title></rect>
+<text x="461.3" y="481" font-size="10.5" fill="#191919" text-anchor="end">1</text>
+<text x="750" y="481" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="830" y="481" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<text x="230" y="506" font-size="12" fill="#191919" text-anchor="end">funding resources</text>
+<rect x="465.3" y="496" width="3.7" height="14" rx="3" fill="#ec4647"><title>funding resources: 1 criticising</title></rect>
+<text x="461.3" y="507" font-size="10.5" fill="#191919" text-anchor="end">1</text>
+<text x="750" y="507" font-size="11" fill="#191919" text-anchor="middle">·</text>
+<text x="830" y="507" font-size="11" fill="#191919" text-anchor="middle">1</text>
+<line x1="470" x2="470" y1="70" y2="516" stroke="#666666" stroke-width="1"/>
+<text x="16" y="556" font-size="10.5" fill="#666666">73 of 300 answers were marked uncodable (mostly "Did not answer" and "Nothing"): the schema has no value for "nothing to improve".</text>
+</svg>

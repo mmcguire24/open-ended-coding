@@ -1,0 +1,155 @@
+{
+ "dataset": "nhs",
+ "question": "How could we improve? (Asked of patients after they used an NHS service, as the follow-up to the NHS Friends and Family Test rating; some services word it \"What could we do better?\")",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Find out what aspects of an NHS service patients think should change, and in what form they say it (a problem they experienced, or a concrete suggestion), so the service can see where to act.",
+ "facets": [
+  {
+   "id": "area",
+   "name": "Area of service",
+   "captures": "Which part of the service or experience the point is about (for example waiting, staff, information, clinical care, environment, access).",
+   "distinct_test": "If you can change the part of the service a point refers to without changing how the point is worded or whether it is a complaint or a suggestion, the two are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "waiting_times",
+     "definition": "How long the patient waited, for an appointment, in a queue, or for treatment or results.",
+     "include": "Delays, long waits, cancelled or rescheduled slots, waiting to be seen.",
+     "exclude": "Complaints about how staff spoke while the patient waited (staff_attitude).",
+     "distinct_test": "Not applicable: first starter in this facet."
+    },
+    {
+     "label": "staff_attitude",
+     "definition": "How staff behaved towards the patient: manner, respect, kindness, patience.",
+     "include": "Rude, dismissive, kind, caring or impatient staff; being listened to or not.",
+     "exclude": "What staff told the patient or how clearly (communication_information); how long the patient waited (waiting_times).",
+     "nearest": [
+      "waiting_times"
+     ],
+     "distinct_test": "Concerns the person's manner, not the length of time or the content of the information given."
+    },
+    {
+     "label": "communication_information",
+     "definition": "What patients were told and how clearly: explanations, instructions, letters, follow-up information.",
+     "include": "Unclear instructions, missing information, confusing letters, poor explanation of diagnosis or next steps.",
+     "exclude": "Rudeness or warmth of staff (staff_attitude).",
+     "nearest": [
+      "staff_attitude"
+     ],
+     "distinct_test": "Concerns the content and clarity of information, not the manner in which it was delivered."
+    },
+    {
+     "label": "clinical_care",
+     "definition": "The medical quality of treatment or diagnosis.",
+     "include": "Mistakes, misdiagnosis, treatment quality, clinical decisions, medication issues.",
+     "exclude": "Non-clinical handling of the visit such as waiting or manner.",
+     "nearest": [
+      "communication_information"
+     ],
+     "distinct_test": "Concerns what was done medically, not what was said about it."
+    },
+    {
+     "label": "facilities_environment",
+     "definition": "The physical setting: cleanliness, comfort, room, parking, signage, equipment.",
+     "include": "Dirty rooms, uncomfortable chairs, poor signs, lack of parking, noisy or cramped space.",
+     "exclude": "Access by phone or booking systems (access_booking).",
+     "nearest": [
+      "clinical_care"
+     ],
+     "distinct_test": "Concerns the physical place, not the medical care delivered in it."
+    },
+    {
+     "label": "access_booking",
+     "definition": "How patients get to the service: booking, referral, phone lines, opening hours, online systems.",
+     "include": "Difficulty booking, phone not answered, limited opening hours, hard-to-use online systems.",
+     "exclude": "Time spent waiting once already seen (waiting_times).",
+     "nearest": [
+      "facilities_environment",
+      "waiting_times"
+     ],
+     "distinct_test": "Concerns getting into the service, not the time spent inside it."
+    }
+   ]
+  },
+  {
+   "id": "evaluation",
+   "name": "Evaluation",
+   "captures": "Whether the point is critical, approving, or neutral and mixed about the thing it refers to.",
+   "distinct_test": "If you can keep the same topic and the same kind of point while flipping only whether the patient approves of it, the two are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "criticism",
+     "definition": "The point expresses dissatisfaction or says something was wrong or poor.",
+     "include": "Negative words, complaints, something that failed or should have been better.",
+     "exclude": "Praise, or a neutral factual remark with no judgement.",
+     "distinct_test": "Not applicable: first starter in this facet."
+    },
+    {
+     "label": "praise",
+     "definition": "The point expresses approval or says something went well.",
+     "include": "Thanks, positive judgement, something that worked well and should be kept.",
+     "exclude": "A criticism even if it is softened, e.g. 'nice staff but long wait' contains a criticism.",
+     "nearest": [
+      "criticism"
+     ],
+     "distinct_test": "Expresses approval, the opposite of criticism on the same topic."
+    },
+    {
+     "label": "neutral_or_mixed",
+     "definition": "The point states a fact or neither approves nor disapproves.",
+     "include": "Plain factual statements, requests with no judgement, balanced remarks.",
+     "exclude": "Any clear approval or disapproval.",
+     "nearest": [
+      "criticism",
+      "praise"
+     ],
+     "distinct_test": "Carries no clear approval or disapproval, unlike criticism or praise."
+    }
+   ]
+  },
+  {
+   "id": "point_form",
+   "name": "Form of point",
+   "captures": "Whether the respondent describes a problem they had or proposes a concrete change to be made.",
+   "distinct_test": "If you can turn a point from a description of what went wrong into a proposal for what should be done, with the same topic, the two are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "problem_described",
+     "definition": "The respondent reports something that happened or was experienced, without proposing a fix.",
+     "include": "Accounts of an event, condition or experience; 'the waiting room was cold'.",
+     "exclude": "A sentence that says what should be done instead ('there should be a heater').",
+     "distinct_test": "Not applicable: first starter in this facet."
+    },
+    {
+     "label": "change_proposed",
+     "definition": "The respondent suggests a specific action or change the service should make.",
+     "include": "'Should', 'could', 'would be better if', a concrete recommendation.",
+     "exclude": "A bare complaint with no suggested action.",
+     "nearest": [
+      "problem_described"
+     ],
+     "distinct_test": "Names an action to take, whereas problem_described names only an event or experience."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "suggestion_targets_area",
+   "from": "point_form",
+   "to": "area",
+   "name": "targets",
+   "meaning": "A proposed change targets the service area it would change, for example 'change_proposed targets waiting_times'. Counting these shows which areas patients want acted on."
+  },
+  {
+   "id": "criticism_of_area",
+   "from": "evaluation",
+   "to": "area",
+   "name": "is about",
+   "meaning": "A criticism is about a service area, for example 'criticism is about access_booking'. Counting these shows which areas attract complaints, and separately which areas attract praise."
+  }
+ ],
+ "statement_rule": "One statement is one distinct point the respondent makes about one thing: a separate complaint, suggestion or praise about a different aspect of the service becomes a separate statement. A single complaint with its suggested fix counts as one statement only if both concern the same aspect; if the fix concerns a different aspect, count it as a second statement."
+}

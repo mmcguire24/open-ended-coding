@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
+    ("h9pilot", "docs/results/H9_nhs_pilot300.md", "H9 question graph", "H9 pilot: graph from the question, 300 NHS answers"),
+    ("h9plan", "docs/plan_question_graph.md", "H9 question graph", "Plan H9: a relational graph from what the question asks"),
     ("reflect", "docs/reflection_2026-12-04.md", "Project", "Reflection: what would help survey researchers?"),
     ("nhs1500", "docs/results/H8_nhs_dev1500.md", "H8 experiment", "NHS run: all 1,500 dev answers"),
     ("nhs1500v6", "docs/results/H8_nhs_dev1500_vs_v6.md", "H8 experiment", "NHS run vs the human v6 framework (exploratory)"),
@@ -28,11 +30,22 @@ DOCS = [  # (id, path, group, title)
 REPO = "https://github.com/mmcguire24/open-ended-coding/blob/main/"
 
 
+def _figure(m):
+    """Markdown image of a committed SVG under docs/results: copied to site/data/fig/ and shown inline."""
+    import shutil
+    src = ROOT / "docs" / "results" / Path(m.group(2)).name
+    dst = OUT.parent / "fig" / src.name
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    return f'<img src="data/fig/{src.name}" alt="{m.group(1)}" style="max-width:100%;height:auto">'
+
+
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?!\w)", r"<em>\1</em>", s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+\.svg)\)", _figure, s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', s)
     return s
 
