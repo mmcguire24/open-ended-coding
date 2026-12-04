@@ -2269,18 +2269,19 @@
  "steps": 28,
  "edge_examples": {
   "factor_attributed_to_party|causal_factor:T007|responsible_party:T001": "Factors that cause the inflation rate to increase is an increase in minimum wage, requiring companies to pay more and therefore compensating by increasing prices. Also supply and demand issues can cause the increase in the inflation rate",
-  "factor_attributed_to_party|causal_factor:T002|responsible_party:T001": "Excessive govt spending",
+  "factor_attributed_to_party|causal_factor:T002|responsible_party:T001": "Joe Biden's massive spending plans.",
   "factor_attributed_to_party|causal_factor:T004|responsible_party:T004": "Rising prices of global products high demand and low production",
-  "factor_attributed_to_party|causal_factor:T011|responsible_party:T001": "Joe Biden",
+  "factor_attributed_to_party|causal_factor:T011|responsible_party:T001": "A Democrat is in office.",
   "factor_attributed_to_party|causal_factor:T005|responsible_party:T003": "greed, labor rising, fuel rising",
-  "factor_attributed_to_party|causal_factor:T010|responsible_party:T004": "Covid and war",
   "factor_attributed_to_party|causal_factor:T008|responsible_party:T005": "The pandemic we are in and all the free money thrown around and people not wanting to work.",
+  "factor_attributed_to_party|causal_factor:T010|responsible_party:T004": "The Russian invasion into Ukraine",
   "factor_attributed_to_party|causal_factor:T003|responsible_party:T002": "Increase in all the money printing by the fed.",
   "factor_attributed_to_party|causal_factor:T003|responsible_party:T001": "i think what caused the inflation rate was people using money too much. the government is also printing a lot of money and that can contribute to inflation.",
   "factor_attributed_to_party|causal_factor:T002|responsible_party:T005": "alot more people are spending more moen on the things",
-  "factor_attributed_to_party|causal_factor:T004|responsible_party:T001": "the actions of the administration to increase the national debt and to switch away from fossil fuels with no apparent plan and no gradual evolution caused shortages and market conditions that caused terrible inflation",
+  "factor_attributed_to_party|causal_factor:T004|responsible_party:T001": "It is due to what President Biden has done with everything going up. Due to what he has affected the pipeline and added more taxes.",
   "factor_attributed_to_party|causal_factor:T008|responsible_party:T001": "Excessive government spending, broken supply chain, post pandemic demand, lack of available workers due to gov't payouts to stay home. Idiotic, inept leader(s)",
   "factor_attributed_to_party|causal_factor:T004|responsible_party:T003": "where people who are IN charge of supplies are raising the prices. They raised the prices of fuel, and that caused food and household supplies double in price",
+  "factor_attributed_to_party|causal_factor:T013|responsible_party:T001": "The Biden administration shutting down the pipe line, and not doing anything at all about the border crisis. There are too many things to list here. The big one is the attack on the fossil fuel industry in our country.",
   "factor_attributed_to_party|causal_factor:T009|responsible_party:T001": "It is due to what President Biden has done with everything going up. Due to what he has affected the pipeline and added more taxes.",
   "factor_attributed_to_party|causal_factor:T001|responsible_party:T003": "The excess stimulus given to the American population; the supply chain issues caused by the pandemic; the processor chip shortage caused by companies not anticipating the surge in demand",
   "factor_attributed_to_party|causal_factor:T001|responsible_party:T004": "I believe our current inflation rate has been greatly effected by several things. One, the war in Ukraine and two, the Covid lock down in China. We just need to ride it out until these things sort themselves out.",
@@ -2288,5 +2289,5 @@
   "factor_attributed_to_party|causal_factor:T026|responsible_party:T001": "the actions of the administration to increase the national debt and to switch away from fossil fuels with no apparent plan and no gradual evolution caused shortages and market conditions that caused terrible inflation",
   "factor_attributed_to_party|causal_factor:T021|responsible_party:T003": "I would think the pandemic had a lot to do with it and businesses are doubling on their prices to make up for the wages they have lost when companies were on the shutdown."
  },
- "edge_examples_rule": "relations with >= 2 respondents; see qgraph/edge_examples.py"
+ "edge_examples_rule": "relations with >= 2 respondents; answers of >= 5 words preferred; see qgraph/edge_examples.py"
 }

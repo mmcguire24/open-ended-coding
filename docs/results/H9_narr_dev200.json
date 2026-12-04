@@ -1371,14 +1371,14 @@
   "factor_attributed_to_party|causal_factor:T007|responsible_party:T001": "Covid surely had an impact. Increases in minimum wage caused higher prices for goods and services.",
   "factor_attributed_to_party|causal_factor:T002|responsible_party:T001": "Joe Biden's massive spending plans.",
   "factor_attributed_to_party|causal_factor:T004|responsible_party:T004": "Rising prices of global products high demand and low production",
-  "factor_attributed_to_party|causal_factor:T011|responsible_party:T001": "Joe Biden",
+  "factor_attributed_to_party|causal_factor:T011|responsible_party:T001": "A Democrat is in office.",
   "factor_attributed_to_party|causal_factor:T005|responsible_party:T003": "greed, labor rising, fuel rising",
-  "factor_attributed_to_party|causal_factor:T010|responsible_party:T004": "pandemic and the war in ukrain",
   "factor_attributed_to_party|causal_factor:T008|responsible_party:T005": "loss of workers during covid-19 through death disability significant govt spending easy money/low rates too many service jobs that people don't want to do",
+  "factor_attributed_to_party|causal_factor:T010|responsible_party:T004": "pandemic and the war in ukrain",
   "factor_attributed_to_party|causal_factor:T003|responsible_party:T002": "loss of workers during covid-19 through death disability significant govt spending easy money/low rates too many service jobs that people don't want to do",
   "factor_attributed_to_party|causal_factor:T003|responsible_party:T001": "I think the government not spending smartly along with the printing of trillions of extra dollars has hurt the inflation rate.",
   "factor_attributed_to_party|causal_factor:T002|responsible_party:T005": "alot more people are spending more moen on the things",
   "factor_attributed_to_party|causal_factor:T004|responsible_party:T001": "Too much \"stimulus money\" given out coupled with a misguided energy policy."
  },
- "edge_examples_rule": "relations with >= 2 respondents; see qgraph/edge_examples.py"
+ "edge_examples_rule": "relations with >= 2 respondents; answers of >= 5 words preferred; see qgraph/edge_examples.py"
 }

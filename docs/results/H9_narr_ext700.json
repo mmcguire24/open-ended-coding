@@ -3869,14 +3869,14 @@
  "steps": 28,
  "edge_examples": {
   "factor_attributed_to_party|causal_factor:T007|responsible_party:T001": "MAINLY COVID RELATED. SUPPLY CHAIN ISSUES DUE TO PAST SHUTDOWNS. COST OF LABOR DUE TO GOVORNMENT SUPPORT",
-  "factor_attributed_to_party|causal_factor:T002|responsible_party:T001": "Excessive govt spending",
-  "factor_attributed_to_party|causal_factor:T011|responsible_party:T001": "Joe Biden",
+  "factor_attributed_to_party|causal_factor:T002|responsible_party:T001": "Joe Biden's massive spending plans.",
+  "factor_attributed_to_party|causal_factor:T011|responsible_party:T001": "A Democrat is in office.",
   "factor_attributed_to_party|causal_factor:T021|responsible_party:T003": "cost of goods such as food and the harvesting of the food. The transportation to wholesaler and then to the store. The cost of the store to market it to us the consumer.",
-  "factor_attributed_to_party|causal_factor:T005|responsible_party:T003": "greed",
+  "factor_attributed_to_party|causal_factor:T005|responsible_party:T003": "big cooperations wanting to maximize profits during the pandemic",
   "motive_attributed_to_party|perceived_motive:T005|responsible_party:T004": "Putin and his mission to take over neighboring countries",
   "factor_attributed_to_party|causal_factor:T008|responsible_party:T005": "Russia causing problems with hacking. Supply chains problems, people who don't want to work and coronovirus.",
-  "factor_attributed_to_party|causal_factor:T010|responsible_party:T004": "Covid and war",
-  "motive_attributed_to_party|perceived_motive:T006|responsible_party:T001": "Poor government decisions",
+  "factor_attributed_to_party|causal_factor:T010|responsible_party:T004": "The Russian invasion into Ukraine",
+  "motive_attributed_to_party|perceived_motive:T006|responsible_party:T001": "Joe Biden's lack of understanding",
   "factor_attributed_to_party|causal_factor:T003|responsible_party:T002": "Increase in all the money printing by the fed.",
   "factor_attributed_to_party|causal_factor:T002|responsible_party:T005": "alot more people are spending more moen on the things",
   "factor_attributed_to_party|causal_factor:T004|responsible_party:T004": "the ever on going war over oil and which leader of what country wants to show off he thinks his balls are bigger than any other man",
@@ -3892,6 +3892,7 @@
   "factor_attributed_to_party|causal_factor:T004|responsible_party:T003": "where people who are IN charge of supplies are raising the prices. They raised the prices of fuel, and that caused food and household supplies double in price",
   "motive_attributed_to_party|perceived_motive:T001|responsible_party:T003": "the greedy corporation's and the government are trying to get rich",
   "motive_attributed_to_party|perceived_motive:T001|responsible_party:T001": "the greedy corporation's and the government are trying to get rich",
+  "factor_attributed_to_party|causal_factor:T013|responsible_party:T001": "The Biden administration shutting down the pipe line, and not doing anything at all about the border crisis. There are too many things to list here. The big one is the attack on the fossil fuel industry in our country.",
   "factor_attributed_to_party|causal_factor:T002|responsible_party:T007": "the government (state and local) giving the tax payers money away and greed of the people.",
   "motive_attributed_to_party|perceived_motive:T008|responsible_party:T001": "BY BIDEN CUTTING OFF THE KEYSTONE PIPELINE AND OTHER PIPELINES AS WELL !! BIDEN AND HIS LEFT CRONIES ARE DESTROYING OUR ECONOMY AND HELPING TO RAISE INFLATION EVERYDAY.",
   "factor_attributed_to_party|causal_factor:T005|responsible_party:T005": "the government (state and local) giving the tax payers money away and greed of the people.",
@@ -3903,5 +3904,5 @@
   "factor_attributed_to_party|causal_factor:T026|responsible_party:T001": "the actions of the administration to increase the national debt and to switch away from fossil fuels with no apparent plan and no gradual evolution caused shortages and market conditions that caused terrible inflation",
   "instrument_produces_factor|policy_instrument:T007|causal_factor:T007": "Factors that cause the inflation rate to increase is an increase in minimum wage, requiring companies to pay more and therefore compensating by increasing prices. Also supply and demand issues can cause the increase in the inflation rate"
  },
- "edge_examples_rule": "relations with >= 2 respondents; see qgraph/edge_examples.py"
+ "edge_examples_rule": "relations with >= 2 respondents; answers of >= 5 words preferred; see qgraph/edge_examples.py"
 }

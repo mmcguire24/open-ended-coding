@@ -1337,22 +1337,22 @@
  ],
  "steps": 4,
  "edge_examples": {
-  "change_aimed_at_aspect|change:T001|aspect:T002": "Pleasant helpful staff.",
+  "change_aimed_at_aspect|change:T001|aspect:T002": "Helpful and empathetic ambulance crew/staff.",
   "problem_occurs_in_aspect|problem:T001|aspect:T001": "Got the ambulance there quicker",
   "change_aimed_at_aspect|change:T001|aspect:T005": "I was very satisfied she was very helpful and got an appointment with urgent care within an hour.",
-  "change_aimed_at_aspect|change:T003|aspect:T002": "Respect the patient",
-  "change_aimed_at_aspect|change:T004|aspect:T003": "They tried their hardest but didn't explain it well.",
+  "change_aimed_at_aspect|change:T003|aspect:T002": "Tended not to listen. Kept repeating same question.",
   "problem_fixed_by_change|problem:T003|change:T004": "They tried their hardest but didn't explain it well.",
+  "change_aimed_at_aspect|change:T004|aspect:T003": "They tried their hardest but didn't explain it well.",
   "problem_occurs_in_aspect|problem:T003|aspect:T003": "They tried their hardest but didn't explain it well.",
   "change_aimed_at_aspect|change:T001|aspect:T001": "Always arrived out of times. Polite and helpful.",
   "problem_fixed_by_change|problem:T002|change:T003": "Tended not to listen. Kept repeating same question.",
   "problem_occurs_in_aspect|problem:T002|aspect:T002": "Tended not to listen. Kept repeating same question.",
   "problem_occurs_in_aspect|problem:T005|aspect:T005": "It took half an hour before I spoke to someone in",
   "change_aimed_at_aspect|change:T001|aspect:T004": "The person asked all the right question and listened to my answers.",
-  "problem_occurs_in_aspect|problem:T006|aspect:T006": "Maybe have a softer ride lol. 😊",
   "change_aimed_at_aspect|change:T006|aspect:T006": "Maybe have a softer ride lol. 😊",
   "problem_fixed_by_change|problem:T006|change:T006": "Maybe have a softer ride lol. 😊",
+  "problem_occurs_in_aspect|problem:T006|aspect:T006": "Maybe have a softer ride lol. 😊",
   "change_aimed_at_aspect|change:T005|aspect:T005": "Not sure if there is a submit button for my referral, so not sure if it has gone through or not online."
  },
- "edge_examples_rule": "relations with >= 2 respondents; see qgraph/edge_examples.py"
+ "edge_examples_rule": "relations with >= 2 respondents; answers of >= 5 words preferred; see qgraph/edge_examples.py"
 }

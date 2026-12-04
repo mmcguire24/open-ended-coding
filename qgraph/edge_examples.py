@@ -6,8 +6,12 @@ Rule (fixed before any example was read):
 - only relations with at least MIN_RESP respondents (a single-respondent relation would point at one person);
 - candidates: answers with a statement that fills both ends with exactly these two values;
 - the filters of qgraph/report.py (length, names, sensitive content, unpublishable answers);
-- a quote already published as a value example of this run is preferred, since it has been read before; otherwise
-  the most frequent wording, then the shorter, then alphabetical.
+- answers of at least MIN_WORDS words are preferred (changed 2026-12-04 at the user's request: the most common
+  wording was often a bare name such as "Joe Biden", which does not show the relation);
+- then a quote already published as a value example of this run, since it has been read before; then the most
+  frequent wording, then the shorter, then alphabetical;
+- quotes that failed the hand read are listed in qgraph/edge_examples_banned.txt (one prefix per line) and are
+  skipped, so the next candidate is used.
 Without --apply it prints the new (not yet published) quotes for reading by hand and writes nothing.
 """
 import argparse, json, os
@@ -17,6 +21,12 @@ from .build import UNCODABLE, Run, _dev
 from .report import _possible_name
 
 MIN_RESP = 2
+MIN_WORDS = 5
+BANNED = os.path.join(os.path.dirname(__file__), "edge_examples_banned.txt")
+
+
+def banned():
+    return [x.strip() for x in open(BANNED).read().split("\n") if x.strip()] if os.path.exists(BANNED) else []
 
 
 def build(path):
@@ -27,16 +37,18 @@ def build(path):
     dev = _dev()
     text = dict(zip(dev.aid, dev.text))
     bad = unpublishable_ids()
-    published = {t for v in r["examples"].values() for t in v}
+    published = {t for v in r["examples"].values() for t in v} | set((r.get("edge_examples") or {}).values())   # read before
     rel = {x["id"]: x for x in run.schema.get("relations") or []}
     want = {(e["relation"], e["source"], e["target"]) for e in r["graph"]["edges"] if e["respondents"] >= MIN_RESP}
-    cand = {}
+    cand, ban = {}, banned()
     maxw = 80 if r["dataset"] == "cfpb_sl" else MAX_WORDS
     for aid, enc in run.state["enc"].items():
         if enc == UNCODABLE or aid in bad:
             continue
         raw = str(text[aid]).strip()
         if len(raw.split()) > maxw or _possible_name(raw, anes_names=True) or SENSITIVE.search(raw):
+            continue
+        if any(raw.startswith(b) for b in ban):
             continue
         keys = set()
         for s in enc:
@@ -50,7 +62,7 @@ def build(path):
             cand.setdefault(k, Counter())[raw] += 1
     out, new = {}, {}
     for k, c in cand.items():
-        best = sorted(c.items(), key=lambda kv: (kv[0] not in published, -kv[1], len(kv[0]), kv[0]))[0][0]
+        best = sorted(c.items(), key=lambda kv: (len(kv[0].split()) < MIN_WORDS, kv[0] not in published, -kv[1], len(kv[0]), kv[0]))[0][0]
         out["|".join(k)] = best
         if best not in published:
             new["|".join(k)] = best
@@ -61,15 +73,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path")
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--exclude", default="", help="file of edge keys whose quote failed the hand read (one per line)")
     a = ap.parse_args()
     r, out, new, n = build(a.path)
-    if a.exclude and os.path.exists(a.exclude):
-        for k in open(a.exclude).read().split("\n"):
-            out.pop(k.strip(), None)
     if a.apply:
         r["edge_examples"] = out
-        r["edge_examples_rule"] = f"relations with >= {MIN_RESP} respondents; see qgraph/edge_examples.py"
+        r["edge_examples_rule"] = f"relations with >= {MIN_RESP} respondents; answers of >= {MIN_WORDS} words preferred; see qgraph/edge_examples.py"
         json.dump(r, open(a.path, "w"), indent=1, ensure_ascii=False)
         print(f"{a.path}: {len(out)} of {n} relations have an example")
     else:
