@@ -1,0 +1,171 @@
+{
+ "run": 2,
+ "answers": 200,
+ "with_reference_edges": 181,
+ "uncodable": 5,
+ "reference_edges": 532,
+ "reference_chain_edges": 138,
+ "relations": {
+  "factor_attributed_to_party": "effect_to_cause"
+ },
+ "alignment_unanswered": [],
+ "induced": {
+  "precision": 0.6380208333333334,
+  "recall": 0.4605263157894737,
+  "f1": 0.5349344978165939,
+  "ci": [
+   0.49012894455125,
+   0.576123383735651
+  ]
+ },
+ "star": {
+  "precision": 0.6675675675675675,
+  "recall": 0.4642857142857143,
+  "f1": 0.5476718403547672,
+  "ci": [
+   0.5082614343015587,
+   0.5856551566705113
+  ]
+ },
+ "difference": {
+  "point": -0.01273734253817338,
+  "ci": [
+   -0.028574995541287687,
+   0.002244278703120205
+  ],
+  "resamples": 2000,
+  "counts": false
+ },
+ "nodes": {
+  "precision": 0.745945945945946,
+  "recall": 0.5884861407249466,
+  "f1": 0.6579261025029798
+ },
+ "chain_recall": {
+  "hit": 11,
+  "of": 138,
+  "recall": 0.07971014492753623
+ },
+ "induced_chain_edges": 52,
+ "values": 27,
+ "values_to_none": 15,
+ "map": {
+  "causal_factor:T001": {
+   "label": "supply_chain_shortages",
+   "node": "supchain"
+  },
+  "causal_factor:T002": {
+   "label": "demand_stimulus_spending",
+   "node": "demand"
+  },
+  "causal_factor:T003": {
+   "label": "money_printing_low_rates",
+   "node": "monpol"
+  },
+  "causal_factor:T004": {
+   "label": "energy_commodity_prices",
+   "node": "energy"
+  },
+  "causal_factor:T005": {
+   "label": "corporate_greed_markups",
+   "node": "profits"
+  },
+  "causal_factor:T006": {
+   "label": "government_policy_general",
+   "node": "pol"
+  },
+  "causal_factor:T007": {
+   "label": "pandemic_general_disruption",
+   "node": "c19"
+  },
+  "causal_factor:T008": {
+   "label": "wages_labor_costs",
+   "node": "none"
+  },
+  "causal_factor:T009": {
+   "label": "trade_imports_exports",
+   "node": "none"
+  },
+  "causal_factor:T010": {
+   "label": "currency_devaluation",
+   "node": "none"
+  },
+  "causal_factor:T011": {
+   "label": "climate_change",
+   "node": "none"
+  },
+  "causal_factor:T012": {
+   "label": "Worker shortages or unemployment",
+   "node": "labshort"
+  },
+  "causal_factor:T013": {
+   "label": "Firms raising prices to recoup losses or match rivals",
+   "node": "none"
+  },
+  "causal_factor:T014": {
+   "label": "Unspecified world events or war",
+   "node": "none"
+  },
+  "causal_factor:T015": {
+   "label": "Rising production or input costs",
+   "node": "supply"
+  },
+  "causal_factor:T016": {
+   "label": "Too little money in the economy",
+   "node": "none"
+  },
+  "causal_factor:T017": {
+   "label": "No cause named",
+   "node": "none"
+  },
+  "causal_factor:T018": {
+   "label": "Inflation expectations",
+   "node": "exp"
+  },
+  "causal_factor:T019": {
+   "label": "housing_market_shortage",
+   "node": "none"
+  },
+  "causal_factor:T020": {
+   "label": "structural_long_run_conditions",
+   "node": "none"
+  },
+  "causal_factor:T021": {
+   "label": "immigration",
+   "node": "none"
+  },
+  "causal_factor:T022": {
+   "label": "Public unintelligence or ignorance",
+   "node": "none"
+  },
+  "responsible_party:T001": {
+   "label": "federal_government",
+   "node": "pol"
+  },
+  "responsible_party:T002": {
+   "label": "federal_reserve",
+   "node": "monpol"
+  },
+  "responsible_party:T003": {
+   "label": "businesses_corporations",
+   "node": "none"
+  },
+  "responsible_party:T004": {
+   "label": "foreign_global",
+   "node": "none"
+  },
+  "responsible_party:T005": {
+   "label": "consumers_public",
+   "node": "none"
+  }
+ },
+ "second_alignment": {
+  "map_agreement": 0.9259259259259259,
+  "relations": {
+   "factor_attributed_to_party": "effect_to_cause"
+  },
+  "induced_f1": 0.5307017543859649,
+  "star_f1": 0.5434298440979956,
+  "difference": -0.012728089712030655
+ }
+}

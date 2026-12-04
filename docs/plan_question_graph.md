@@ -347,6 +347,8 @@ The alignment is a model judgment. Its map is published with the result, and a s
 
 **Run (2026-12-04, at the user's go-ahead).** Step F runs as written above. The run is run 2: `init 2 --limit 200 --batch 25 --split test --order-seed 1`, with the CLI encoder. Two alignment calls are made, and the first is the scored one. The bootstrap interval of the paired difference is the percentile interval over 2,000 answer resamples. These are the plan's terms; F1 is a pooled ratio, not AMI, so the duplication bias found in plan_inductive_codebook section 12 does not apply in the same way.
 
+**Result:** graph − star edge F1 = −0.013 (−0.029 to +0.002), so the graph does not count. See `results/H9_narr_stepF.md`.
+
 ### 13.5 Scale-up to 700 dev answers (descriptive, added 2026-12-04 before running, at the user's request)
 
 Run 4 is run 1 continued along the same order: the first 700 `dev` answers, the same schema and vocabulary, batches of 25 (`qgraph.build extend 4 --from 1 --limit 700`). It is descriptive only, giving a fuller graph for the site. It is not a test, it uses no reference codes, and it changes nothing in 13.4. Step F stays unrun until the user asks.
