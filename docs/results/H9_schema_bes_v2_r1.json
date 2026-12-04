@@ -1,0 +1,195 @@
+{
+ "dataset": "bes",
+ "schema_version": "v2",
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time? (Asked in the British Election Study internet panel; respondents live in Great Britain.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify which single domain or problem each respondent treats as the most important facing Great Britain now, and capture how they frame it and why they consider it most important, including respondents who name nothing.",
+ "facets": [
+  {
+   "id": "issue_domain",
+   "name": "Issue domain",
+   "captures": "The subject area of the problem the respondent names as most important (e.g. economy, health, immigration, housing, governance).",
+   "distinct_test": "If you can change the subject area named without changing the specific problem aspect or the stated reason, they are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "no_issue_stated",
+     "definition": "The respondent names no issue, or says they don't know, have no view, or that nothing is most important.",
+     "include": "\"don't know\", \"none\", \"nothing\", \"no idea\", \"can't think of one\", refusals to name an issue.",
+     "exclude": "Any answer that names a subject area, even vaguely (e.g. \"the government\" counts as governance).",
+     "nearest": [],
+     "distinct_test": "No subject area is named at all."
+    },
+    {
+     "label": "economy_cost_of_living",
+     "definition": "Prices, inflation, wages, taxes, general economic performance, or the household cost of living.",
+     "include": "Inflation, bills, food prices, pay, unemployment, taxes, recession, the economy in general.",
+     "exclude": "Specific welfare or benefit systems (welfare_benefits, if used), housing costs (housing), or public service quality (health or education).",
+     "nearest": [
+      "no_issue_stated"
+     ],
+     "distinct_test": "Names an economic or money-related subject, not the absence of an issue."
+    },
+    {
+     "label": "health_nhs",
+     "definition": "The National Health Service, health care, social care for health reasons, and medical services.",
+     "include": "NHS waiting lists, GPs, hospitals, doctors, nurses, social care, health services.",
+     "exclude": "Cost of living or energy bills (economy_cost_of_living), even if they affect health.",
+     "nearest": [
+      "economy_cost_of_living"
+     ],
+     "distinct_test": "The subject is health care provision, not money or prices."
+    },
+    {
+     "label": "immigration_asylum",
+     "definition": "Immigration levels, borders, asylum seekers, refugees, and integration of migrants.",
+     "include": "Small boats, asylum hotels, migration numbers, visas, border control.",
+     "exclude": "Race relations or discrimination in general (identity_social_cohesion, if used), and the economy when migration is only mentioned as a cause of pay pressure (economy_cost_of_living).",
+     "nearest": [
+      "health_nhs"
+     ],
+     "distinct_test": "The subject is people entering or living in the country as migrants or asylum seekers."
+    },
+    {
+     "label": "housing",
+     "definition": "Housing supply, house prices, rents, homelessness, and social housing.",
+     "include": "Affordable homes, rent, mortgages as a housing matter, council housing, homelessness.",
+     "exclude": "General cost of living or inflation (economy_cost_of_living) unless it is about housing.",
+     "nearest": [
+      "economy_cost_of_living",
+      "immigration_asylum"
+     ],
+     "distinct_test": "The subject is the provision, price, or availability of homes."
+    },
+    {
+     "label": "politics_governance",
+     "definition": "The conduct, competence, or structure of government and politicians, including trust in them and the political system.",
+     "include": "Corruption, party politics, government competence, Parliament, electoral reform, devolution.",
+     "exclude": "A policy area that politicians handle (e.g. health_nhs), unless the respondent is criticising government conduct itself.",
+     "nearest": [
+      "housing",
+      "immigration_asylum"
+     ],
+     "distinct_test": "The subject is how the political system or politicians operate, not a policy area."
+    }
+   ]
+  },
+  {
+   "id": "problem_focus",
+   "name": "Problem focus",
+   "captures": "What is wrong with the named subject area, or the aspect of it the respondent points to (e.g. cost, availability, quality, fairness, competence).",
+   "distinct_test": "If you can change what is wrong (e.g. from cost to quality) while keeping the same subject area, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "no_focus_stated",
+     "definition": "The respondent names a subject but gives no aspect or problem with it.",
+     "include": "A bare subject word such as \"the NHS\" or \"immigration\" with no further description.",
+     "exclude": "Any description of what is wrong or what aspect matters.",
+     "nearest": [],
+     "distinct_test": "No aspect of the subject is described."
+    },
+    {
+     "label": "cost_price",
+     "definition": "The problem is how much something costs, or the level of prices, taxes, or charges.",
+     "include": "Too expensive, rising bills, high rents, tax burden.",
+     "exclude": "Pay or income levels (fairness_inequality or cost_price may apply only if prices are the focus).",
+     "nearest": [
+      "no_focus_stated"
+     ],
+     "distinct_test": "The problem is the financial price or cost of something."
+    },
+    {
+     "label": "availability_access",
+     "definition": "The problem is that something is in short supply, hard to get, or slow to obtain.",
+     "include": "Waiting times, shortages, not enough places, hard to get an appointment or home.",
+     "exclude": "Expense of the thing (cost_price) or its quality once obtained (quality_standards).",
+     "nearest": [
+      "cost_price"
+     ],
+     "distinct_test": "The problem is scarcity or delay in getting it."
+    },
+    {
+     "label": "quality_standards",
+     "definition": "The problem is poor standard, performance, or effectiveness of something that is provided.",
+     "include": "Poor care, failing schools, bad service, low standards, decline in performance.",
+     "exclude": "Being unavailable or slow to access (availability_access).",
+     "nearest": [
+      "availability_access"
+     ],
+     "distinct_test": "The thing exists and is accessible, but it performs or is run badly."
+    },
+    {
+     "label": "fairness_inequality",
+     "definition": "The problem is unfair treatment, inequality, or divisions between groups or places.",
+     "include": "Inequality, poverty, unfairness between rich and poor, regions, or groups.",
+     "exclude": "Cost level as such (cost_price) without any reference to fairness or unequal distribution.",
+     "nearest": [
+      "cost_price",
+      "quality_standards"
+     ],
+     "distinct_test": "The problem is an unequal or unfair distribution between people or places."
+    }
+   ]
+  },
+  {
+   "id": "stated_reason",
+   "name": "Stated reason for importance",
+   "captures": "Why the respondent considers the named issue the most important, such as its impact on people, personal hardship, future risk, or moral principle.",
+   "distinct_test": "If you can change the stated reason while keeping the same issue and problem focus, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "affects_many_people",
+     "definition": "The respondent says the issue touches a large number of people or the whole country.",
+     "include": "\"Affects everyone\", \"the whole country\", \"millions of people\".",
+     "exclude": "Personal or family hardship (personal_hardship).",
+     "nearest": [],
+     "distinct_test": "The reason is breadth of impact across society."
+    },
+    {
+     "label": "personal_hardship",
+     "definition": "The respondent or their family experiences or fears direct hardship from the issue.",
+     "include": "\"It affects my family\", \"I can't afford it\", \"I'm struggling\".",
+     "exclude": "General statements about society without personal reference (affects_many_people).",
+     "nearest": [
+      "affects_many_people"
+     ],
+     "distinct_test": "The reason is first-hand or family-level impact on the respondent."
+    },
+    {
+     "label": "future_risk",
+     "definition": "The issue is important because of what it will cause or threaten later.",
+     "include": "\"It will get worse\", \"for our children\", \"we're heading towards\".",
+     "exclude": "Current harm described without reference to the future.",
+     "nearest": [
+      "affects_many_people",
+      "personal_hardship"
+     ],
+     "distinct_test": "The reason is a concern about future consequences."
+    },
+    {
+     "label": "moral_principle",
+     "definition": "The issue is important because of a value, principle, or sense of right and wrong.",
+     "include": "\"It's just wrong\", \"fairness matters\", \"it's a matter of principle\".",
+     "exclude": "Practical consequences for people (affects_many_people, personal_hardship, future_risk).",
+     "nearest": [
+      "future_risk"
+     ],
+     "distinct_test": "The reason is a moral judgement rather than a consequence."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "focus_of_domain",
+   "from": "problem_focus",
+   "to": "issue_domain",
+   "name": "is an aspect of",
+   "meaning": "The named problem focus describes a way the named issue domain is failing."
+  }
+ ],
+ "statement_rule": "Each distinct issue the respondent names as most important is one statement, carrying its own problem focus and stated reason where given. An answer naming two separate issues becomes two statements, and a reason given for one issue attaches only to that issue. An answer saying there is no issue, or don't know, is one statement with issue_domain set to no_issue_stated and no other values.",
+ "replicate": 1
+}

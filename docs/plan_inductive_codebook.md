@@ -181,3 +181,9 @@ Written before any LLM call of this run and before any look at `map` or `test` c
 - The NHS secondaries.
 
 **Cost estimate.** About 3 M Haiku tokens in all.
+
+**Recorded before H9 encoding (2026-12-04).**
+- The five BES schemas have 3, 2, 3, 4 and 2 facets, and every one has a required issue facet. Replicate 3's first reply broke the starter-value limit and was redone with one fresh call.
+- The medoid is r4. Its facets: `issue_topic` (required), `problem_aspect`, `attribution` and `stance`.
+- **The H9 primary tag is `issue_topic`.**
+- The earlier pilot schema is kept as `H9_schema_bes_v2_pilot.json`.

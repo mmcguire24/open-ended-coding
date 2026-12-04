@@ -1,0 +1,413 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "embed_hashes": {
+  "onnx/model.onnx": "828e1496d7fabb79",
+  "tokenizer.json": "d241a60d5e8f04cc"
+ },
+ "reps": 5,
+ "facets_per_schema": [
+  3,
+  2,
+  3,
+  4,
+  2
+ ],
+ "relations_per_schema": [
+  1,
+  1,
+  2,
+  2,
+  1
+ ],
+ "mean_matched_similarity": [
+  [
+   1.0,
+   0.803,
+   0.778,
+   0.81,
+   0.797
+  ],
+  [
+   0.803,
+   1.0,
+   0.801,
+   0.791,
+   0.765
+  ],
+  [
+   0.778,
+   0.801,
+   1.0,
+   0.894,
+   0.835
+  ],
+  [
+   0.81,
+   0.791,
+   0.894,
+   1.0,
+   0.817
+  ],
+  [
+   0.797,
+   0.765,
+   0.835,
+   0.817,
+   1.0
+  ]
+ ],
+ "medoid_score": [
+  0.797,
+  0.79,
+  0.827,
+  0.828,
+  0.803
+ ],
+ "medoid": "r4",
+ "medoid_facets": [
+  {
+   "facet": "issue_topic",
+   "name": "Issue topic",
+   "others": {
+    "r1": {
+     "best": "issue_domain",
+     "best_sim": 0.881,
+     "matched": "issue_domain",
+     "matched_sim": 0.881
+    },
+    "r2": {
+     "best": "issue_domain",
+     "best_sim": 0.899,
+     "matched": "issue_domain",
+     "matched_sim": 0.899
+    },
+    "r3": {
+     "best": "topic",
+     "best_sim": 0.93,
+     "matched": "topic",
+     "matched_sim": 0.93
+    },
+    "r5": {
+     "best": "issue_topic",
+     "best_sim": 0.916,
+     "matched": "issue_topic",
+     "matched_sim": 0.916
+    }
+   }
+  },
+  {
+   "facet": "problem_aspect",
+   "name": "Problem aspect",
+   "others": {
+    "r1": {
+     "best": "problem_focus",
+     "best_sim": 0.842,
+     "matched": "problem_focus",
+     "matched_sim": 0.842
+    },
+    "r2": {
+     "best": "issue_domain",
+     "best_sim": 0.686,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r3": {
+     "best": "attributed_cause",
+     "best_sim": 0.839,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r5": {
+     "best": "issue_topic",
+     "best_sim": 0.696,
+     "matched": null,
+     "matched_sim": null
+    }
+   }
+  },
+  {
+   "facet": "attribution",
+   "name": "Attribution of cause or blame",
+   "others": {
+    "r1": {
+     "best": "issue_domain",
+     "best_sim": 0.719,
+     "matched": "stated_reason",
+     "matched_sim": 0.707
+    },
+    "r2": {
+     "best": "issue_domain",
+     "best_sim": 0.673,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r3": {
+     "best": "attributed_cause",
+     "best_sim": 0.961,
+     "matched": "attributed_cause",
+     "matched_sim": 0.961
+    },
+    "r5": {
+     "best": "issue_scope",
+     "best_sim": 0.684,
+     "matched": null,
+     "matched_sim": null
+    }
+   }
+  },
+  {
+   "facet": "stance",
+   "name": "Stance on severity or direction",
+   "others": {
+    "r1": {
+     "best": "issue_domain",
+     "best_sim": 0.73,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r2": {
+     "best": "issue_domain",
+     "best_sim": 0.688,
+     "matched": "issue_manifestation",
+     "matched_sim": 0.684
+    },
+    "r3": {
+     "best": "framing",
+     "best_sim": 0.79,
+     "matched": "framing",
+     "matched_sim": 0.79
+    },
+    "r5": {
+     "best": "issue_scope",
+     "best_sim": 0.718,
+     "matched": "issue_scope",
+     "matched_sim": 0.718
+    }
+   }
+  }
+ ],
+ "schemas": [
+  {
+   "rep": 1,
+   "intent": "Identify which single domain or problem each respondent treats as the most important facing Great Britain now, and capture how they frame it and why they consider it most important, including respondents who name nothing.",
+   "facets": [
+    {
+     "id": "issue_domain",
+     "name": "Issue domain",
+     "captures": "The subject area of the problem the respondent names as most important (e.g. economy, health, immigration, housing, governance).",
+     "cardinality": "one",
+     "starters": [
+      "no_issue_stated",
+      "economy_cost_of_living",
+      "health_nhs",
+      "immigration_asylum",
+      "housing",
+      "politics_governance"
+     ]
+    },
+    {
+     "id": "problem_focus",
+     "name": "Problem focus",
+     "captures": "What is wrong with the named subject area, or the aspect of it the respondent points to (e.g. cost, availability, quality, fairness, competence).",
+     "cardinality": "optional",
+     "starters": [
+      "no_focus_stated",
+      "cost_price",
+      "availability_access",
+      "quality_standards",
+      "fairness_inequality"
+     ]
+    },
+    {
+     "id": "stated_reason",
+     "name": "Stated reason for importance",
+     "captures": "Why the respondent considers the named issue the most important, such as its impact on people, personal hardship, future risk, or moral principle.",
+     "cardinality": "optional",
+     "starters": [
+      "affects_many_people",
+      "personal_hardship",
+      "future_risk",
+      "moral_principle"
+     ]
+    }
+   ],
+   "relations": [
+    "problem_focus -is an aspect of-> issue_domain"
+   ]
+  },
+  {
+   "rep": 2,
+   "intent": "Identify which national issue the respondent judges most important at the present time, so that answers can be grouped by the topic they name.",
+   "facets": [
+    {
+     "id": "issue_domain",
+     "name": "Issue domain",
+     "captures": "The broad area of national life the respondent names as the most important issue, or that they name no issue at all.",
+     "cardinality": "one",
+     "starters": [
+      "No issue / don't know",
+      "Economy and cost of living",
+      "Health and social care",
+      "Immigration and asylum",
+      "Housing",
+      "Government and politics"
+     ]
+    },
+    {
+     "id": "issue_manifestation",
+     "name": "Specific concern",
+     "captures": "The particular problem or symptom the respondent names within the broad area, such as a specific failure or consequence.",
+     "cardinality": "optional",
+     "starters": []
+    }
+   ],
+   "relations": [
+    "issue_manifestation -falls under-> issue_domain"
+   ]
+  },
+  {
+   "rep": 3,
+   "intent": "Determine which single issue each respondent judges most important for the country right now, and what kind of problem they take it to be, so that answers can be compared across respondents and groups.",
+   "facets": [
+    {
+     "id": "topic",
+     "name": "Issue named",
+     "captures": "The policy area or subject the respondent names as the country's most important issue.",
+     "cardinality": "one",
+     "starters": [
+      "economy_cost_of_living",
+      "health_social_care",
+      "immigration_asylum",
+      "housing",
+      "politics_governance",
+      "nothing_no_issue"
+     ]
+    },
+    {
+     "id": "attributed_cause",
+     "name": "Cause or blame",
+     "captures": "Who or what the respondent says is responsible for the issue or causes it.",
+     "cardinality": "optional",
+     "starters": [
+      "government_or_parties",
+      "external_global_events",
+      "named_social_group"
+     ]
+    },
+    {
+     "id": "framing",
+     "name": "Nature of concern",
+     "captures": "How the respondent describes the problem: as a worsening crisis, a wrong, a personal hardship, or a neutral concern.",
+     "cardinality": "optional",
+     "starters": [
+      "urgent_worsening",
+      "injustice_wrongdoing",
+      "personal_impact",
+      "neutral_concern"
+     ]
+    }
+   ],
+   "relations": [
+    "topic -is blamed on-> attributed_cause",
+    "topic -is framed as-> framing"
+   ]
+  },
+  {
+   "rep": 4,
+   "intent": "Identify the single issue the respondent, on their own judgement, considers most important for the country at present, and how they frame it.",
+   "facets": [
+    {
+     "id": "issue_topic",
+     "name": "Issue topic",
+     "captures": "The policy area or subject the respondent names as the most important issue, or that no issue is named.",
+     "cardinality": "one",
+     "starters": [
+      "no_issue",
+      "cost_of_living_economy",
+      "health_and_care",
+      "immigration_asylum",
+      "housing",
+      "brexit_eu"
+     ]
+    },
+    {
+     "id": "problem_aspect",
+     "name": "Problem aspect",
+     "captures": "What the respondent says is wrong with the topic, when they say it.",
+     "cardinality": "optional",
+     "starters": [
+      "prices_costs",
+      "access_or_supply",
+      "funding_or_spending",
+      "management_or_competence",
+      "fairness_or_inequality"
+     ]
+    },
+    {
+     "id": "attribution",
+     "name": "Attribution of cause or blame",
+     "captures": "Who or what the respondent says causes the issue or is responsible for it.",
+     "cardinality": "optional",
+     "starters": [
+      "no_attribution",
+      "current_government",
+      "previous_governments_politicians",
+      "external_events",
+      "groups_or_businesses"
+     ]
+    },
+    {
+     "id": "stance",
+     "name": "Stance on severity or direction",
+     "captures": "How the respondent judges the issue: how severe, whether it is getting worse, or whether it is going well.",
+     "cardinality": "optional",
+     "starters": [
+      "alarm_crisis",
+      "worsening",
+      "neutral_mention",
+      "positive_or_improving"
+     ]
+    }
+   ],
+   "relations": [
+    "attribution -is blamed for-> issue_topic",
+    "attribution -causes-> problem_aspect"
+   ]
+  },
+  {
+   "rep": 5,
+   "intent": "Identify which single issue the respondent considers the most important facing the country right now, and how they frame its scope, or whether they name none.",
+   "facets": [
+    {
+     "id": "issue_topic",
+     "name": "Issue topic",
+     "captures": "The policy area or problem the respondent names as the single most important issue facing the country.",
+     "cardinality": "one",
+     "starters": [
+      "cost of living",
+      "economy and jobs",
+      "health and social care",
+      "immigration and asylum",
+      "housing",
+      "no issue or don't know"
+     ]
+    },
+    {
+     "id": "issue_scope",
+     "name": "Issue scope",
+     "captures": "Whether the respondent frames the named issue as affecting the country as a whole, the respondent personally, their local area, or the wider world.",
+     "cardinality": "optional",
+     "starters": [
+      "national or societal",
+      "personal or household",
+      "local",
+      "global or international"
+     ]
+    }
+   ],
+   "relations": [
+    "issue_topic -is framed as-> issue_scope"
+   ]
+  }
+ ]
+}

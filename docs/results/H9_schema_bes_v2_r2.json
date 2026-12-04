@@ -1,0 +1,93 @@
+{
+ "dataset": "bes",
+ "schema_version": "v2",
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time? (Asked in the British Election Study internet panel; respondents live in Great Britain.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify which national issue the respondent judges most important at the present time, so that answers can be grouped by the topic they name.",
+ "facets": [
+  {
+   "id": "issue_domain",
+   "name": "Issue domain",
+   "captures": "The broad area of national life the respondent names as the most important issue, or that they name no issue at all.",
+   "distinct_test": "If you can change the broad area named (e.g. from health to housing) while keeping the same specific complaint, the domain has changed.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "No issue / don't know",
+     "definition": "The respondent names no national issue, says they don't know, or says there is none.",
+     "include": "\"don't know\", \"none\", \"nothing\", \"can't think of one\", blank-equivalent refusals of the question.",
+     "exclude": "Any answer that names a topic, even vaguely (e.g. \"politics\" counts as a domain value)."
+    },
+    {
+     "label": "Economy and cost of living",
+     "definition": "Issues about the economy, prices, inflation, wages, jobs, taxation, or the general financial situation of the country.",
+     "include": "inflation, cost of living, energy or food prices, recession, unemployment, wages, taxes, debt, the economy in general.",
+     "exclude": "Problems specifically about housing costs or rents (housing); NHS waiting lists (health).",
+     "nearest": [
+      "Housing"
+     ],
+     "distinct_test": "The issue is about money, prices or jobs in general rather than about homes or property."
+    },
+    {
+     "label": "Health and social care",
+     "definition": "Issues about the NHS, healthcare access, social care, or public health.",
+     "include": "NHS waiting times, GP access, hospitals, nurses and doctors, social care for elderly or disabled people.",
+     "exclude": "General public spending with no health focus (economy); mental health framed as a welfare benefit issue.",
+     "nearest": [
+      "Economy and cost of living"
+     ],
+     "distinct_test": "The issue concerns medical care or the health service."
+    },
+    {
+     "label": "Immigration and asylum",
+     "definition": "Issues about the number, control, or treatment of immigrants, asylum seekers, and borders.",
+     "include": "small boats, border control, net migration, asylum hotels, visas, numbers of foreigners.",
+     "exclude": "Relations with the EU as a trading or political bloc (Brexit or foreign policy); race discrimination with no migration element.",
+     "nearest": [
+      "Economy and cost of living"
+     ],
+     "distinct_test": "The issue is about who enters or lives in the country and how they are controlled."
+    },
+    {
+     "label": "Housing",
+     "definition": "Issues about the availability, cost, or quality of homes and housing.",
+     "include": "house prices, rents, homelessness, council housing, building targets, housing shortage.",
+     "exclude": "General cost of living not tied to housing (economy).",
+     "nearest": [
+      "Economy and cost of living"
+     ],
+     "distinct_test": "The issue concerns homes, rent, or property rather than money or prices in general."
+    },
+    {
+     "label": "Government and politics",
+     "definition": "Issues about the conduct, competence, leadership, or trustworthiness of government and politicians.",
+     "include": "corruption, lying politicians, poor government, lack of leadership, democracy, political parties.",
+     "exclude": "A named policy area that the government handles badly (use that policy's domain).",
+     "nearest": [
+      "Economy and cost of living"
+     ],
+     "distinct_test": "The complaint is about the people or institutions running the country, not about a specific policy area."
+    }
+   ]
+  },
+  {
+   "id": "issue_manifestation",
+   "name": "Specific concern",
+   "captures": "The particular problem or symptom the respondent names within the broad area, such as a specific failure or consequence.",
+   "distinct_test": "If you can keep the same broad area but name a different specific problem within it, the specific concern has changed.",
+   "cardinality": "optional",
+   "starter_values": []
+  }
+ ],
+ "relations": [
+  {
+   "id": "concern_within_domain",
+   "from": "issue_manifestation",
+   "to": "issue_domain",
+   "name": "falls under",
+   "meaning": "Each specific concern the respondent names belongs to one broad issue domain, so concerns can be rolled up to domains."
+  }
+ ],
+ "statement_rule": "One statement is one distinct national issue named by the respondent; if an answer names two separate issues, split it into two statements. An answer naming no issue (such as \"don't know\") is one statement with the no-issue domain value.",
+ "replicate": 2
+}

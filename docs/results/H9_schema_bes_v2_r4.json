@@ -1,0 +1,250 @@
+{
+ "dataset": "bes",
+ "schema_version": "v2",
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time? (Asked in the British Election Study internet panel; respondents live in Great Britain.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify the single issue the respondent, on their own judgement, considers most important for the country at present, and how they frame it.",
+ "facets": [
+  {
+   "id": "issue_topic",
+   "name": "Issue topic",
+   "captures": "The policy area or subject the respondent names as the most important issue, or that no issue is named.",
+   "distinct_test": "Change the subject named (for example from NHS to housing) while the problem described and the blame stay the same: only the topic has changed.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "no_issue",
+     "definition": "The respondent names no issue: don't know, none, nothing, can't think, or refusal.",
+     "include": "\"don't know\", \"none\", \"nothing\", \"can't think of one\", blank-equivalent refusals.",
+     "exclude": "Any named subject, even vague ones such as \"the government\" or \"politics\" (those go to a topic).",
+     "distinct_test": "Only value that names no subject at all."
+    },
+    {
+     "label": "cost_of_living_economy",
+     "definition": "The economy as a whole, cost of living, inflation, wages, jobs, or taxes.",
+     "include": "Inflation, prices in general, wages, unemployment, the economy, tax levels.",
+     "exclude": "Rent and housing costs (housing); energy bills named as the cause of other problems are still topic here only if the respondent names the bills as the issue.",
+     "nearest": [
+      "no_issue"
+     ],
+     "distinct_test": "Names an economic subject, where no_issue names none."
+    },
+    {
+     "label": "health_and_care",
+     "definition": "The NHS, healthcare, GP services, or social care.",
+     "include": "NHS, hospitals, doctors, nurses, care for elderly or disabled people.",
+     "exclude": "Mental-health-only or drug policy named as crime (crime_policing).",
+     "nearest": [
+      "cost_of_living_economy"
+     ],
+     "distinct_test": "Names health or care services, not the economy."
+    },
+    {
+     "label": "immigration_asylum",
+     "definition": "Immigration, asylum seekers, borders, or small boats.",
+     "include": "Immigration numbers, asylum, border control, illegal migrants, small boats.",
+     "exclude": "Integration or community tension framed as crime (crime_policing).",
+     "nearest": [
+      "health_and_care"
+     ],
+     "distinct_test": "Names migration or borders, not services."
+    },
+    {
+     "label": "housing",
+     "definition": "Housing supply, rents, mortgages, or homelessness.",
+     "include": "Housing, rent, house prices, mortgages, homelessness, social housing.",
+     "exclude": "General cost of living with no housing mention (cost_of_living_economy).",
+     "nearest": [
+      "cost_of_living_economy"
+     ],
+     "distinct_test": "Names housing or shelter, not prices in general."
+    },
+    {
+     "label": "brexit_eu",
+     "definition": "Brexit, the EU, or the UK's trade and relations with Europe.",
+     "include": "Brexit, rejoining the EU, the trade deal, EU relations.",
+     "exclude": "Immigration named without reference to Brexit or the EU (immigration_asylum).",
+     "nearest": [
+      "immigration_asylum"
+     ],
+     "distinct_test": "Names the EU or Brexit as the subject."
+    }
+   ]
+  },
+  {
+   "id": "problem_aspect",
+   "name": "Problem aspect",
+   "captures": "What the respondent says is wrong with the topic, when they say it.",
+   "distinct_test": "Change what is said to be wrong (for example from prices to waiting times) while the subject stays the same: only the aspect has changed.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "prices_costs",
+     "definition": "The problem is that things are too expensive or costs are rising.",
+     "include": "High prices, rising bills, affordability, costs too high.",
+     "exclude": "Too little money available to a service (funding_or_spending).",
+     "distinct_test": "The complaint is about price or affordability."
+    },
+    {
+     "label": "access_or_supply",
+     "definition": "The problem is that something is hard to get or in short supply.",
+     "include": "Waiting lists, shortages, not enough places, hard to access.",
+     "exclude": "Expensiveness with availability not mentioned (prices_costs).",
+     "nearest": [
+      "prices_costs"
+     ],
+     "distinct_test": "The complaint is about availability or waiting, not cost."
+    },
+    {
+     "label": "funding_or_spending",
+     "definition": "The problem is that too little money is spent or has been cut.",
+     "include": "Underfunding, cuts, not enough spending.",
+     "exclude": "Services that are poorly run despite funding (management_or_competence).",
+     "nearest": [
+      "access_or_supply",
+      "prices_costs"
+     ],
+     "distinct_test": "The complaint is about the amount of money, not availability or price."
+    },
+    {
+     "label": "management_or_competence",
+     "definition": "The problem is that things are badly run, wasted, or not delivered.",
+     "include": "Incompetence, waste, mismanagement, failure to deliver promises.",
+     "exclude": "Complaints about the amount of money (funding_or_spending).",
+     "nearest": [
+      "funding_or_spending"
+     ],
+     "distinct_test": "The complaint is about how well it is run, not how much is spent."
+    },
+    {
+     "label": "fairness_or_inequality",
+     "definition": "The problem is that outcomes are unfair or unequal between people or groups.",
+     "include": "Inequality, unfairness, the rich versus the poor, some groups favoured.",
+     "exclude": "Simple statements that people are poor without a fairness claim (prices_costs).",
+     "nearest": [
+      "management_or_competence"
+     ],
+     "distinct_test": "The complaint is about unequal or unfair treatment."
+    }
+   ]
+  },
+  {
+   "id": "attribution",
+   "name": "Attribution of cause or blame",
+   "captures": "Who or what the respondent says causes the issue or is responsible for it.",
+   "distinct_test": "Change who or what is blamed while the subject and the stated problem stay the same: only attribution has changed.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "no_attribution",
+     "definition": "No cause or blame is given.",
+     "include": "The issue is named with no cause, blame, or explanation.",
+     "exclude": "Any named cause or blame, including vague ones like \"the system\".",
+     "distinct_test": "No cause or blame is named at all."
+    },
+    {
+     "label": "current_government",
+     "definition": "Blames the current government, its ministers, or its policies.",
+     "include": "The government, the Prime Minister, the Conservatives or Labour now in office, current policy.",
+     "exclude": "Past governments or politicians in general (previous_governments_politicians).",
+     "nearest": [
+      "no_attribution"
+     ],
+     "distinct_test": "Blame falls on the government in office now."
+    },
+    {
+     "label": "previous_governments_politicians",
+     "definition": "Blames past governments, past decades of policy, or politicians in general.",
+     "include": "Previous governments, \"decades of\" neglect, politicians, the political class.",
+     "exclude": "The current government (current_government).",
+     "nearest": [
+      "current_government"
+     ],
+     "distinct_test": "Blame falls on past governments or politicians as a group, not the current one."
+    },
+    {
+     "label": "external_events",
+     "definition": "Blames events outside UK control such as global shocks, war, pandemics, or world markets.",
+     "include": "Covid, the war in Ukraine, global energy prices, the world economy.",
+     "exclude": "Blame placed on the UK government for responding badly (current_government).",
+     "nearest": [
+      "no_attribution",
+      "current_government"
+     ],
+     "distinct_test": "Blame falls on events or forces outside Britain."
+    },
+    {
+     "label": "groups_or_businesses",
+     "definition": "Blames a specific group of people or organisations.",
+     "include": "Landlords, big companies, bankers, immigrants, benefit claimants, unions.",
+     "exclude": "Blaming a policy or government without naming a group (current_government).",
+     "nearest": [
+      "external_events"
+     ],
+     "distinct_test": "Blame falls on a named group or organisation within the country."
+    }
+   ]
+  },
+  {
+   "id": "stance",
+   "name": "Stance on severity or direction",
+   "captures": "How the respondent judges the issue: how severe, whether it is getting worse, or whether it is going well.",
+   "distinct_test": "Change how alarmed or positive the respondent sounds while the subject, the problem and the blame stay the same: only stance has changed.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "alarm_crisis",
+     "definition": "Describes the issue as a crisis, urgent, or out of control.",
+     "include": "\"crisis\", \"desperate\", \"urgent\", \"out of control\", \"disaster\".",
+     "exclude": "Only saying it is getting worse without emphatic alarm (worsening).",
+     "distinct_test": "Uses emphatic language of emergency."
+    },
+    {
+     "label": "worsening",
+     "definition": "Says the issue is getting worse or deteriorating over time.",
+     "include": "\"getting worse\", \"has got out of hand\", \"deteriorating\", \"growing\".",
+     "exclude": "Emphatic emergency language (alarm_crisis).",
+     "nearest": [
+      "alarm_crisis"
+     ],
+     "distinct_test": "Makes a claim about direction over time, not about emergency."
+    },
+    {
+     "label": "neutral_mention",
+     "definition": "Names the issue with no judgement of severity or direction.",
+     "include": "Bare naming of the issue, such as \"the economy\".",
+     "exclude": "Any evaluative word about severity, direction or success.",
+     "distinct_test": "Carries no evaluative judgement."
+    },
+    {
+     "label": "positive_or_improving",
+     "definition": "Says the issue is improving or being handled well.",
+     "include": "\"improving\", \"doing well\", \"under control\", praise for handling.",
+     "exclude": "Negative judgement of any kind.",
+     "nearest": [
+      "neutral_mention"
+     ],
+     "distinct_test": "Makes a positive judgement of direction or handling."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "blame_topic",
+   "from": "attribution",
+   "to": "issue_topic",
+   "name": "is blamed for",
+   "meaning": "Counts which causes or blame targets respondents link to each issue topic."
+  },
+  {
+   "id": "cause_aspect",
+   "from": "attribution",
+   "to": "problem_aspect",
+   "name": "causes",
+   "meaning": "Counts which stated causes respondents link to each specific problem aspect."
+  }
+ ],
+ "statement_rule": "One statement is one issue the respondent names as most important, together with its stated problem, cause and stance. If the answer gives a separate second issue as an additional point, it is a second statement; a \"don't know\" or \"none\" answer is one statement with issue_topic set to no_issue.",
+ "replicate": 4
+}

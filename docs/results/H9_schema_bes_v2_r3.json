@@ -1,0 +1,149 @@
+{
+ "dataset": "bes",
+ "schema_version": "v2",
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time? (Asked in the British Election Study internet panel; respondents live in Great Britain.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which single issue each respondent judges most important for the country right now, and what kind of problem they take it to be, so that answers can be compared across respondents and groups.",
+ "facets": [
+  {
+   "id": "topic",
+   "name": "Issue named",
+   "captures": "The policy area or subject the respondent names as the country's most important issue.",
+   "distinct_test": "If you can change the subject area named without changing how the respondent frames or attributes it, the topic is a different facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "economy_cost_of_living",
+     "definition": "Prices, inflation, wages, taxes, bills, the cost of living, or the general state of the economy.",
+     "include": "Mentions of inflation, energy or food prices, pay, unemployment, taxes, debt, or recession.",
+     "exclude": "Mentions of housing costs specifically, which go to housing; mentions of who is blamed for the economy, which belong to the cause facet."
+    },
+    {
+     "label": "health_social_care",
+     "definition": "The NHS, hospitals, waiting times, GPs, social care, and health services.",
+     "include": "Waiting lists, doctors, nurses, A&E, care for elderly or disabled people.",
+     "exclude": "General public health from diet or illness without a service focus is still health, but mentions of the NHS as an organisation belong here, not to politics_governance."
+    },
+    {
+     "label": "immigration_asylum",
+     "definition": "Immigration levels, borders, asylum seekers, small boats, and visas.",
+     "include": "Small boats, illegal entry, net migration, asylum hotels, visa rules.",
+     "exclude": "Integration or community tensions framed as a social problem with a named group belong here only if the topic is immigration; the blamed group is coded in the cause facet."
+    },
+    {
+     "label": "housing",
+     "definition": "Access to housing, house prices, rents, homelessness, and building of homes.",
+     "include": "Affordable homes, rent levels, mortgages as a housing issue, homelessness.",
+     "exclude": "General cost of living, where housing is one item among many."
+    },
+    {
+     "label": "politics_governance",
+     "definition": "The state of government, politicians, Parliament, political leadership, corruption, or the political system.",
+     "include": "Trust in politicians, leadership, government competence as a subject, democracy, corruption.",
+     "exclude": "A specific policy such as immigration or the economy, even if the respondent criticises the government about it.",
+     "nearest": [
+      "economy_cost_of_living"
+     ],
+     "distinct_test": "Respondent names the political system or politicians themselves as the problem rather than a policy outcome such as prices."
+    },
+    {
+     "label": "nothing_no_issue",
+     "definition": "The respondent gives no issue: answers such as don't know, none, nothing, or refuses to name one.",
+     "include": "Don't know, none, nothing in particular, cannot think of one.",
+     "exclude": "Any answer that names a subject, even vaguely; a vague answer such as 'the country generally' is a topic only if it names a subject.",
+     "nearest": [
+      "politics_governance"
+     ],
+     "distinct_test": "No subject is named at all, whereas politics_governance names the political system as its subject."
+    }
+   ]
+  },
+  {
+   "id": "attributed_cause",
+   "name": "Cause or blame",
+   "captures": "Who or what the respondent says is responsible for the issue or causes it.",
+   "distinct_test": "If you can change who is blamed without changing the subject of the issue, the cause facet is distinct from the topic facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "government_or_parties",
+     "definition": "The respondent blames the government, a party, politicians, or public institutions for the problem.",
+     "include": "Government failure, bad decisions by ministers, incompetence, underfunding by the state.",
+     "exclude": "Blame placed on foreign events or on a social group rather than the state."
+    },
+    {
+     "label": "external_global_events",
+     "definition": "The respondent attributes the problem to forces outside the country's control.",
+     "include": "The war in Ukraine, global energy markets, pandemics, climate change as a global force.",
+     "exclude": "Blame placed on a named domestic group or on the government's choices."
+    },
+    {
+     "label": "named_social_group",
+     "definition": "The respondent blames a particular group of people or a community for the problem.",
+     "include": "Blaming immigrants, benefit claimants, a religious or ethnic group, or a profession.",
+     "exclude": "Generic references to 'people' or 'society' without a clear group; those belong to society_generally."
+    }
+   ]
+  },
+  {
+   "id": "framing",
+   "name": "Nature of concern",
+   "captures": "How the respondent describes the problem: as a worsening crisis, a wrong, a personal hardship, or a neutral concern.",
+   "distinct_test": "If you can change how serious or personal the problem is said to be without changing the subject or the blame, the framing facet is distinct.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "urgent_worsening",
+     "definition": "The respondent says the problem is severe, urgent, getting worse, or out of control.",
+     "include": "Crisis, spiralling, getting worse, desperate, out of control.",
+     "exclude": "A statement of concern with no sense of severity or change; that is neutral_concern."
+    },
+    {
+     "label": "injustice_wrongdoing",
+     "definition": "The respondent describes the problem as unfair, a betrayal, or a moral wrong.",
+     "include": "Unfair, scandal, betrayal of voters, corruption described as wrong.",
+     "exclude": "Stating who is responsible without a moral judgment of the situation; that is coded as the cause."
+    },
+    {
+     "label": "personal_impact",
+     "definition": "The respondent describes the problem mainly in terms of its effect on themselves or their family.",
+     "include": "I cannot afford, my own waiting time, my family's security.",
+     "exclude": "Impact on the country or on people in general.",
+     "nearest": [
+      "urgent_worsening"
+     ],
+     "distinct_test": "The stated effect is on the respondent or their household, whereas urgent_worsening describes severity regardless of who is affected."
+    },
+    {
+     "label": "neutral_concern",
+     "definition": "The respondent names the issue as important without describing severity, change, unfairness, or personal effect.",
+     "include": "Just the issue name, or it is important, a priority.",
+     "exclude": "Any statement of severity, worsening, wrongdoing, or personal effect.",
+     "nearest": [
+      "urgent_worsening",
+      "personal_impact"
+     ],
+     "distinct_test": "The answer contains no severity, blame-of-wrongdoing, or personal-effect language at all."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "topic_blamed_on_cause",
+   "from": "topic",
+   "to": "attributed_cause",
+   "name": "is blamed on",
+   "meaning": "A named issue is attributed to a named cause, such as immigration being blamed on government policy."
+  },
+  {
+   "id": "topic_framed_as_concern",
+   "from": "topic",
+   "to": "framing",
+   "name": "is framed as",
+   "meaning": "A named issue is described with a nature of concern, such as housing described as an urgent worsening crisis."
+  }
+ ],
+ "statement_rule": "One statement is one distinct issue the respondent names as important; an answer naming two separate issues yields two statements, each with its own topic and any cause or framing the respondent gives for that issue. A 'don't know' or 'none' answer is one statement with topic nothing_no_issue and no other values.",
+ "replicate": 3
+}

@@ -1,0 +1,135 @@
+{
+ "dataset": "bes",
+ "schema_version": "v2",
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time? (Asked in the British Election Study internet panel; respondents live in Great Britain.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify which single issue the respondent considers the most important facing the country right now, and how they frame its scope, or whether they name none.",
+ "facets": [
+  {
+   "id": "issue_topic",
+   "name": "Issue topic",
+   "captures": "The policy area or problem the respondent names as the single most important issue facing the country.",
+   "distinct_test": "If you can change the named problem area without changing how it is framed in scope, they are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "cost of living",
+     "definition": "Rising prices, inflation, energy and fuel bills, food prices, or household budgets being squeezed.",
+     "include": "Inflation, prices, bills, energy costs, the cost of food, the squeeze on family finances.",
+     "exclude": "Rent, mortgages or house prices (housing); growth, jobs or taxes as such (economy).",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "economy and jobs",
+     "definition": "Economic performance, growth, employment, taxation, public debt, or recession.",
+     "include": "Economic growth, unemployment, jobs, taxes, government debt, the economy in general.",
+     "exclude": "Prices and bills as the main complaint (cost of living); housing costs (housing).",
+     "nearest": [
+      "cost of living"
+     ],
+     "distinct_test": "This value concerns growth, employment, taxes and debt, not the prices people pay."
+    },
+    {
+     "label": "health and social care",
+     "definition": "The NHS, hospital and GP access, waiting lists, or social care for older or disabled people.",
+     "include": "NHS waiting times, GP appointments, hospitals, nurses and doctors, social care.",
+     "exclude": "Money or bills in general (cost of living); mental health framed as a welfare benefit issue (not coded here).",
+     "nearest": [
+      "economy and jobs"
+     ],
+     "distinct_test": "This value concerns health services and care provision, not the economy or money."
+    },
+    {
+     "label": "immigration and asylum",
+     "definition": "Numbers of migrants, asylum seekers, small boat crossings, border control, or visas.",
+     "include": "Immigration levels, asylum, small boats, border security, visa policy.",
+     "exclude": "Labour market effects described as jobs or wages (economy and jobs); integration described as community cohesion (not coded here).",
+     "nearest": [
+      "economy and jobs"
+     ],
+     "distinct_test": "This value concerns migration and borders, not labour markets or the economy."
+    },
+    {
+     "label": "housing",
+     "definition": "Access to and cost of homes, including rent, mortgages, house prices, homelessness, and housebuilding.",
+     "include": "House prices, rents, mortgages, homelessness, council housing, building homes.",
+     "exclude": "General bills and prices (cost of living); construction jobs (economy and jobs).",
+     "nearest": [
+      "cost of living"
+     ],
+     "distinct_test": "This value concerns homes and their cost or supply, not everyday bills or prices in general."
+    },
+    {
+     "label": "no issue or don't know",
+     "definition": "The respondent names no issue, says they don't know, or gives an answer that names nothing.",
+     "include": "Blank or refusal-like answers, 'none', 'don't know', 'nothing', 'can't think of one'.",
+     "exclude": "Any answer that names a problem, even vaguely (code to the closest topic).",
+     "nearest": [
+      "cost of living",
+      "housing"
+     ],
+     "distinct_test": "This value applies only when no problem is named at all."
+    }
+   ]
+  },
+  {
+   "id": "issue_scope",
+   "name": "Issue scope",
+   "captures": "Whether the respondent frames the named issue as affecting the country as a whole, the respondent personally, their local area, or the wider world.",
+   "distinct_test": "If you can change the scope (for example from my family to the whole country) without changing the named topic, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "national or societal",
+     "definition": "The issue is framed as affecting the country or society as a whole.",
+     "include": "'the country', 'the nation', 'society', 'everyone', 'the economy' framed nationally.",
+     "exclude": "Framing as affecting the respondent or their household; a named local area; events abroad.",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "personal or household",
+     "definition": "The issue is framed as affecting the respondent or their own family or household.",
+     "include": "'my bills', 'I can't afford', 'my family', 'my job'.",
+     "exclude": "Country-wide framing with a personal example (national or societal).",
+     "nearest": [
+      "national or societal"
+     ],
+     "distinct_test": "This value is framed around the respondent's own life, not the country as a whole."
+    },
+    {
+     "label": "local",
+     "definition": "The issue is framed as affecting a specific town, region, or community.",
+     "include": "'my area', 'my town', 'in Wales', 'this city', 'the local council'.",
+     "exclude": "Country-wide framing (national or societal); the respondent's own household (personal or household).",
+     "nearest": [
+      "national or societal"
+     ],
+     "distinct_test": "This value is framed around a named place smaller than the country."
+    },
+    {
+     "label": "global or international",
+     "definition": "The issue is framed as a world event or international matter that affects the country from outside.",
+     "include": "'the war in Ukraine', 'global conflict', 'world economy', 'international relations'.",
+     "exclude": "Domestic framing even if the cause is abroad, such as 'our borders' (national or societal).",
+     "nearest": [
+      "national or societal"
+     ],
+     "distinct_test": "This value is framed as something happening outside Britain or in the world at large."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "topic_framed_as_scope",
+   "from": "issue_topic",
+   "to": "issue_scope",
+   "name": "is framed as",
+   "meaning": "A named issue is presented with a particular scope, such as cost of living framed as a personal or national problem. Counting these pairs shows whether a topic is treated as personal or societal."
+  }
+ ],
+ "statement_rule": "Each distinct issue named in an answer is one statement, so an answer naming two issues yields two statements that each carry their own scope. An answer that names no issue, or says don't know, is one statement with the 'no issue or don't know' value.",
+ "replicate": 5
+}
