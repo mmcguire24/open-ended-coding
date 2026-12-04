@@ -48,8 +48,9 @@ Task.
    "cause_to_effect" (the from-value causes the to-value), "effect_to_cause" (the to-value causes the from-value),
    or "not_causal".
 
-Reply format: {{"map": {{"<value id>": "<node id or none>", ...}}, "relations": {{"<relation id>": "<one of {dirs}>"}}}}
-Every value id and relation id above must appear.
+Reply format: {{"map": {{"<facet id>:<value id>": "<node id or none>", ...}}, "relations": {{"<relation id>": "<one of {dirs}>"}}}}
+Every value and relation id above must appear. Value ids repeat across facets, so key each value as
+"<facet id>:<value id>" (for example "cause:T001").
 """
 
 

@@ -461,6 +461,12 @@ Written before any code or model call for it, at the user's request (option B of
 
 - **Schema replicates.** Replicate 2's first reply was refused by `validate_schema` (a facet with more than 6 starter values). As with BES replicate 3, it was redone with one fresh call, which validated; the refused reply is kept in the scratch folder.
 - **Stop rule: not triggered.** All 5 replicates declared a within-facet *leads to* relation on their cause facet. The medoid is r1 (`H9_schema_narr_v3.json`, scores in `H9_narr_schema_v3_stability.json`): facets `cause`, `responsible_actor`, `judgment`; relations *cause leads to cause* and *cause is blamed on responsible_actor*.
+- **Alignment deviation.** Arm C's first alignment reply keyed values by bare id. Run 7's facets share ids (T001…), so the JSON keys overwrote each other and six cause values were lost. The prompt now asks for `facet:id` keys, and that one reply was redone; the second call had used `facet:id` keys and was kept. Before the redo the primary difference was 0.000 (−0.013 to +0.013).
+- **Result** (`docs/results/H9c_narr_stepF.md`): **counts under the rule.**
+  - C graph − C star = +0.036 (+0.010 to +0.062); link α 0.70.
+  - Secondary: C graph − A graph +0.005 (−0.027 to +0.037); A graph − A star +0.033 (+0.010 to +0.057).
+  - Chain recall: 53 vs 42 of 151. Link edges: 20 of 32 match a reference chain.
+  - Exploratory, not pre-stated: dropping only the link edges lowers C's F1 by 0.009 (−0.006 to +0.024). Most of the margin over the star comes from the within-statement relation, which arm A also has.
 
 ## Deviation log
 

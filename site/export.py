@@ -18,6 +18,7 @@ DOCS = [  # (id, path, group, title)
     ("h89bes", "docs/results/H8_H9_bes_confirm.md", "H9 question graph", "BES confirmatory test: H8 and H9 against baselines"),
     ("h9fresh", "docs/results/H9_bes_fresh.md", "H9 question graph", "BES fresh retest: split review and replication"),
     ("h9stepf", "docs/results/H9_narr_stepF.md", "H9 question graph", "Inflation step F: does the graph beat the star?"),
+    ("h9cstepf", "docs/results/H9c_narr_stepF.md", "H9 question graph", "Chains: links between statements, tested with step F"),
     ("h9xstepf", "docs/results/H9x_narr_stepF.md", "H9 question graph", "Extension review: provisional facets, retested with step F"),
     ("h9alpha", "docs/results/H9_alpha_diagnosis.md", "H9 question graph", "Why some facets code unreliably"),
     ("h9alpha1", "docs/results/H9_alpha_first.md", "H9 question graph", "Does scoring the first value fix weak facets?"),
@@ -140,7 +141,7 @@ def main():
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     qgraph = []   # H9 runs (docs/plan_question_graph.md)
     for qid, name, note, stem, doc in [
-        ("narr_chain700", "Why has inflation increased? · chain schema (v3) · 700 dev", "The same 700 dev answers as run 4, encoded under a schema re-derived from the question with prompt v3, which allows a facet to link to itself (plan section 15). Cause → cause edges are links between two statements of one answer, drawn only where the answer states the connection. Test pending: step F on fresh answers, and link reliability. Example quotes are added once read.", "H9_narr_chain700", "h9narr"),
+        ("narr_chain700", "Why has inflation increased? · chain schema (v3) · 700 dev", "The same 700 dev answers as run 4, encoded under a schema re-derived from the question with prompt v3, which allows a facet to link to itself (plan section 15). Cause → cause edges are links between two statements of one answer, drawn only where the answer states the connection (link α 0.70). Tested in step F: the chain graph beat the star on fresh answers, but the links themselves added little.", "H9_narr_chain700", "h9cstepf"),
         ("narr_ext700", "Why has inflation increased? · extended schema · 700 dev", "Run 4's 700 dev answers re-encoded after one extension review (plan section 14): the question-only facets plus two facets proposed from missed points that passed the use, overlap and reliability gates (perceived motive, policy instrument). Provisional additions are marked in the schema below. Tested in step F: the extension did not improve the graph.", "H9_narr_ext700", "h9xstepf"),
         ("narr_dev700", "Why has inflation increased? · question-only schema · 700 dev", "Run 1 continued to the first 700 dev answers, same schema and vocabulary (plan 13.5). Descriptive only: nothing is scored against the authors' causal graphs.", "H9_narr_dev700", "h9narr"),
         ("narr_dev", "Why has inflation increased? · question-only schema · 200 dev", "US households, Nov 2021 - May 2022 (Andre et al., REStud) · median 36 words. The model saw only the answers, never the authors' hand-coded causal graphs (plan section 13).", "H9_narr_dev200", "h9narr"),

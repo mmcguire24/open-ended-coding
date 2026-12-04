@@ -1993,7 +1993,160 @@
    }
   ]
  },
- "examples": {},
+ "examples": {
+  "cause:T007": [
+   "Covid and war",
+   "The pandemic.",
+   "The issues with Covid"
+  ],
+  "judgment:T003": [
+   "Covid and war",
+   "Ukraine invasion, not sure",
+   "pandemic and the war in ukrain"
+  ],
+  "cause:T002": [
+   "Excessive govt spending",
+   "Joe Biden's massive spending plans.",
+   "Many things like stimulus money from the government and greed."
+  ],
+  "responsible_actor:T001": [
+   "Joe Biden",
+   "our new president",
+   "Excessive govt spending"
+  ],
+  "cause:T001": [
+   "lack of goods being produced.",
+   "delivery chain, demand and covid",
+   "supply, demand, people not working"
+  ],
+  "cause:T006": [
+   "?",
+   "NONE",
+   "more"
+  ],
+  "judgment:T001": [
+   "by design, the system has created hyper inflation",
+   "Biden stopping the natural resources. He is the reason.",
+   "Putin and his mission to take over neighboring countries"
+  ],
+  "cause:T004": [
+   "Just the increase in fertility this year",
+   "Population increase and change of population",
+   "because of the increased demand for food and fuel"
+  ],
+  "judgment:T005": [
+   "A Democrat is in office.",
+   "lack of goods being produced.",
+   "delivery chain, demand and covid"
+  ],
+  "cause:T008": [
+   "shutting down jobs, and raising wages. the price of gas",
+   "Lack of employees, lack of production, transportation issues.",
+   "More people don't want to work thus there is labor shortage. The demand is greater than what's available. Ships cannot get in to ports to provide goods."
+  ],
+  "cause:T005": [
+   "High gas prices and lack of supplies.",
+   "the gas prices, and things in that such",
+   "Biden stopping the natural resources. He is the reason."
+  ],
+  "cause:T003": [
+   "it seems like money.",
+   "printing too much money",
+   "increased money supply and rising wages"
+  ],
+  "cause:T015": [
+   "Russia causing problems with hacking. Supply chains problems, people who don't want to work and coronovirus."
+  ],
+  "responsible_actor:T005": [
+   "The Russian invasion into Ukraine",
+   "Putin and his mission to take over neighboring countries",
+   "RUSSIA INVADING UKRAINE BIDEN'S GOVERNMENT HAS CAUSED THIS TOO"
+  ],
+  "cause:T012": [
+   "greed",
+   "Greed.",
+   "Greed, freed, and more greed."
+  ],
+  "responsible_actor:T003": [
+   "big cooperations wanting to maximize profits during the pandemic",
+   "the greedy corporation's and the government are trying to get rich",
+   "I THINK THAT THEY WENT UP ON FOOD AND GAS SO THEY CAN GET PAID MORE MONEY."
+  ],
+  "judgment:T004": [
+   "greed",
+   "Greed.",
+   "Greed, freed, and more greed."
+  ],
+  "judgment:T002": [
+   "printing too much money",
+   "Poor government decisions",
+   "Joe Biden's lack of understanding"
+  ],
+  "cause:T017": [
+   "our new president",
+   "A Democrat is in office.",
+   "Poor government decisions"
+  ],
+  "cause:T020": [
+   "by design, the system has created hyper inflation",
+   "because the recent change in the economy there arent as many people working to buy things",
+   "the factor i think caused the increase in the inflation rate is the economy and how it is ran."
+  ],
+  "cause:T016": [
+   "Ukraine invasion, not sure",
+   "The Russian invasion into Ukraine",
+   "The war in the Ukraine caused it."
+  ],
+  "cause:T019": [
+   "distribution bans, no access to certain countries so that may cause inflation."
+  ],
+  "cause:T014": [
+   "I believe people stopped buying as much during the height of covid and now the prices have gone up so people could still make money.",
+   "probably people buying less items, because of the pandemic, so less people on average are going into physical stores. In addition, the supply chain issue is probable contributing"
+  ],
+  "cause:T023": [
+   "Economic stagnation, low interest rates, probably more that I am not certain about."
+  ],
+  "cause:T021": [
+   "food and gas,oil prices!",
+   "I think the cost of products causes inflation",
+   "the increase of money it takes to make an item"
+  ],
+  "cause:T022": [
+   "Inflation has increased because the dollar gets weaker over time."
+  ],
+  "cause:T029": [
+   "I think that the economy, war, shortages, and pandemic's causes inflation to go up",
+   "the overall health and growth of the economy. Political unrest. The strength of the dollar.",
+   "In my opinion I believe the main cause of this drastic inflation increase is mostly because of the troubling economy."
+  ],
+  "cause:T034": [
+   "healthcare etc cause the total increased completely I believe"
+  ],
+  "cause:T010": [
+   "Taxes, supply chains, food shortages and stocks"
+  ],
+  "cause:T024": [
+   "i think just gotting products from overseas and the war with russia",
+   "mostly greed of big corporations by having everything made outside of the country instead of here because of cheap labor"
+  ],
+  "cause:T035": [
+   "rising home prices",
+   "it is caused by an increase in the number of housing , weak wages , an increase in imports and a lack of exports"
+  ],
+  "cause:T018": [
+   "Climate change and the high gas prices."
+  ],
+  "responsible_actor:T002": [
+   "Increase in all the money printing by the fed."
+  ],
+  "responsible_actor:T004": [
+   "i think what caused the inflation rate was people using money too much. the government is also printing a lot of money and that can contribute to inflation."
+  ],
+  "cause:T037": [
+   "More debt and untrust"
+  ]
+ },
  "uncodable_top": [
   {
    "text": "this is follow for government",
@@ -2979,5 +3132,36 @@
   }
  ],
  "steps": 28,
- "examples_note": "pending: quotes are added after they are read by hand"
+ "edge_examples": {
+  "cause_leads_to_cause|cause:T002|cause:T008": "MAINLY COVID RELATED. SUPPLY CHAIN ISSUES DUE TO PAST SHUTDOWNS. COST OF LABOR DUE TO GOVORNMENT SUPPORT",
+  "cause_blamed_on_actor|cause:T002|responsible_actor:T001": "Joe Biden's massive spending plans.",
+  "cause_leads_to_cause|cause:T007|cause:T001": "The lack of supplies available because of cuvid and the disrupction of delivery routes",
+  "cause_leads_to_cause|cause:T007|cause:T014": "probably people buying less items, because of the pandemic, so less people on average are going into physical stores. In addition, the supply chain issue is probable contributing",
+  "cause_blamed_on_actor|cause:T012|responsible_actor:T003": "big cooperations wanting to maximize profits during the pandemic",
+  "cause_leads_to_cause|cause:T007|cause:T012": "to me i think it was covid it made it where businesses had to increase the cost to keep up",
+  "cause_blamed_on_actor|cause:T017|responsible_actor:T001": "A Democrat is in office.",
+  "cause_blamed_on_actor|cause:T003|responsible_actor:T002": "Increase in all the money printing by the fed.",
+  "cause_leads_to_cause|cause:T007|cause:T008": "I feel that the pandemic has caused inflation to happen because people were out of work",
+  "cause_leads_to_cause|cause:T001|cause:T004": "I think the major cause is covid and the shortage of transportation in getting goods to market. With goods in short supply, demand rises, and the laws of supply and demand take hold and cause an increase in prices.",
+  "cause_leads_to_cause|cause:T008|cause:T001": "the cornia virus which has caused a shortage of available workers. Because of this some factories have had to shut down for a period of time.",
+  "cause_blamed_on_actor|cause:T005|responsible_actor:T001": "Biden stopping the natural resources. He is the reason.",
+  "cause_blamed_on_actor|cause:T019|responsible_actor:T005": "The pandemic. From people getting sick and supply being low. The sanctions on Russia. Price hikes on gas.",
+  "cause_blamed_on_actor|cause:T016|responsible_actor:T005": "The Russian invasion into Ukraine",
+  "cause_blamed_on_actor|cause:T003|responsible_actor:T001": "The covid pandemic is partially to blame. Government printing massive amounts of money.",
+  "cause_leads_to_cause|cause:T008|cause:T012": "I think we have a higher inflation rate because there are more people who are sick from COVID so there are fewer people working. Companies therefore have to still make profits, so they are charging more for their products.",
+  "cause_blamed_on_actor|cause:T005|responsible_actor:T005": "Covid has had a bad effect on the economy as far as hurting business and employment and now lack of product availability. Now the war is causing even more problems such as rising fuel prices.",
+  "cause_blamed_on_actor|cause:T005|responsible_actor:T003": "where people who are IN charge of supplies are raising the prices. They raised the prices of fuel, and that caused food and household supplies double in price",
+  "cause_leads_to_cause|cause:T007|cause:T004": "covid19 and the opening of countries after a long ban caused the demand for goods to increase dramatically",
+  "cause_blamed_on_actor|cause:T004|responsible_actor:T004": "i think what caused the inflation rate was people using money too much. the government is also printing a lot of money and that can contribute to inflation.",
+  "cause_blamed_on_actor|cause:T009|responsible_actor:T001": "The Biden administration shutting down the pipe line, and not doing anything at all about the border crisis. There are too many things to list here. The big one is the attack on the fossil fuel industry in our country.",
+  "cause_leads_to_cause|cause:T016|cause:T001": "First there was the Covid pandemic which led to... Supply chain problems. And then it was all made worse by Russia attacking Ukraine.",
+  "cause_blamed_on_actor|cause:T008|responsible_actor:T004": "The pandemic we are in and all the free money thrown around and people not wanting to work.",
+  "cause_blamed_on_actor|cause:T010|responsible_actor:T001": "It is due to what President Biden has done with everything going up. Due to what he has affected the pipeline and added more taxes.",
+  "cause_blamed_on_actor|cause:T026|responsible_actor:T005": "trump republicans putin trump and republicans loving putin corporations being greedy",
+  "cause_blamed_on_actor|cause:T001|responsible_actor:T003": "The excess stimulus given to the American population; the supply chain issues caused by the pandemic; the processor chip shortage caused by companies not anticipating the surge in demand",
+  "cause_blamed_on_actor|cause:T008|responsible_actor:T001": "Biden caused the inflation by killing jobs, killing the pipeline and keep mandating masks and vaccines. Biden is the worst president in our history for the past 60 years.",
+  "cause_leads_to_cause|cause:T005|cause:T001": "the actions of the administration to increase the national debt and to switch away from fossil fuels with no apparent plan and no gradual evolution caused shortages and market conditions that caused terrible inflation",
+  "cause_leads_to_cause|cause:T002|cause:T001": "the actions of the administration to increase the national debt and to switch away from fossil fuels with no apparent plan and no gradual evolution caused shortages and market conditions that caused terrible inflation"
+ },
+ "edge_examples_rule": "relations with >= 2 respondents; answers of >= 5 words preferred; see qgraph/edge_examples.py"
 }

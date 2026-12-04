@@ -4,7 +4,8 @@
 
 Rule (fixed before any example was read):
 - only relations with at least MIN_RESP respondents (a single-respondent relation would point at one person);
-- candidates: answers with a statement that fills both ends with exactly these two values;
+- candidates: answers with a statement that fills both ends with exactly these two values, or, for a link
+  between statements (plan 15), answers whose link joins exactly these two values;
 - the filters of qgraph/report.py (length, names, sensitive content, unpublishable answers);
 - answers of at least MIN_WORDS words are preferred (changed 2026-12-04 at the user's request: the most common
   wording was often a bare name such as "Joe Biden", which does not show the relation);
@@ -58,6 +59,12 @@ def build(path):
                     k = (rid, f"{x['from']}:{v[x['from']]}", f"{x['to']}:{v[x['to']]}")
                     if k in want:
                         keys.add(k)
+        for i, j, rid in run.state.get("links", {}).get(aid, []):     # links between statements (plan 15)
+            f = rel[rid]["from"]
+            a, b = run.cbs[f].resolve(enc[i - 1].get(f)), run.cbs[f].resolve(enc[j - 1].get(f))
+            k = (rid, f"{f}:{a}", f"{f}:{b}")
+            if a and b and k in want:
+                keys.add(k)
         for k in keys:
             cand.setdefault(k, Counter())[raw] += 1
     out, new = {}, {}

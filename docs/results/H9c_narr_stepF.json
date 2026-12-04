@@ -1,0 +1,492 @@
+{
+ "answers": 200,
+ "window": [
+  400,
+  600
+ ],
+ "reference_edges": 554,
+ "reference_chain_edges": 151,
+ "alignment": {
+  "A": {
+   "map_agreement": 0.927,
+   "relations": {
+    "factor_attributed_to_party": "effect_to_cause"
+   },
+   "relations_agree": 1,
+   "values": 41,
+   "values_to_none": 26
+  },
+  "C": {
+   "map_agreement": 0.94,
+   "relations": {
+    "cause_leads_to_cause": "cause_to_effect",
+    "cause_blamed_on_actor": "effect_to_cause"
+   },
+   "relations_agree": 2,
+   "values": 50,
+   "values_to_none": 33
+  }
+ },
+ "arms": {
+  "A_graph": {
+   "precision": 0.7337962962962963,
+   "recall": 0.572202166064982,
+   "f1": 0.6430020283975659
+  },
+  "A_star": {
+   "precision": 0.7216748768472906,
+   "recall": 0.5288808664259927,
+   "f1": 0.6104166666666667
+  },
+  "C_graph": {
+   "precision": 0.7186813186813187,
+   "recall": 0.5902527075812274,
+   "f1": 0.6481665014866204
+  },
+  "C_star": {
+   "precision": 0.6900452488687783,
+   "recall": 0.5505415162454874,
+   "f1": 0.6124497991967871
+  }
+ },
+ "differences": {
+  "primary_C_graph_minus_C_star": {
+   "point": 0.0357,
+   "ci": [
+    0.0104,
+    0.0621
+   ]
+  },
+  "C_graph_minus_A_graph": {
+   "point": 0.0052,
+   "ci": [
+    -0.0271,
+    0.0373
+   ]
+  },
+  "A_graph_minus_A_star": {
+   "point": 0.0326,
+   "ci": [
+    0.0096,
+    0.0567
+   ]
+  },
+  "C_star_minus_A_star": {
+   "point": 0.002,
+   "ci": [
+    -0.0211,
+    0.0247
+   ]
+  }
+ },
+ "chains": {
+  "A": {
+   "hit": 42,
+   "drawn": 76,
+   "of": 151
+  },
+  "C": {
+   "hit": 53,
+   "drawn": 85,
+   "of": 151
+  }
+ },
+ "links": {
+  "A": {
+   "answers_with_link_edge": 0,
+   "link_edges": 0,
+   "match_reference_chain": 0,
+   "raw_links": 0
+  },
+  "C": {
+   "answers_with_link_edge": 29,
+   "link_edges": 32,
+   "match_reference_chain": 20,
+   "raw_links": 47
+  }
+ },
+ "interval_above_zero": true,
+ "map": {
+  "A": {
+   "causal_factor:T001": {
+    "label": "supply_chain_shortages",
+    "node": "supchain"
+   },
+   "causal_factor:T002": {
+    "label": "demand_stimulus_spending",
+    "node": "govspend"
+   },
+   "causal_factor:T003": {
+    "label": "money_printing_low_rates",
+    "node": "monpol"
+   },
+   "causal_factor:T004": {
+    "label": "energy_commodity_prices",
+    "node": "energy"
+   },
+   "causal_factor:T005": {
+    "label": "corporate_greed_markups",
+    "node": "profits"
+   },
+   "causal_factor:T006": {
+    "label": "pandemic_general",
+    "node": "c19"
+   },
+   "causal_factor:T007": {
+    "label": "wage_labor_costs",
+    "node": "none"
+   },
+   "causal_factor:T008": {
+    "label": "labor_workforce_issues",
+    "node": "labshort"
+   },
+   "causal_factor:T009": {
+    "label": "tax_regulatory_costs",
+    "node": "tax"
+   },
+   "causal_factor:T010": {
+    "label": "geopolitical_market_uncertainty",
+    "node": "none"
+   },
+   "causal_factor:T011": {
+    "label": "government_policy_unspecified",
+    "node": "pol"
+   },
+   "causal_factor:T012": {
+    "label": "no_specific_cause",
+    "node": "none"
+   },
+   "causal_factor:T013": {
+    "label": "immigration_border_policy",
+    "node": "none"
+   },
+   "causal_factor:T014": {
+    "label": "industry_concentration",
+    "node": "none"
+   },
+   "causal_factor:T015": {
+    "label": "natural_environmental_events",
+    "node": "none"
+   },
+   "causal_factor:T016": {
+    "label": "housing_rental_market",
+    "node": "none"
+   },
+   "causal_factor:T017": {
+    "label": "shipping_freight_costs",
+    "node": "supchain"
+   },
+   "causal_factor:T018": {
+    "label": "sustainability_transition_costs",
+    "node": "none"
+   },
+   "causal_factor:T019": {
+    "label": "currency_weakness",
+    "node": "none"
+   },
+   "causal_factor:T020": {
+    "label": "infrastructure_inadequacy",
+    "node": "none"
+   },
+   "causal_factor:T021": {
+    "label": "firm_cost_passthrough",
+    "node": "none"
+   },
+   "causal_factor:T022": {
+    "label": "homelessness_social_crisis",
+    "node": "none"
+   },
+   "causal_factor:T023": {
+    "label": "cryptocurrency",
+    "node": "none"
+   },
+   "causal_factor:T024": {
+    "label": "currency_strength",
+    "node": "none"
+   },
+   "causal_factor:T025": {
+    "label": "trade_import_export_rates",
+    "node": "none"
+   },
+   "causal_factor:T026": {
+    "label": "national_debt_foreign_borrowing",
+    "node": "debt"
+   },
+   "causal_factor:T027": {
+    "label": "business_technology_underinvestment",
+    "node": "none"
+   },
+   "causal_factor:T028": {
+    "label": "healthcare_costs",
+    "node": "none"
+   },
+   "causal_factor:T029": {
+    "label": "cyberattacks_ransomware",
+    "node": "none"
+   },
+   "causal_factor:T030": {
+    "label": "supply_demand_imbalance",
+    "node": "none"
+   },
+   "causal_factor:T031": {
+    "label": "consumer_behavior_shift",
+    "node": "demshift"
+   },
+   "causal_factor:T032": {
+    "label": "weak_wages",
+    "node": "none"
+   },
+   "causal_factor:T033": {
+    "label": "interest_rates_unspecified",
+    "node": "monpol"
+   },
+   "causal_factor:T034": {
+    "label": "stock_market_conditions",
+    "node": "none"
+   },
+   "causal_factor:T035": {
+    "label": "media_coverage",
+    "node": "none"
+   },
+   "responsible_party:T001": {
+    "label": "federal_government",
+    "node": "pol"
+   },
+   "responsible_party:T002": {
+    "label": "federal_reserve",
+    "node": "monpol"
+   },
+   "responsible_party:T003": {
+    "label": "businesses_corporations",
+    "node": "none"
+   },
+   "responsible_party:T004": {
+    "label": "foreign_global",
+    "node": "none"
+   },
+   "responsible_party:T005": {
+    "label": "consumers_public",
+    "node": "none"
+   },
+   "responsible_party:T006": {
+    "label": "wealthy_individuals",
+    "node": "none"
+   }
+  },
+  "C": {
+   "cause:T001": {
+    "label": "supply disruption",
+    "node": "supchain"
+   },
+   "cause:T002": {
+    "label": "fiscal stimulus and government spending",
+    "node": "govspend"
+   },
+   "cause:T003": {
+    "label": "monetary policy",
+    "node": "monpol"
+   },
+   "cause:T004": {
+    "label": "strong demand",
+    "node": "demand"
+   },
+   "cause:T005": {
+    "label": "energy and fuel prices",
+    "node": "energy"
+   },
+   "cause:T006": {
+    "label": "nothing named or don't know",
+    "node": "none"
+   },
+   "cause:T007": {
+    "label": "pandemic (COVID-19) as direct cause",
+    "node": "c19"
+   },
+   "cause:T008": {
+    "label": "wages and labor market conditions",
+    "node": "labshort"
+   },
+   "cause:T009": {
+    "label": "immigration and border policy",
+    "node": "none"
+   },
+   "cause:T010": {
+    "label": "tax policy",
+    "node": "tax"
+   },
+   "cause:T011": {
+    "label": "financial market volatility",
+    "node": "none"
+   },
+   "cause:T012": {
+    "label": "seller price increases",
+    "node": "profits"
+   },
+   "cause:T013": {
+    "label": "over-reliance on one local industry",
+    "node": "none"
+   },
+   "cause:T014": {
+    "label": "weak consumer demand",
+    "node": "demand"
+   },
+   "cause:T015": {
+    "label": "cyberattacks or hacking",
+    "node": "none"
+   },
+   "cause:T016": {
+    "label": "war or foreign conflict as the cause",
+    "node": "none"
+   },
+   "cause:T017": {
+    "label": "general government or political conduct",
+    "node": "pol"
+   },
+   "cause:T018": {
+    "label": "environmental conditions",
+    "node": "none"
+   },
+   "cause:T019": {
+    "label": "trade wars, tariffs, and trade restrictions",
+    "node": "none"
+   },
+   "cause:T020": {
+    "label": "economic system design",
+    "node": "none"
+   },
+   "cause:T021": {
+    "label": "commodity and input cost increases",
+    "node": "none"
+   },
+   "cause:T022": {
+    "label": "dollar devaluation",
+    "node": "none"
+   },
+   "cause:T023": {
+    "label": "economic stagnation",
+    "node": "none"
+   },
+   "cause:T024": {
+    "label": "reliance on foreign production / offshoring",
+    "node": "none"
+   },
+   "cause:T025": {
+    "label": "infrastructure condition",
+    "node": "none"
+   },
+   "cause:T026": {
+    "label": "geopolitical events",
+    "node": "none"
+   },
+   "cause:T027": {
+    "label": "homelessness and social problems",
+    "node": "none"
+   },
+   "cause:T028": {
+    "label": "cryptocurrency and digital assets",
+    "node": "none"
+   },
+   "cause:T029": {
+    "label": "global economic conditions and uncertainty",
+    "node": "none"
+   },
+   "cause:T030": {
+    "label": "refugee and displacement crisis",
+    "node": "none"
+   },
+   "cause:T031": {
+    "label": "dollar strength (direction unspecified)",
+    "node": "none"
+   },
+   "cause:T032": {
+    "label": "import and export trade levels",
+    "node": "none"
+   },
+   "cause:T033": {
+    "label": "underinvestment in business and technology",
+    "node": "supply"
+   },
+   "cause:T034": {
+    "label": "healthcare costs",
+    "node": "none"
+   },
+   "cause:T035": {
+    "label": "housing and rent cost increases",
+    "node": "none"
+   },
+   "cause:T036": {
+    "label": "shift in consumer purchasing patterns",
+    "node": "demshift"
+   },
+   "cause:T037": {
+    "label": "debt levels and debt holders",
+    "node": "debt"
+   },
+   "cause:T038": {
+    "label": "low or stagnant wages",
+    "node": "none"
+   },
+   "cause:T039": {
+    "label": "media coverage and public perception of shortages",
+    "node": "exp"
+   },
+   "responsible_actor:T001": {
+    "label": "government or politicians",
+    "node": "pol"
+   },
+   "responsible_actor:T002": {
+    "label": "Federal Reserve",
+    "node": "none"
+   },
+   "responsible_actor:T003": {
+    "label": "businesses and corporations",
+    "node": "none"
+   },
+   "responsible_actor:T004": {
+    "label": "consumers",
+    "node": "none"
+   },
+   "responsible_actor:T005": {
+    "label": "foreign countries or war",
+    "node": "none"
+   },
+   "responsible_actor:T006": {
+    "label": "wealthy individuals",
+    "node": "none"
+   },
+   "judgment:T001": {
+    "label": "deliberate policy choice",
+    "node": "none"
+   },
+   "judgment:T002": {
+    "label": "mistake or poor management",
+    "node": "none"
+   },
+   "judgment:T003": {
+    "label": "unavoidable external shock",
+    "node": "none"
+   },
+   "judgment:T004": {
+    "label": "greed or profiteering",
+    "node": "profits"
+   },
+   "judgment:T005": {
+    "label": "neutral explanation",
+    "node": "none"
+   }
+  }
+ },
+ "exploratory_links_ablation": {
+  "note": "not pre-stated: arm C graph with vs without link edges, same alignment and resamples",
+  "with_links_f1": 0.6482,
+  "without_links_f1": 0.6395,
+  "difference": 0.0086,
+  "ci": [
+   -0.0062,
+   0.0238
+  ]
+ },
+ "link_alpha": 0.7,
+ "rule_counts": true,
+ "deviation": "alignment C1 redone once: its reply keyed values by bare id, ids repeat across run 7's facets, so JSON keys overwrote each other (6 cause values lost). The prompt now asks for facet:id keys. Before the redo: C graph - C star 0.000 (-0.013 to 0.013)."
+}

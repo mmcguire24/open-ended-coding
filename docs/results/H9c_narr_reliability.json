@@ -1,0 +1,26 @@
+{
+ "answers": 50,
+ "missing_or_invalid": 0,
+ "alpha": {
+  "cause": 0.812,
+  "responsible_actor": 0.911,
+  "judgment": 0.431,
+  "_links": 0.7
+ },
+ "exact_agreement": {
+  "cause": 0.74,
+  "responsible_actor": 0.94,
+  "judgment": 0.5
+ },
+ "links": {
+  "alpha": 0.7,
+  "exact_agreement": 0.88,
+  "answers_with_link": [
+   8,
+   12
+  ]
+ },
+ "flags": [
+  "facet judgment: alpha 0.431 (< 0.667)"
+ ]
+}
