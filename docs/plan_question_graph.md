@@ -407,6 +407,56 @@ Written before any code or model call for it, at the user's request.
 - **But the extension adds nothing:** B − A = +0.007 (−0.008 to +0.023), and arm A passes alone.
 - **And the pass reverses under the second alignment,** because one value (stimulus spending) maps to government spending in one alignment and to demand in the other.
 
+## 15. Chains: within-facet links between statements (addendum, 2026-12-04)
+
+Written before any code or model call for it, at the user's request (option B of the chain discussion).
+
+**Why.** A relation joins two different facets inside one statement, so a chain (Covid → supply shortages → prices) cannot be written. The encoder splits such an answer into two cause statements and the link between them is lost. Step F (13.4) and the extension test (14) both failed for this reason. The missed-point audit cannot catch it, because both causes are captured.
+
+### 15.1 Method (H9c)
+
+1. **Schema (prompt v3).** The v2 schema prompt gains one general rule:
+   - a relation may join a facet to *itself* (a within-facet relation) when one value of that facet can cause, lead to or be compared with another value of the same facet within one answer;
+   - the schema agent declares one only if the question invites such links.
+
+   `validate_schema` then allows `from == to`. Five fresh replicates are derived from the question alone, and the medoid is chosen by the existing rule (`qgraph/stability.py`).
+
+   **Stop rule:** if the medoid declares no within-facet relation, the test stops and is reported as "the schema step did not ask for chains". No relation is added by hand.
+2. **Encoder (prompt v3).** The v2 encoding prompt is unchanged, except that it also returns `links`. Each link is `{"from": i, "to": j, "relation": id}`, joining statements i and j of one answer through a within-facet relation.
+   - A link is allowed only where the answer itself states the connection in words ("because", "caused", "led to", "due to", "which made", or a comparison word for a comparison relation).
+   - Never link values that are only listed together.
+   - The frozen re-encoding prompt gets the same addition.
+3. **Graph.** A link adds an edge from the value of that facet in statement i to its value in statement j. Self-loops (the same value) are dropped.
+4. **Reliability of links.** For each answer, the links form a set of (relation, value from, value to). MASI α is computed on a 50-answer frozen re-encode, the same check as for facets.
+
+### 15.2 Test on the inflation narratives (pre-stated)
+
+- **Build:** run 7 encodes the 700 `dev` answers in the seed-1 order (as run 4), batches of 25, starting from the v3 medoid's starter values.
+- **Arms:**
+  - Arm A: run 4, the v2 schema, no links.
+  - Arm C: run 7.
+
+  Both use their 700-answer vocabulary, frozen.
+- **Fresh answers:** `test` answers 401–600 in the step F seed-1 order. Answers 1–400 were used in sections 13.4 and 14.
+- **Alignment (changed from 13.4 and 14, because of the fragility found in 14).**
+  - Two independent alignment calls are made per arm.
+  - A value maps to a node only if both calls give the same node; otherwise it maps to none.
+  - A relation's direction counts only if both calls agree; otherwise it is not causal.
+  - Within-facet relations are aligned the same way. For them, *cause_to_effect* means statement i's value causes statement j's.
+- **Graphs and star:** as in 13.4, plus the link edges. The star uses the same mapped nodes, each with an edge to pi.
+
+**Primary outcome and rule:**
+- **Measure:** arm C graph − arm C star, edge F1 pooled over the 200 answers, with a paired percentile bootstrap over answers (2,000 resamples).
+- **Rule:** the chain graph counts as a result only if the 95 % interval lies above 0 **and** link α ≥ 0.667.
+
+**Secondary outcomes:**
+- arm C graph − arm A graph (a confounded comparison, because the schema is re-derived and so may differ in more than links; reported, not decisive);
+- arm A graph − arm A star under the agreement alignment;
+- chain-edge recall for each arm;
+- link precision: drawn chain edges that match a reference chain edge;
+- the number of the 5 replicates that declared a within-facet relation;
+- link α and facet α.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
