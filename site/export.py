@@ -16,6 +16,8 @@ DOCS = [  # (id, path, group, title)
     ("h9mip", "docs/results/H9_anes_mip_review.md", "H9 question graph", "ANES most important problem: schema stability, facet review, revision"),
     ("analysis1204", "docs/analysis_2026-12-04.md", "H9 question graph", "Analysis: where H8 and H9 stand"),
     ("h89bes", "docs/results/H8_H9_bes_confirm.md", "H9 question graph", "BES confirmatory test: H8 and H9 against baselines"),
+    ("h9fresh", "docs/results/H9_bes_fresh.md", "H9 question graph", "BES fresh retest: split review and replication"),
+    ("h9stepf", "docs/results/H9_narr_stepF.md", "H9 question graph", "Inflation step F: does the graph beat the star?"),
     ("h9anes2000", "docs/results/H9_anes_scale2000.md", "H9 question graph", "ANES 2,000 answers: party graphs, evaluation"),
     ("h9anesE", "docs/results/H9_anes_heldout200.md", "H9 question graph", "ANES held-out: question-only vs revised schema"),
     ("h9anes", "docs/results/H9_anes_review.md", "H9 question graph", "ANES 2020: schema stability, facet review, revision"),

@@ -10,7 +10,7 @@ import argparse, json, os
 import numpy as np
 from .build import COMMON, parse_reply
 from .codebook import Codebook, Tags
-from .data import CACHE, QUESTION, load_builder, norm_text, splits
+from .data import CACHE, QUESTION, load_builder, norm_text, eval_splits as splits
 
 BATCH = 100
 SPLITS = ("map", "test")
@@ -61,13 +61,22 @@ def _write(name, cb, keys, out, start):
     return paths, batches
 
 
-def requests(name, cbpath, out):
+def requests(name, cbpath, out, reuse=None):
+    """reuse: an earlier run's NAME with the same frozen codebook; its tags are kept for texts it already tagged
+    (plan section 13) and only new texts are requested."""
     cb = Codebook.load(cbpath)
     df = _answers()
     keys = sorted(df.key.unique())
     keys = [keys[i] for i in np.random.default_rng(20261204).permutation(len(keys))]
+    old = {}
+    if reuse:
+        m0 = json.load(open(_meta_path(reuse)))
+        assert m0["codebook"] == cbpath, "reuse needs the same frozen codebook"
+        old = {k: m0["key_tags"][k] for k in keys if k in m0["key_tags"]}
+        keys = [k for k in keys if k not in old]
     paths, batches = _write(name, cb, keys, out, 1)
-    json.dump(dict(codebook=cbpath, batches=batches, key_tags={}, rounds=1), open(_meta_path(name), "w"))
+    json.dump(dict(codebook=cbpath, batches=batches, key_tags=old, rounds=1, reused_from=reuse, reused=len(old)),
+              open(_meta_path(name), "w"))
     return paths
 
 
@@ -100,7 +109,7 @@ def apply(name, replies):
 def retry(name, out):
     m = json.load(open(_meta_path(name)))
     cb = Codebook.load(m["codebook"])
-    allk = sorted({k for b in m["batches"].values() for k in b.values()})
+    allk = sorted({k for b in m["batches"].values() for k in b.values()} | set(m["key_tags"]))
     miss = [k for k in allk if k not in m["key_tags"]]
     if not miss:
         return []
@@ -128,7 +137,7 @@ def main(argv=None):
     ap.add_argument("rest", nargs="*")
     a = ap.parse_args(argv)
     if a.cmd == "requests":
-        print("\n".join(requests(a.name, a.rest[0], a.rest[1])))
+        print("\n".join(requests(a.name, a.rest[0], a.rest[1], a.rest[2] if len(a.rest) > 2 else None)))
     elif a.cmd == "apply":
         apply(a.name, a.rest)
     elif a.cmd == "retry":

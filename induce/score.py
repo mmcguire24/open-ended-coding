@@ -16,7 +16,7 @@ import argparse, ast, json, os
 from collections import Counter
 import numpy as np
 
-from .data import CACHE, DATASET, ROOT, load_reference, splits
+from .data import CACHE, DATASET, EVAL, ROOT, load_reference, splits, eval_splits
 
 # Final-framework grouping (pxtextmining params.major_cat_dict, a later version than the v6 labels).
 # v6 labels whose names the final framework merged are mapped by name; this is an assumption, listed here.
@@ -202,6 +202,7 @@ def confirm(methods, out):
     b = load_builder()[["aid", "respondent"]]
     sp = splits()
     ref = ref.merge(b, on="aid")
+    sp = eval_splits()
     ref["split"] = ref.aid.map(sp)
     M, T = ref[ref.split == "map"].reset_index(drop=True), ref[ref.split == "test"].reset_index(drop=True)
     resp = T.respondent.to_numpy()
@@ -277,7 +278,7 @@ def confirm(methods, out):
         if x in methods or os.path.exists(os.path.join(CACHE, "apply", f"{x}.json")):
             try:
                 stab[f"{x} vs {y}"] = round(ari(_method_sets(x, T.aid.tolist())[0], _method_sets(y, T.aid.tolist())[0]), 3)
-            except FileNotFoundError:
+            except (FileNotFoundError, KeyError):
                 pass
     # human ceiling on double-coded test answers
     D = T[T.human2.notna()]
@@ -288,7 +289,8 @@ def confirm(methods, out):
         rows.append(dict(category=c, n=int(n), f1=round(f, 3)))
     ceil.update(categories=len(rows), recovered=int(sum(r["f1"] >= F1_RECOVERED for r in rows)),
                 recovered_share=round(float(np.mean([r["f1"] >= F1_RECOVERED for r in rows])), 3), per_category=rows)
-    outd = dict(note="Confirmatory BES run, plan_inductive_codebook section 12. Mapping fixed on map; scored on test.",
+    outd = dict(note=("Fresh BES retest, plan_inductive_codebook section 13. Mapping fixed on map; scored on 10,000 fresh rest answers ('test' below)."
+                      if EVAL == "fresh" else "Confirmatory BES run, plan_inductive_codebook section 12. Mapping fixed on map; scored on test."),
                 answers=dict(map=len(M), test=len(T), test_respondents=len(ur)), bootstrap=dict(resamples=B_BOOT, ami_resamples=200, seed=B_SEED, unit="respondent"),
                 results=res, paired_differences=diffs, stability_ari=stab, human_ceiling=ceil)
     json.dump(outd, open(out + ".json", "w"), indent=1, ensure_ascii=False, default=lambda o: o.item())

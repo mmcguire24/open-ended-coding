@@ -216,3 +216,26 @@ def splits(df=None):
     s = assign_splits(df)
     json.dump(s.to_dict(), open(path, "w"))
     return s
+
+
+# Evaluation split. INDUCE_EVAL=fresh (plan_inductive_codebook section 13): a random 10,000 answers of `rest`
+# (seed 20261205, drawn in load_builder order) take the place of `test`, and the old `test` is set aside.
+EVAL = os.environ.get("INDUCE_EVAL", "test")
+FRESH_SEED, FRESH_N = 20261205, 10000
+
+
+def eval_splits(df=None):
+    import numpy as np
+    s = splits(df)
+    if EVAL != "fresh":
+        return s
+    df = load_builder() if df is None else df
+    rest = df.aid[(s.loc[df.aid] == "rest").to_numpy()].to_numpy()
+    pick = rest[np.random.default_rng(FRESH_SEED).choice(len(rest), FRESH_N, replace=False)]
+    s = s.replace({"test": "test_used"})
+    s.loc[pick] = "test"
+    return s
+
+
+def eval_suffix():
+    return "_fresh" if EVAL == "fresh" else ""

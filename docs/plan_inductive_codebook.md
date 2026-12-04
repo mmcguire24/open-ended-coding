@@ -221,3 +221,13 @@ Written before any code or LLM call for it.
   - H9 against B1 on the fresh sample, as a replication of section 12;
   - H9s against H9, showing what the split review alone changes;
   - which values were split.
+
+**Run notes (2026-12-04), written before any fresh-sample tag or score.**
+1. **The pre-stated review split nothing.** Three values met the candidate rule: `issue_topic` energy_supply (105 answers, silhouette 0.27), `attribution` external_events (0.36) and `stance` worsening (0.38). Each went to its own fresh call, and each call answered `keep`. So H9s has exactly H9 run 1's vocabulary.
+   - `cost_of_living_economy` (1,492 dev answers) was not a candidate. Its 2-means groups are exactly "economy" against "cost of living", but the silhouette is 0.148, below 0.25.
+   - Consequence: H9s and H9 have the same frozen vocabulary and the same prompt. H9s is not re-encoded separately; its tags are H9's tags. Under the rule the split review **does not work**, because it changes nothing. The fresh run still gives the pre-stated replication of H9 against B1.
+2. **Exploratory arm H9sx (not part of the rule).** This tests whether a size-based trigger would have caught the merge. Every `issue_topic` value used by at least 5 % of dev answers goes to the same review call, with its 2-means groups, whatever its silhouette.
+   - The arm works on a copy of run 1 (run 3).
+   - Texts whose H9 encoding used a value that was then split are re-encoded with the frozen prompt. The `map` texts are re-encoded the same way, so the mapping is refit. All other texts keep H9's encoding.
+   - It is scored with the same scorer and reported as exploratory. The trigger was chosen after the section 12 results were seen, but before any fresh-sample result.
+3. **H9sx split nothing either.** All 5 size-triggered values got `keep`. For `cost_of_living_economy`, the call judged that "cost of living" and "inflation / the economy" differ in wording, not in issue. So H9sx also equals H9, and the fresh run reduces to the replication of H9 against B1 (H9 = H9s = H9sx).
