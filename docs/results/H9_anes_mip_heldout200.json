@@ -1,0 +1,189 @@
+{
+ "plan": "docs/plan_question_graph.md section 11",
+ "split": "test",
+ "runs": {
+  "question_only": 2,
+  "revised": 3
+ },
+ "primary": {
+  "answers": 200,
+  "question_only": {
+   "missed": 79,
+   "rate": 0.395,
+   "ci": [
+    0.33,
+    0.464
+   ]
+  },
+  "revised": {
+   "missed": 85,
+   "rate": 0.425,
+   "ci": [
+    0.359,
+    0.494
+   ]
+  },
+  "paired_table": {
+   "both": 51,
+   "question_only_only": 28,
+   "revised_only": 34,
+   "neither": 87
+  },
+  "difference_revised_minus_question_only": {
+   "estimate": 0.03,
+   "ci": [
+    -0.047,
+    0.106
+   ]
+  },
+  "mcnemar_exact_p": 0.52577336017565
+ },
+ "secondary": {
+  "question_only": {
+   "answers": 200,
+   "uncodable": 0,
+   "uncodable_rate": 0.0,
+   "statements_per_answer": 3.21,
+   "values_added": 18,
+   "values_added_per_100": 9.0,
+   "alpha": {
+    "problem_domain": {
+     "alpha": 0.8,
+     "ci": [
+      0.731,
+      0.862
+     ]
+    },
+    "problem_direction": {
+     "alpha": 0.599,
+     "ci": [
+      0.482,
+      0.71
+     ]
+    },
+    "stated_cause": {
+     "alpha": 0.864,
+     "ci": [
+      0.768,
+      0.946
+     ]
+    },
+    "stated_remedy": {
+     "alpha": 0.632,
+     "ci": [
+      0.404,
+      0.81
+     ]
+    },
+    "nothing_to_report": {
+     "alpha": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "revised": {
+   "answers": 200,
+   "uncodable": 0,
+   "uncodable_rate": 0.0,
+   "statements_per_answer": 3.17,
+   "values_added": 14,
+   "values_added_per_100": 7.0,
+   "alpha": {
+    "problem_domain": {
+     "alpha": 0.899,
+     "ci": [
+      0.844,
+      0.946
+     ]
+    },
+    "problem_direction": {
+     "alpha": 0.629,
+     "ci": [
+      0.524,
+      0.737
+     ]
+    },
+    "stated_cause": {
+     "alpha": 0.771,
+     "ci": [
+      0.66,
+      0.873
+     ]
+    },
+    "stated_remedy": {
+     "alpha": 0.7,
+     "ci": [
+      0.516,
+      0.847
+     ]
+    },
+    "stated_consequence": {
+     "alpha": 0.746,
+     "ci": [
+      0.551,
+      0.893
+     ]
+    },
+    "nothing_to_report": {
+     "alpha": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "recurring_missing": {
+  "question_only": [
+   "maintenance goal: keep something unchanged (M32, M44)",
+   "religious or moral decline as problem domain (M18, M31)",
+   "science and expertise in policy (M30, M34)",
+   "critique of capitalism or corporate power (M41, M19)",
+   "positive evaluation or support of a politician or policy (M20, M25, M34)",
+   "improving trend or recovery, since no improving direction value exists (M33)",
+   "severity or threat framing without a trend (M2, M17, M21)",
+   "selfishness or incivility, since no interpersonal domain exists (M3, M22, M36, M37, M49)",
+   "named non-politician causes such as agencies, media, or individuals (M30, M36)",
+   "remedies beyond expand, cut, or private action, such as reallocation, restructuring, or bipartisan unity (M17, M18, M20, M42)",
+   "priority ranking of problems (M3, M4, M24, M27)",
+   "causal links between problems (M3, M9, M34, M35, M41)",
+   "affective tone or intensity (M8, M12, M22, M24, M32, M44, M48)",
+   "structural or systemic cause (M7, M12, M15)",
+   "goal-only remedy with no actor (M5, M26, M40, M48)",
+   "comparison to other countries or past events (M7, M9, M36, M44)",
+   "structural political reform remedy such as term limits (M3, M37)",
+   "unity or cooperation remedy (M3, M7)",
+   "non-actor causes such as pandemic or greenhouse gases (M7, M8)",
+   "citizen-level causes such as laziness or greed (M4, M46)",
+   "trade-off or dependency between problems (M17, M34)"
+  ],
+  "revised": [
+   "affected population or victim group (M2, M34, M37, M40, M43)",
+   "goal of preserving or restoring current state (M32, M44, M50)",
+   "non-actor causes such as natural hazards, technical error, or disputed data (M4, M27, M35)",
+   "global versus domestic scope of the problem (M32, M35)",
+   "manipulation or indoctrination as mechanism (M12, M19, M46)",
+   "structural or systemic cause without an actor (M18, M46, M47, M50)",
+   "prospective or conditional threat (M5, M21, M37, M39, M41)",
+   "specific policy instrument beyond general action level (M9, M18, M26)",
+   "retaining or restoring a prior state (M25, M34, M36, M43)",
+   "opposition to a proposed change (M18, M21, M26)",
+   "regional or geographic division (M20, M26, M48)",
+   "comparison with other countries or historical analogies (M7, M9, M36, M44)",
+   "priority ranking or sequencing of problems (M3, M4, M24, M27)",
+   "structural or systemic scope of a problem (M7, M12)",
+   "scientific or technological fix as remedy (M3, M40)",
+   "resignation or perceived unsolvability (M28, M30)",
+   "moral judgment or emotional intensity (M8, M22, M24)",
+   "goal or target framing without a remedy (M3, M13, M48)",
+   "technical or medical fix as remedy, such as vaccines or expert guidance (M3, M5, M21, M24)",
+   "attributed deliberate intent or motive behind a problem (M4, M19)",
+   "physical or natural mechanism as cause (M8, M24)"
+  ]
+ },
+ "party_contrasts_revised": null
+}

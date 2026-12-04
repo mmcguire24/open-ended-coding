@@ -163,6 +163,13 @@ def reencode_requests(run, out_dir, n=N_REENCODE, seed=1, tag="", skip=0):
     return paths
 
 
+def _by_label(cb, t):
+    """A reply that gives a value's exact label instead of its id (seen 2026-12-04 in two MIP re-encode batches):
+    accept it only if exactly one live value in the facet has that label."""
+    hits = [x["id"] for x in cb.live() if x["label"] == t.strip()]
+    return cb.resolve(hits[0]) if len(hits) == 1 else None
+
+
 def reencode_apply(run, replies, tag=""):
     meta = json.load(open(os.path.join(_review_dir(run), f"reencode_meta{tag}.json")))
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
@@ -183,7 +190,7 @@ def reencode_apply(run, replies, tag=""):
                     v = {}
                     for f, t in s.items():
                         if f in run.cbs and isinstance(t, str):
-                            r = run.cbs[f].resolve(t.partition(":")[2] if ":" in t else t)
+                            r = run.cbs[f].resolve(t.partition(":")[2] if ":" in t else t) or _by_label(run.cbs[f], t)
                             if r:
                                 v[f] = r
                             else:

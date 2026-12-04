@@ -37,7 +37,7 @@ The core is stable; the edges vary, as with the party-dislike question. The medo
 
 ## B. 300 dev answers under the question-only schema
 
-- **Encoding:** 12 calls of 25 distinct texts gave 1,006 statements (3.4 per answer). These answers carry more statements than the party dislikes (2.0 per answer).
+- **Encoding:** 12 calls of 25 distinct texts gave 1,006 statements (3.4 per answer) and 2,004 codes (after the parser repair; 1,983 before). These answers carry more statements than the party dislikes (2.0 per answer).
 - **Uncodable:** 1 answer.
 - **New values during encoding:** 13, all provisional.
   - 12 in `problem_domain`: environment and energy; crime, policing and firearms; foreign relations; education; media and information trust; crime and justice; social welfare; infrastructure; housing and homelessness; civil liberties and rights; arts and culture; cybersecurity.
@@ -47,12 +47,14 @@ The core is stable; the edges vary, as with the party-dislike question. The medo
 
 ## C. Facet review
 
+Numbers below are recomputed after the parser repair (plan deviation 5), which restored 21 dropped codes in this run. The revision in D was made from the pre-repair review: α 0.85, 0.49, 0.75 and 0.82 for domain, direction, cause and remedy, and cause in 16 % of statements. The flags are the same either way.
+
 | Facet | Share of statements | α (re-encoding, MASI) | Flag |
 |---|---|---|---|
-| problem_domain | 99 % | 0.85 | |
+| problem_domain | 99 % | 0.86 | |
 | problem_direction | 75 % | **0.49** | α below 0.667 |
-| stated_cause | 16 % | 0.75 | |
-| stated_remedy | 7 % | 0.82 | |
+| stated_cause | 17 % | 0.82 | |
+| stated_remedy | 7 % | 0.87 | |
 | nothing_to_report | **0 %** | 1.00 | use below 5 % |
 
 - **Redundancy:** no pair of facets exceeds NMI 0.8 (highest: domain and remedy, 0.34).

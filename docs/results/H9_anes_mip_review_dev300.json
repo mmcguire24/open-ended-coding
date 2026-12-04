@@ -10,10 +10,10 @@
   "answers": 300,
   "statements": 1006,
   "use": {
-   "problem_domain": 0.991,
+   "problem_domain": 0.993,
    "problem_direction": 0.75,
-   "stated_cause": 0.159,
-   "stated_remedy": 0.067,
+   "stated_cause": 0.172,
+   "stated_remedy": 0.073,
    "nothing_to_report": 0.005
   },
   "values_added_during_encoding": {
@@ -38,35 +38,35 @@
   },
   "redundancy": {
    "problem_domain~problem_direction": {
-    "statements": 750,
-    "nmi": 0.03
+    "statements": 752,
+    "nmi": 0.031
    },
    "problem_domain~stated_cause": {
-    "statements": 160,
-    "nmi": 0.143
+    "statements": 173,
+    "nmi": 0.139
    },
    "problem_domain~stated_remedy": {
-    "statements": 67,
-    "nmi": 0.343
+    "statements": 73,
+    "nmi": 0.322
    },
    "problem_domain~nothing_to_report": {
     "statements": 0,
     "nmi": NaN
    },
    "problem_direction~stated_cause": {
-    "statements": 114,
-    "nmi": 0.046
+    "statements": 116,
+    "nmi": 0.05
    },
    "problem_direction~stated_remedy": {
-    "statements": 49,
-    "nmi": 0.007
+    "statements": 51,
+    "nmi": 0.004
    },
    "problem_direction~nothing_to_report": {
     "statements": 0,
     "nmi": NaN
    },
    "stated_cause~stated_remedy": {
-    "statements": 10,
+    "statements": 12,
     "nmi": 0.29
    },
    "stated_cause~nothing_to_report": {
@@ -81,22 +81,22 @@
   "relations": {
    "problem_to_remedy": {
     "name": "problem_domain -is addressed by-> stated_remedy",
-    "edges": 25,
-    "max_respondents": 8,
+    "edges": 27,
+    "max_respondents": 9,
     "top": [
      {
       "pair": [
        "government_institutions",
        "institutional_reform"
       ],
-      "respondents": 8
+      "respondents": 9
      },
      {
       "pair": [
        "economy_jobs",
        "more_government_action"
       ],
-      "respondents": 8
+      "respondents": 9
      },
      {
       "pair": [
@@ -107,31 +107,31 @@
      },
      {
       "pair": [
-       "Crime, policing, and firearms",
+       "immigration",
        "more_government_action"
       ],
       "respondents": 6
      },
      {
       "pair": [
-       "social_division",
-       "private_action"
+       "Crime, policing, and firearms",
+       "more_government_action"
       ],
-      "respondents": 5
+      "respondents": 6
      }
     ]
    },
    "problem_to_cause": {
     "name": "problem_domain -is blamed on-> stated_cause",
     "edges": 29,
-    "max_respondents": 29,
+    "max_respondents": 33,
     "top": [
      {
       "pair": [
        "government_institutions",
        "named_party_or_politician"
       ],
-      "respondents": 29
+      "respondents": 33
      },
      {
       "pair": [
@@ -139,6 +139,13 @@
        "unspecified_government"
       ],
       "respondents": 16
+     },
+     {
+      "pair": [
+       "social_division",
+       "outside_actor"
+      ],
+      "respondents": 15
      },
      {
       "pair": [
@@ -150,16 +157,9 @@
      {
       "pair": [
        "social_division",
-       "outside_actor"
-      ],
-      "respondents": 12
-     },
-     {
-      "pair": [
-       "social_division",
        "named_party_or_politician"
       ],
-      "respondents": 9
+      "respondents": 10
      }
     ]
    },
@@ -214,17 +214,17 @@
   "answers": 100,
   "missing_or_invalid": 0,
   "alpha": {
-   "problem_domain": 0.851,
+   "problem_domain": 0.861,
    "problem_direction": 0.491,
-   "stated_cause": 0.745,
-   "stated_remedy": 0.816,
+   "stated_cause": 0.823,
+   "stated_remedy": 0.865,
    "nothing_to_report": 1.0
   },
   "exact_agreement": {
-   "problem_domain": 0.81,
+   "problem_domain": 0.83,
    "problem_direction": 0.6,
-   "stated_cause": 0.87,
-   "stated_remedy": 0.95,
+   "stated_cause": 0.9,
+   "stated_remedy": 0.96,
    "nothing_to_report": 1.0
   },
   "flags": [

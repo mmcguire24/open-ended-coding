@@ -763,7 +763,7 @@
     "term": "T014",
     "label": "housing_and_homelessness",
     "status": "active",
-    "respondents": 9
+    "respondents": 11
    },
    {
     "facet": "problem_domain",
@@ -791,47 +791,47 @@
     "term": "T003",
     "label": "outside_actor",
     "status": "active",
-    "respondents": 48
+    "respondents": 53
    },
    {
     "facet": "stated_cause",
     "term": "T001",
     "label": "named_party_or_politician",
     "status": "active",
-    "respondents": 45
+    "respondents": 50
    },
    {
     "facet": "stated_cause",
     "term": "T002",
     "label": "unspecified_government",
     "status": "active",
-    "respondents": 33
+    "respondents": 34
    },
    {
     "facet": "stated_remedy",
     "term": "T001",
     "label": "more_government_action",
     "status": "active",
-    "respondents": 28
+    "respondents": 31
    },
    {
     "facet": "stated_remedy",
     "term": "T004",
     "label": "institutional_reform",
     "status": "active",
-    "respondents": 15
-   },
-   {
-    "facet": "stated_remedy",
-    "term": "T002",
-    "label": "less_government_action",
-    "status": "active",
-    "respondents": 8
+    "respondents": 16
    },
    {
     "facet": "stated_remedy",
     "term": "T003",
     "label": "private_action",
+    "status": "active",
+    "respondents": 9
+   },
+   {
+    "facet": "stated_remedy",
+    "term": "T002",
+    "label": "less_government_action",
     "status": "active",
     "respondents": 8
    }
@@ -874,6 +874,15 @@
     "respondents": 46
    },
    {
+    "relation": "problem_to_cause",
+    "name": "is blamed on",
+    "source": "problem_domain:T004",
+    "target": "stated_cause:T001",
+    "source_label": "government_institutions",
+    "target_label": "named_party_or_politician",
+    "respondents": 33
+   },
+   {
     "relation": "direction_to_domain",
     "name": "is described as",
     "source": "problem_direction:T002",
@@ -889,15 +898,6 @@
     "target": "problem_domain:T001",
     "source_label": "too_much_or_too_little",
     "target_label": "economy_jobs",
-    "respondents": 29
-   },
-   {
-    "relation": "problem_to_cause",
-    "name": "is blamed on",
-    "source": "problem_domain:T004",
-    "target": "stated_cause:T001",
-    "source_label": "government_institutions",
-    "target_label": "named_party_or_politician",
     "respondents": 29
    },
    {
@@ -955,6 +955,15 @@
     "respondents": 16
    },
    {
+    "relation": "problem_to_cause",
+    "name": "is blamed on",
+    "source": "problem_domain:T005",
+    "target": "stated_cause:T003",
+    "source_label": "social_division",
+    "target_label": "outside_actor",
+    "respondents": 15
+   },
+   {
     "relation": "direction_to_domain",
     "name": "is described as",
     "source": "problem_direction:T003",
@@ -1000,15 +1009,6 @@
     "respondents": 14
    },
    {
-    "relation": "problem_to_cause",
-    "name": "is blamed on",
-    "source": "problem_domain:T005",
-    "target": "stated_cause:T003",
-    "source_label": "social_division",
-    "target_label": "outside_actor",
-    "respondents": 12
-   },
-   {
     "relation": "direction_to_domain",
     "name": "is described as",
     "source": "problem_direction:T003",
@@ -1047,10 +1047,28 @@
    {
     "relation": "problem_to_cause",
     "name": "is blamed on",
+    "source": "problem_domain:T004",
+    "target": "stated_cause:T003",
+    "source_label": "government_institutions",
+    "target_label": "outside_actor",
+    "respondents": 10
+   },
+   {
+    "relation": "problem_to_cause",
+    "name": "is blamed on",
     "source": "problem_domain:T005",
     "target": "stated_cause:T001",
     "source_label": "social_division",
     "target_label": "named_party_or_politician",
+    "respondents": 10
+   },
+   {
+    "relation": "problem_to_remedy",
+    "name": "is addressed by",
+    "source": "problem_domain:T001",
+    "target": "stated_remedy:T001",
+    "source_label": "economy_jobs",
+    "target_label": "more_government_action",
     "respondents": 9
    },
    {
@@ -1072,21 +1090,21 @@
     "respondents": 9
    },
    {
-    "relation": "problem_to_cause",
-    "name": "is blamed on",
-    "source": "problem_domain:T004",
-    "target": "stated_cause:T003",
-    "source_label": "government_institutions",
-    "target_label": "outside_actor",
-    "respondents": 8
-   },
-   {
     "relation": "problem_to_remedy",
     "name": "is addressed by",
-    "source": "problem_domain:T001",
-    "target": "stated_remedy:T001",
-    "source_label": "economy_jobs",
-    "target_label": "more_government_action",
+    "source": "problem_domain:T004",
+    "target": "stated_remedy:T004",
+    "source_label": "government_institutions",
+    "target_label": "institutional_reform",
+    "respondents": 9
+   },
+   {
+    "relation": "problem_to_cause",
+    "name": "is blamed on",
+    "source": "problem_domain:T002",
+    "target": "stated_cause:T002",
+    "source_label": "healthcare",
+    "target_label": "unspecified_government",
     "respondents": 8
    },
    {
@@ -1099,21 +1117,12 @@
     "respondents": 8
    },
    {
-    "relation": "problem_to_remedy",
-    "name": "is addressed by",
-    "source": "problem_domain:T004",
-    "target": "stated_remedy:T004",
-    "source_label": "government_institutions",
-    "target_label": "institutional_reform",
-    "respondents": 8
-   },
-   {
     "relation": "problem_to_cause",
     "name": "is blamed on",
     "source": "problem_domain:T002",
-    "target": "stated_cause:T002",
+    "target": "stated_cause:T001",
     "source_label": "healthcare",
-    "target_label": "unspecified_government",
+    "target_label": "named_party_or_politician",
     "respondents": 7
    },
    {
@@ -1133,15 +1142,6 @@
     "source_label": "named_only",
     "target_label": "civil_liberties_and_rights",
     "respondents": 7
-   },
-   {
-    "relation": "problem_to_cause",
-    "name": "is blamed on",
-    "source": "problem_domain:T002",
-    "target": "stated_cause:T001",
-    "source_label": "healthcare",
-    "target_label": "named_party_or_politician",
-    "respondents": 6
    },
    {
     "relation": "direction_to_domain",
@@ -1180,12 +1180,30 @@
     "respondents": 6
    },
    {
+    "relation": "problem_to_remedy",
+    "name": "is addressed by",
+    "source": "problem_domain:T003",
+    "target": "stated_remedy:T001",
+    "source_label": "immigration",
+    "target_label": "more_government_action",
+    "respondents": 6
+   },
+   {
     "relation": "problem_to_cause",
     "name": "is blamed on",
     "source": "problem_domain:T002",
     "target": "stated_cause:T003",
     "source_label": "healthcare",
     "target_label": "outside_actor",
+    "respondents": 6
+   },
+   {
+    "relation": "direction_to_domain",
+    "name": "is described as",
+    "source": "problem_direction:T003",
+    "target": "problem_domain:T014",
+    "source_label": "named_only",
+    "target_label": "housing_and_homelessness",
     "respondents": 6
    },
    {
@@ -1198,12 +1216,12 @@
     "respondents": 5
    },
    {
-    "relation": "problem_to_remedy",
-    "name": "is addressed by",
-    "source": "problem_domain:T003",
-    "target": "stated_remedy:T001",
-    "source_label": "immigration",
-    "target_label": "more_government_action",
+    "relation": "problem_to_cause",
+    "name": "is blamed on",
+    "source": "problem_domain:T008",
+    "target": "stated_cause:T003",
+    "source_label": "Foreign relations",
+    "target_label": "outside_actor",
     "respondents": 5
    },
    {
@@ -1245,15 +1263,6 @@
    {
     "relation": "problem_to_cause",
     "name": "is blamed on",
-    "source": "problem_domain:T008",
-    "target": "stated_cause:T003",
-    "source_label": "Foreign relations",
-    "target_label": "outside_actor",
-    "respondents": 4
-   },
-   {
-    "relation": "problem_to_cause",
-    "name": "is blamed on",
     "source": "problem_domain:T012",
     "target": "stated_cause:T003",
     "source_label": "social_welfare",
@@ -1285,15 +1294,6 @@
     "target": "problem_domain:T015",
     "source_label": "too_much_or_too_little",
     "target_label": "civil_liberties_and_rights",
-    "respondents": 4
-   },
-   {
-    "relation": "direction_to_domain",
-    "name": "is described as",
-    "source": "problem_direction:T003",
-    "target": "problem_domain:T014",
-    "source_label": "named_only",
-    "target_label": "housing_and_homelessness",
     "respondents": 4
    },
    {
@@ -1509,6 +1509,24 @@
     "source": "problem_domain:T009",
     "target": "stated_remedy:T001",
     "source_label": "Education",
+    "target_label": "more_government_action",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_to_remedy",
+    "name": "is addressed by",
+    "source": "problem_domain:T001",
+    "target": "stated_remedy:T003",
+    "source_label": "economy_jobs",
+    "target_label": "private_action",
+    "respondents": 1
+   },
+   {
+    "relation": "problem_to_remedy",
+    "name": "is addressed by",
+    "source": "problem_domain:T012",
+    "target": "stated_remedy:T001",
+    "source_label": "social_welfare",
     "target_label": "more_government_action",
     "respondents": 1
    },
@@ -1738,9 +1756,9 @@
    "progressives who want to defund the police, pack the us supreme court, allow illegal immigration, allow looting/destroying of property, misleading media and big tech censorship."
   ],
   "stated_remedy:T001": [
+   "economy// the covid, getting money to people that have lost their jobs with stimulus check//",
    "covid relief help from the government the cost of health careminimum wage need to be increased equal rights for all",
-   "immigration, help for daca; services for disabled people, economy, foreign policy, i consider myself a democrat but i am not far left or socialist. i worry too many of our democrat politicians are too far left",
-   "unemployment - families are hurting. something needs to be done to help them. perhaps another stimulus pay out. immigration needs to be controlled. the virus. we need to pay heed to the medical and scientific mandates."
+   "immigration, help for daca; services for disabled people, economy, foreign policy, i consider myself a democrat but i am not far left or socialist. i worry too many of our democrat politicians are too far left"
   ],
   "problem_domain:T003": [
    "unfair inmigration",
@@ -1750,7 +1768,7 @@
   "stated_cause:T003": [
    "division by media",
    "people need to mind there own business and realx",
-   "income inequality, billionaires racism - america is full of racists health care for all"
+   "social media division within our people. lack of freedom of speach."
   ],
   "problem_domain:T012": [
    "social entitlement national debt social racism",
@@ -1812,7 +1830,7 @@
    "facet": "problem_domain",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "label": "economy_jobs",
    "parent": "ROOT",
@@ -1823,7 +1841,7 @@
    "facet": "problem_domain",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "label": "healthcare",
    "parent": "ROOT",
@@ -1834,7 +1852,7 @@
    "facet": "problem_domain",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T003",
    "label": "immigration",
    "parent": "ROOT",
@@ -1845,7 +1863,7 @@
    "facet": "problem_domain",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T004",
    "label": "government_institutions",
    "parent": "ROOT",
@@ -1856,7 +1874,7 @@
    "facet": "problem_domain",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T005",
    "label": "social_division",
    "parent": "ROOT",
@@ -1867,14 +1885,14 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "version",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "note": "schema"
   },
   {
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T006",
    "label": "Environment and energy",
    "parent": "ROOT",
@@ -1885,7 +1903,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T007",
    "label": "Crime, policing, and firearms",
    "parent": "ROOT",
@@ -1896,7 +1914,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T008",
    "label": "Foreign relations",
    "parent": "ROOT",
@@ -1907,7 +1925,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T009",
    "label": "Education",
    "parent": "ROOT",
@@ -1918,7 +1936,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T010",
    "label": "Media and information trust",
    "parent": "ROOT",
@@ -1929,7 +1947,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "evidence": {
     "respondents": 17
@@ -1939,7 +1957,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T005",
    "evidence": {
     "respondents": 19
@@ -1949,7 +1967,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T007",
    "evidence": {
     "respondents": 5
@@ -1959,7 +1977,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "evidence": {
     "respondents": 12
@@ -1969,7 +1987,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T006",
    "evidence": {
     "respondents": 5
@@ -1979,7 +1997,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T004",
    "evidence": {
     "respondents": 7
@@ -1989,7 +2007,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T011",
    "label": "crime_and_justice",
    "parent": "ROOT",
@@ -2000,7 +2018,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T012",
    "label": "social_welfare",
    "parent": "ROOT",
@@ -2011,7 +2029,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T010",
    "evidence": {
     "respondents": 6
@@ -2021,7 +2039,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T003",
    "evidence": {
     "respondents": 9
@@ -2031,7 +2049,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T008",
    "evidence": {
     "respondents": 4
@@ -2041,7 +2059,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T009",
    "evidence": {
     "respondents": 3
@@ -2051,7 +2069,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T011",
    "evidence": {
     "respondents": 3
@@ -2061,7 +2079,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:30:38",
+   "at": "2026-12-04T07:01:29",
    "term": "T013",
    "label": "infrastructure",
    "parent": "ROOT",
@@ -2072,7 +2090,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:30:38",
+   "at": "2026-12-04T07:01:29",
    "term": "T012",
    "evidence": {
     "respondents": 5
@@ -2082,7 +2100,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:31:53",
+   "at": "2026-12-04T07:01:29",
    "term": "T014",
    "label": "housing_and_homelessness",
    "parent": "ROOT",
@@ -2093,7 +2111,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:31:53",
+   "at": "2026-12-04T07:01:29",
    "term": "T013",
    "evidence": {
     "respondents": 3
@@ -2103,7 +2121,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:32:44",
+   "at": "2026-12-04T07:01:29",
    "term": "T015",
    "label": "civil_liberties_and_rights",
    "parent": "ROOT",
@@ -2114,7 +2132,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:32:44",
+   "at": "2026-12-04T07:01:29",
    "term": "T016",
    "label": "arts_and_culture",
    "parent": "ROOT",
@@ -2125,7 +2143,17 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:32:44",
+   "at": "2026-12-04T07:01:29",
+   "term": "T014",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "problem_domain",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:01:29",
    "term": "T015",
    "evidence": {
     "respondents": 4
@@ -2135,7 +2163,7 @@
    "facet": "problem_domain",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:34:01",
+   "at": "2026-12-04T07:01:29",
    "term": "T017",
    "label": "cybersecurity",
    "parent": "ROOT",
@@ -2143,20 +2171,10 @@
    "introduced_by": "006_encode"
   },
   {
-   "facet": "problem_domain",
-   "version": 1,
-   "action": "promote",
-   "at": "2026-12-04T06:37:35",
-   "term": "T014",
-   "evidence": {
-    "respondents": 6
-   }
-  },
-  {
    "facet": "problem_direction",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "label": "getting_worse",
    "parent": "ROOT",
@@ -2167,7 +2185,7 @@
    "facet": "problem_direction",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "label": "too_much_or_too_little",
    "parent": "ROOT",
@@ -2178,7 +2196,7 @@
    "facet": "problem_direction",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T003",
    "label": "named_only",
    "parent": "ROOT",
@@ -2189,14 +2207,14 @@
    "facet": "problem_direction",
    "version": 1,
    "action": "version",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "note": "schema"
   },
   {
    "facet": "problem_direction",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "evidence": {
     "respondents": 9
@@ -2206,7 +2224,7 @@
    "facet": "problem_direction",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T003",
    "evidence": {
     "respondents": 23
@@ -2216,7 +2234,7 @@
    "facet": "problem_direction",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "evidence": {
     "respondents": 14
@@ -2226,7 +2244,7 @@
    "facet": "stated_cause",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "label": "named_party_or_politician",
    "parent": "ROOT",
@@ -2237,7 +2255,7 @@
    "facet": "stated_cause",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "label": "unspecified_government",
    "parent": "ROOT",
@@ -2248,7 +2266,7 @@
    "facet": "stated_cause",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T003",
    "label": "outside_actor",
    "parent": "ROOT",
@@ -2259,14 +2277,14 @@
    "facet": "stated_cause",
    "version": 1,
    "action": "version",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "note": "schema"
   },
   {
    "facet": "stated_cause",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "evidence": {
     "respondents": 3
@@ -2276,7 +2294,7 @@
    "facet": "stated_cause",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "evidence": {
     "respondents": 4
@@ -2286,7 +2304,7 @@
    "facet": "stated_cause",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:28:07",
+   "at": "2026-12-04T07:01:29",
    "term": "T003",
    "evidence": {
     "respondents": 5
@@ -2296,7 +2314,7 @@
    "facet": "stated_remedy",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "label": "more_government_action",
    "parent": "ROOT",
@@ -2307,7 +2325,7 @@
    "facet": "stated_remedy",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "label": "less_government_action",
    "parent": "ROOT",
@@ -2318,7 +2336,7 @@
    "facet": "stated_remedy",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T003",
    "label": "private_action",
    "parent": "ROOT",
@@ -2329,14 +2347,14 @@
    "facet": "stated_remedy",
    "version": 1,
    "action": "version",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "note": "schema"
   },
   {
    "facet": "stated_remedy",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:29:32",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "evidence": {
     "respondents": 8
@@ -2346,7 +2364,7 @@
    "facet": "stated_remedy",
    "version": 1,
    "action": "add",
-   "at": "2026-12-04T06:31:53",
+   "at": "2026-12-04T07:01:29",
    "term": "T004",
    "label": "institutional_reform",
    "parent": "ROOT",
@@ -2357,7 +2375,7 @@
    "facet": "stated_remedy",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:34:01",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "evidence": {
     "respondents": 4
@@ -2367,8 +2385,8 @@
    "facet": "stated_remedy",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:35:22",
-   "term": "T003",
+   "at": "2026-12-04T07:01:29",
+   "term": "T004",
    "evidence": {
     "respondents": 3
    }
@@ -2377,17 +2395,17 @@
    "facet": "stated_remedy",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:35:22",
-   "term": "T004",
+   "at": "2026-12-04T07:01:29",
+   "term": "T003",
    "evidence": {
-    "respondents": 3
+    "respondents": 4
    }
   },
   {
    "facet": "nothing_to_report",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "label": "dont_know_or_none",
    "parent": "ROOT",
@@ -2398,7 +2416,7 @@
    "facet": "nothing_to_report",
    "version": 0,
    "action": "add",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "term": "T002",
    "label": "refusal_or_non_answer",
    "parent": "ROOT",
@@ -2409,14 +2427,14 @@
    "facet": "nothing_to_report",
    "version": 1,
    "action": "version",
-   "at": "2026-12-04T06:26:34",
+   "at": "2026-12-04T07:01:29",
    "note": "schema"
   },
   {
    "facet": "nothing_to_report",
    "version": 1,
    "action": "promote",
-   "at": "2026-12-04T06:37:35",
+   "at": "2026-12-04T07:01:29",
    "term": "T001",
    "evidence": {
     "respondents": 3

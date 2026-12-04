@@ -241,7 +241,7 @@ The party-dislike question (section 10) is really two questions, one per party, 
 ### 11.2 Data
 
 - **Source:** ANES 2020 post-election open-ended "most important problems facing the country" (SDA codebook `nes2020full`: V202205, V202207 and V202209, mentions 1–3), from the same Hobbs & Green capsule file `mips_text_formatted_v2.csv` (`INDUCE_DATASET=anes_mip`).
-- **Unit:** one text per respondent, as released in the capsule. The capsule does not document whether it is the first mention only or the mentions together. No join marker appears consistently (";" or "//" in under 3 % of texts).
+- **Unit:** one text per respondent, as released in the capsule. The capsule does not document whether it is the first mention only or the mentions together. No join marker appears consistently (";" or "//" in under 3 % of texts). *Added after step E:* the published example quotes show words run together where one mention ends and the next begins ("economy/unemploymentcovid19", "jobscovidhomelessness"). So the text is most likely the mentions joined, often with no separator.
 - **Size:** 7,299 respondents with a non-empty answer, of 8,280 post-election cases.
 - **Splits:** by respondent, seed 20261203: dev 1,000, map 500, test 5,799.
 - **Wording:** the SDA codebook confirms the item, its timing and the three mentions, but gives no wording, and the ANES questionnaire site refuses automated access. The schema prompt uses "What do you think are the most important problems facing this country?" with that context; `QUESTION_VERIFIED = False`.
@@ -305,3 +305,9 @@ The party-dislike question (section 10) is really two questions, one per party, 
    - **Why it matters:** "group served" was the top recurring missing point in the review (12 of 50), and it motivated the revised schema's `group_served_or_harmed` facet. In step E the same example may have led the auditor to count that point as missed more often under the question-only schema, which has no such facet. That would widen the primary difference (63 % vs 45 %).
    - **Status:** the ANES section 10 results stand as reported but carry this caveat until re-audited. A re-audit of both step E runs with the content-free prompt would measure the effect.
    - **Fix:** the example was replaced by content-free wording before any section 11 call. The old text is recorded in `qgraph/prompts.py`.
+5. **Parser repair for the CLI encoder** (2026-12-04, section 11, found during step E).
+   - **What:** the CLI encoder sometimes wrote value labels instead of value ids, and `facet:NEWn` instead of `NEWn`. The parser dropped those codes: 21 in the dev run, 155 in run 2, 171 in run 3. Answers left empty were retried, which hid the problem. The sub-agent runs (party dislikes, NHS) have none.
+   - **Fix:** the parser accepts both forms; a label counts only if it is unique in its facet. Runs 1–3 were rebuilt from their saved replies (`qgraph.build replay`), with no new model calls. Replay reproduces an unaffected run exactly.
+   - **Seen before the fix:** run 3's audit on the broken codings (75 of 200 with a missed point). It is discarded, and both runs were audited on the repaired codings. Run 2 had not been audited.
+   - **Dev review:** its metrics are recomputed on the repaired run 1. The revision (step D) was made from the pre-repair review, and the schema stays frozen. The pre-repair numbers differ slightly (for example, α for `stated_cause` was 0.75 and is now 0.82); the flags are the same.
+

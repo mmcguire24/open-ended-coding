@@ -280,6 +280,56 @@ def _add_new_values(run, new, name, events):
     return refmap
 
 
+def _code(run, refmap, x, f):
+    """One facet value from a reply. Besides "T001", "facet:T001" and "NEWn", accepts two forms the CLI encoder
+    sometimes writes (2026-12-04, plan deviation 5): "facet:NEWn", and a value's exact label instead of its id
+    (only if exactly one live value in the facet has that label)."""
+    if not isinstance(x, str):
+        return _fid(run, x, f)
+    y = x.partition(":")[2] if x.partition(":")[0] == f else x
+    if y.upper().startswith("NEW"):
+        return refmap.get(y, (None, None))[1]
+    r = _fid(run, x, f)
+    if r or f not in run.cbs:
+        return r
+    hits = [t["id"] for t in run.cbs[f].live() if t["label"] == x.strip()]
+    return run.cbs[f].resolve(hits[0]) if len(hits) == 1 else None
+
+
+def replay(n):
+    """Rebuild run n from its saved requests and replies with the current parser; no model calls. The old state is
+    kept as state_before_replay.json. A later reply does not re-code an answer an earlier reply already coded (a
+    retry request only happened because the earlier reply's codes were not understood)."""
+    old_run = Run(n).load()
+    old = old_run.state
+    import shutil
+    shutil.copy(os.path.join(old_run.dir, "state.json"), os.path.join(old_run.dir, "state_before_replay.json"))
+    init(n, len(old["order"]), old["batch"], old["schema_version"], old["order_seed"], old["split"])
+    run = Run(n).load()
+    st = run.state
+    assert st["order"] == old["order"]
+    text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
+    first_pos = {}
+    for i, a in enumerate(st["order"]):
+        first_pos.setdefault(norm_text(text[a]), i)
+    for name in sorted(f[:-4] for f in os.listdir(run.req_dir) if f.endswith("_encode.txt")):
+        local = {}
+        for line in open(os.path.join(run.req_dir, name + ".txt")):
+            m = re.match(r"^(A\d+): (\".*\")\s*$", line)
+            if m:
+                k = norm_text(json.loads(m.group(2)))
+                if k not in st["text_enc"]:
+                    local[m.group(1)] = k
+        st["pos"] = max(st["pos"], 1 + max((first_pos[k] for k in local.values()), default=-1))
+        st["step"] = int(name[:3])
+        st["pending"] = dict(name=name, local=local)
+        apply_reply(run, open(os.path.join(run.rsp_dir, name + ".txt")).read())
+    st["pos"] = len(st["order"])
+    _assign_cached(run, text)
+    run.save()
+    return dict(encoded=len(st["enc"]), retry=len(st["retry"]), old_encoded=len(old["enc"]))
+
+
 def apply_reply(run, raw):
     st = run.state
     pend = st["pending"]
@@ -309,7 +359,7 @@ def apply_reply(run, raw):
                 for f, x in s.items():
                     if f not in facets or x in (None, "", "null"):
                         continue
-                    r = refmap.get(x, (None, None))[1] if isinstance(x, str) and x.upper().startswith("NEW") else _fid(run, x, f)
+                    r = _code(run, refmap, x, f)
                     if r:
                         vals[f] = r
                     else:
@@ -412,7 +462,7 @@ def status(run):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["schema-request", "schema-apply", "init", "extend", "next", "apply", "status"])
+    ap.add_argument("cmd", choices=["schema-request", "schema-apply", "init", "extend", "replay", "next", "apply", "status"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("arg2", nargs="?")
     ap.add_argument("--limit", type=int, default=300)
@@ -431,6 +481,8 @@ def main(argv=None):
         init(int(a.arg), a.limit, a.batch, a.schema, a.order_seed, a.split)
     elif a.cmd == "extend":
         extend(int(a.arg), a.src, a.limit, a.batch)
+    elif a.cmd == "replay":
+        print(json.dumps(replay(int(a.arg))))
     elif a.cmd == "next":
         p = next_request(Run(int(a.arg)).load())
         print(p or "DONE")
