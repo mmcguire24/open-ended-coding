@@ -1,0 +1,2139 @@
+{
+ "induce_anes run_1 ": {
+  "fault_type": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.687,
+   "disagreements": 34,
+   "presence": 0,
+   "extra_value": 12,
+   "swapped_value": 22,
+   "presence_share": 0.0,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 100,
+   "value_alpha": 0.687,
+   "value_alpha_ci": [
+    0.59,
+    0.77
+   ],
+   "value_exact": 0.66,
+   "top_confusions": [
+    {
+     "pair": [
+      "opposes its policy positions",
+      "too extreme"
+     ],
+     "n": 5
+    },
+    {
+     "pair": [
+      "general dislike, no stated fault",
+      "opposes its policy positions"
+     ],
+     "n": 4
+    },
+    {
+     "pair": [
+      "no complaint given",
+      "self-interested or indifferent to the public"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "opposes its policy positions",
+      "self-interested or indifferent to the public"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "subservient to a leader or faction",
+      "too weak or moderate"
+     ],
+     "n": 2
+    }
+   ]
+  },
+  "target": {
+   "answers": 100,
+   "filled_share": 0.95,
+   "alpha_all": 0.593,
+   "disagreements": 31,
+   "presence": 15,
+   "extra_value": 10,
+   "swapped_value": 6,
+   "presence_share": 0.484,
+   "presence_alpha": 0.318,
+   "presence_alpha_ci": [
+    0.04,
+    0.577
+   ],
+   "both_filled": 80,
+   "value_alpha": 0.745,
+   "value_alpha_ci": [
+    0.621,
+    0.859
+   ],
+   "value_exact": 0.8,
+   "top_confusions": [
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party leaders or candidates"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "party leaders or candidates",
+      "party supporters or voters"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "conduct in government",
+      "party leaders or candidates"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party supporters or voters"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "issue_area": {
+   "answers": 100,
+   "filled_share": 0.4,
+   "alpha_all": 0.88,
+   "disagreements": 8,
+   "presence": 5,
+   "extra_value": 2,
+   "swapped_value": 1,
+   "presence_share": 0.625,
+   "presence_alpha": 0.894,
+   "presence_alpha_ci": [
+    0.796,
+    0.979
+   ],
+   "both_filled": 35,
+   "value_alpha": 0.929,
+   "value_alpha_ci": [
+    0.83,
+    1.0
+   ],
+   "value_exact": 0.914,
+   "top_confusions": [
+    {
+     "pair": [
+      "race and civil rights",
+      "social and moral issues"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "health care and social programs",
+      "social and moral issues"
+     ],
+     "n": 1
+    }
+   ]
+  }
+ },
+ "induce_anes run_2 ": {
+  "fault_type": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.703,
+   "disagreements": 34,
+   "presence": 1,
+   "extra_value": 16,
+   "swapped_value": 17,
+   "presence_share": 0.029,
+   "presence_alpha": 0.0,
+   "presence_alpha_ci": [
+    -0.01,
+    1.0
+   ],
+   "both_filled": 99,
+   "value_alpha": 0.71,
+   "value_alpha_ci": [
+    0.624,
+    0.784
+   ],
+   "value_exact": 0.667,
+   "top_confusions": [
+    {
+     "pair": [
+      "general dislike, no stated fault",
+      "objects to its policy positions"
+     ],
+     "n": 9
+    },
+    {
+     "pair": [
+      "objects to its policy positions",
+      "too extreme"
+     ],
+     "n": 5
+    },
+    {
+     "pair": [
+      "divisive or hostile",
+      "not united behind the party"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "divisive or hostile",
+      "general dislike, no stated fault"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "divisive or hostile"
+     ],
+     "n": 2
+    }
+   ]
+  },
+  "target": {
+   "answers": 100,
+   "filled_share": 0.9,
+   "alpha_all": 0.55,
+   "disagreements": 36,
+   "presence": 20,
+   "extra_value": 12,
+   "swapped_value": 4,
+   "presence_share": 0.556,
+   "presence_alpha": 0.378,
+   "presence_alpha_ci": [
+    0.145,
+    0.596
+   ],
+   "both_filled": 70,
+   "value_alpha": 0.733,
+   "value_alpha_ci": [
+    0.615,
+    0.845
+   ],
+   "value_exact": 0.771,
+   "top_confusions": [
+    {
+     "pair": [
+      "conduct in government",
+      "party as an organisation or image"
+     ],
+     "n": 3
+    },
+    {
+     "pair": [
+      "party leaders or candidates",
+      "party supporters or voters"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "issue_area": {
+   "answers": 100,
+   "filled_share": 0.54,
+   "alpha_all": 0.878,
+   "disagreements": 9,
+   "presence": 7,
+   "extra_value": 1,
+   "swapped_value": 1,
+   "presence_share": 0.778,
+   "presence_alpha": 0.861,
+   "presence_alpha_ci": [
+    0.756,
+    0.958
+   ],
+   "both_filled": 47,
+   "value_alpha": 0.956,
+   "value_alpha_ci": [
+    0.889,
+    1.0
+   ],
+   "value_exact": 0.957,
+   "top_confusions": [
+    {
+     "pair": [
+      "economy and taxes",
+      "health care and social programs"
+     ],
+     "n": 1
+    }
+   ]
+  }
+ },
+ "induce_anes run_3 ": {
+  "stance_fault": {
+   "answers": 100,
+   "filled_share": 0.65,
+   "alpha_all": 0.729,
+   "disagreements": 21,
+   "presence": 13,
+   "extra_value": 5,
+   "swapped_value": 3,
+   "presence_share": 0.619,
+   "presence_alpha": 0.734,
+   "presence_alpha_ci": [
+    0.582,
+    0.858
+   ],
+   "both_filled": 52,
+   "value_alpha": 0.811,
+   "value_alpha_ci": [
+    0.679,
+    0.927
+   ],
+   "value_exact": 0.846,
+   "top_confusions": [
+    {
+     "pair": [
+      "opposes its policy positions",
+      "too weak or moderate"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "general dislike, no stated fault",
+      "too extreme"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "general dislike, no stated fault",
+      "no complaint given"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "conduct_fault": {
+   "answers": 100,
+   "filled_share": 0.71,
+   "alpha_all": 0.722,
+   "disagreements": 25,
+   "presence": 12,
+   "extra_value": 11,
+   "swapped_value": 2,
+   "presence_share": 0.48,
+   "presence_alpha": 0.738,
+   "presence_alpha_ci": [
+    0.594,
+    0.861
+   ],
+   "both_filled": 59,
+   "value_alpha": 0.792,
+   "value_alpha_ci": [
+    0.688,
+    0.891
+   ],
+   "value_exact": 0.78,
+   "top_confusions": [
+    {
+     "pair": [
+      "subservient to a leader or faction",
+      "undermines democracy or freedom"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "subservient to a leader or faction"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "target": {
+   "answers": 100,
+   "filled_share": 0.99,
+   "alpha_all": 0.678,
+   "disagreements": 17,
+   "presence": 3,
+   "extra_value": 10,
+   "swapped_value": 4,
+   "presence_share": 0.176,
+   "presence_alpha": 0.388,
+   "presence_alpha_ci": [
+    -0.026,
+    1.0
+   ],
+   "both_filled": 96,
+   "value_alpha": 0.722,
+   "value_alpha_ci": [
+    0.582,
+    0.851
+   ],
+   "value_exact": 0.854,
+   "top_confusions": [
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party supporters or voters"
+     ],
+     "n": 3
+    },
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party leaders or candidates"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "issue_area": {
+   "answers": 100,
+   "filled_share": 0.5,
+   "alpha_all": 0.927,
+   "disagreements": 6,
+   "presence": 2,
+   "extra_value": 2,
+   "swapped_value": 2,
+   "presence_share": 0.333,
+   "presence_alpha": 0.96,
+   "presence_alpha_ci": [
+    0.899,
+    1.0
+   ],
+   "both_filled": 48,
+   "value_alpha": 0.922,
+   "value_alpha_ci": [
+    0.838,
+    0.987
+   ],
+   "value_exact": 0.917,
+   "top_confusions": [
+    {
+     "pair": [
+      "health care and social programs",
+      "pandemic and public health"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "economy and taxes",
+      "health care and social programs"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "group_served_or_harmed": {
+   "answers": 100,
+   "filled_share": 0.35,
+   "alpha_all": 0.78,
+   "disagreements": 13,
+   "presence": 7,
+   "extra_value": 5,
+   "swapped_value": 1,
+   "presence_share": 0.538,
+   "presence_alpha": 0.839,
+   "presence_alpha_ci": [
+    0.705,
+    0.948
+   ],
+   "both_filled": 28,
+   "value_alpha": 0.814,
+   "value_alpha_ci": [
+    0.656,
+    0.935
+   ],
+   "value_exact": 0.786,
+   "top_confusions": [
+    {
+     "pair": [
+      "the country or the public as a whole",
+      "the party itself or its leaders"
+     ],
+     "n": 1
+    }
+   ]
+  }
+ },
+ "induce_anes run_3 _cli": {
+  "stance_fault": {
+   "answers": 50,
+   "filled_share": 0.7,
+   "alpha_all": 0.753,
+   "disagreements": 9,
+   "presence": 6,
+   "extra_value": 2,
+   "swapped_value": 1,
+   "presence_share": 0.667,
+   "presence_alpha": 0.742,
+   "presence_alpha_ci": [
+    0.538,
+    0.914
+   ],
+   "both_filled": 29,
+   "value_alpha": 0.847,
+   "value_alpha_ci": [
+    0.644,
+    1.0
+   ],
+   "value_exact": 0.897,
+   "top_confusions": [
+    {
+     "pair": [
+      "opposes its policy positions",
+      "too extreme"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "conduct_fault": {
+   "answers": 50,
+   "filled_share": 0.62,
+   "alpha_all": 0.731,
+   "disagreements": 11,
+   "presence": 6,
+   "extra_value": 2,
+   "swapped_value": 3,
+   "presence_share": 0.545,
+   "presence_alpha": 0.759,
+   "presence_alpha_ci": [
+    0.555,
+    0.92
+   ],
+   "both_filled": 25,
+   "value_alpha": 0.799,
+   "value_alpha_ci": [
+    0.613,
+    0.938
+   ],
+   "value_exact": 0.8,
+   "top_confusions": [
+    {
+     "pair": [
+      "divisive, hostile or arrogant",
+      "tolerates or excuses wrongdoing or bigotry"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "divisive, hostile or arrogant",
+      "subservient to a leader or faction"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "undermines democracy or freedom"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "target": {
+   "answers": 50,
+   "filled_share": 0.98,
+   "alpha_all": 0.624,
+   "disagreements": 8,
+   "presence": 1,
+   "extra_value": 5,
+   "swapped_value": 2,
+   "presence_share": 0.125,
+   "presence_alpha": 0.66,
+   "presence_alpha_ci": [
+    -0.021,
+    1.0
+   ],
+   "both_filled": 48,
+   "value_alpha": 0.628,
+   "value_alpha_ci": [
+    0.373,
+    0.845
+   ],
+   "value_exact": 0.854,
+   "top_confusions": [
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party supporters or voters"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party leaders or candidates"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "issue_area": {
+   "answers": 50,
+   "filled_share": 0.6,
+   "alpha_all": 0.822,
+   "disagreements": 8,
+   "presence": 3,
+   "extra_value": 3,
+   "swapped_value": 2,
+   "presence_share": 0.375,
+   "presence_alpha": 0.879,
+   "presence_alpha_ci": [
+    0.723,
+    1.0
+   ],
+   "both_filled": 27,
+   "value_alpha": 0.832,
+   "value_alpha_ci": [
+    0.677,
+    0.953
+   ],
+   "value_exact": 0.815,
+   "top_confusions": [
+    {
+     "pair": [
+      "foreign policy and defence",
+      "race and civil rights"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "immigration",
+      "race and civil rights"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "health care and social programs",
+      "race and civil rights"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "health care and social programs",
+      "pandemic and public health"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "group_served_or_harmed": {
+   "answers": 50,
+   "filled_share": 0.4,
+   "alpha_all": 0.618,
+   "disagreements": 11,
+   "presence": 5,
+   "extra_value": 1,
+   "swapped_value": 5,
+   "presence_share": 0.455,
+   "presence_alpha": 0.782,
+   "presence_alpha_ci": [
+    0.57,
+    0.956
+   ],
+   "both_filled": 15,
+   "value_alpha": 0.538,
+   "value_alpha_ci": [
+    0.245,
+    0.815
+   ],
+   "value_exact": 0.6,
+   "top_confusions": [
+    {
+     "pair": [
+      "the party itself or its leaders",
+      "the wealthy, corporations or donors"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "minorities, women or immigrants",
+      "the party itself or its leaders"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "minorities, women or immigrants",
+      "the country or the public as a whole"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "minorities, women or immigrants",
+      "the poor or dependent on benefits"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "the wealthy, corporations or donors",
+      "working people or the middle class"
+     ],
+     "n": 1
+    }
+   ]
+  }
+ },
+ "induce_anes run_3 _cli100": {
+  "stance_fault": {
+   "answers": 100,
+   "filled_share": 0.65,
+   "alpha_all": 0.736,
+   "disagreements": 22,
+   "presence": 9,
+   "extra_value": 9,
+   "swapped_value": 4,
+   "presence_share": 0.409,
+   "presence_alpha": 0.813,
+   "presence_alpha_ci": [
+    0.685,
+    0.918
+   ],
+   "both_filled": 56,
+   "value_alpha": 0.723,
+   "value_alpha_ci": [
+    0.586,
+    0.839
+   ],
+   "value_exact": 0.768,
+   "top_confusions": [
+    {
+     "pair": [
+      "opposes its policy positions",
+      "too extreme"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "opposes its policy positions",
+      "too weak or moderate"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "inconsistent or unclear positions",
+      "too weak or moderate"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "conduct_fault": {
+   "answers": 100,
+   "filled_share": 0.67,
+   "alpha_all": 0.801,
+   "disagreements": 18,
+   "presence": 8,
+   "extra_value": 7,
+   "swapped_value": 3,
+   "presence_share": 0.444,
+   "presence_alpha": 0.829,
+   "presence_alpha_ci": [
+    0.7,
+    0.925
+   ],
+   "both_filled": 59,
+   "value_alpha": 0.838,
+   "value_alpha_ci": [
+    0.745,
+    0.924
+   ],
+   "value_exact": 0.831,
+   "top_confusions": [
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "undermines democracy or freedom"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "subservient to a leader or faction",
+      "tolerates or excuses wrongdoing or bigotry"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "divisive, hostile or arrogant"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "target": {
+   "answers": 100,
+   "filled_share": 0.99,
+   "alpha_all": 0.629,
+   "disagreements": 20,
+   "presence": 3,
+   "extra_value": 12,
+   "swapped_value": 5,
+   "presence_share": 0.15,
+   "presence_alpha": 0.388,
+   "presence_alpha_ci": [
+    -0.026,
+    1.0
+   ],
+   "both_filled": 96,
+   "value_alpha": 0.667,
+   "value_alpha_ci": [
+    0.519,
+    0.788
+   ],
+   "value_exact": 0.823,
+   "top_confusions": [
+    {
+     "pair": [
+      "party leaders or candidates",
+      "party supporters or voters"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party supporters or voters"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party leaders or candidates"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "issue_area": {
+   "answers": 100,
+   "filled_share": 0.53,
+   "alpha_all": 0.879,
+   "disagreements": 9,
+   "presence": 6,
+   "extra_value": 1,
+   "swapped_value": 2,
+   "presence_share": 0.667,
+   "presence_alpha": 0.881,
+   "presence_alpha_ci": [
+    0.781,
+    0.96
+   ],
+   "both_filled": 47,
+   "value_alpha": 0.933,
+   "value_alpha_ci": [
+    0.84,
+    1.0
+   ],
+   "value_exact": 0.936,
+   "top_confusions": [
+    {
+     "pair": [
+      "economy and taxes",
+      "health care and social programs"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "health care and social programs",
+      "pandemic and public health"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "group_served_or_harmed": {
+   "answers": 100,
+   "filled_share": 0.36,
+   "alpha_all": 0.708,
+   "disagreements": 16,
+   "presence": 11,
+   "extra_value": 3,
+   "swapped_value": 2,
+   "presence_share": 0.688,
+   "presence_alpha": 0.742,
+   "presence_alpha_ci": [
+    0.576,
+    0.872
+   ],
+   "both_filled": 25,
+   "value_alpha": 0.824,
+   "value_alpha_ci": [
+    0.664,
+    0.946
+   ],
+   "value_exact": 0.8,
+   "top_confusions": [
+    {
+     "pair": [
+      "the country or the public as a whole",
+      "the party itself or its leaders"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "the party itself or its leaders",
+      "the wealthy, corporations or donors"
+     ],
+     "n": 1
+    }
+   ]
+  }
+ },
+ "induce_anes run_4 _scale": {
+  "stance_fault": {
+   "answers": 100,
+   "filled_share": 0.68,
+   "alpha_all": 0.832,
+   "disagreements": 14,
+   "presence": 7,
+   "extra_value": 5,
+   "swapped_value": 2,
+   "presence_share": 0.5,
+   "presence_alpha": 0.848,
+   "presence_alpha_ci": [
+    0.737,
+    0.948
+   ],
+   "both_filled": 61,
+   "value_alpha": 0.865,
+   "value_alpha_ci": [
+    0.754,
+    0.953
+   ],
+   "value_exact": 0.885,
+   "top_confusions": [
+    {
+     "pair": [
+      "inconsistent or unclear positions",
+      "too weak or moderate"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "too extreme",
+      "too weak or moderate"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "conduct_fault": {
+   "answers": 100,
+   "filled_share": 0.68,
+   "alpha_all": 0.757,
+   "disagreements": 25,
+   "presence": 6,
+   "extra_value": 12,
+   "swapped_value": 7,
+   "presence_share": 0.24,
+   "presence_alpha": 0.869,
+   "presence_alpha_ci": [
+    0.758,
+    0.957
+   ],
+   "both_filled": 62,
+   "value_alpha": 0.739,
+   "value_alpha_ci": [
+    0.629,
+    0.833
+   ],
+   "value_exact": 0.694,
+   "top_confusions": [
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "indifferent or uncaring toward people"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "disregards science or experts"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "tolerates or excuses wrongdoing or bigotry"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "divisive, hostile or arrogant",
+      "indifferent or uncaring toward people"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "subservient to a leader or faction",
+      "tolerates or excuses wrongdoing or bigotry"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "target": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.578,
+   "disagreements": 18,
+   "presence": 7,
+   "extra_value": 7,
+   "swapped_value": 4,
+   "presence_share": 0.389,
+   "presence_alpha": -0.031,
+   "presence_alpha_ci": [
+    -0.064,
+    -0.005
+   ],
+   "both_filled": 93,
+   "value_alpha": 0.729,
+   "value_alpha_ci": [
+    0.565,
+    0.862
+   ],
+   "value_exact": 0.882,
+   "top_confusions": [
+    {
+     "pair": [
+      "conduct in government",
+      "party leaders or candidates"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "conduct in government",
+      "party as an organisation or image"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party supporters or voters"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "issue_area": {
+   "answers": 100,
+   "filled_share": 0.47,
+   "alpha_all": 0.866,
+   "disagreements": 12,
+   "presence": 5,
+   "extra_value": 7,
+   "swapped_value": 0,
+   "presence_share": 0.417,
+   "presence_alpha": 0.899,
+   "presence_alpha_ci": [
+    0.8,
+    0.979
+   ],
+   "both_filled": 42,
+   "value_alpha": 0.889,
+   "value_alpha_ci": [
+    0.806,
+    0.959
+   ],
+   "value_exact": 0.833,
+   "top_confusions": []
+  },
+  "group_served_or_harmed": {
+   "answers": 100,
+   "filled_share": 0.47,
+   "alpha_all": 0.787,
+   "disagreements": 17,
+   "presence": 8,
+   "extra_value": 8,
+   "swapped_value": 1,
+   "presence_share": 0.471,
+   "presence_alpha": 0.838,
+   "presence_alpha_ci": [
+    0.716,
+    0.936
+   ],
+   "both_filled": 39,
+   "value_alpha": 0.823,
+   "value_alpha_ci": [
+    0.708,
+    0.916
+   ],
+   "value_exact": 0.769,
+   "top_confusions": [
+    {
+     "pair": [
+      "minorities, women or immigrants",
+      "the country or the public as a whole"
+     ],
+     "n": 1
+    }
+   ]
+  }
+ },
+ "induce_anes run_4 _scale1301": {
+  "stance_fault": {
+   "answers": 100,
+   "filled_share": 0.61,
+   "alpha_all": 0.812,
+   "disagreements": 15,
+   "presence": 5,
+   "extra_value": 4,
+   "swapped_value": 6,
+   "presence_share": 0.333,
+   "presence_alpha": 0.898,
+   "presence_alpha_ci": [
+    0.813,
+    0.979
+   ],
+   "both_filled": 56,
+   "value_alpha": 0.777,
+   "value_alpha_ci": [
+    0.636,
+    0.897
+   ],
+   "value_exact": 0.821,
+   "top_confusions": [
+    {
+     "pair": [
+      "opposes its policy positions",
+      "too weak or moderate"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "general dislike, no stated fault",
+      "opposes its policy positions"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "opposes its policy positions",
+      "too extreme"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "inconsistent or unclear positions",
+      "too weak or moderate"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "conduct_fault": {
+   "answers": 100,
+   "filled_share": 0.68,
+   "alpha_all": 0.748,
+   "disagreements": 24,
+   "presence": 6,
+   "extra_value": 7,
+   "swapped_value": 11,
+   "presence_share": 0.25,
+   "presence_alpha": 0.869,
+   "presence_alpha_ci": [
+    0.758,
+    0.957
+   ],
+   "both_filled": 62,
+   "value_alpha": 0.723,
+   "value_alpha_ci": [
+    0.605,
+    0.825
+   ],
+   "value_exact": 0.71,
+   "top_confusions": [
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "indifferent or uncaring toward people"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "divisive, hostile or arrogant",
+      "tolerates or excuses wrongdoing or bigotry"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "divisive, hostile or arrogant",
+      "unprofessional or immature conduct"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "indifferent or uncaring toward people",
+      "out of touch with voters"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "dishonest, corrupt or incompetent",
+      "undermines democracy or freedom"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "target": {
+   "answers": 100,
+   "filled_share": 0.99,
+   "alpha_all": 0.625,
+   "disagreements": 19,
+   "presence": 9,
+   "extra_value": 7,
+   "swapped_value": 3,
+   "presence_share": 0.474,
+   "presence_alpha": 0.139,
+   "presence_alpha_ci": [
+    -0.064,
+    0.471
+   ],
+   "both_filled": 90,
+   "value_alpha": 0.787,
+   "value_alpha_ci": [
+    0.636,
+    0.903
+   ],
+   "value_exact": 0.889,
+   "top_confusions": [
+    {
+     "pair": [
+      "party as an organisation or image",
+      "party leaders or candidates"
+     ],
+     "n": 3
+    }
+   ]
+  },
+  "issue_area": {
+   "answers": 100,
+   "filled_share": 0.41,
+   "alpha_all": 0.887,
+   "disagreements": 8,
+   "presence": 5,
+   "extra_value": 3,
+   "swapped_value": 0,
+   "presence_share": 0.625,
+   "presence_alpha": 0.895,
+   "presence_alpha_ci": [
+    0.801,
+    0.979
+   ],
+   "both_filled": 36,
+   "value_alpha": 0.943,
+   "value_alpha_ci": [
+    0.872,
+    1.0
+   ],
+   "value_exact": 0.917,
+   "top_confusions": []
+  },
+  "group_served_or_harmed": {
+   "answers": 100,
+   "filled_share": 0.42,
+   "alpha_all": 0.82,
+   "disagreements": 13,
+   "presence": 7,
+   "extra_value": 6,
+   "swapped_value": 0,
+   "presence_share": 0.538,
+   "presence_alpha": 0.853,
+   "presence_alpha_ci": [
+    0.734,
+    0.94
+   ],
+   "both_filled": 35,
+   "value_alpha": 0.872,
+   "value_alpha_ci": [
+    0.761,
+    0.954
+   ],
+   "value_exact": 0.829,
+   "top_confusions": []
+  }
+ },
+ "induce_anes_mip run_1 ": {
+  "problem_domain": {
+   "answers": 100,
+   "filled_share": 0.98,
+   "alpha_all": 0.861,
+   "disagreements": 17,
+   "presence": 0,
+   "extra_value": 8,
+   "swapped_value": 9,
+   "presence_share": 0.0,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 98,
+   "value_alpha": 0.857,
+   "value_alpha_ci": [
+    0.786,
+    0.919
+   ],
+   "value_exact": 0.827,
+   "top_confusions": [
+    {
+     "pair": [
+      "government_institutions",
+      "social_division"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "crime_and_justice",
+      "social_division"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "civil_liberties_and_rights",
+      "social_division"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "economy_jobs",
+      "social_division"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "housing_and_homelessness",
+      "social_welfare"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "problem_direction": {
+   "answers": 100,
+   "filled_share": 0.98,
+   "alpha_all": 0.491,
+   "disagreements": 40,
+   "presence": 19,
+   "extra_value": 21,
+   "swapped_value": 0,
+   "presence_share": 0.475,
+   "presence_alpha": 0.071,
+   "presence_alpha_ci": [
+    -0.124,
+    0.298
+   ],
+   "both_filled": 79,
+   "value_alpha": 0.704,
+   "value_alpha_ci": [
+    0.591,
+    0.802
+   ],
+   "value_exact": 0.734,
+   "top_confusions": []
+  },
+  "stated_cause": {
+   "answers": 100,
+   "filled_share": 0.35,
+   "alpha_all": 0.823,
+   "disagreements": 10,
+   "presence": 6,
+   "extra_value": 3,
+   "swapped_value": 1,
+   "presence_share": 0.6,
+   "presence_alpha": 0.863,
+   "presence_alpha_ci": [
+    0.741,
+    0.955
+   ],
+   "both_filled": 29,
+   "value_alpha": 0.852,
+   "value_alpha_ci": [
+    0.701,
+    0.967
+   ],
+   "value_exact": 0.862,
+   "top_confusions": [
+    {
+     "pair": [
+      "named_party_or_politician",
+      "unspecified_government"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "stated_remedy": {
+   "answers": 100,
+   "filled_share": 0.18,
+   "alpha_all": 0.865,
+   "disagreements": 4,
+   "presence": 3,
+   "extra_value": 0,
+   "swapped_value": 1,
+   "presence_share": 0.75,
+   "presence_alpha": 0.892,
+   "presence_alpha_ci": [
+    0.76,
+    1.0
+   ],
+   "both_filled": 15,
+   "value_alpha": 0.908,
+   "value_alpha_ci": [
+    0.699,
+    1.0
+   ],
+   "value_exact": 0.933,
+   "top_confusions": [
+    {
+     "pair": [
+      "more_government_action",
+      "private_action"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "nothing_to_report": {
+   "answers": 100,
+   "filled_share": 0.01,
+   "alpha_all": 1.0,
+   "disagreements": 0,
+   "presence": 0,
+   "extra_value": 0,
+   "swapped_value": 0,
+   "presence_share": null,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 1,
+   "value_alpha": 1.0,
+   "value_alpha_ci": null,
+   "value_exact": 1.0,
+   "top_confusions": []
+  }
+ },
+ "induce_anes_mip run_2 ": {
+  "problem_domain": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.8,
+   "disagreements": 28,
+   "presence": 0,
+   "extra_value": 19,
+   "swapped_value": 9,
+   "presence_share": 0.0,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 100,
+   "value_alpha": 0.8,
+   "value_alpha_ci": [
+    0.729,
+    0.862
+   ],
+   "value_exact": 0.72,
+   "top_confusions": [
+    {
+     "pair": [
+      "economy_jobs",
+      "socialism_ideology"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "social_division",
+      "social_justice"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "civil_liberties_free_speech",
+      "socialism_ideology"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "civil_liberties_free_speech",
+      "healthcare"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "economy_jobs",
+      "healthcare"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "problem_direction": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.599,
+   "disagreements": 28,
+   "presence": 8,
+   "extra_value": 16,
+   "swapped_value": 4,
+   "presence_share": 0.286,
+   "presence_alpha": -0.036,
+   "presence_alpha_ci": [
+    -0.064,
+    -0.01
+   ],
+   "both_filled": 92,
+   "value_alpha": 0.703,
+   "value_alpha_ci": [
+    0.582,
+    0.805
+   ],
+   "value_exact": 0.783,
+   "top_confusions": [
+    {
+     "pair": [
+      "getting_worse",
+      "too_much_or_too_little"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "named_only",
+      "too_much_or_too_little"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "getting_worse",
+      "named_only"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "stated_cause": {
+   "answers": 100,
+   "filled_share": 0.38,
+   "alpha_all": 0.864,
+   "disagreements": 8,
+   "presence": 6,
+   "extra_value": 2,
+   "swapped_value": 0,
+   "presence_share": 0.75,
+   "presence_alpha": 0.869,
+   "presence_alpha_ci": [
+    0.755,
+    0.957
+   ],
+   "both_filled": 32,
+   "value_alpha": 0.939,
+   "value_alpha_ci": [
+    0.845,
+    1.0
+   ],
+   "value_exact": 0.938,
+   "top_confusions": []
+  },
+  "stated_remedy": {
+   "answers": 100,
+   "filled_share": 0.25,
+   "alpha_all": 0.632,
+   "disagreements": 12,
+   "presence": 12,
+   "extra_value": 0,
+   "swapped_value": 0,
+   "presence_share": 1.0,
+   "presence_alpha": 0.612,
+   "presence_alpha_ci": [
+    0.398,
+    0.778
+   ],
+   "both_filled": 13,
+   "value_alpha": 1.0,
+   "value_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "value_exact": 1.0,
+   "top_confusions": []
+  },
+  "nothing_to_report": {
+   "answers": 100,
+   "filled_share": 0.0,
+   "alpha_all": 1.0,
+   "disagreements": 0,
+   "presence": 0,
+   "extra_value": 0,
+   "swapped_value": 0,
+   "presence_share": null,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 0,
+   "value_alpha": null,
+   "value_alpha_ci": null,
+   "value_exact": null,
+   "top_confusions": []
+  }
+ },
+ "induce_anes_mip run_3 ": {
+  "problem_domain": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.899,
+   "disagreements": 14,
+   "presence": 0,
+   "extra_value": 10,
+   "swapped_value": 4,
+   "presence_share": 0.0,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 100,
+   "value_alpha": 0.899,
+   "value_alpha_ci": [
+    0.851,
+    0.944
+   ],
+   "value_exact": 0.86,
+   "top_confusions": [
+    {
+     "pair": [
+      "media",
+      "social_division"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "crime_policing_firearms",
+      "social_division"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "general_national_condition",
+      "government_institutions"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "abortion",
+      "social_division"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "problem_direction": {
+   "answers": 100,
+   "filled_share": 0.99,
+   "alpha_all": 0.629,
+   "disagreements": 31,
+   "presence": 0,
+   "extra_value": 21,
+   "swapped_value": 10,
+   "presence_share": 0.0,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 99,
+   "value_alpha": 0.62,
+   "value_alpha_ci": [
+    0.515,
+    0.714
+   ],
+   "value_exact": 0.687,
+   "top_confusions": [
+    {
+     "pair": [
+      "failing_or_broken",
+      "named_only"
+     ],
+     "n": 6
+    },
+    {
+     "pair": [
+      "getting_worse",
+      "named_only"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "named_only",
+      "too_much_or_too_little"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "getting_worse",
+      "too_much_or_too_little"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "failing_or_broken",
+      "too_much_or_too_little"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "stated_cause": {
+   "answers": 100,
+   "filled_share": 0.41,
+   "alpha_all": 0.771,
+   "disagreements": 14,
+   "presence": 8,
+   "extra_value": 2,
+   "swapped_value": 4,
+   "presence_share": 0.571,
+   "presence_alpha": 0.829,
+   "presence_alpha_ci": [
+    0.704,
+    0.934
+   ],
+   "both_filled": 33,
+   "value_alpha": 0.801,
+   "value_alpha_ci": [
+    0.631,
+    0.928
+   ],
+   "value_exact": 0.818,
+   "top_confusions": [
+    {
+     "pair": [
+      "named_party_or_politician",
+      "unspecified_government"
+     ],
+     "n": 3
+    },
+    {
+     "pair": [
+      "individual_or_public_behavior",
+      "outside_actor"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "outside_actor",
+      "unspecified_government"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "stated_remedy": {
+   "answers": 100,
+   "filled_share": 0.26,
+   "alpha_all": 0.7,
+   "disagreements": 11,
+   "presence": 10,
+   "extra_value": 0,
+   "swapped_value": 1,
+   "presence_share": 0.909,
+   "presence_alpha": 0.7,
+   "presence_alpha_ci": [
+    0.502,
+    0.857
+   ],
+   "both_filled": 16,
+   "value_alpha": 0.919,
+   "value_alpha_ci": [
+    0.739,
+    1.0
+   ],
+   "value_exact": 0.938,
+   "top_confusions": [
+    {
+     "pair": [
+      "institutional_reform",
+      "less_government_action"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "stated_consequence": {
+   "answers": 100,
+   "filled_share": 0.22,
+   "alpha_all": 0.746,
+   "disagreements": 8,
+   "presence": 8,
+   "extra_value": 0,
+   "swapped_value": 0,
+   "presence_share": 1.0,
+   "presence_alpha": 0.73,
+   "presence_alpha_ci": [
+    0.532,
+    0.892
+   ],
+   "both_filled": 14,
+   "value_alpha": 1.0,
+   "value_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "value_exact": 1.0,
+   "top_confusions": []
+  },
+  "nothing_to_report": {
+   "answers": 100,
+   "filled_share": 0.0,
+   "alpha_all": 1.0,
+   "disagreements": 0,
+   "presence": 0,
+   "extra_value": 0,
+   "swapped_value": 0,
+   "presence_share": null,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 0,
+   "value_alpha": null,
+   "value_alpha_ci": null,
+   "value_exact": null,
+   "top_confusions": []
+  }
+ },
+ "induce_cfpb_sl run_1 ": {
+  "issue_type": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.621,
+   "disagreements": 44,
+   "presence": 0,
+   "extra_value": 23,
+   "swapped_value": 21,
+   "presence_share": 0.0,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 100,
+   "value_alpha": 0.621,
+   "value_alpha_ci": [
+    0.532,
+    0.705
+   ],
+   "value_exact": 0.56,
+   "top_confusions": [
+    {
+     "pair": [
+      "account_status_or_records",
+      "servicer_unreachable_or_unresponsive"
+     ],
+     "n": 5
+    },
+    {
+     "pair": [
+      "program_eligibility_or_application",
+      "servicer_misadvice_into_forbearance"
+     ],
+     "n": 3
+    },
+    {
+     "pair": [
+      "hardship_payment_postponement_refused",
+      "program_eligibility_or_application"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "account_status_or_records",
+      "servicer_communication_conduct"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "no_issue_stated",
+      "servicer_unreachable_or_unresponsive"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "responsible_party": {
+   "answers": 100,
+   "filled_share": 0.95,
+   "alpha_all": 0.662,
+   "disagreements": 14,
+   "presence": 4,
+   "extra_value": 3,
+   "swapped_value": 7,
+   "presence_share": 0.286,
+   "presence_alpha": 0.694,
+   "presence_alpha_ci": [
+    0.316,
+    0.936
+   ],
+   "both_filled": 91,
+   "value_alpha": 0.669,
+   "value_alpha_ci": [
+    0.456,
+    0.825
+   ],
+   "value_exact": 0.89,
+   "top_confusions": [
+    {
+     "pair": [
+      "loan_servicer",
+      "private_lender"
+     ],
+     "n": 7
+    }
+   ]
+  },
+  "consequence": {
+   "answers": 100,
+   "filled_share": 0.98,
+   "alpha_all": 0.643,
+   "disagreements": 32,
+   "presence": 13,
+   "extra_value": 12,
+   "swapped_value": 7,
+   "presence_share": 0.406,
+   "presence_alpha": 0.168,
+   "presence_alpha_ci": [
+    -0.082,
+    0.46
+   ],
+   "both_filled": 85,
+   "value_alpha": 0.765,
+   "value_alpha_ci": [
+    0.664,
+    0.856
+   ],
+   "value_exact": 0.776,
+   "top_confusions": [
+    {
+     "pair": [
+      "no_consequence_stated",
+      "time_and_distress"
+     ],
+     "n": 3
+    },
+    {
+     "pair": [
+      "financial_cost",
+      "no_consequence_stated"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "financial_cost",
+      "time_and_distress"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "credit_damage",
+      "time_and_distress"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "prior_contact": {
+   "answers": 100,
+   "filled_share": 0.96,
+   "alpha_all": 0.685,
+   "disagreements": 19,
+   "presence": 13,
+   "extra_value": 4,
+   "swapped_value": 2,
+   "presence_share": 0.684,
+   "presence_alpha": 0.312,
+   "presence_alpha_ci": [
+    0.005,
+    0.593
+   ],
+   "both_filled": 83,
+   "value_alpha": 0.872,
+   "value_alpha_ci": [
+    0.756,
+    0.959
+   ],
+   "value_exact": 0.928,
+   "top_confusions": [
+    {
+     "pair": [
+      "contacted_company_unresolved",
+      "no_contact_stated"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "contacted_company_unresolved",
+      "escalated_to_oversight"
+     ],
+     "n": 1
+    }
+   ]
+  }
+ },
+ "induce_narr run_1 ": {
+  "causal_factor": {
+   "answers": 100,
+   "filled_share": 1.0,
+   "alpha_all": 0.803,
+   "disagreements": 26,
+   "presence": 0,
+   "extra_value": 18,
+   "swapped_value": 8,
+   "presence_share": 0.0,
+   "presence_alpha": 1.0,
+   "presence_alpha_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 100,
+   "value_alpha": 0.803,
+   "value_alpha_ci": [
+    0.733,
+    0.868
+   ],
+   "value_exact": 0.74,
+   "top_confusions": [
+    {
+     "pair": [
+      "government_policy_unspecified",
+      "money_printing_low_rates"
+     ],
+     "n": 2
+    },
+    {
+     "pair": [
+      "energy_commodity_prices",
+      "government_policy_unspecified"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "government_policy_unspecified",
+      "pandemic_general"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "shipping_freight_costs",
+      "supply_chain_shortages"
+     ],
+     "n": 1
+    },
+    {
+     "pair": [
+      "government_policy_unspecified",
+      "supply_chain_shortages"
+     ],
+     "n": 1
+    }
+   ]
+  },
+  "responsible_party": {
+   "answers": 100,
+   "filled_share": 0.66,
+   "alpha_all": 0.937,
+   "disagreements": 6,
+   "presence": 2,
+   "extra_value": 4,
+   "swapped_value": 0,
+   "presence_share": 0.333,
+   "presence_alpha": 0.956,
+   "presence_alpha_ci": [
+    0.88,
+    1.0
+   ],
+   "both_filled": 64,
+   "value_alpha": 0.935,
+   "value_alpha_ci": [
+    0.871,
+    0.986
+   ],
+   "value_exact": 0.938,
+   "top_confusions": []
+  }
+ }
+}
