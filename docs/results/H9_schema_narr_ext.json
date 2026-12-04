@@ -1,0 +1,560 @@
+{
+ "dataset": "narr",
+ "schema_version": "v2_ext",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question-only schema v2 plus one extension review (plan section 14)",
+ "intent": "Which factors the respondent believes caused the recent rise in US inflation, and who or what they hold responsible for it.",
+ "facets": [
+  {
+   "id": "causal_factor",
+   "name": "Causal factor",
+   "captures": "The economic force, event, or policy the respondent names as a cause of the rise in inflation.",
+   "distinct_test": "If you can change the named cause (e.g., from shortages to spending) without changing who is blamed, it is this facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "supply_chain_shortages",
+     "definition": "Goods are scarce because production, shipping, or inventories are disrupted, including pandemic-driven shortages.",
+     "include": "Supply chain problems, factory shutdowns, shipping delays, chip or semiconductor shortages, pandemic-related shortages.",
+     "exclude": "Shortages attributed to a demand surge or to government spending rather than to supply disruption; energy-specific price rises.",
+     "distinct_test": "Scarcity comes from disrupted supply, not from money or demand being too high."
+    },
+    {
+     "label": "demand_stimulus_spending",
+     "definition": "Too much money is chasing goods because of government spending, stimulus payments, or strong consumer demand.",
+     "include": "Stimulus checks, pandemic relief, government deficit spending, strong consumer demand, people having too much money to spend.",
+     "exclude": "Central bank money creation or interest rate policy; shortages described as caused by factory or shipping problems.",
+     "nearest": [
+      "supply_chain_shortages"
+     ],
+     "distinct_test": "Prices rise because demand outruns supply through fiscal spending or household spending, not because supply was disrupted."
+    },
+    {
+     "label": "money_printing_low_rates",
+     "definition": "The Federal Reserve or central bank increases the money supply or keeps interest rates too low.",
+     "include": "Money printing, quantitative easing, the Fed keeping rates near zero, too much money in circulation.",
+     "exclude": "Government spending or stimulus checks (that is demand_stimulus_spending); monetary tightening or rate hikes.",
+     "nearest": [
+      "demand_stimulus_spending"
+     ],
+     "distinct_test": "The cause is central bank monetary policy, not government budget spending."
+    },
+    {
+     "label": "energy_commodity_prices",
+     "definition": "Rising prices of oil, gas, food, or other commodities push up inflation.",
+     "include": "Gas prices, oil prices, energy costs, food or grain prices, the war in Ukraine affecting commodity prices.",
+     "exclude": "General shortages of manufactured goods; firms raising prices on their own without a commodity trigger.",
+     "nearest": [
+      "supply_chain_shortages"
+     ],
+     "distinct_test": "The named driver is the price of a specific commodity such as energy or food."
+    },
+    {
+     "label": "corporate_greed_markups",
+     "definition": "Companies raise prices above costs to increase profit, or are accused of price gouging.",
+     "include": "Greedy corporations, price gouging, companies raising prices for profit, profiteering, excessive markups.",
+     "exclude": "Prices rising because of higher input costs or shortages that firms pass on; commodity price moves.",
+     "nearest": [
+      "energy_commodity_prices"
+     ],
+     "distinct_test": "The cause is businesses choosing to raise prices beyond costs, not external cost or supply changes."
+    },
+    {
+     "label": "no_cause_given",
+     "definition": "The respondent names no cause, or says they don't know.",
+     "include": "Don't know, no idea, none, not sure, nothing comes to mind, unable to say.",
+     "exclude": "Any answer that names a cause, even vaguely (e.g., 'the economy' still names a factor to classify elsewhere).",
+     "nearest": [
+      "supply_chain_shortages",
+      "demand_stimulus_spending",
+      "money_printing_low_rates",
+      "energy_commodity_prices",
+      "corporate_greed_markups"
+     ],
+     "distinct_test": "No causal factor is named at all, unlike every substantive factor above."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Responsible party",
+   "captures": "The actor or institution the respondent holds responsible for the cause they name.",
+   "distinct_test": "If you can change the named actor (e.g., from government to businesses) while keeping the same cause, it is this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "federal_government",
+     "definition": "The US government, the Biden administration, Congress, or politicians are blamed.",
+     "include": "Government, the administration, Biden, Congress, politicians, lawmakers, government policy as an actor.",
+     "exclude": "The Federal Reserve or central bank; businesses; foreign countries.",
+     "distinct_test": "The blamed actor is elected or federal government institutions other than the central bank."
+    },
+    {
+     "label": "federal_reserve",
+     "definition": "The Federal Reserve or central bank is blamed.",
+     "include": "The Fed, the Federal Reserve, the central bank, Powell.",
+     "exclude": "Federal government, Congress, or the administration.",
+     "nearest": [
+      "federal_government"
+     ],
+     "distinct_test": "The blamed actor is the independent central bank specifically."
+    },
+    {
+     "label": "businesses_corporations",
+     "definition": "Companies, corporations, or sellers are blamed.",
+     "include": "Businesses, corporations, companies, retailers, manufacturers, sellers, employers.",
+     "exclude": "Consumers or the public; government or the Fed; foreign suppliers named as countries.",
+     "nearest": [
+      "federal_government",
+      "federal_reserve"
+     ],
+     "distinct_test": "The blamed actor is private sector firms, not public institutions."
+    },
+    {
+     "label": "foreign_global",
+     "definition": "Foreign countries, global markets, or world events are blamed.",
+     "include": "China, Russia, Ukraine war, other countries, global markets, world events, international supply.",
+     "exclude": "US companies or US government actors, even when the problem originates abroad.",
+     "nearest": [
+      "businesses_corporations"
+     ],
+     "distinct_test": "The blamed actor is outside the US or is an external global force."
+    },
+    {
+     "label": "consumers_public",
+     "definition": "Ordinary people or consumers are blamed, for example for spending too much.",
+     "include": "People, consumers, Americans spending too much, the public's demand.",
+     "exclude": "Businesses or government; general 'everyone' blame for pandemic effects that names no behaviour.",
+     "nearest": [
+      "businesses_corporations",
+      "foreign_global"
+     ],
+     "distinct_test": "The blamed actor is ordinary households or individual buyers."
+    }
+   ]
+  },
+  {
+   "id": "perceived_motive",
+   "name": "Perceived motive",
+   "captures": "The purpose, character, or intent the respondent attributes to the responsible party in bringing about the cause.",
+   "distinct_test": "If you change the attributed motive (e.g., from incompetence to partisan spite) while the cause and the responsible party stay the same, it is this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "self_enrichment",
+     "definition": "The actor is said to act to benefit personally or financially.",
+     "include": "Lining his pockets, enriching himself, personal financial gain.",
+     "exclude": "Corporate profit-seeking in pricing (causal_factor T005); special-interest capture (special_interest_capture).",
+     "nearest": [],
+     "distinct_test": "The motive is the actor's own personal gain."
+    },
+    {
+     "label": "special_interest_capture",
+     "definition": "The actor is said to serve donors, lobbies, or special interests.",
+     "include": "Bought by special interest groups, serving corporate donors, lobbyists.",
+     "exclude": "Personal self-enrichment with no outside backers named.",
+     "nearest": [
+      "self_enrichment"
+     ],
+     "distinct_test": "The motive is serving an outside group that pays or backs the actor."
+    },
+    {
+     "label": "partisan_spite",
+     "definition": "The actor is said to act against opponents or out of political hostility.",
+     "include": "Because he did not like Trump, to spite the other party, political revenge.",
+     "exclude": "Intent attributed to hidden actors (deliberate_intent_conspiracy); general incompetence.",
+     "nearest": [
+      "special_interest_capture"
+     ],
+     "distinct_test": "The motive is hostility toward a political rival or party."
+    },
+    {
+     "label": "deliberate_intent_conspiracy",
+     "definition": "Harm is said to be done on purpose by hidden or secret actors.",
+     "include": "Doing this intentionally, a shadow government, New World Order, a plot.",
+     "exclude": "Named political hostility (partisan_spite); foreign intent toward the US (deliberate_foreign_aggression).",
+     "nearest": [
+      "partisan_spite"
+     ],
+     "distinct_test": "The harm is described as planned by concealed actors."
+    },
+    {
+     "label": "deliberate_foreign_aggression",
+     "definition": "A foreign actor is said to intend harm to the US or others.",
+     "include": "China trying to draw the US into recession, Russian aggression, punitive intent by another country.",
+     "exclude": "Foreign events with no intent attributed to the foreign actor (responsible_party foreign_global alone).",
+     "nearest": [
+      "deliberate_intent_conspiracy"
+     ],
+     "distinct_test": "The foreign actor is said to act deliberately against someone."
+    },
+    {
+     "label": "incompetence",
+     "definition": "The actor is said to lack competence, fail to act, or mismanage.",
+     "include": "Senile or incompetent leaders, failure to respond, stupid officials, poor management.",
+     "exclude": "Any stated intent or self-interest (other labels).",
+     "nearest": [
+      "deliberate_foreign_aggression"
+     ],
+     "distinct_test": "The failure is described as lack of ability or neglect, not as intent."
+    }
+   ],
+   "provisional": true
+  },
+  {
+   "id": "policy_instrument",
+   "name": "Policy instrument",
+   "captures": "The specific government or central-bank tool the respondent names as the means that produced the cause.",
+   "distinct_test": "If you swap the named tool (e.g., from tariffs to sanctions) while the economic force and the actor stay the same, it is this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "tariffs",
+     "definition": "Import tariffs or trade duties are named as the tool.",
+     "include": "Tariffs on imports, tariffs kicking in over years.",
+     "exclude": "Sanctions or embargoes (sanctions_trade_barriers); trade volumes with no tool named (causal_factor T025).",
+     "nearest": [],
+     "distinct_test": "The named tool is a tariff or duty on imports."
+    },
+    {
+     "label": "sanctions_trade_barriers",
+     "definition": "Sanctions, embargoes, or trade barriers are named as the tool.",
+     "include": "Sanctions on Russia, trade barriers, embargoes.",
+     "exclude": "Tariffs as duties (tariffs).",
+     "nearest": [
+      "tariffs"
+     ],
+     "distinct_test": "The named tool is a sanction, embargo, or non-tariff trade restriction."
+    },
+    {
+     "label": "support_withdrawal",
+     "definition": "Ending or cutting pandemic or relief support is named as the tool.",
+     "include": "The end of pandemic support, withdrawing benefits or aid.",
+     "exclude": "Spending injected as stimulus (causal_factor T002).",
+     "nearest": [
+      "sanctions_trade_barriers"
+     ],
+     "distinct_test": "The named action is ending or cutting a support program."
+    },
+    {
+     "label": "project_halt",
+     "definition": "Cancelling or pausing infrastructure or energy projects is named as the tool.",
+     "include": "Stopping a pipeline, halting projects in progress, blocking drilling.",
+     "exclude": "Aging infrastructure left unrepaired with no action named (causal_factor T020).",
+     "nearest": [
+      "support_withdrawal"
+     ],
+     "distinct_test": "The named action is stopping or blocking a project already underway or planned."
+    },
+    {
+     "label": "deregulation",
+     "definition": "Removing or loosening regulations is named as the tool.",
+     "include": "Deregulation, rolling back rules, loosening oversight.",
+     "exclude": "Regulations that add costs (causal_factor T009).",
+     "nearest": [
+      "project_halt"
+     ],
+     "distinct_test": "The named action is removing or relaxing a rule."
+    },
+    {
+     "label": "rate_hike_remedy",
+     "definition": "Interest rate increases are named as the tool, whether as a cause or as a fix.",
+     "include": "Rate hikes named as the response, tightening named as a remedy.",
+     "exclude": "Rates kept too low or money printing (causal_factor T003).",
+     "nearest": [
+      "deregulation"
+     ],
+     "distinct_test": "The named tool is raising interest rates."
+    }
+   ],
+   "provisional": true
+  },
+  {
+   "id": "economic_phase",
+   "name": "Economic phase",
+   "captures": "The stage of the pandemic or policy cycle the respondent says drove prices, such as shutdown, reopening, or a delayed effect.",
+   "distinct_test": "If the answer describes a change of state over time (shutdown, reopening, a delayed effect) rather than a named force or tool, it is this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "lockdown_demand_collapse",
+     "definition": "Demand fell during shutdowns because people bought less.",
+     "include": "People buying less during stay-at-home orders, consumer demand fell with lockdowns.",
+     "exclude": "Lost income or jobs as the reason (income_job_loss).",
+     "nearest": [],
+     "distinct_test": "The stated reason is that people stopped or reduced buying during shutdowns."
+    },
+    {
+     "label": "income_job_loss",
+     "definition": "Income or jobs lost during the pandemic reduced spending or the ability to buy.",
+     "include": "Losing pay, unemployment reducing purchases, people unable to afford goods.",
+     "exclude": "Labor shortages limiting supply (causal_factor T008).",
+     "nearest": [
+      "lockdown_demand_collapse"
+     ],
+     "distinct_test": "The stated reason is that people lost income or work and so bought less."
+    },
+    {
+     "label": "reopening_transition",
+     "definition": "The restart of the economy after shutdowns is said to cause disruption or bottlenecks.",
+     "include": "Getting back to normal, reopening too fast or slowly, bottlenecks as things reopen.",
+     "exclude": "Pandemic named with no transition mechanism (pandemic_general).",
+     "nearest": [
+      "income_job_loss"
+     ],
+     "distinct_test": "The stated cause is the process of restarting after a shutdown."
+    },
+    {
+     "label": "lagged_policy_effect",
+     "definition": "Past policies or decisions are said to have effects that arrive later.",
+     "include": "Effects of decisions made years earlier, delayed consequences of past policy.",
+     "exclude": "Current policy named as the tool (policy_instrument).",
+     "nearest": [
+      "reopening_transition"
+     ],
+     "distinct_test": "The stated cause is an earlier decision whose effects appear only later."
+    }
+   ],
+   "provisional": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "factor_attributed_to_party",
+   "from": "causal_factor",
+   "to": "responsible_party",
+   "name": "is attributed to",
+   "meaning": "A named cause is pinned on a named actor, e.g. 'stimulus spending is attributed to the federal government'."
+  },
+  {
+   "id": "motive_attributed_to_party",
+   "from": "perceived_motive",
+   "to": "responsible_party",
+   "name": "is attributed to",
+   "meaning": "A motive is pinned on a named actor, e.g. 'the administration acts out of spite toward Trump' attributes partisan_spite to federal_government.",
+   "provisional": true
+  },
+  {
+   "id": "instrument_produces_factor",
+   "from": "policy_instrument",
+   "to": "causal_factor",
+   "name": "produces",
+   "meaning": "A tool is said to produce an economic force, e.g. tariffs produce higher import costs (causal_factor shipping_freight_costs).",
+   "provisional": true
+  }
+ ],
+ "statement_rule": "One statement is one causal claim, meaning one cause or one cause-actor pairing. An answer that names two separate causes or blames two separate actors becomes two statements. A 'don't know' or 'none' answer is one statement with no cause. A perceived motive, policy instrument, or economic phase the respondent names attaches to the causal claim it modifies and never creates a separate statement, while an answer that expresses only uncertainty or rejects any cause remains one statement with no cause.",
+ "replicate": 2,
+ "additions": [
+  {
+   "why": "Recurring missing points where the respondent attributes a purpose or character to the responsible party: self-enrichment, partisan spite, special-interest capture, hidden or deliberate intent, deliberate foreign aggression, and incompetence. The current scheme records who is blamed but not why.",
+   "facet": {
+    "id": "perceived_motive",
+    "name": "Perceived motive",
+    "captures": "The purpose, character, or intent the respondent attributes to the responsible party in bringing about the cause.",
+    "distinct_test": "If you change the attributed motive (e.g., from incompetence to partisan spite) while the cause and the responsible party stay the same, it is this facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "self_enrichment",
+      "definition": "The actor is said to act to benefit personally or financially.",
+      "include": "Lining his pockets, enriching himself, personal financial gain.",
+      "exclude": "Corporate profit-seeking in pricing (causal_factor T005); special-interest capture (special_interest_capture).",
+      "nearest": [],
+      "distinct_test": "The motive is the actor's own personal gain."
+     },
+     {
+      "label": "special_interest_capture",
+      "definition": "The actor is said to serve donors, lobbies, or special interests.",
+      "include": "Bought by special interest groups, serving corporate donors, lobbyists.",
+      "exclude": "Personal self-enrichment with no outside backers named.",
+      "nearest": [
+       "self_enrichment"
+      ],
+      "distinct_test": "The motive is serving an outside group that pays or backs the actor."
+     },
+     {
+      "label": "partisan_spite",
+      "definition": "The actor is said to act against opponents or out of political hostility.",
+      "include": "Because he did not like Trump, to spite the other party, political revenge.",
+      "exclude": "Intent attributed to hidden actors (deliberate_intent_conspiracy); general incompetence.",
+      "nearest": [
+       "special_interest_capture"
+      ],
+      "distinct_test": "The motive is hostility toward a political rival or party."
+     },
+     {
+      "label": "deliberate_intent_conspiracy",
+      "definition": "Harm is said to be done on purpose by hidden or secret actors.",
+      "include": "Doing this intentionally, a shadow government, New World Order, a plot.",
+      "exclude": "Named political hostility (partisan_spite); foreign intent toward the US (deliberate_foreign_aggression).",
+      "nearest": [
+       "partisan_spite"
+      ],
+      "distinct_test": "The harm is described as planned by concealed actors."
+     },
+     {
+      "label": "deliberate_foreign_aggression",
+      "definition": "A foreign actor is said to intend harm to the US or others.",
+      "include": "China trying to draw the US into recession, Russian aggression, punitive intent by another country.",
+      "exclude": "Foreign events with no intent attributed to the foreign actor (responsible_party foreign_global alone).",
+      "nearest": [
+       "deliberate_intent_conspiracy"
+      ],
+      "distinct_test": "The foreign actor is said to act deliberately against someone."
+     },
+     {
+      "label": "incompetence",
+      "definition": "The actor is said to lack competence, fail to act, or mismanage.",
+      "include": "Senile or incompetent leaders, failure to respond, stupid officials, poor management.",
+      "exclude": "Any stated intent or self-interest (other labels).",
+      "nearest": [
+       "deliberate_foreign_aggression"
+      ],
+      "distinct_test": "The failure is described as lack of ability or neglect, not as intent."
+     }
+    ]
+   },
+   "relations": [
+    {
+     "id": "motive_attributed_to_party",
+     "from": "perceived_motive",
+     "to": "responsible_party",
+     "name": "is attributed to",
+     "meaning": "A motive is pinned on a named actor, e.g. 'the administration acts out of spite toward Trump' attributes partisan_spite to federal_government."
+    }
+   ]
+  },
+  {
+   "why": "Recurring missing points where the respondent names a specific policy tool (tariffs, sanctions, ending support, halting projects, deregulation, rate hikes) as the means by which the cause operated. The current causal_factor facet captures the economic force but not the instrument that produced it.",
+   "facet": {
+    "id": "policy_instrument",
+    "name": "Policy instrument",
+    "captures": "The specific government or central-bank tool the respondent names as the means that produced the cause.",
+    "distinct_test": "If you swap the named tool (e.g., from tariffs to sanctions) while the economic force and the actor stay the same, it is this facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "tariffs",
+      "definition": "Import tariffs or trade duties are named as the tool.",
+      "include": "Tariffs on imports, tariffs kicking in over years.",
+      "exclude": "Sanctions or embargoes (sanctions_trade_barriers); trade volumes with no tool named (causal_factor T025).",
+      "nearest": [],
+      "distinct_test": "The named tool is a tariff or duty on imports."
+     },
+     {
+      "label": "sanctions_trade_barriers",
+      "definition": "Sanctions, embargoes, or trade barriers are named as the tool.",
+      "include": "Sanctions on Russia, trade barriers, embargoes.",
+      "exclude": "Tariffs as duties (tariffs).",
+      "nearest": [
+       "tariffs"
+      ],
+      "distinct_test": "The named tool is a sanction, embargo, or non-tariff trade restriction."
+     },
+     {
+      "label": "support_withdrawal",
+      "definition": "Ending or cutting pandemic or relief support is named as the tool.",
+      "include": "The end of pandemic support, withdrawing benefits or aid.",
+      "exclude": "Spending injected as stimulus (causal_factor T002).",
+      "nearest": [
+       "sanctions_trade_barriers"
+      ],
+      "distinct_test": "The named action is ending or cutting a support program."
+     },
+     {
+      "label": "project_halt",
+      "definition": "Cancelling or pausing infrastructure or energy projects is named as the tool.",
+      "include": "Stopping a pipeline, halting projects in progress, blocking drilling.",
+      "exclude": "Aging infrastructure left unrepaired with no action named (causal_factor T020).",
+      "nearest": [
+       "support_withdrawal"
+      ],
+      "distinct_test": "The named action is stopping or blocking a project already underway or planned."
+     },
+     {
+      "label": "deregulation",
+      "definition": "Removing or loosening regulations is named as the tool.",
+      "include": "Deregulation, rolling back rules, loosening oversight.",
+      "exclude": "Regulations that add costs (causal_factor T009).",
+      "nearest": [
+       "project_halt"
+      ],
+      "distinct_test": "The named action is removing or relaxing a rule."
+     },
+     {
+      "label": "rate_hike_remedy",
+      "definition": "Interest rate increases are named as the tool, whether as a cause or as a fix.",
+      "include": "Rate hikes named as the response, tightening named as a remedy.",
+      "exclude": "Rates kept too low or money printing (causal_factor T003).",
+      "nearest": [
+       "deregulation"
+      ],
+      "distinct_test": "The named tool is raising interest rates."
+     }
+    ]
+   },
+   "relations": [
+    {
+     "id": "instrument_produces_factor",
+     "from": "policy_instrument",
+     "to": "causal_factor",
+     "name": "produces",
+     "meaning": "A tool is said to produce an economic force, e.g. tariffs produce higher import costs (causal_factor shipping_freight_costs)."
+    }
+   ]
+  },
+  {
+   "why": "Recurring missing points that describe the economy moving between phases over time rather than a single force: demand collapse during lockdowns, lost income, the reopening transition and its pace, and delayed effects of past policy. The current scheme forces these into pandemic_general or into no cause.",
+   "facet": {
+    "id": "economic_phase",
+    "name": "Economic phase",
+    "captures": "The stage of the pandemic or policy cycle the respondent says drove prices, such as shutdown, reopening, or a delayed effect.",
+    "distinct_test": "If the answer describes a change of state over time (shutdown, reopening, a delayed effect) rather than a named force or tool, it is this facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "lockdown_demand_collapse",
+      "definition": "Demand fell during shutdowns because people bought less.",
+      "include": "People buying less during stay-at-home orders, consumer demand fell with lockdowns.",
+      "exclude": "Lost income or jobs as the reason (income_job_loss).",
+      "nearest": [],
+      "distinct_test": "The stated reason is that people stopped or reduced buying during shutdowns."
+     },
+     {
+      "label": "income_job_loss",
+      "definition": "Income or jobs lost during the pandemic reduced spending or the ability to buy.",
+      "include": "Losing pay, unemployment reducing purchases, people unable to afford goods.",
+      "exclude": "Labor shortages limiting supply (causal_factor T008).",
+      "nearest": [
+       "lockdown_demand_collapse"
+      ],
+      "distinct_test": "The stated reason is that people lost income or work and so bought less."
+     },
+     {
+      "label": "reopening_transition",
+      "definition": "The restart of the economy after shutdowns is said to cause disruption or bottlenecks.",
+      "include": "Getting back to normal, reopening too fast or slowly, bottlenecks as things reopen.",
+      "exclude": "Pandemic named with no transition mechanism (pandemic_general).",
+      "nearest": [
+       "income_job_loss"
+      ],
+      "distinct_test": "The stated cause is the process of restarting after a shutdown."
+     },
+     {
+      "label": "lagged_policy_effect",
+      "definition": "Past policies or decisions are said to have effects that arrive later.",
+      "include": "Effects of decisions made years earlier, delayed consequences of past policy.",
+      "exclude": "Current policy named as the tool (policy_instrument).",
+      "nearest": [
+       "reopening_transition"
+      ],
+      "distinct_test": "The stated cause is an earlier decision whose effects appear only later."
+     }
+    ]
+   },
+   "relations": []
+  }
+ ],
+ "dropped": []
+}

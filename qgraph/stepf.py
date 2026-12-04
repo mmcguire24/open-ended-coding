@@ -11,6 +11,7 @@ import argparse, json, os, re
 import numpy as np
 import pandas as pd
 from induce.data import ROOT
+from induce.data import norm_text
 from .build import UNCODABLE, Q, Run, parse_reply
 
 NODES = dict(pol="politics / government", c19="Covid-19", ukr="war in Ukraine", govspend="government spending",
@@ -82,11 +83,11 @@ def load_align(run, path):
     return dict(map=m, relations=rels, unanswered=missing)
 
 
-def graphs(run, al):
-    """Per answer: (induced edge set, star edge set, node set)."""
+def graphs(run, al, encs=None):
+    """Per answer: (induced edge set, star edge set, node set). encs: answer -> encoding (default: the run's own)."""
     rel = {r["id"]: r for r in run.schema["relations"]}
     out = {}
-    for a, enc in run.state["enc"].items():
+    for a, enc in (run.state["enc"] if encs is None else encs).items():
         nodes, edges = set(), set()
         if enc != UNCODABLE:
             for s in enc:
@@ -138,9 +139,10 @@ def _prf(c):
     return dict(precision=tp / (tp + fp) if tp + fp else None, recall=tp / (tp + fn) if tp + fn else None, f1=_f1(c))
 
 
-def score(run, align_paths, out):
+def score(run, align_paths, out, frozen=False):
+    encs = frozen_encs(run) if frozen else run.state["enc"]
     al = load_align(run, align_paths[0])
-    g = graphs(run, al)
+    g = graphs(run, al, encs)
     aids = sorted(g)
     ref = reference(aids)
     ind = {a: g[a][0] for a in aids}
@@ -161,7 +163,7 @@ def score(run, align_paths, out):
     ind_chain = sum(len({e for e in ind[a] if e[1] != "pi"}) for a in aids)
     vals = al["map"]
     res = dict(run=run.state["run"], answers=len(aids), with_reference_edges=sum(bool(ref[a]) for a in aids),
-               uncodable=sum(run.state["enc"][a] == UNCODABLE for a in aids),
+               uncodable=sum(encs[a] == UNCODABLE for a in aids), frozen_fresh=frozen,
                reference_edges=int(sum(len(ref[a]) for a in aids)),
                reference_chain_edges=int(sum(len(chain_ref[a]) for a in aids)),
                relations=al["relations"], alignment_unanswered=al["unanswered"],
@@ -177,7 +179,7 @@ def score(run, align_paths, out):
     if len(align_paths) > 1:
         al2 = load_align(run, align_paths[1])
         same = sum(al["map"][k] == al2["map"].get(k) for k in al["map"])
-        g2 = graphs(run, al2)
+        g2 = graphs(run, al2, encs)
         c2 = _counts({a: g2[a][0] for a in aids}, ref, aids)
         s2 = _counts({a: g2[a][1] for a in aids}, ref, aids)
         res["second_alignment"] = dict(map_agreement=same / len(al["map"]), relations=al2["relations"],
@@ -186,18 +188,105 @@ def score(run, align_paths, out):
     print(json.dumps({k: v for k, v in res.items() if k != "map"}, indent=1))
 
 
+# ------------------------------------------------------------------ frozen encoding of fresh test answers (plan 14.2)
+FROZEN_BATCH = 25
+
+
+def fresh_answers(lo=200, hi=400):
+    """test answers lo..hi-1 in the seed-1 order of step F (run 2 took the first 200)."""
+    from induce.data import load_builder, splits
+    df = load_builder()
+    sp = splits(df)
+    t = df[(sp.loc[df.aid] == "test").to_numpy()].reset_index(drop=True)
+    order = t.aid.to_numpy()[np.random.default_rng(1).permutation(len(t))].tolist()
+    assert order[:200] == Run(2).load().state["order"], "order differs from step F's run 2"
+    return t.set_index("aid").loc[order[lo:hi]].text
+
+
+def _frozen_meta(run):
+    return os.path.join(run.dir, "stepf_frozen.json")
+
+
+def frozen_requests(run, out):
+    from .prompts import REENCODE
+    from .build import _vocab_text
+    txt = fresh_answers()
+    keys = list(dict.fromkeys(norm_text(t) for t in txt))
+    first = {}
+    for t in txt:
+        first.setdefault(norm_text(t), t)
+    sc = run.schema
+    fac = "\n".join(f"- {f['id']} ({f['cardinality']}): {f['name']}. {f['captures']} Test: {f['distinct_test']}" for f in sc["facets"])
+    rel = "\n".join(f"- {r['from']} --{r['name']}--> {r['to']}: {r['meaning']}" for r in sc.get("relations", [])) or "(none)"
+    vocab, batches, paths = _vocab_text(run), {}, []
+    for b, i in enumerate(range(0, len(keys), FROZEN_BATCH)):
+        local = {f"A{j + 1}": k for j, k in enumerate(keys[i:i + FROZEN_BATCH])}
+        n = f"frozen_r{run.state['run']}_{b + 1:03d}"
+        p = os.path.join(out, n + ".txt")
+        open(p, "w").write(REENCODE.format(q=Q, intent=sc["intent"], statement_rule=sc["statement_rule"], facets=fac,
+                                           relations=rel, vocab=vocab,
+                                           answers="\n".join(f"{l}: {json.dumps(first[k], ensure_ascii=False)}" for l, k in local.items())))
+        batches[n], paths = local, paths + [p]
+    json.dump(dict(aids=list(txt.index), keys=[norm_text(t) for t in txt], batches=batches, enc={}), open(_frozen_meta(run), "w"))
+    return paths
+
+
+def frozen_apply(run, replies):
+    from .review import _by_label
+    m = json.load(open(_frozen_meta(run)))
+    for r in replies:
+        local = m["batches"][os.path.basename(r).split("_reply")[0]]
+        try:
+            data = parse_reply(open(r).read()).get("answers") or {}
+        except Exception:
+            data = {}
+        for l, k in local.items():
+            x = data.get(l)
+            if x is None:
+                continue
+            if x == UNCODABLE or (isinstance(x, list) and x and x[0] == UNCODABLE):
+                m["enc"][k] = UNCODABLE
+                continue
+            enc = []
+            for st in x if isinstance(x, list) else [x]:
+                if isinstance(st, dict):
+                    v = {}
+                    for f, t in st.items():
+                        if f in run.cbs and isinstance(t, str):
+                            res = run.cbs[f].resolve(t.partition(":")[2] if ":" in t else t) or _by_label(run.cbs[f], t)
+                            if res:
+                                v[f] = res
+                    if v:
+                        enc.append(v)
+            m["enc"][k] = enc or UNCODABLE
+    json.dump(m, open(_frozen_meta(run), "w"))
+    miss = [k for k in set(m["keys"]) if k not in m["enc"]]
+    print(f"run {run.state['run']}: {len(set(m['keys'])) - len(miss)} of {len(set(m['keys']))} fresh texts encoded")
+    return miss
+
+
+def frozen_encs(run):
+    m = json.load(open(_frozen_meta(run)))
+    return {a: m["enc"].get(k, UNCODABLE) for a, k in zip(m["aids"], m["keys"])}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["request", "score"])
+    ap.add_argument("cmd", choices=["request", "score", "frozen-requests", "frozen-apply"])
     ap.add_argument("run", type=int)
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--out")
+    ap.add_argument("--frozen", action="store_true", help="score: the frozen encoding of fresh test answers 201-400")
     a = ap.parse_args(argv)
     run = Run(a.run).load()
     if a.cmd == "request":
         print(request(run, a.rest[0], a.rest[1]))
+    elif a.cmd == "frozen-requests":
+        print("\n".join(frozen_requests(run, a.rest[0])))
+    elif a.cmd == "frozen-apply":
+        frozen_apply(run, a.rest)
     else:
-        score(run, a.rest, a.out)
+        score(run, a.rest, a.out, a.frozen)
 
 
 if __name__ == "__main__":
