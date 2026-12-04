@@ -133,6 +133,7 @@ def main():
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     qgraph = []   # H9 runs (docs/plan_question_graph.md)
     for qid, name, note, stem, doc in [
+        ("narr_dev700", "Why has inflation increased? · question-only schema · 700 dev", "Run 1 continued to the first 700 dev answers, same schema and vocabulary (plan 13.5). Descriptive only: nothing is scored against the authors' causal graphs.", "H9_narr_dev700", "h9narr"),
         ("narr_dev", "Why has inflation increased? · question-only schema · 200 dev", "US households, Nov 2021 - May 2022 (Andre et al., REStud) · median 36 words. The model saw only the answers, never the authors' hand-coded causal graphs (plan section 13).", "H9_narr_dev200", "h9narr"),
         ("cfpb_dev", "CFPB student-loan complaints · question-only schema · 200 dev", "Consumer complaints to the CFPB about student loans, Nov-Dec 2024, \"What happened?\" · median 158 words. The model saw only the narrative, never the consumer's own issue choices (plan section 12).", "H9_cfpb_sl_dev200", "h9cfpb"),
         ("mip_rev", "ANES most important problem · revised schema · 200 held-out", "ANES 2020 \"most important problems facing the country\": one question asked of everyone. Schema revised once after the dev facet review; 200 test answers (plan section 11).", "H9_anes_mip_test200_revised", "h9mipE"),

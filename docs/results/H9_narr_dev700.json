@@ -1,0 +1,2270 @@
+{
+ "dataset": "narr",
+ "run": 4,
+ "answers": 700,
+ "schema": {
+  "dataset": "narr",
+  "schema_version": "v2",
+  "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+  "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+  "intent": "Which factors the respondent believes caused the recent rise in US inflation, and who or what they hold responsible for it.",
+  "facets": [
+   {
+    "id": "causal_factor",
+    "name": "Causal factor",
+    "captures": "The economic force, event, or policy the respondent names as a cause of the rise in inflation.",
+    "distinct_test": "If you can change the named cause (e.g., from shortages to spending) without changing who is blamed, it is this facet.",
+    "cardinality": "one",
+    "starter_values": [
+     {
+      "label": "supply_chain_shortages",
+      "definition": "Goods are scarce because production, shipping, or inventories are disrupted, including pandemic-driven shortages.",
+      "include": "Supply chain problems, factory shutdowns, shipping delays, chip or semiconductor shortages, pandemic-related shortages.",
+      "exclude": "Shortages attributed to a demand surge or to government spending rather than to supply disruption; energy-specific price rises.",
+      "distinct_test": "Scarcity comes from disrupted supply, not from money or demand being too high."
+     },
+     {
+      "label": "demand_stimulus_spending",
+      "definition": "Too much money is chasing goods because of government spending, stimulus payments, or strong consumer demand.",
+      "include": "Stimulus checks, pandemic relief, government deficit spending, strong consumer demand, people having too much money to spend.",
+      "exclude": "Central bank money creation or interest rate policy; shortages described as caused by factory or shipping problems.",
+      "nearest": [
+       "supply_chain_shortages"
+      ],
+      "distinct_test": "Prices rise because demand outruns supply through fiscal spending or household spending, not because supply was disrupted."
+     },
+     {
+      "label": "money_printing_low_rates",
+      "definition": "The Federal Reserve or central bank increases the money supply or keeps interest rates too low.",
+      "include": "Money printing, quantitative easing, the Fed keeping rates near zero, too much money in circulation.",
+      "exclude": "Government spending or stimulus checks (that is demand_stimulus_spending); monetary tightening or rate hikes.",
+      "nearest": [
+       "demand_stimulus_spending"
+      ],
+      "distinct_test": "The cause is central bank monetary policy, not government budget spending."
+     },
+     {
+      "label": "energy_commodity_prices",
+      "definition": "Rising prices of oil, gas, food, or other commodities push up inflation.",
+      "include": "Gas prices, oil prices, energy costs, food or grain prices, the war in Ukraine affecting commodity prices.",
+      "exclude": "General shortages of manufactured goods; firms raising prices on their own without a commodity trigger.",
+      "nearest": [
+       "supply_chain_shortages"
+      ],
+      "distinct_test": "The named driver is the price of a specific commodity such as energy or food."
+     },
+     {
+      "label": "corporate_greed_markups",
+      "definition": "Companies raise prices above costs to increase profit, or are accused of price gouging.",
+      "include": "Greedy corporations, price gouging, companies raising prices for profit, profiteering, excessive markups.",
+      "exclude": "Prices rising because of higher input costs or shortages that firms pass on; commodity price moves.",
+      "nearest": [
+       "energy_commodity_prices"
+      ],
+      "distinct_test": "The cause is businesses choosing to raise prices beyond costs, not external cost or supply changes."
+     },
+     {
+      "label": "no_cause_given",
+      "definition": "The respondent names no cause, or says they don't know.",
+      "include": "Don't know, no idea, none, not sure, nothing comes to mind, unable to say.",
+      "exclude": "Any answer that names a cause, even vaguely (e.g., 'the economy' still names a factor to classify elsewhere).",
+      "nearest": [
+       "supply_chain_shortages",
+       "demand_stimulus_spending",
+       "money_printing_low_rates",
+       "energy_commodity_prices",
+       "corporate_greed_markups"
+      ],
+      "distinct_test": "No causal factor is named at all, unlike every substantive factor above."
+     }
+    ]
+   },
+   {
+    "id": "responsible_party",
+    "name": "Responsible party",
+    "captures": "The actor or institution the respondent holds responsible for the cause they name.",
+    "distinct_test": "If you can change the named actor (e.g., from government to businesses) while keeping the same cause, it is this facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "federal_government",
+      "definition": "The US government, the Biden administration, Congress, or politicians are blamed.",
+      "include": "Government, the administration, Biden, Congress, politicians, lawmakers, government policy as an actor.",
+      "exclude": "The Federal Reserve or central bank; businesses; foreign countries.",
+      "distinct_test": "The blamed actor is elected or federal government institutions other than the central bank."
+     },
+     {
+      "label": "federal_reserve",
+      "definition": "The Federal Reserve or central bank is blamed.",
+      "include": "The Fed, the Federal Reserve, the central bank, Powell.",
+      "exclude": "Federal government, Congress, or the administration.",
+      "nearest": [
+       "federal_government"
+      ],
+      "distinct_test": "The blamed actor is the independent central bank specifically."
+     },
+     {
+      "label": "businesses_corporations",
+      "definition": "Companies, corporations, or sellers are blamed.",
+      "include": "Businesses, corporations, companies, retailers, manufacturers, sellers, employers.",
+      "exclude": "Consumers or the public; government or the Fed; foreign suppliers named as countries.",
+      "nearest": [
+       "federal_government",
+       "federal_reserve"
+      ],
+      "distinct_test": "The blamed actor is private sector firms, not public institutions."
+     },
+     {
+      "label": "foreign_global",
+      "definition": "Foreign countries, global markets, or world events are blamed.",
+      "include": "China, Russia, Ukraine war, other countries, global markets, world events, international supply.",
+      "exclude": "US companies or US government actors, even when the problem originates abroad.",
+      "nearest": [
+       "businesses_corporations"
+      ],
+      "distinct_test": "The blamed actor is outside the US or is an external global force."
+     },
+     {
+      "label": "consumers_public",
+      "definition": "Ordinary people or consumers are blamed, for example for spending too much.",
+      "include": "People, consumers, Americans spending too much, the public's demand.",
+      "exclude": "Businesses or government; general 'everyone' blame for pandemic effects that names no behaviour.",
+      "nearest": [
+       "businesses_corporations",
+       "foreign_global"
+      ],
+      "distinct_test": "The blamed actor is ordinary households or individual buyers."
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "factor_attributed_to_party",
+    "from": "causal_factor",
+    "to": "responsible_party",
+    "name": "is attributed to",
+    "meaning": "A named cause is pinned on a named actor, e.g. 'stimulus spending is attributed to the federal government'."
+   }
+  ],
+  "statement_rule": "One statement is one causal claim, meaning one cause or one cause-actor pairing. An answer that names two separate causes or blames two separate actors becomes two statements. A 'don't know' or 'none' answer is one statement with no cause.",
+  "replicate": 2
+ },
+ "vocab": {
+  "causal_factor": [
+   {
+    "id": "causal_factor:T001",
+    "label": "supply_chain_shortages",
+    "definition": "Goods are scarce because production, shipping, or inventories are disrupted, including pandemic-driven shortages.",
+    "include": "Supply chain problems, factory shutdowns, shipping delays, chip or semiconductor shortages, pandemic-related shortages.",
+    "exclude": "Shortages attributed to a demand surge or to government spending rather than to supply disruption; energy-specific price rises.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "Scarcity comes from disrupted supply, not from money or demand being too high."
+   },
+   {
+    "id": "causal_factor:T002",
+    "label": "demand_stimulus_spending",
+    "definition": "Too much money is chasing goods because of government spending, stimulus payments, or strong consumer demand.",
+    "include": "Stimulus checks, pandemic relief, government deficit spending, strong consumer demand, people having too much money to spend.",
+    "exclude": "Central bank money creation or interest rate policy; shortages described as caused by factory or shipping problems.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Prices rise because demand outruns supply through fiscal spending or household spending, not because supply was disrupted."
+   },
+   {
+    "id": "causal_factor:T003",
+    "label": "money_printing_low_rates",
+    "definition": "The Federal Reserve or central bank increases the money supply or keeps interest rates too low.",
+    "include": "Money printing, quantitative easing, the Fed keeping rates near zero, too much money in circulation.",
+    "exclude": "Government spending or stimulus checks (that is demand_stimulus_spending); monetary tightening or rate hikes.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "The cause is central bank monetary policy, not government budget spending."
+   },
+   {
+    "id": "causal_factor:T004",
+    "label": "energy_commodity_prices",
+    "definition": "Rising prices of oil, gas, food, or other commodities push up inflation.",
+    "include": "Gas prices, oil prices, energy costs, food or grain prices, the war in Ukraine affecting commodity prices.",
+    "exclude": "General shortages of manufactured goods; firms raising prices on their own without a commodity trigger.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The named driver is the price of a specific commodity such as energy or food."
+   },
+   {
+    "id": "causal_factor:T005",
+    "label": "corporate_greed_markups",
+    "definition": "Companies raise prices above costs to increase profit, or are accused of price gouging.",
+    "include": "Greedy corporations, price gouging, companies raising prices for profit, profiteering, excessive markups.",
+    "exclude": "Prices rising because of higher input costs or shortages that firms pass on; commodity price moves.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T004"
+    ],
+    "distinct_test": "The cause is businesses choosing to raise prices beyond costs, not external cost or supply changes."
+   },
+   {
+    "id": "causal_factor:T006",
+    "label": "pandemic_general",
+    "definition": "The COVID-19 pandemic is named as a cause in general terms, without a specific economic mechanism.",
+    "include": "COVID, the pandemic, COVID's impact, COVID-19 effects named without a mechanism.",
+    "exclude": "Pandemic named as the cause of a specific shortage (T001), spending (T002), or unemployment/labor problems (NEW3).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T001",
+     "T002"
+    ],
+    "distinct_test": "Only the pandemic itself is named; no mechanism such as shortages, spending, or labor is given."
+   },
+   {
+    "id": "causal_factor:T007",
+    "label": "wage_labor_costs",
+    "definition": "Rising wages or labor costs, including minimum wage increases, are said to push up prices.",
+    "include": "Minimum wage increases, wage increases, higher labor costs passed on to prices.",
+    "exclude": "Labor shortages or unemployment (NEW3); firms profiting from markups (T005).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T005",
+     "T002"
+    ],
+    "distinct_test": "The cause is the price of labor being passed on as cost, not workers being scarce or idle."
+   },
+   {
+    "id": "causal_factor:T008",
+    "label": "labor_workforce_issues",
+    "definition": "Labor shortages, unemployment, or workers not returning to work are said to limit production, shipping, or supply, or to raise costs.",
+    "include": "Tight job market, lack of jobs, not enough workers or truckers or dockworkers, unemployed people not returning to work, stimulus payments leading people to stay home.",
+    "exclude": "Wage levels as a cost driver (NEW2); goods shortages named without any workforce mention (T001).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T001",
+     "T002"
+    ],
+    "distinct_test": "The cause is the availability or idleness of workers rather than the wage level or the goods themselves."
+   },
+   {
+    "id": "causal_factor:T009",
+    "label": "tax_regulatory_costs",
+    "definition": "Taxes or regulatory burdens are said to raise business or consumer costs and so prices.",
+    "include": "Tax increases, regulations adding costs, taxes passed on to prices.",
+    "exclude": "Energy supply restrictions affecting oil or gas prices (T004); government spending (T002).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T004",
+     "T002"
+    ],
+    "distinct_test": "The mechanism is a tax or regulatory cost burden, not a commodity price move or a spending increase."
+   },
+   {
+    "id": "causal_factor:T010",
+    "label": "geopolitical_market_uncertainty",
+    "definition": "A war or geopolitical event is said to unsettle markets or raise uncertainty, without naming a commodity price effect.",
+    "include": "War in Ukraine making people nervous, market turmoil, geopolitical uncertainty.",
+    "exclude": "The war affecting oil, gas, or food prices (T004).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T004",
+     "T002"
+    ],
+    "distinct_test": "The channel is market sentiment and uncertainty, not a rise in commodity prices."
+   },
+   {
+    "id": "causal_factor:T011",
+    "label": "government_policy_unspecified",
+    "definition": "Government or administration policies or failures are blamed in general terms, with no specific economic mechanism named.",
+    "include": "Government failure, the administration's failure to respond, 'every policy the administration has done', general blame of government actions.",
+    "exclude": "Any specific mechanism such as spending (T002), money creation (T003), or energy restrictions (T004).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T002",
+     "T003"
+    ],
+    "distinct_test": "Only blame of government conduct is given; no economic mechanism is named."
+   },
+   {
+    "id": "causal_factor:T012",
+    "label": "no_specific_cause",
+    "definition": "The respondent says they do not know, or names only a vague economic condition with no identifiable mechanism.",
+    "include": "Don't know, not sure, 'bad economy', 'the economy'.",
+    "exclude": "Any answer naming a specific mechanism or actor.",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T001",
+     "T002"
+    ],
+    "distinct_test": "The respondent offers no identifiable mechanism or actor at all."
+   },
+   {
+    "id": "causal_factor:T013",
+    "label": "immigration_border_policy",
+    "definition": "Immigration or border policy, including migrant inflows, is named as a cause of inflation.",
+    "include": "Open borders, illegal immigrants being moved or admitted, immigration policy.",
+    "exclude": "General population growth as a source of demand (T002).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T002",
+     "T001"
+    ],
+    "distinct_test": "The cause is immigration or border policy, not the size of the population as a source of demand."
+   },
+   {
+    "id": "causal_factor:T014",
+    "label": "industry_concentration",
+    "definition": "Local or national economies are said to depend too heavily on one industry, leaving them vulnerable when that industry is hit.",
+    "include": "Overreliance on one industry, lack of economic diversification, local economies focused on a single sector.",
+    "exclude": "Supply shortages or disruptions (T001); government action or inaction (T011); vague economic conditions with no mechanism (T012).",
+    "status": "provisional",
+    "introduced_by": "002_encode",
+    "nearest": [
+     "T011",
+     "T012"
+    ],
+    "distinct_test": "Names a structural feature of local economies (dependence on one industry) rather than a government action or a vague condition."
+   },
+   {
+    "id": "causal_factor:T015",
+    "label": "natural_environmental_events",
+    "definition": "Environmental events such as climate, weather, natural disasters, or environmental problems are named as causes of the rise in inflation.",
+    "include": "Climate change, weather events, natural disasters, environmental issues or disasters named as causes.",
+    "exclude": "Energy supply restrictions or commodity price rises (T004); the pandemic (T006); production or shipping disruption named without an environmental cause (T001).",
+    "status": "active",
+    "introduced_by": "003_encode",
+    "nearest": [
+     "T001",
+     "T004",
+     "T012"
+    ],
+    "distinct_test": "Unlike T001, the named cause is the environmental or natural event itself rather than the production or shipping disruption it may cause; unlike T004, no commodity price effect is named."
+   },
+   {
+    "id": "causal_factor:T016",
+    "label": "housing_rental_market",
+    "definition": "Housing costs or availability are said to worsen because of rental-market conditions, such as eviction bans, lost rental income for landlords, or reduced housing supply.",
+    "include": "Eviction moratoriums, landlords financially strangled by non-paying tenants, reduced rental housing availability, rising rents or housing prices.",
+    "exclude": "General government policy with no housing mechanism (T011); supply chain disruption of goods (T001).",
+    "status": "active",
+    "introduced_by": "005_encode",
+    "nearest": [
+     "T011",
+     "T001"
+    ],
+    "distinct_test": "The named cause operates through the housing or rental market itself, not through general government blame (T011) or disruption of goods supply (T001)."
+   },
+   {
+    "id": "causal_factor:T017",
+    "label": "shipping_freight_costs",
+    "definition": "Rising shipping, freight, or transport costs are said to push up prices.",
+    "include": "Shipping prices going up, freight costs, transport costs rising, shipping costs passed on to consumers.",
+    "exclude": "Shipping delays or cargo backlogs that limit goods supply (T001); fuel or energy commodity price rises (T004).",
+    "status": "active",
+    "introduced_by": "008_encode",
+    "nearest": [
+     "T001",
+     "T004"
+    ],
+    "distinct_test": "Is the named driver the cost of moving goods (NEW1), rather than delayed or disrupted goods supply (T001) or the commodity price of fuel itself (T004)?"
+   },
+   {
+    "id": "causal_factor:T018",
+    "label": "sustainability_transition_costs",
+    "definition": "Businesses adopting sustainable or environmentally friendly practices are said to raise their costs and therefore prices.",
+    "include": "Businesses pushing sustainable procedures, green initiatives by firms, costs of climate or sustainability transition borne by companies.",
+    "exclude": "Government regulations or taxes imposed on business (T009); environmental events such as weather or disasters (T015).",
+    "status": "provisional",
+    "introduced_by": "008_encode",
+    "nearest": [
+     "T009",
+     "T015"
+    ],
+    "distinct_test": "Is the named driver voluntary business adoption of green practices (NEW2), rather than imposed regulation or tax (T009) or environmental events themselves (T015)?"
+   },
+   {
+    "id": "causal_factor:T019",
+    "label": "currency_weakness",
+    "definition": "A weakened US dollar or currency depreciation is said to push up prices and costs.",
+    "include": "Weakened dollar, dollar losing value, currency devaluation, exchange-rate decline raising import costs.",
+    "exclude": "Central bank money creation or interest rate policy (T003); commodity price rises (T004); government spending (T002).",
+    "status": "active",
+    "introduced_by": "010_encode",
+    "nearest": [
+     "T003",
+     "T004"
+    ],
+    "distinct_test": "Is the named mechanism the dollar's exchange value falling, rather than the quantity of money or the price of a specific commodity?"
+   },
+   {
+    "id": "causal_factor:T020",
+    "label": "infrastructure_inadequacy",
+    "definition": "Inadequate, aging, or underinvested physical infrastructure (roads, ports, rail, utilities) is named as a cause of rising prices.",
+    "include": "Infrastructure problems, aging roads or ports, inadequate transport or utility infrastructure.",
+    "exclude": "Shipping delays or cargo backlogs limiting goods supply (T001); government spending named as stimulus (T002); shipping or freight cost rises (T017).",
+    "status": "provisional",
+    "introduced_by": "011_encode",
+    "nearest": [
+     "T001",
+     "T017"
+    ],
+    "distinct_test": "Infrastructure inadequacy concerns the physical state of roads, ports, or utilities; T001 concerns goods disrupted in production or shipping, and T017 concerns the rising cost of shipping."
+   },
+   {
+    "id": "causal_factor:T021",
+    "label": "firm_cost_passthrough",
+    "definition": "Businesses raise prices to recover their own costs and pass them on to consumers, without a specific input cost or profit motive named.",
+    "include": "Stores raising prices to recoup costs, firms passing on costs, cost recovery pass-through without naming the cost.",
+    "exclude": "A named input cost such as wages, energy, shipping, or taxes (T007, T004, T017, T009); profit-motivated greed or gouging (T005); no mechanism at all (T012).",
+    "status": "active",
+    "introduced_by": "012_encode",
+    "nearest": [
+     "T005",
+     "T012",
+     "T007"
+    ],
+    "distinct_test": "Separates from T005 by motive (recovering costs rather than raising profit) and from T007 and T012 by whether a cost is named or left unspecified."
+   },
+   {
+    "id": "causal_factor:T022",
+    "label": "homelessness_social_crisis",
+    "definition": "Homelessness or related social conditions are named as a cause of rising inflation.",
+    "include": "Homeless people, homelessness, the homeless population.",
+    "exclude": "Rental housing supply or rent levels (T016); labor shortages or unemployment (T008); vague conditions with no mechanism (T012).",
+    "status": "provisional",
+    "introduced_by": "012_encode",
+    "nearest": [
+     "T016",
+     "T012"
+    ],
+    "distinct_test": "T016 concerns rental and housing market mechanics, whereas this value names the homeless population itself as the cause."
+   },
+   {
+    "id": "causal_factor:T023",
+    "label": "cryptocurrency",
+    "definition": "Cryptocurrencies or crypto-asset markets are named as a cause of rising inflation.",
+    "include": "Crypto, cryptocurrency, bitcoin, digital currencies, crypto speculation.",
+    "exclude": "Central bank money creation or interest rate policy (T003); weakening of the US dollar or currency depreciation (T019).",
+    "status": "provisional",
+    "introduced_by": "013_encode",
+    "nearest": [
+     "T019",
+     "T003"
+    ],
+    "distinct_test": "Concerns a privately issued digital asset, not the value or quantity of official government-issued money."
+   },
+   {
+    "id": "causal_factor:T024",
+    "label": "currency_strength",
+    "definition": "The strength or high value of the US dollar is named as a cause of rising inflation, with no weakening of the dollar stated.",
+    "include": "Strength of the dollar, a strong dollar named as a cause of inflation.",
+    "exclude": "A weakening dollar or currency depreciation (T019); general economic conditions with no mechanism (T012).",
+    "status": "provisional",
+    "introduced_by": "015_encode",
+    "nearest": [
+     "T019",
+     "T012"
+    ],
+    "distinct_test": "T019 is a weakening dollar raising import costs; this names dollar strength with no weakening direction stated."
+   },
+   {
+    "id": "causal_factor:T025",
+    "label": "trade_import_export_rates",
+    "definition": "Import or export rates, trade volumes, or trade flows are named as a cause of rising inflation, with no supply disruption or currency mechanism stated.",
+    "include": "Import and export rates, trade balance, imports and exports, import/export levels.",
+    "exclude": "Shipping delays or supply disruption limiting goods (T001); weakening dollar or currency depreciation (T019).",
+    "status": "active",
+    "introduced_by": "015_encode",
+    "nearest": [
+     "T001",
+     "T019"
+    ],
+    "distinct_test": "T001 names a disruption to production or shipping; this names trade flows themselves with no disruption stated."
+   },
+   {
+    "id": "causal_factor:T026",
+    "label": "national_debt_foreign_borrowing",
+    "definition": "Government borrowing, national debt, or reliance on foreign lenders is named as a cause of rising inflation or economic harm.",
+    "include": "US borrowing from other countries, national debt, deficits financed by foreign creditors, debt burden on the economy.",
+    "exclude": "Government spending that injects money into demand (T002); general government policy with no debt mechanism (T011); money creation by the central bank (T003).",
+    "status": "active",
+    "introduced_by": "016_encode",
+    "nearest": [
+     "T002",
+     "T011"
+    ],
+    "distinct_test": "Does the cause concern borrowing or debt owed to other countries (NEW1), rather than spending that adds demand (T002) or unspecified policy (T011)?"
+   },
+   {
+    "id": "causal_factor:T027",
+    "label": "business_technology_underinvestment",
+    "definition": "A lack of investment in small businesses, new technology, or productive capacity is named as a cause of rising prices.",
+    "include": "Lack of investment in small businesses, underinvestment in new technology, insufficient business or productive investment.",
+    "exclude": "Aging or inadequate physical infrastructure such as roads, ports, or utilities (T020); government spending named as stimulus (T002); vague conditions with no mechanism (T012).",
+    "status": "provisional",
+    "introduced_by": "016_encode",
+    "nearest": [
+     "T020",
+     "T011"
+    ],
+    "distinct_test": "Is the named shortfall investment in business and technology (NEW2) rather than physical infrastructure (T020) or government policy in general (T011)?"
+   },
+   {
+    "id": "causal_factor:T028",
+    "label": "healthcare_costs",
+    "definition": "Rising healthcare or medical costs are named as a cause of rising inflation.",
+    "include": "Healthcare costs, medical expenses, health care prices rising, 'healthcare etc'.",
+    "exclude": "Pandemic named as cause (T006); vague conditions with no mechanism (T012); wage increases (T007); generic firm cost pass-through with no named input (T021).",
+    "status": "provisional",
+    "introduced_by": "017_encode",
+    "nearest": [
+     "T021",
+     "T012",
+     "T007"
+    ],
+    "distinct_test": "Names healthcare or medical costs as the specific cost driver, whereas T021 names no input cost and T012 names no mechanism."
+   },
+   {
+    "id": "causal_factor:T029",
+    "label": "cyberattacks_ransomware",
+    "definition": "Cyberattacks, ransomware, or hacking incidents are named as a cause of rising inflation.",
+    "include": "Ransomware, cyberattacks, hacking, attacks on computer systems.",
+    "exclude": "Production or shipping disruption named without a cyber cause (T001); government action or inaction (T011).",
+    "status": "provisional",
+    "introduced_by": "019_encode",
+    "nearest": [
+     "T001",
+     "T011"
+    ],
+    "distinct_test": "Is the named cause a deliberate cyberattack on computer systems, rather than a physical supply or shipping disruption?"
+   },
+   {
+    "id": "causal_factor:T030",
+    "label": "supply_demand_imbalance",
+    "definition": "A general mismatch between supply and demand is named as the cause of higher prices, without naming a specific source of supply disruption or demand.",
+    "include": "Supply and demand in general, demand exceeding supply, too little supply for the demand, 'things cost more when there is more demand than supply'.",
+    "exclude": "A named supply disruption (T001), a named demand source such as spending or stimulus (T002), or a vague condition with no mechanism (T012).",
+    "status": "active",
+    "introduced_by": "021_encode",
+    "nearest": [
+     "T001",
+     "T002",
+     "T012"
+    ],
+    "distinct_test": "Names only an abstract supply-versus-demand imbalance, with neither the supply disruption nor the demand source specified."
+   },
+   {
+    "id": "causal_factor:T031",
+    "label": "consumer_behavior_shift",
+    "definition": "A change in how, where, or what consumers buy is named as a cause of rising prices.",
+    "include": "Shift in how people buy things, shift to online buying, changes in consumer purchasing habits.",
+    "exclude": "The amount of money or spending driving demand (T002); a vague economic condition with no mechanism (T012).",
+    "status": "active",
+    "introduced_by": "021_encode",
+    "nearest": [
+     "T002",
+     "T012"
+    ],
+    "distinct_test": "T002 concerns the volume of money or spending; this value concerns a change in the pattern or channel of purchasing."
+   },
+   {
+    "id": "causal_factor:T032",
+    "label": "weak_wages",
+    "definition": "Low, weak, or stagnant wage levels are named as a cause of rising inflation.",
+    "include": "Weak wages, low wages, stagnant wage growth named as a driver of inflation.",
+    "exclude": "Rising wages or labor costs pushing prices up (T007); labor shortages or unemployment (T008).",
+    "status": "active",
+    "introduced_by": "022_encode",
+    "nearest": [
+     "T007",
+     "T008"
+    ],
+    "distinct_test": "T007 says wages are rising and pushing prices up; NEW1 names low or weak wages as the cause without any claim that wages are rising."
+   },
+   {
+    "id": "causal_factor:T033",
+    "label": "interest_rates_unspecified",
+    "definition": "Interest rates are named as a cause of inflation without stating whether they are too low or too high.",
+    "include": "Interest rates named as a factor with no direction given.",
+    "exclude": "Central bank keeping rates too low or money printing (T003); rate hikes or monetary tightening named as the cause (T003 exclusion); debt or creditor mechanisms (T026).",
+    "status": "provisional",
+    "introduced_by": "022_encode",
+    "nearest": [
+     "T003",
+     "T026"
+    ],
+    "distinct_test": "T003 specifies that the Fed keeps rates too low or increases the money supply; NEW2 names interest rates generally with no direction stated."
+   },
+   {
+    "id": "causal_factor:T034",
+    "label": "stock_market_conditions",
+    "definition": "Stock market performance, stock prices, or financial market swings are named as a cause of rising inflation, without a geopolitical or war trigger stated.",
+    "include": "The stock market, stock prices, financial market performance, Wall Street.",
+    "exclude": "Market turmoil caused by a war or geopolitical event (T010); cryptocurrency markets (T023); central bank rate or money policy (T003, T033).",
+    "status": "provisional",
+    "introduced_by": "024_encode",
+    "nearest": [
+     "T010",
+     "T033",
+     "T012"
+    ],
+    "distinct_test": "T010 requires a war or geopolitical event as the trigger; NEW1 names the stock market itself as the cause."
+   },
+   {
+    "id": "causal_factor:T035",
+    "label": "media_coverage",
+    "definition": "The respondent says that media reporting or news coverage of shortages, prices, or economic problems is a cause of rising inflation.",
+    "include": "The media keeps showing or telling people about shortages; news coverage of prices or scarcity; media reporting driving inflation.",
+    "exclude": "Shortages or price rises named as economic facts with no media mechanism (T001, T004); a consumer's own buying behaviour (T031); vague conditions with no mechanism (T012).",
+    "status": "provisional",
+    "introduced_by": "026_encode",
+    "nearest": [
+     "T012",
+     "T031"
+    ],
+    "distinct_test": "The named mechanism is media reporting or coverage, not an economic condition or a change in consumers' own purchasing."
+   }
+  ],
+  "responsible_party": [
+   {
+    "id": "responsible_party:T001",
+    "label": "federal_government",
+    "definition": "The US government, the Biden administration, Congress, or politicians are blamed.",
+    "include": "Government, the administration, Biden, Congress, politicians, lawmakers, government policy as an actor.",
+    "exclude": "The Federal Reserve or central bank; businesses; foreign countries.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "The blamed actor is elected or federal government institutions other than the central bank."
+   },
+   {
+    "id": "responsible_party:T002",
+    "label": "federal_reserve",
+    "definition": "The Federal Reserve or central bank is blamed.",
+    "include": "The Fed, the Federal Reserve, the central bank, Powell.",
+    "exclude": "Federal government, Congress, or the administration.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The blamed actor is the independent central bank specifically."
+   },
+   {
+    "id": "responsible_party:T003",
+    "label": "businesses_corporations",
+    "definition": "Companies, corporations, or sellers are blamed.",
+    "include": "Businesses, corporations, companies, retailers, manufacturers, sellers, employers.",
+    "exclude": "Consumers or the public; government or the Fed; foreign suppliers named as countries.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001",
+     "T002"
+    ],
+    "distinct_test": "The blamed actor is private sector firms, not public institutions."
+   },
+   {
+    "id": "responsible_party:T004",
+    "label": "foreign_global",
+    "definition": "Foreign countries, global markets, or world events are blamed.",
+    "include": "China, Russia, Ukraine war, other countries, global markets, world events, international supply.",
+    "exclude": "US companies or US government actors, even when the problem originates abroad.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "The blamed actor is outside the US or is an external global force."
+   },
+   {
+    "id": "responsible_party:T005",
+    "label": "consumers_public",
+    "definition": "Ordinary people or consumers are blamed, for example for spending too much.",
+    "include": "People, consumers, Americans spending too much, the public's demand.",
+    "exclude": "Businesses or government; general 'everyone' blame for pandemic effects that names no behaviour.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003",
+     "T004"
+    ],
+    "distinct_test": "The blamed actor is ordinary households or individual buyers."
+   },
+   {
+    "id": "responsible_party:T006",
+    "label": "wealthy_individuals",
+    "definition": "The rich or wealthy people as a class are blamed for raising prices or seeking more money.",
+    "include": "The rich, wealthy people, the wealthy wanting more.",
+    "exclude": "Companies or businesses (T003); ordinary people or consumers (T005); federal government or the Fed.",
+    "status": "provisional",
+    "introduced_by": "015_encode",
+    "nearest": [
+     "T003",
+     "T005"
+    ],
+    "distinct_test": "T003 covers companies and sellers and T005 covers ordinary people and consumers; this blames wealthy individuals as a group, not as companies or as ordinary consumers."
+   }
+  ]
+ },
+ "graph": {
+  "answers": 700,
+  "uncodable": 6,
+  "groups": null,
+  "statements": 1596,
+  "nodes": [
+   {
+    "facet": "causal_factor",
+    "term": "T001",
+    "label": "supply_chain_shortages",
+    "status": "active",
+    "respondents": 244
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T006",
+    "label": "pandemic_general",
+    "status": "active",
+    "respondents": 220
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T002",
+    "label": "demand_stimulus_spending",
+    "status": "active",
+    "respondents": 181
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T008",
+    "label": "labor_workforce_issues",
+    "status": "active",
+    "respondents": 166
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T004",
+    "label": "energy_commodity_prices",
+    "status": "active",
+    "respondents": 155
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T011",
+    "label": "government_policy_unspecified",
+    "status": "active",
+    "respondents": 141
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T005",
+    "label": "corporate_greed_markups",
+    "status": "active",
+    "respondents": 81
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T010",
+    "label": "geopolitical_market_uncertainty",
+    "status": "active",
+    "respondents": 73
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T012",
+    "label": "no_specific_cause",
+    "status": "active",
+    "respondents": 61
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T003",
+    "label": "money_printing_low_rates",
+    "status": "active",
+    "respondents": 44
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T007",
+    "label": "wage_labor_costs",
+    "status": "active",
+    "respondents": 42
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T021",
+    "label": "firm_cost_passthrough",
+    "status": "active",
+    "respondents": 21
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T030",
+    "label": "supply_demand_imbalance",
+    "status": "active",
+    "respondents": 21
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T009",
+    "label": "tax_regulatory_costs",
+    "status": "active",
+    "respondents": 17
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T013",
+    "label": "immigration_border_policy",
+    "status": "active",
+    "respondents": 14
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T025",
+    "label": "trade_import_export_rates",
+    "status": "active",
+    "respondents": 13
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T017",
+    "label": "shipping_freight_costs",
+    "status": "active",
+    "respondents": 12
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T016",
+    "label": "housing_rental_market",
+    "status": "active",
+    "respondents": 9
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T026",
+    "label": "national_debt_foreign_borrowing",
+    "status": "active",
+    "respondents": 9
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T015",
+    "label": "natural_environmental_events",
+    "status": "active",
+    "respondents": 8
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T031",
+    "label": "consumer_behavior_shift",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T032",
+    "label": "weak_wages",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T019",
+    "label": "currency_weakness",
+    "status": "active",
+    "respondents": 3
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T018",
+    "label": "sustainability_transition_costs",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T034",
+    "label": "stock_market_conditions",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T014",
+    "label": "industry_concentration",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T020",
+    "label": "infrastructure_inadequacy",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T022",
+    "label": "homelessness_social_crisis",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T023",
+    "label": "cryptocurrency",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T024",
+    "label": "currency_strength",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T027",
+    "label": "business_technology_underinvestment",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T028",
+    "label": "healthcare_costs",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T029",
+    "label": "cyberattacks_ransomware",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T033",
+    "label": "interest_rates_unspecified",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "causal_factor",
+    "term": "T035",
+    "label": "media_coverage",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T001",
+    "label": "federal_government",
+    "status": "active",
+    "respondents": 256
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T004",
+    "label": "foreign_global",
+    "status": "active",
+    "respondents": 90
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T003",
+    "label": "businesses_corporations",
+    "status": "active",
+    "respondents": 90
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T005",
+    "label": "consumers_public",
+    "status": "active",
+    "respondents": 39
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T002",
+    "label": "federal_reserve",
+    "status": "active",
+    "respondents": 15
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T006",
+    "label": "wealthy_individuals",
+    "status": "provisional",
+    "respondents": 1
+   }
+  ],
+  "edges": [
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T011",
+    "target": "responsible_party:T001",
+    "source_label": "government_policy_unspecified",
+    "target_label": "federal_government",
+    "respondents": 134
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T002",
+    "target": "responsible_party:T001",
+    "source_label": "demand_stimulus_spending",
+    "target_label": "federal_government",
+    "respondents": 97
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T005",
+    "target": "responsible_party:T003",
+    "source_label": "corporate_greed_markups",
+    "target_label": "businesses_corporations",
+    "respondents": 72
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T004",
+    "target": "responsible_party:T001",
+    "source_label": "energy_commodity_prices",
+    "target_label": "federal_government",
+    "respondents": 64
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T010",
+    "target": "responsible_party:T004",
+    "source_label": "geopolitical_market_uncertainty",
+    "target_label": "foreign_global",
+    "respondents": 60
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T008",
+    "target": "responsible_party:T001",
+    "source_label": "labor_workforce_issues",
+    "target_label": "federal_government",
+    "respondents": 24
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T004",
+    "target": "responsible_party:T004",
+    "source_label": "energy_commodity_prices",
+    "target_label": "foreign_global",
+    "respondents": 23
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T002",
+    "target": "responsible_party:T005",
+    "source_label": "demand_stimulus_spending",
+    "target_label": "consumers_public",
+    "respondents": 22
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T003",
+    "target": "responsible_party:T001",
+    "source_label": "money_printing_low_rates",
+    "target_label": "federal_government",
+    "respondents": 19
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T003",
+    "target": "responsible_party:T002",
+    "source_label": "money_printing_low_rates",
+    "target_label": "federal_reserve",
+    "respondents": 15
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T008",
+    "target": "responsible_party:T005",
+    "source_label": "labor_workforce_issues",
+    "target_label": "consumers_public",
+    "respondents": 13
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T009",
+    "target": "responsible_party:T001",
+    "source_label": "tax_regulatory_costs",
+    "target_label": "federal_government",
+    "respondents": 11
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T001",
+    "target": "responsible_party:T001",
+    "source_label": "supply_chain_shortages",
+    "target_label": "federal_government",
+    "respondents": 11
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T021",
+    "target": "responsible_party:T003",
+    "source_label": "firm_cost_passthrough",
+    "target_label": "businesses_corporations",
+    "respondents": 11
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T013",
+    "target": "responsible_party:T001",
+    "source_label": "immigration_border_policy",
+    "target_label": "federal_government",
+    "respondents": 7
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T001",
+    "target": "responsible_party:T003",
+    "source_label": "supply_chain_shortages",
+    "target_label": "businesses_corporations",
+    "respondents": 6
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T026",
+    "target": "responsible_party:T001",
+    "source_label": "national_debt_foreign_borrowing",
+    "target_label": "federal_government",
+    "respondents": 6
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T007",
+    "target": "responsible_party:T003",
+    "source_label": "wage_labor_costs",
+    "target_label": "businesses_corporations",
+    "respondents": 5
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T007",
+    "target": "responsible_party:T001",
+    "source_label": "wage_labor_costs",
+    "target_label": "federal_government",
+    "respondents": 4
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T001",
+    "target": "responsible_party:T004",
+    "source_label": "supply_chain_shortages",
+    "target_label": "foreign_global",
+    "respondents": 4
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T025",
+    "target": "responsible_party:T004",
+    "source_label": "trade_import_export_rates",
+    "target_label": "foreign_global",
+    "respondents": 3
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T004",
+    "target": "responsible_party:T003",
+    "source_label": "energy_commodity_prices",
+    "target_label": "businesses_corporations",
+    "respondents": 2
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T005",
+    "target": "responsible_party:T005",
+    "source_label": "corporate_greed_markups",
+    "target_label": "consumers_public",
+    "respondents": 2
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T025",
+    "target": "responsible_party:T001",
+    "source_label": "trade_import_export_rates",
+    "target_label": "federal_government",
+    "respondents": 2
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T004",
+    "target": "responsible_party:T005",
+    "source_label": "energy_commodity_prices",
+    "target_label": "consumers_public",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T016",
+    "target": "responsible_party:T001",
+    "source_label": "housing_rental_market",
+    "target_label": "federal_government",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T018",
+    "target": "responsible_party:T003",
+    "source_label": "sustainability_transition_costs",
+    "target_label": "businesses_corporations",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T002",
+    "target": "responsible_party:T002",
+    "source_label": "demand_stimulus_spending",
+    "target_label": "federal_reserve",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T007",
+    "target": "responsible_party:T005",
+    "source_label": "wage_labor_costs",
+    "target_label": "consumers_public",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T016",
+    "target": "responsible_party:T005",
+    "source_label": "housing_rental_market",
+    "target_label": "consumers_public",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T006",
+    "target": "responsible_party:T004",
+    "source_label": "pandemic_general",
+    "target_label": "foreign_global",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T005",
+    "target": "responsible_party:T006",
+    "source_label": "corporate_greed_markups",
+    "target_label": "wealthy_individuals",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T013",
+    "target": "responsible_party:T004",
+    "source_label": "immigration_border_policy",
+    "target_label": "foreign_global",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T008",
+    "target": "responsible_party:T003",
+    "source_label": "labor_workforce_issues",
+    "target_label": "businesses_corporations",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T017",
+    "target": "responsible_party:T003",
+    "source_label": "shipping_freight_costs",
+    "target_label": "businesses_corporations",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T017",
+    "target": "responsible_party:T001",
+    "source_label": "shipping_freight_costs",
+    "target_label": "federal_government",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T006",
+    "target": "responsible_party:T001",
+    "source_label": "pandemic_general",
+    "target_label": "federal_government",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T005",
+    "target": "responsible_party:T004",
+    "source_label": "corporate_greed_markups",
+    "target_label": "foreign_global",
+    "respondents": 1
+   },
+   {
+    "relation": "factor_attributed_to_party",
+    "name": "is attributed to",
+    "source": "causal_factor:T025",
+    "target": "responsible_party:T003",
+    "source_label": "trade_import_export_rates",
+    "target_label": "businesses_corporations",
+    "respondents": 1
+   }
+  ]
+ },
+ "examples": {
+  "causal_factor:T006": [
+   "Covid and war",
+   "The pandemic.",
+   "The issues with Covid"
+  ],
+  "causal_factor:T002": [
+   "Excessive govt spending",
+   "Joe Biden's massive spending plans.",
+   "Just the increase in fertility this year"
+  ],
+  "responsible_party:T001": [
+   "Joe Biden",
+   "our new president",
+   "Excessive govt spending"
+  ],
+  "causal_factor:T001": [
+   "lack of goods being produced.",
+   "delivery chain, demand and covid",
+   "the supply chain shortages and lack of labor"
+  ],
+  "causal_factor:T012": [
+   "NONE",
+   "more",
+   "none"
+  ],
+  "causal_factor:T004": [
+   "food and gas,oil prices!",
+   "High gas prices and lack of supplies.",
+   "the gas prices, and things in that such"
+  ],
+  "responsible_party:T004": [
+   "Ukraine invasion, not sure",
+   "The Russian invasion into Ukraine",
+   "The war in the Ukraine caused it."
+  ],
+  "causal_factor:T011": [
+   "Joe Biden",
+   "our new president",
+   "A Democrat is in office."
+  ],
+  "causal_factor:T008": [
+   "shutting down jobs, and raising wages. the price of gas",
+   "Lack of employees, lack of production, transportation issues.",
+   "I feel that the pandemic has caused inflation to happen because people were out of work"
+  ],
+  "causal_factor:T003": [
+   "it seems like money.",
+   "printing too much money",
+   "increased money supply and rising wages"
+  ],
+  "causal_factor:T010": [
+   "Ukraine invasion, not sure",
+   "The Russian invasion into Ukraine",
+   "The war in the Ukraine caused it."
+  ],
+  "causal_factor:T005": [
+   "greed",
+   "Greed.",
+   "Greed, freed, and more greed."
+  ],
+  "responsible_party:T003": [
+   "greed, labor rising, fuel rising",
+   "big cooperations wanting to maximize profits during the pandemic",
+   "the greedy corporation's and the government are trying to get rich"
+  ],
+  "responsible_party:T005": [
+   "alot more people are spending more moen on the things",
+   "People scrambling in 2021 to purchase all sorts of goods as well as real estate that were in limited supply.",
+   "i think what caused the inflation rate was people using money too much. the government is also printing a lot of money and that can contribute to inflation."
+  ],
+  "causal_factor:T021": [
+   "the increase of money it takes to make an item",
+   "The cost of wholesale goods. The increased cost of labor,",
+   "Because of the increase in production costs, unemployment and the effect of COVID-19 on the whole world economy"
+  ],
+  "causal_factor:T019": [
+   "Inflation has increased because the dollar gets weaker over time."
+  ],
+  "causal_factor:T017": [
+   "Increased shipping to the us and the shortage of truck drivers."
+  ],
+  "causal_factor:T007": [
+   "I feel rising wages has contributed in the increase of the inflation rate. In addition, various changes in policy and regulation put forth to the rise in a considerable way.",
+   "Factors that cause the inflation rate to increase is an increase in minimum wage, requiring companies to pay more and therefore compensating by increasing prices. Also supply and demand issues can cause the increase in the inflation rate"
+  ],
+  "causal_factor:T028": [
+   "healthcare etc cause the total increased completely I believe"
+  ],
+  "causal_factor:T009": [
+   "Taxes, supply chains, food shortages and stocks"
+  ],
+  "causal_factor:T030": [
+   "supply, demand, people not working",
+   "Inflation is due to supply and demand in my opinion.",
+   "my best guess would be supply and demand. due to having to be indoors and couped up from covid everyone is now spending money friviolously"
+  ],
+  "causal_factor:T016": [
+   "rising home prices",
+   "it is caused by an increase in the number of housing , weak wages , an increase in imports and a lack of exports"
+  ],
+  "causal_factor:T015": [
+   "Climate change and the high gas prices."
+  ],
+  "causal_factor:T025": [
+   "i think just gotting products from overseas and the war with russia"
+  ],
+  "responsible_party:T002": [
+   "Increase in all the money printing by the fed."
+  ],
+  "causal_factor:T026": [
+   "More debt and untrust",
+   "the actions of the administration to increase the national debt and to switch away from fossil fuels with no apparent plan and no gradual evolution caused shortages and market conditions that caused terrible inflation"
+  ]
+ },
+ "uncodable_top": [
+  {
+   "text": "good morning and i hope you",
+   "n": 1
+  },
+  {
+   "text": "?",
+   "n": 1
+  },
+  {
+   "text": "okay.",
+   "n": 1
+  },
+  {
+   "text": "it is so good for me",
+   "n": 1
+  },
+  {
+   "text": "harbor capital",
+   "n": 1
+  }
+ ],
+ "statements_per_answer": {
+  "1": 203,
+  "2": 239,
+  "3": 154,
+  "4": 57,
+  "5": 30,
+  "6": 6,
+  "7": 2,
+  "8": 2,
+  "9": 1
+ },
+ "governance_log": [
+  {
+   "facet": "causal_factor",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T001",
+   "label": "supply_chain_shortages",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T002",
+   "label": "demand_stimulus_spending",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T003",
+   "label": "money_printing_low_rates",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T004",
+   "label": "energy_commodity_prices",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T005",
+   "label": "corporate_greed_markups",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T08:14:35",
+   "note": "schema"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T006",
+   "label": "pandemic_general",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T007",
+   "label": "wage_labor_costs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T008",
+   "label": "labor_workforce_issues",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T009",
+   "label": "tax_regulatory_costs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T010",
+   "label": "geopolitical_market_uncertainty",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T011",
+   "label": "government_policy_unspecified",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T012",
+   "label": "no_specific_cause",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:15:43",
+   "term": "T013",
+   "label": "immigration_border_policy",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T004",
+   "evidence": {
+    "respondents": 6
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T002",
+   "evidence": {
+    "respondents": 10
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T006",
+   "evidence": {
+    "respondents": 6
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T001",
+   "evidence": {
+    "respondents": 12
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T007",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T008",
+   "evidence": {
+    "respondents": 6
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T011",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:16:16",
+   "term": "T014",
+   "label": "industry_concentration",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:16:16",
+   "term": "T003",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:16:16",
+   "term": "T010",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:16:16",
+   "term": "T012",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:16:16",
+   "term": "T005",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:17:05",
+   "term": "T015",
+   "label": "natural_environmental_events",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "003_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:17:05",
+   "term": "T009",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:18:23",
+   "term": "T016",
+   "label": "housing_rental_market",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "005_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:18:23",
+   "term": "T013",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:20:25",
+   "term": "T017",
+   "label": "shipping_freight_costs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "008_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:20:25",
+   "term": "T018",
+   "label": "sustainability_transition_costs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "008_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:30:56",
+   "term": "T019",
+   "label": "currency_weakness",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "010_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:31:48",
+   "term": "T020",
+   "label": "infrastructure_inadequacy",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "011_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:32:33",
+   "term": "T021",
+   "label": "firm_cost_passthrough",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "012_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:32:33",
+   "term": "T022",
+   "label": "homelessness_social_crisis",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "012_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:32:33",
+   "term": "T015",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:33:24",
+   "term": "T023",
+   "label": "cryptocurrency",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "013_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:33:24",
+   "term": "T021",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:34:12",
+   "term": "T017",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:35:15",
+   "term": "T024",
+   "label": "currency_strength",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "015_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:35:15",
+   "term": "T025",
+   "label": "trade_import_export_rates",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "015_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:35:15",
+   "term": "T016",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:35:15",
+   "term": "T019",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:36:10",
+   "term": "T026",
+   "label": "national_debt_foreign_borrowing",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "016_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:36:10",
+   "term": "T027",
+   "label": "business_technology_underinvestment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "016_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:37:03",
+   "term": "T028",
+   "label": "healthcare_costs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "017_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:37:47",
+   "term": "T025",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:37:47",
+   "term": "T026",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:38:18",
+   "term": "T029",
+   "label": "cyberattacks_ransomware",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "019_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:39:42",
+   "term": "T030",
+   "label": "supply_demand_imbalance",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "021_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:39:42",
+   "term": "T031",
+   "label": "consumer_behavior_shift",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "021_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:39:42",
+   "term": "T030",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:40:22",
+   "term": "T032",
+   "label": "weak_wages",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "022_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:40:22",
+   "term": "T033",
+   "label": "interest_rates_unspecified",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "022_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:41:28",
+   "term": "T034",
+   "label": "stock_market_conditions",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "024_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:42:11",
+   "term": "T032",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:43:03",
+   "term": "T035",
+   "label": "media_coverage",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "026_encode"
+  },
+  {
+   "facet": "causal_factor",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:43:03",
+   "term": "T031",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T001",
+   "label": "federal_government",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T002",
+   "label": "federal_reserve",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T003",
+   "label": "businesses_corporations",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T004",
+   "label": "foreign_global",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T08:14:35",
+   "term": "T005",
+   "label": "consumers_public",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T08:14:35",
+   "note": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:15:43",
+   "term": "T001",
+   "evidence": {
+    "respondents": 13
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:16:16",
+   "term": "T004",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:16:16",
+   "term": "T005",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:16:16",
+   "term": "T003",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T08:17:05",
+   "term": "T002",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T08:35:15",
+   "term": "T006",
+   "label": "wealthy_individuals",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "015_encode"
+  }
+ ],
+ "steps": 28
+}

@@ -62,6 +62,15 @@ Medoid scores (mean matched similarity): 0.79, 0.85, 0.83, 0.81, 0.79.
   - population or household finances (2).
 - [reader note] The checker did not name cause-to-cause chains as a recurring missed point, even though nearly half the answers contain one by the authors' coding. One reading is that a checker shown a "cause, actor" encoding does not look for chains. Step F's chain recall measures this directly against the human reference.
 
+## Scale-up to 700 dev answers (plan 13.5)
+
+Run 4 is run 1 continued along the same order, with the same schema and vocabulary (`H9_narr_dev700.json`, on the site). It is descriptive only.
+
+- **Encoding:** 1,596 statements from 700 answers (2.3 per answer). 6 answers were uncodable, and no codes were dropped.
+- **Values:** `causal_factor` grew from 18 to 35 values, of which 23 are active (used by at least 3 respondents). The 17 added after the first 200 answers are mostly rare: for example a weak or strong dollar, the national debt, trade balance, cost pass-through by firms, a general supply-and-demand imbalance, consumer behaviour, stock markets, the media. `responsible_party` gained one value.
+- **Cost:** 372 k tokens over 20 calls, about 740 per answer.
+- **No new review:** the facet review (section C) was not rerun on the 700.
+
 ## Cost, steps A–C
 
 | Step | Calls | Tokens |
