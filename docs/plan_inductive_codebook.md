@@ -189,3 +189,35 @@ Written before any LLM call of this run and before any look at `map` or `test` c
 - The earlier pilot schema is kept as `H9_schema_bes_v2_pilot.json`.
 
 **Deviation during the run (2026-12-04): interval method.** A smoke test of the scorer on B1 and B2 showed percentile bootstrap intervals for AMI lying almost entirely above the point estimate. Resampling respondents with replacement duplicates answers, and that inflates AMI. All intervals (recovery share, AMI, paired differences) are therefore point ± 1.96 × the bootstrap SD over the same 1,000 resamples (200 for AMI). The change was made after seeing B1 and B2 scores but before any H8 or H9 score existed. It changes interval widths only, not point estimates or decisions.
+
+## 13. H9 with a split review, retested on fresh BES data (addendum, 2026-12-04)
+
+Written before any code or LLM call for it.
+
+**Why.** In section 12, H9's issue facet beat every method on category recovery but lost to B1 on AMI. The per-category scores point to one cause: a broad starter value (`cost_of_living_economy`) that BES splits into its two largest categories, and H9 has no step that splits a crowded value. This idea came from looking at the `test` results, so it is tested only on data that has not been used: BES `rest`.
+
+**Method H9s = H9 run 1 plus one split review.** It starts from H9 run 1's finished `dev` vocabulary (schema medoid r4). One pass over every facet:
+1. **Candidates (label-free, H8's rule).** A live value used by at least 40 `dev` answers is a candidate if the bge-small embeddings of its answers' distinct texts (weighted by count) split cleanly in two: k-means k = 2, silhouette ≥ 0.25.
+2. **Decision.** Each candidate goes to a fresh tool-less Haiku call with:
+   - the value's label and definition;
+   - the facet's other values;
+   - up to 8 of the most frequent `dev` texts from each cluster.
+
+   The call decides `keep`, or `split` into 2–4 new values, each with a label and definition. The new values must jointly cover the old one.
+3. **Accepted splits.** The old value is retired and its parts become active values of the same facet. There is no further review and no re-encoding of `dev`.
+
+**Fresh evaluation data.** A random 10,000 answers from BES `rest` (seed 20261205). `rest` is respondent-disjoint from `dev`, `map` and `test`, and was never used for any choice.
+
+**Tagging.**
+- H9s frozen-encodes `map` and the fresh sample with the qgraph frozen prompt, as in section 12.
+- H9 (no split review) and B1 reuse their section 12 tags for any text already tagged, with the same frozen codebook and prompt. Only texts new in the fresh sample are tagged.
+- The mapping to BES categories is fixed on `map`, as before.
+
+**Outcomes and rule.**
+- The section 12 scorer, with the fresh sample in place of `test`: recovery share (F1 ≥ 0.5) and AMI at the 47-category level. Bootstrap-SE intervals by respondent; paired differences on the same resamples.
+- **Prediction:** H9s matches or beats B1 on AMI and still beats B1 on recovery.
+- **Rule:** the split review "works" if H9s beats B1 on both primary outcomes at 47 categories (point estimates). It is "clear" if both paired intervals exclude 0.
+- **Also reported:**
+  - H9 against B1 on the fresh sample, as a replication of section 12;
+  - H9s against H9, showing what the split review alone changes;
+  - which values were split.
