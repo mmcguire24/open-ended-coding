@@ -179,7 +179,8 @@ function renderGraph() {
   $('#qg-intent').textContent = 'Intent: ' + s.intent;
   $('#qg-facets').innerHTML = s.facets.map(f => `<div class="qg-facet"><b>${esc(f.name)}</b><span class="card-id">${esc(f.id)} · ${f.cardinality === 'one' ? 'every statement' : 'optional'}</span><p>${esc(f.captures)}</p><p><i>Distinct because:</i> ${esc(f.distinct_test)}</p></div>`).join('')
     + `<div class="qg-rel"><strong>Relations:</strong> ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}<br><strong>One statement:</strong> ${esc(s.statement_rule)}<br><strong>This run:</strong> ${QG.graph.statements} statements from ${QG.answers - QG.graph.uncodable} coded answers; ${QG.graph.uncodable} answers uncodable.</div>`;
-  $('#qg-legend').innerHTML = s.relations.map((r, i) => `<span><i style="background:${REL_COLORS[i]}"></i>${esc(r.from)} ${esc(r.name)} ${esc(r.to)}</span>`).join('');
+  $('#qg-legend').innerHTML = s.facets.map((f, i) => `<span><i class="dot" style="background:${REL_COLORS[i % REL_COLORS.length]}"></i>${esc(f.name)}</span>`).join('')
+    + `<span class="rel-note">Lines: ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}</span>`;
   drawGraph();
   $('#qg-rows').innerHTML = QG.graph.edges.slice(0, 40).map(e => `<tr><td>${e.respondents}</td><td>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</td></tr>`).join('');
   bindValueLinks('#qg-rows');
@@ -187,33 +188,74 @@ function renderGraph() {
 }
 
 function drawGraph() {
+  // Force-directed network: one dot per facet value, coloured by facet; lines join values held in the same
+  // statement by a schema relation. The layout is deterministic (fixed start, fixed number of steps).
   const s = QG.schema, min = +$('#qg-min').value;
-  // the facet with most relations goes in the middle column
-  const deg = f => s.relations.filter(r => r.from === f.id || r.to === f.id).length;
-  const fac = [...s.facets].sort((a, b) => deg(b) - deg(a));
-  const cols = fac.length === 3 ? [fac[1], fac[0], fac[2]] : fac;
-  const W = 1040, top = 40, step = 34, padX = 235;
-  const colX = i => cols.length === 1 ? W / 2 : padX + i * (W - 2 * padX) / (cols.length - 1);
-  const pos = {};
-  let H = 0;
-  cols.forEach((f, i) => {
-    const vals = (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0).sort((a, b) => qN(b.id) - qN(a.id));
-    vals.forEach((v, j) => { pos[v.id] = { x: colX(i), y: top + 16 + j * step, side: i === 0 ? -1 : i === cols.length - 1 ? 1 : 0 }; });
-    H = Math.max(H, top + 16 + vals.length * step);
+  const fcol = Object.fromEntries(s.facets.map((f, i) => [f.id, REL_COLORS[i % REL_COLORS.length]]));
+  const W = 1040, H = 660, maxN = Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
+  const nodes = [];
+  s.facets.forEach((f, fi) => {
+    const vals = (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0);
+    const ang = 2 * Math.PI * fi / s.facets.length;
+    vals.forEach((v, j) => nodes.push({ id: v.id, f: f.id, n: qN(v.id), r: 4 + 15 * Math.sqrt(qN(v.id) / maxN),
+      x: Math.cos(ang) * 260 + Math.cos(j * 2.4) * (20 + 9 * j), y: Math.sin(ang) * 200 + Math.sin(j * 2.4) * (20 + 9 * j) }));
   });
-  const edges = QG.graph.edges.filter(e => e.respondents >= min && pos[e.source] && pos[e.target]);
-  const maxE = Math.max(1, ...QG.graph.edges.map(e => e.respondents)), maxN = Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
-  const relIdx = Object.fromEntries(s.relations.map((r, i) => [r.id, i]));
-  const path = (a, b) => { const mx = (a.x + b.x) / 2; return `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`; };
-  let g = `<svg viewBox="0 0 ${W} ${H + 10}" width="100%" role="img" aria-label="Graph of facet values and relations">`;
-  cols.forEach((f, i) => { g += `<text class="col" x="${colX(i)}" y="18" text-anchor="middle">${esc(f.name.toUpperCase())}</text>`; });
+  const idx = Object.fromEntries(nodes.map((n, i) => [n.id, i]));
+  const all = QG.graph.edges.filter(e => e.source in idx && e.target in idx);
+  const maxE = Math.max(1, ...all.map(e => e.respondents));
+  for (let it = 0, T = 40; it < 500; it++, T *= 0.992) {
+    const dx = nodes.map(() => 0), dy = nodes.map(() => 0);
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], x = a.x - b.x, y = a.y - b.y, d = Math.max(1, Math.hypot(x, y));
+      const gap = a.r + b.r + 34, f = 5200 / (d * d) + (d < gap ? (gap - d) * 0.6 : 0);
+      dx[i] += x / d * f; dy[i] += y / d * f; dx[j] -= x / d * f; dy[j] -= y / d * f;
+    }
+    all.forEach(e => {
+      const i = idx[e.source], j = idx[e.target], a = nodes[i], b = nodes[j];
+      const x = b.x - a.x, y = b.y - a.y, d = Math.max(1, Math.hypot(x, y));
+      const f = (d - 90) * 0.02 * (0.4 + Math.log1p(e.respondents) / Math.log1p(maxE));
+      dx[i] += x / d * f; dy[i] += y / d * f; dx[j] -= x / d * f; dy[j] -= y / d * f;
+    });
+    nodes.forEach((n, i) => {
+      dx[i] -= n.x * 0.012; dy[i] -= n.y * 0.016;
+      const m = Math.hypot(dx[i], dy[i]), k = m > T ? T / m : 1;
+      n.x += dx[i] * k; n.y += dy[i] * k;
+    });
+  }
+  // fit into the frame, leaving room for labels on the right
+  const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((W - 260) / Math.max(1, x1 - x0), (H - 60) / Math.max(1, y1 - y0));
+  nodes.forEach(n => { n.x = 40 + (n.x - x0) * sc; n.y = 30 + (n.y - y0) * sc; });
+  const edges = all.filter(e => e.respondents >= min);
+  const path = (a, b) => {
+    const mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.12;
+    return `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+  };
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Network of facet values: dots coloured by facet, lines join values that respondents put in the same statement">`;
   edges.forEach(e => {
-    g += `<path class="e" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="${path(pos[e.source], pos[e.target])}" stroke="${REL_COLORS[relIdx[e.relation]] || '#999'}" stroke-width="${(1.5 + 9 * e.respondents / maxE).toFixed(1)}"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
+    const a = nodes[idx[e.source]], b = nodes[idx[e.target]];
+    g += `<path class="e" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="${path(a, b)}" stroke="#8a9aa3" stroke-width="${(1 + 8 * e.respondents / maxE).toFixed(1)}"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
   });
-  Object.entries(pos).forEach(([id, p]) => {
-    const v = qVal(id), n = qN(id), r = 4 + 13 * Math.sqrt(n / maxN);
-    const tx = p.side < 0 ? p.x - r - 6 : p.x + r + 6, anchor = p.side < 0 ? 'end' : 'start';
-    g += `<g class="n" data-v="${esc(id)}" tabindex="0"><circle cx="${p.x}" cy="${p.y}" r="${r.toFixed(1)}" fill="${v.status === 'active' ? '#4c9385' : '#d1a45c'}" stroke="#fff" stroke-width="2"/><text x="${tx}" y="${p.y + 4}" text-anchor="${anchor}">${esc(qLabel(v.label))} · ${n}</text><title>${esc(qLabel(v.label))}: ${n} respondents (${v.status})</title></g>`;
+  // labels: largest values first; skip a label that would overlap one already placed or a dot (name stays in the tooltip)
+  const boxes = [], lab = {};
+  [...nodes].sort((a, b) => b.n - a.n).forEach(n => {
+    const t = `${qLabel(qVal(n.id).label)} · ${n.n}`, w = t.length * 6.1;
+    for (const side of [1, -1, 2, -2]) {      // right of the dot, left, above, below
+      const bx = Math.abs(side) === 2 ? { x: n.x - w / 2, y: side > 0 ? n.y - n.r - 18 : n.y + n.r + 3, w, h: 15 }
+        : { x: side > 0 ? n.x + n.r + 4 : n.x - n.r - 4 - w, y: n.y - 8, w, h: 15 };
+      const hitBox = boxes.some(o => bx.x < o.x + o.w && o.x < bx.x + bx.w && bx.y < o.y + o.h && o.y < bx.y + bx.h);
+      const hitDot = nodes.some(m => m !== n && Math.hypot(m.x - Math.max(bx.x, Math.min(m.x, bx.x + w)), m.y - Math.max(bx.y, Math.min(m.y, bx.y + 15))) < m.r + 2);
+      if (!hitBox && !hitDot && bx.x > 0 && bx.x + w < W) { boxes.push(bx); lab[n.id] = { t, side }; break; }
+    }
+  });
+  nodes.forEach(n => {
+    const v = qVal(n.id);
+    g += `<g class="n" data-v="${esc(n.id)}" tabindex="0"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${fcol[n.f]}" fill-opacity="${v.status === 'active' ? 1 : 0.45}" stroke="#fff" stroke-width="2"/>`
+      + (lab[n.id] ? (({ t, side }) => Math.abs(side) === 2
+          ? `<text x="${n.x.toFixed(1)}" y="${(side > 0 ? n.y - n.r - 6 : n.y + n.r + 14).toFixed(1)}" text-anchor="middle">${esc(t)}</text>`
+          : `<text x="${(n.x + side * (n.r + 4)).toFixed(1)}" y="${(n.y + 4).toFixed(1)}" text-anchor="${side > 0 ? 'start' : 'end'}">${esc(t)}</text>`)(lab[n.id]) : '')
+      + `<title>${esc(qLabel(v.label))} (${esc(n.f)}): ${n.n} respondents, ${esc(v.status)}</title></g>`;
   });
   $('#qg-svg').innerHTML = g + '</svg>';
   $$('#qg-svg .n').forEach(n => { n.onclick = () => go(n.dataset.v); n.onkeydown = ev => { if (ev.key === 'Enter') go(n.dataset.v); }; });

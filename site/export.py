@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
+    ("h9anesE", "docs/results/H9_anes_heldout200.md", "H9 question graph", "ANES held-out: question-only vs revised schema"),
+    ("h9anes", "docs/results/H9_anes_review.md", "H9 question graph", "ANES 2020: schema stability, facet review, revision"),
     ("h9v2", "docs/results/H9_nhs_v2_run100.md", "H9 question graph", "H9 run 2: schema v2 on the same 100 answers"),
     ("h9pilot", "docs/results/H9_nhs_pilot300.md", "H9 question graph", "H9 pilot: graph from the question, 300 NHS answers"),
     ("h9plan", "docs/plan_question_graph.md", "H9 question graph", "Plan H9: a relational graph from what the question asks"),
@@ -126,8 +128,10 @@ def main():
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     qgraph = []   # H9 runs (docs/plan_question_graph.md)
     for qid, name, note, stem, doc in [
-        ("v2", "Schema v2 · 100 answers", "Revised schema prompt (plan deviation 1): a place for 'nothing to change' and a facet for what should change. Same first 100 answers as v1.", "H9_nhs_v2_run100", "h9v2"),
-        ("v1", "Schema v1 · 300 answers", "First schema derived from the question; 24% of answers had no place in it.", "H9_nhs_pilot300", "h9pilot")]:
+        ("anes_rev", "ANES · revised schema · 200 held-out", "ANES 2020 \"dislike about the party\", both parties. Schema revised once after the dev facet review; 200 test answers.", "H9_anes_test200_revised", "h9anesE"),
+        ("anes_q", "ANES · question-only schema · 200 held-out", "The same 200 test answers under the schema derived from the question alone (medoid of 5).", "H9_anes_test200_qonly", "h9anesE"),
+        ("v2", "NHS · schema v2 · 100 answers", "Revised schema prompt (plan deviation 1): a place for 'nothing to change' and a facet for what should change. Same first 100 answers as v1.", "H9_nhs_v2_run100", "h9v2"),
+        ("v1", "NHS · schema v1 · 300 answers", "First schema derived from the question; 24% of answers had no place in it.", "H9_nhs_pilot300", "h9pilot")]:
         f = ROOT / "docs/results" / f"{stem}.json"
         if f.exists():
             r = json.loads(f.read_text())

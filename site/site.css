@@ -72,7 +72,7 @@
 .qg-facet p{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:#5f7079}.qg-facet p i{color:#87949a}
 .qg-rel{background:#edf3f2;border:0;border-radius:7px;padding:12px 16px;font-size:12px;color:#315c60;grid-column:1/-1;line-height:1.7}
 .qg-min{display:flex;align-items:center;gap:6px;font:10px 'DM Sans';color:#6c7b82;letter-spacing:0}.qg-min select{width:auto;padding:4px 6px}
-.qg-legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px 0;font-size:11px;color:#4f6470}.qg-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.qg-legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px 0;font-size:11px;color:#4f6470}.qg-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.qg-legend i.dot{width:11px;height:11px;border-radius:50%}.qg-legend .rel-note{flex-basis:100%;color:#71838b}
 .qg-svg{overflow-x:auto;padding:4px 0}.qg-svg svg{display:block;min-width:640px}
 .qg-svg .n{cursor:pointer}.qg-svg .n:hover circle,.qg-svg .n.sel circle{stroke:var(--navy);stroke-width:2.5}
 .qg-svg .e{fill:none;stroke-linecap:round;opacity:.55}.qg-svg .e.hi{opacity:.95}.qg-svg .e.dim,.qg-svg .n.dim{opacity:.12}
