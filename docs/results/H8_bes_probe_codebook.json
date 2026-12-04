@@ -1,0 +1,516 @@
+{
+ "version": 0,
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+ "n": 17,
+ "terms": {
+  "ROOT": {
+   "id": "ROOT",
+   "label": "issue facing the country",
+   "definition": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+   "include": "",
+   "exclude": "",
+   "parent": null,
+   "status": "active",
+   "nearest": [],
+   "distinct_test": "",
+   "aliases": [],
+   "introduced_by": null,
+   "version_added": 0
+  },
+  "T001": {
+   "id": "T001",
+   "label": "Economy general",
+   "definition": "Answers about the overall state of the economy, growth, recession, or the economy as a whole.",
+   "include": "Economy, economic situation, recession, growth, the economy generally",
+   "exclude": "Specific cost-of-living or price complaints (Cost of living); tax levels (Taxation)",
+   "parent": "ROOT",
+   "nearest": [],
+   "distinct_test": "Does the answer name the economy or growth as a whole rather than prices, pay, or taxes?",
+   "aliases": [
+    "Economy",
+    "Economic situation"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T002": {
+   "id": "T002",
+   "label": "Cost of living",
+   "definition": "Answers about rising prices, inflation, energy bills, or the affordability of everyday expenses.",
+   "include": "Cost of living, inflation, prices, bills, energy costs, food prices",
+   "exclude": "Housing costs or rents (Housing); low pay or unemployment (Economy general)",
+   "parent": "T001",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the complaint about the price of everyday goods, bills, or inflation?",
+   "aliases": [
+    "Inflation",
+    "Prices",
+    "Bills"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T003": {
+   "id": "T003",
+   "label": "Housing",
+   "definition": "Answers about housing availability, house prices, rents, or homelessness.",
+   "include": "Housing, house prices, rent, homelessness, council housing, affordability of homes",
+   "exclude": "General bills and inflation (Cost of living)",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Is the concern about buying, renting, or having a home?",
+   "aliases": [
+    "Housing crisis",
+    "Homelessness"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T004": {
+   "id": "T004",
+   "label": "Environment and climate",
+   "definition": "Answers about climate change, pollution, energy transition, or environmental protection.",
+   "include": "Climate change, global warming, pollution, net zero, environment",
+   "exclude": "Energy bill affordability (Cost of living)",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Is the concern about the natural environment or climate rather than the cost of energy?",
+   "aliases": [
+    "Climate change",
+    "Green issues"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T005": {
+   "id": "T005",
+   "label": "Taxation",
+   "definition": "Answers about the level, fairness, or burden of taxes.",
+   "include": "Taxes, tax rises, tax burden, tax fairness",
+   "exclude": "Prices and bills (Cost of living); government spending generally (Economy general)",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the complaint specifically about how much tax is paid?",
+   "aliases": [
+    "Tax"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T006": {
+   "id": "T006",
+   "label": "Poverty and inequality",
+   "definition": "Answers about poverty, income gaps, or unequal treatment between groups by wealth or class.",
+   "include": "Poverty, inequality, rich and poor gap, food banks, child poverty",
+   "exclude": "Benefit policy (Welfare and benefits); racial or gender discrimination (Race and equality)",
+   "parent": "ROOT",
+   "nearest": [
+    "T003"
+   ],
+   "distinct_test": "Is the concern about the gap between rich and poor or about people living in poverty?",
+   "aliases": [
+    "Inequality",
+    "Poverty"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T007": {
+   "id": "T007",
+   "label": "Politicians and government",
+   "definition": "Answers about the conduct, competence, or trustworthiness of politicians, parties, or government.",
+   "include": "Government, politicians, leadership, corruption, trust in politics, Parliament",
+   "exclude": "Specific policy areas named in the answer (their own terms)",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Does the answer blame politicians or government performance rather than a specific policy area?",
+   "aliases": [
+    "Government",
+    "Political leadership"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T008": {
+   "id": "T008",
+   "label": "Race and equality",
+   "definition": "Answers about racism, discrimination, or equal rights for groups defined by race, gender, sexuality, or religion.",
+   "include": "Racism, discrimination, equality, gender rights, LGBT rights",
+   "exclude": "Migration numbers or asylum (Immigration)",
+   "parent": "ROOT",
+   "nearest": [
+    "T006"
+   ],
+   "distinct_test": "Is the concern about discrimination or equal treatment of groups rather than migration?",
+   "aliases": [
+    "Discrimination",
+    "Equality"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T009": {
+   "id": "T009",
+   "label": "Other",
+   "definition": "Answers that name an issue not covered by any other category, or are unclassifiable.",
+   "include": "Miscellaneous issues, personal concerns, unclear or refused answers",
+   "exclude": "Any answer fitting a named category above",
+   "parent": "ROOT",
+   "nearest": [
+    "T007"
+   ],
+   "distinct_test": "Does the answer fit none of the named categories?",
+   "aliases": [
+    "Miscellaneous",
+    "Don't know"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T010": {
+   "id": "T010",
+   "label": "Immigration",
+   "definition": "Answers about the numbers, control, or effects of migration into the country, including asylum.",
+   "include": "Immigration, asylum, refugees, border control, illegal migrants",
+   "exclude": "Concerns framed as the EU relationship (Brexit); race discrimination (Race and equality)",
+   "parent": "ROOT",
+   "nearest": [
+    "T008"
+   ],
+   "distinct_test": "Is the concern about the number or control of people arriving in the country?",
+   "aliases": [
+    "Asylum",
+    "Migration",
+    "Refugees"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T011": {
+   "id": "T011",
+   "label": "Crime and policing",
+   "definition": "Answers about crime levels, policing, prisons, or law and order.",
+   "include": "Crime, police, policing, prisons, antisocial behaviour, law and order",
+   "exclude": "Terrorism or national security threats (Defence and security)",
+   "parent": "ROOT",
+   "nearest": [
+    "T007"
+   ],
+   "distinct_test": "Is the concern about crime or the justice and policing system at home?",
+   "aliases": [
+    "Law and order",
+    "Policing"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T012": {
+   "id": "T012",
+   "label": "Defence and foreign affairs",
+   "definition": "Answers about military, national defence, foreign policy, or international conflicts.",
+   "include": "Defence, armed forces, war, foreign policy, Ukraine, international relations",
+   "exclude": "Domestic terrorism and policing (Crime and policing); EU relations (Brexit)",
+   "parent": "ROOT",
+   "nearest": [
+    "T011"
+   ],
+   "distinct_test": "Is the concern about the country's military or its dealings with other countries outside the EU?",
+   "aliases": [
+    "Foreign policy",
+    "National defence"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T013": {
+   "id": "T013",
+   "label": "Welfare and benefits",
+   "definition": "Answers about social security, benefit levels, or the welfare system.",
+   "include": "Welfare, benefits, universal credit, state pensions support, benefit cuts",
+   "exclude": "Care services (Social care); poverty described as an outcome (Poverty and inequality)",
+   "parent": "ROOT",
+   "nearest": [
+    "T006"
+   ],
+   "distinct_test": "Is the concern about state payments or benefit entitlement?",
+   "aliases": [
+    "Benefits",
+    "Social security"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T014": {
+   "id": "T014",
+   "label": "Brexit",
+   "definition": "Answers about leaving the European Union, its negotiation, implementation, or its consequences.",
+   "include": "Brexit, leaving the EU, trade deal with the EU, Northern Ireland protocol",
+   "exclude": "General immigration concerns not linked to EU membership (Immigration)",
+   "parent": "ROOT",
+   "nearest": [
+    "T010",
+    "T012"
+   ],
+   "distinct_test": "Does the answer concern the UK's relationship with the EU or leaving it?",
+   "aliases": [
+    "EU withdrawal",
+    "Europe"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T015": {
+   "id": "T015",
+   "label": "Health and NHS",
+   "definition": "Answers about the National Health Service, hospital waiting times, or healthcare provision.",
+   "include": "NHS, health service, hospitals, waiting lists, doctors and nurses",
+   "exclude": "Care for elderly or disabled people at home (Social care)",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the concern about medical treatment or the NHS rather than long-term personal care?",
+   "aliases": [
+    "NHS",
+    "Healthcare"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T016": {
+   "id": "T016",
+   "label": "Social care",
+   "definition": "Answers about care services for elderly or disabled people, including funding and staffing.",
+   "include": "Social care, elderly care, care homes, carers",
+   "exclude": "Hospital or GP services (Health and NHS)",
+   "parent": "T015",
+   "nearest": [
+    "T015",
+    "T013"
+   ],
+   "distinct_test": "Is the care concerning long-term support for elderly or disabled people?",
+   "aliases": [
+    "Elderly care",
+    "Adult social care"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  },
+  "T017": {
+   "id": "T017",
+   "label": "Education",
+   "definition": "Answers about schools, universities, teaching quality, or student funding.",
+   "include": "Education, schools, universities, teachers, tuition fees",
+   "exclude": "Childcare costs framed as cost of living (Cost of living)",
+   "parent": "ROOT",
+   "nearest": [
+    "T015"
+   ],
+   "distinct_test": "Is the concern about schooling or higher education?",
+   "aliases": [
+    "Schools"
+   ],
+   "status": "active",
+   "introduced_by": "probe",
+   "version_added": 0
+  }
+ },
+ "log": [
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T001",
+   "label": "Economy general",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T002",
+   "label": "Cost of living",
+   "parent": "T001",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T003",
+   "label": "Housing",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T004",
+   "label": "Environment and climate",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T005",
+   "label": "Taxation",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T006",
+   "label": "Poverty and inequality",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T007",
+   "label": "Politicians and government",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T008",
+   "label": "Race and equality",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T009",
+   "label": "Other",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T010",
+   "label": "Immigration",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T011",
+   "label": "Crime and policing",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T012",
+   "label": "Defence and foreign affairs",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T013",
+   "label": "Welfare and benefits",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T014",
+   "label": "Brexit",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T015",
+   "label": "Health and NHS",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T016",
+   "label": "Social care",
+   "parent": "T015",
+   "status": "active",
+   "introduced_by": "probe"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T017",
+   "label": "Education",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "probe"
+  }
+ ]
+}

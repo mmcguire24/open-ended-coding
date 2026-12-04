@@ -1,0 +1,2107 @@
+{
+ "version": 11,
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+ "n": 46,
+ "terms": {
+  "ROOT": {
+   "id": "ROOT",
+   "label": "issue facing the country",
+   "definition": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+   "include": "",
+   "exclude": "",
+   "parent": null,
+   "status": "active",
+   "nearest": [],
+   "distinct_test": "",
+   "aliases": [],
+   "introduced_by": null,
+   "version_added": 0
+  },
+  "T001": {
+   "id": "T001",
+   "label": "Economy and cost of living",
+   "definition": "Answers about the economy, jobs, wages, prices, taxes, debt, or personal financial hardship.",
+   "include": "Inflation, unemployment, housing affordability, wages, taxes, national debt, recession, poverty, and the cost of groceries or gas.",
+   "exclude": "Government corruption or policy gridlock with no economic focus goes to Government and political system; immigration framed as a job-competition issue stays here only if the economy is the main concern.",
+   "parent": "ROOT",
+   "nearest": [],
+   "distinct_test": "Is the respondent mainly concerned with money, prices, or jobs for individuals or the country's finances?",
+   "aliases": [
+    "Economic issues",
+    "Money and jobs"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T002": {
+   "id": "T002",
+   "label": "Government and political system",
+   "definition": "Answers about how the government operates, its leaders, its institutions, or the health of the political process.",
+   "include": "Corruption, partisanship, polarization, distrust of politicians, election integrity, democracy, voting rights, term limits, and government competence.",
+   "exclude": "Specific policy positions on healthcare go to NHS service capacity (T010) when about NHS capacity, waiting lists, or staffing, and to Social and cultural issues (T003) otherwise; immigration policy positions go to Immigration and asylum (T011). General complaints about political divisiveness belong here.",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the concern about how political power is exercised or who holds it, rather than about a specific policy outcome?",
+   "aliases": [
+    "Politics",
+    "Governance",
+    "Political system"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T003": {
+   "id": "T003",
+   "label": "Social and cultural issues",
+   "definition": "Answers about social values, rights, community life, or moral and cultural conflicts within society.",
+   "include": "Racism, discrimination, abortion, gun violence as a social problem, crime, drugs, education, healthcare access, immigration as a cultural or humanitarian matter, and declining moral values.",
+   "exclude": "Economic framings of the same topic, such as healthcare costs or housing prices, go to Economy and cost of living (T001); foreign wars go to Security and foreign affairs (NEW3).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002",
+    "T001"
+   ],
+   "distinct_test": "Is the concern about the character, rights, or wellbeing of communities and people in society rather than money or government process?",
+   "aliases": [
+    "Social issues",
+    "Society and culture"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T004": {
+   "id": "T004",
+   "label": "Security and foreign affairs",
+   "definition": "Answers about national defense, military matters, terrorism, and the country's relations with other nations.",
+   "include": "Wars, military spending, terrorism, border security as a national-security matter, nuclear threats, and trade or diplomacy with other countries.",
+   "exclude": "Domestic crime and policing go to Social and cultural issues; trade framed purely as costs to consumers goes to Economy and cost of living.",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Does the concern involve threats from or relations with other countries or armed conflict?",
+   "aliases": [
+    "National security",
+    "Foreign policy",
+    "Defense"
+   ],
+   "status": "split",
+   "introduced_by": "seed",
+   "version_added": 0,
+   "split_into": [
+    "T022",
+    "T023"
+   ]
+  },
+  "T005": {
+   "id": "T005",
+   "label": "No issue or other",
+   "definition": "Answers that name no issue, express uncertainty, or describe something that does not fit the other terms.",
+   "include": "Don't know, refusals, no answer, nothing, everything, and vague or unintelligible responses.",
+   "exclude": "Any answer that names a substantive issue, even briefly, belongs under that issue's own term in this codebook, not here.",
+   "parent": "ROOT",
+   "nearest": [
+    "T003"
+   ],
+   "distinct_test": "Does the answer name any substantive issue at all?",
+   "aliases": [
+    "Other",
+    "Don't know",
+    "No answer"
+   ],
+   "status": "active",
+   "introduced_by": "seed",
+   "version_added": 0
+  },
+  "T006": {
+   "id": "T006",
+   "label": "COVID-19 pandemic and lockdowns",
+   "definition": "Answers naming the coronavirus pandemic, its variants, lockdowns, or the recovery from them.",
+   "include": "Covid, coronavirus, pandemic, lockdown, variants, ending or living with covid, getting past covid.",
+   "exclude": "Economic recovery framed purely in financial terms goes to Economy and cost of living; healthcare access goes to Social and cultural issues.",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T001"
+   ],
+   "distinct_test": "Does the answer name the coronavirus pandemic, its variants, or lockdowns?",
+   "aliases": [
+    "Covid",
+    "Coronavirus",
+    "Pandemic",
+    "Lockdown"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T007": {
+   "id": "T007",
+   "label": "Climate and environment",
+   "definition": "Answers about climate change, global warming, or environmental protection.",
+   "include": "Climate change, climate crisis, global warming, the environment.",
+   "exclude": "Energy prices or fuel costs as household expenses go to Economy and cost of living.",
+   "parent": "ROOT",
+   "nearest": [
+    "T001",
+    "T003"
+   ],
+   "distinct_test": "Is the concern about the natural environment or climate rather than the cost of energy or living?",
+   "aliases": [
+    "Climate change",
+    "Environment",
+    "Global warming"
+   ],
+   "status": "active",
+   "introduced_by": "002_tag",
+   "version_added": 1
+  },
+  "T008": {
+   "id": "T008",
+   "label": "Brexit, union and devolution",
+   "definition": "Answers about Brexit, Scottish independence, or the relationship and fairness between the UK's nations and regions.",
+   "include": "Brexit, the SNP or Scottish independence, the future of the UK as a union, unfair regional distribution such as favouring London.",
+   "exclude": "Trade and diplomacy with foreign countries not tied to Brexit goes to Security and foreign affairs; general government complaints go to Government and political system.",
+   "parent": "ROOT",
+   "nearest": [
+    "T004",
+    "T002"
+   ],
+   "distinct_test": "Is the concern about the UK's internal union, devolution, or its exit from the EU?",
+   "aliases": [
+    "Brexit",
+    "Scottish independence",
+    "Regional inequality"
+   ],
+   "status": "split",
+   "introduced_by": "002_tag",
+   "version_added": 1,
+   "split_into": [
+    "T026",
+    "T027"
+   ]
+  },
+  "T009": {
+   "id": "T009",
+   "label": "Conservative party and leadership",
+   "definition": "Answers that name the Conservative party, its government, or a specific Tory leader as the main problem.",
+   "include": "The Conservative government, the Tories, Boris Johnson, Tory sleaze, and calls to remove the Conservative government.",
+   "exclude": "Generic complaints about government competence or corruption with no party named go to Government and political system (T002). Tory sleaze linked to Brexit is also tagged Brexit, union and devolution (T008).",
+   "parent": "T002",
+   "nearest": [
+    "T002",
+    "T008"
+   ],
+   "distinct_test": "Does the answer name the Conservative party or a specific Tory leader, rather than the government or political system in general?",
+   "aliases": [
+    "Tory government",
+    "Conservative government criticism"
+   ],
+   "status": "split",
+   "introduced_by": "003_tag",
+   "version_added": 1,
+   "split_into": [
+    "T036",
+    "T037"
+   ]
+  },
+  "T010": {
+   "id": "T010",
+   "label": "NHS service capacity",
+   "definition": "Answers about the NHS's capacity, waiting lists, staffing, access to GPs, or privatisation of health services.",
+   "include": "NHS crisis, NHS backlog, inability to see a GP, and selling off the NHS to private companies.",
+   "exclude": "Health costs framed as household expense go to Economy and cost of living (T001). Covid care and vaccines go to COVID-19 pandemic and lockdowns (T006).",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T001",
+    "T006"
+   ],
+   "distinct_test": "Is the answer about the operation, capacity, or ownership of NHS services, rather than health as a general value or a cost?",
+   "aliases": [
+    "NHS crisis",
+    "NHS waiting lists",
+    "health service capacity"
+   ],
+   "status": "active",
+   "introduced_by": "003_tag",
+   "version_added": 1
+  },
+  "T011": {
+   "id": "T011",
+   "label": "Immigration and asylum",
+   "definition": "Answers about the numbers, entry, settlement, or treatment of migrants, asylum seekers, and refugees.",
+   "include": "Immigration, asylum seekers and refugees, illegal immigrants, lax laws on migration, and high population levels.",
+   "exclude": "Border security framed as a national-defence matter goes to Security and foreign affairs (NEW3). Immigration framed purely as job competition goes to Economy and cost of living (T001).",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T004"
+   ],
+   "distinct_test": "Does the answer concern who enters or settles in the country, rather than military or border defence or job competition?",
+   "aliases": [
+    "Immigration",
+    "Asylum",
+    "Migration"
+   ],
+   "status": "active",
+   "introduced_by": "003_tag",
+   "version_added": 1
+  },
+  "T012": {
+   "id": "T012",
+   "label": "Israel-Palestine conflict",
+   "definition": "Answers about the Israeli-Palestinian conflict, Gaza, or Palestinian statehood.",
+   "include": "Palestine, Gaza, Israel-Palestine conflict, Palestinian statehood.",
+   "exclude": "Wars not involving Israel or Palestine, such as Ukraine, go to Security and foreign affairs (NEW3) without this narrower term.",
+   "parent": "T022",
+   "nearest": [
+    "T004",
+    "T003"
+   ],
+   "distinct_test": "Is the concern specifically the Israeli-Palestinian conflict, rather than foreign wars or security in general?",
+   "aliases": [
+    "Gaza",
+    "Middle East conflict"
+   ],
+   "status": "retired",
+   "introduced_by": "006_tag",
+   "version_added": 2
+  },
+  "T013": {
+   "id": "T013",
+   "label": "Islam and religion",
+   "definition": "Answers about Islam, religion, or religious groups as a social issue within the country.",
+   "include": "Islam, Muslims, religious extremism, religious freedom.",
+   "exclude": "Religious conflict abroad, such as wars in the Middle East or the Israel-Palestine conflict, goes to Security and foreign affairs (T028).",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T004"
+   ],
+   "distinct_test": "Is the answer about religion or religious groups as a domestic social matter, rather than a foreign conflict?",
+   "aliases": [
+    "religion",
+    "Muslims"
+   ],
+   "status": "active",
+   "introduced_by": "006_tag",
+   "version_added": 2
+  },
+  "T014": {
+   "id": "T014",
+   "label": "Mental health",
+   "definition": "Answers about mental health or mental illness as a concern in its own right.",
+   "include": "Mental health, mental illness, psychological wellbeing, mental health services.",
+   "exclude": "General healthcare access goes to Social and cultural issues (T003); NHS capacity, waiting lists, or staffing go to NHS service capacity (T010).",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T010"
+   ],
+   "distinct_test": "Is the concern about mental health specifically, rather than healthcare access or NHS capacity in general?",
+   "aliases": [
+    "mental health crisis"
+   ],
+   "status": "active",
+   "introduced_by": "006_tag",
+   "version_added": 2
+  },
+  "T015": {
+   "id": "T015",
+   "label": "Inequality and wealth distribution",
+   "definition": "Answers about the gap between rich and poor, or how wealth and income are distributed.",
+   "include": "Wealth inequality, income inequality, poverty and inequality, the rich-poor divide.",
+   "exclude": "General price, wage, or cost-of-living complaints without a focus on distribution stay in Economy and cost of living (T001); general equality or rights stay in Social and cultural issues (T003).",
+   "parent": "T001",
+   "nearest": [
+    "T001",
+    "T003"
+   ],
+   "distinct_test": "Is the concern about the gap between rich and poor, rather than the general level of prices or wages?",
+   "aliases": [
+    "wealth gap",
+    "income gap",
+    "inequality"
+   ],
+   "status": "active",
+   "introduced_by": "006_tag",
+   "version_added": 2
+  },
+  "T016": {
+   "id": "T016",
+   "label": "Covid passes and civil liberties",
+   "definition": "Answers that name vaccine passports, covid passes, or the freedom to avoid them as the main issue.",
+   "include": "Freedom regarding covid passes, keeping away from vaccine passports, opposition to mandatory covid certification.",
+   "exclude": "General covid restrictions or lockdowns go to COVID-19 pandemic and lockdowns (T006); general government distrust goes to Government and political system (T002).",
+   "parent": "T006",
+   "nearest": [
+    "T006",
+    "T002"
+   ],
+   "distinct_test": "Is the concern about mandatory passes or certificates and personal freedom, rather than about the virus or restrictions in general?",
+   "aliases": [
+    "vaccine passports",
+    "covid passports"
+   ],
+   "status": "active",
+   "introduced_by": "009_tag",
+   "version_added": 3
+  },
+  "T017": {
+   "id": "T017",
+   "label": "Other infectious disease outbreaks",
+   "definition": "Answers naming an infectious disease other than covid-19 as the main concern.",
+   "include": "Monkeypox, mpox, and other disease outbreaks not linked to covid-19.",
+   "exclude": "Covid-19, its variants, or pandemic restrictions go to COVID-19 pandemic and lockdowns (T006); mental health goes to Mental health (T014).",
+   "parent": "ROOT",
+   "nearest": [
+    "T006",
+    "T003"
+   ],
+   "distinct_test": "Is the disease named something other than covid-19 or its variants?",
+   "aliases": [
+    "monkeypox",
+    "mpox",
+    "disease outbreaks"
+   ],
+   "status": "active",
+   "introduced_by": "009_tag",
+   "version_added": 3
+  },
+  "T018": {
+   "id": "T018",
+   "label": "Opposition and other parties",
+   "definition": "Answers that name a political party other than the Conservatives as the problem or as the main issue.",
+   "include": "The Labour party, its existence or record, and other named parties such as the Lib Dems or Reform.",
+   "exclude": "The Conservative party or Tory leaders go to Conservative party and leadership (T009); generic government complaints with no party named go to Government and political system (T002).",
+   "parent": "T002",
+   "nearest": [
+    "T009",
+    "T002"
+   ],
+   "distinct_test": "Does the answer name a specific party other than the Conservatives as the issue?",
+   "aliases": [
+    "Labour party",
+    "opposition parties"
+   ],
+   "status": "retired",
+   "introduced_by": "009_tag",
+   "version_added": 3
+  },
+  "T019": {
+   "id": "T019",
+   "label": "Infrastructure and public investment",
+   "definition": "Answers complaining that public infrastructure such as water, roads, power generation, or food production is underfunded or neglected.",
+   "include": "Lack of investment in infrastructure, water reservoirs, roads, power generation, food production capacity, general underinvestment in public works.",
+   "exclude": "Household energy bills or fuel prices go to Economy and cost of living (T001); general economic complaints with no investment focus go to Economy and cost of living (T001).",
+   "parent": "T001",
+   "nearest": [
+    "T001",
+    "T002"
+   ],
+   "distinct_test": "Is the complaint that public infrastructure or investment is lacking, rather than that household costs are too high?",
+   "aliases": [
+    "Underinvestment in infrastructure"
+   ],
+   "status": "active",
+   "introduced_by": "010_tag",
+   "version_added": 3
+  },
+  "T020": {
+   "id": "T020",
+   "label": "Civil liberties and human rights",
+   "definition": "Answers saying the government is eroding individual freedoms or human rights or moving toward authoritarian control.",
+   "include": "Removal of rights, dictatorship or tyranny concerns, loss of personal freedoms.",
+   "exclude": "Vaccine or covid pass freedom goes to Covid passes and civil liberties (T016); generic government distrust or corruption goes to Government and political system (T002); a named Tory government goes to Conservative party and government (T036) as well.",
+   "parent": "T002",
+   "nearest": [
+    "T002",
+    "T016",
+    "T003"
+   ],
+   "distinct_test": "Is the concern the government curtailing individual freedoms or rights, rather than its competence or honesty?",
+   "aliases": [
+    "Freedom and rights erosion",
+    "Authoritarianism"
+   ],
+   "status": "active",
+   "introduced_by": "010_tag",
+   "version_added": 3
+  },
+  "T021": {
+   "id": "T021",
+   "label": "Media bias and misinformation",
+   "definition": "Answers complaining that the news media spread lies, propaganda, or distorted information.",
+   "include": "Media lies, propaganda, fake news, biased reporting, misleading war coverage by the press.",
+   "exclude": "General government distrust goes to Government and political system (T002); foreign wars without a media focus go to Security and foreign affairs (NEW3).",
+   "parent": "T002",
+   "nearest": [
+    "T002",
+    "T003",
+    "T004"
+   ],
+   "distinct_test": "Is the complaint about the press or information sources spreading falsehood, rather than about the government itself?",
+   "aliases": [
+    "Fake news",
+    "Propaganda"
+   ],
+   "status": "active",
+   "introduced_by": "010_tag",
+   "version_added": 3
+  },
+  "T022": {
+   "id": "T022",
+   "label": "War in Ukraine and Russia",
+   "definition": "Answers about the war in Ukraine or Russia's military actions.",
+   "include": "Ukraine, Russia, war in Ukraine, Ukraine war, the war in Ukraine, and bare references to war.",
+   "exclude": "Illegal immigration goes to Immigration and asylum (T011); general security or China rivalry goes to China and general security threats (NEW2).",
+   "parent": "T028",
+   "nearest": [
+    "T012"
+   ],
+   "distinct_test": "Is the answer about the war in Ukraine or Russia specifically, rather than general security or migration?",
+   "aliases": [
+    "Ukraine war"
+   ],
+   "status": "active",
+   "introduced_by": "split:T004",
+   "version_added": 3
+  },
+  "T023": {
+   "id": "T023",
+   "label": "China and general security threats",
+   "definition": "Answers naming general national-security concerns or rivalry with China.",
+   "include": "Security in general and China.",
+   "exclude": "Wars in Ukraine or Russia go to War in Ukraine and Russia (NEW1); illegal migration goes to Immigration and asylum (T011).",
+   "parent": "T028",
+   "nearest": [
+    "T022"
+   ],
+   "distinct_test": "Is the concern general national security or rivalry with China, rather than a specific war?",
+   "aliases": [],
+   "status": "active",
+   "introduced_by": "split:T004",
+   "version_added": 3
+  },
+  "T024": {
+   "id": "T024",
+   "label": "Nuclear and world war threat",
+   "definition": "Answers naming nuclear war, nuclear annihilation, or a world-scale war as the main concern.",
+   "include": "Nuclear war, nuclear threat, nuclear annihilation, WW3, world war.",
+   "exclude": "Wars or Russia threats with no nuclear or world-war focus go to War in Ukraine and Russia (T022); general security concerns go to China and general security threats (T023).",
+   "parent": "T023",
+   "nearest": [
+    "T023",
+    "T022"
+   ],
+   "distinct_test": "Is the concern specifically about nuclear weapons or a world-scale war, rather than a regional war or security generally?",
+   "aliases": [
+    "nuclear war",
+    "WW3",
+    "nuclear annihilation"
+   ],
+   "status": "active",
+   "introduced_by": "012_retag",
+   "version_added": 4
+  },
+  "T025": {
+   "id": "T025",
+   "label": "Foreign relations and diplomacy",
+   "definition": "Answers about the country's general relations with other countries or regions such as Europe, not tied to Brexit or a specific war.",
+   "include": "Relations with Europe, the country's relationship with the rest of the world.",
+   "exclude": "Relations framed around Brexit go to Brexit, union and devolution (T008); specific security threats or wars go to China and general security threats (T023) or War in Ukraine and Russia (T022).",
+   "parent": "T028",
+   "nearest": [
+    "T023",
+    "T008"
+   ],
+   "distinct_test": "Is the concern about the state of diplomatic relations with other countries, rather than a specific threat or war?",
+   "aliases": [
+    "international relations",
+    "foreign policy"
+   ],
+   "status": "active",
+   "introduced_by": "012_retag",
+   "version_added": 4
+  },
+  "T026": {
+   "id": "T026",
+   "label": "Brexit",
+   "definition": "Answers naming Brexit, EU membership, or the effects of leaving the EU as the main issue.",
+   "include": "Brexit, rejoining the EU, Brexit trade problems, being kicked out of the EU, Brexit effects on prices or worker and product shortages.",
+   "exclude": "Scottish independence, the SNP, or the future of the UK as a union go to Scottish independence and the union (NEW2); trade with foreign countries not tied to Brexit goes to Security and foreign affairs (NEW3).",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the main concern Brexit or the EU relationship itself, rather than the internal future of the UK's nations?",
+   "aliases": [
+    "EU membership"
+   ],
+   "status": "active",
+   "introduced_by": "split:T008",
+   "version_added": 4
+  },
+  "T027": {
+   "id": "T027",
+   "label": "Scottish independence and union",
+   "definition": "Answers about Scottish independence, the SNP, Nicola Sturgeon, Northern Ireland arrangements, or the future of the UK as a union of nations and regions.",
+   "include": "Scottish independence, independence, indyref2, the SNP, Nicola Sturgeon, the Northern Ireland protocol, the damage caused by the SNP to Scotland, the union, unfair regional distribution such as favouring London.",
+   "exclude": "Brexit or rejoining the EU go to Brexit (NEW1); general government complaints with no regional or union focus go to Government and political system (T002).",
+   "parent": "ROOT",
+   "nearest": [
+    "T026",
+    "T002"
+   ],
+   "distinct_test": "Is the answer about the relationship between the UK's nations and regions, regardless of Brexit?",
+   "aliases": [
+    "devolution",
+    "the union"
+   ],
+   "status": "active",
+   "introduced_by": "split:T008",
+   "version_added": 4
+  },
+  "T028": {
+   "id": "T028",
+   "label": "Security and foreign affairs",
+   "definition": "Umbrella term for answers about armed conflict, national security threats, and the country's relations with other countries.",
+   "include": "Wars and military threats abroad, Ukraine and Russia, China rivalry and general security, and general foreign relations with other countries or regions.",
+   "exclude": "Brexit-related relations go to Brexit (NEW1); general government complaints go to Government and political system (T002); economic framings of foreign trade go to Economy and cost of living (T001).",
+   "parent": "ROOT",
+   "nearest": [
+    "T023",
+    "T022",
+    "T025"
+   ],
+   "distinct_test": "Is the main concern a military, security, or international-relations matter rather than a domestic economic, political, or social one?",
+   "aliases": [
+    "T004",
+    "security and foreign affairs"
+   ],
+   "status": "active",
+   "introduced_by": "review",
+   "version_added": 4
+  },
+  "T029": {
+   "id": "T029",
+   "label": "Public service backlogs and delays",
+   "definition": "Answers complaining about long waits or backlogs in public services other than the NHS, such as driving tests or government offices.",
+   "include": "Driving test backlog, DVLA or licensing delays, passport office waits, council service backlogs.",
+   "exclude": "NHS waiting lists and staffing go to NHS service capacity (T010); underfunded infrastructure with no waiting focus goes to Infrastructure and public investment (T019).",
+   "parent": "ROOT",
+   "nearest": [
+    "T010",
+    "T019",
+    "T002"
+   ],
+   "distinct_test": "Is the complaint about delays or backlogs in a public service other than health?",
+   "aliases": [
+    "driving test delays",
+    "public service waiting times"
+   ],
+   "status": "retired",
+   "introduced_by": "017_tag",
+   "version_added": 5
+  },
+  "T030": {
+   "id": "T030",
+   "label": "Welfare and social support",
+   "definition": "Answers about the state's welfare system, benefits, or support for people who lack money or basic needs.",
+   "include": "Welfare, welfare state, benefits, social security, helping people who cannot afford food or heating.",
+   "exclude": "Rich-poor gaps or income distribution go to Inequality and wealth distribution (T015); general cost-of-living or price complaints go to Economy and cost of living (T001).",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T001",
+    "T015"
+   ],
+   "distinct_test": "Is the answer about the state's system of benefits or support for people in need, rather than the gap between rich and poor or general prices?",
+   "aliases": [
+    "Social security",
+    "Benefits"
+   ],
+   "status": "active",
+   "introduced_by": "018_tag",
+   "version_added": 5
+  },
+  "T031": {
+   "id": "T031",
+   "label": "Social care services",
+   "definition": "Answers naming adult social care or care services for elderly or disabled people as the main issue.",
+   "include": "Social care, care homes, care for elderly or disabled people.",
+   "exclude": "NHS staffing or waiting lists go to NHS service capacity (T010); general benefits go to Welfare and social support (T030).",
+   "parent": "T003",
+   "nearest": [
+    "T010",
+    "T030",
+    "T003"
+   ],
+   "distinct_test": "Is the concern about care services for the elderly or disabled, rather than NHS hospital or GP capacity?",
+   "aliases": [
+    "adult social care",
+    "care homes"
+   ],
+   "status": "retired",
+   "introduced_by": "020_tag",
+   "version_added": 6
+  },
+  "T032": {
+   "id": "T032",
+   "label": "Globalism and globalisation",
+   "definition": "Answers naming globalism, globalisation, or global ideology as the main concern.",
+   "include": "Globalism, globalisation, global ideology, international elites.",
+   "exclude": "Trade or economic framings go to Economy and cost of living (T001); relations with Europe go to Foreign relations and diplomacy (T025).",
+   "parent": "T028",
+   "nearest": [
+    "T028",
+    "T025",
+    "T001"
+   ],
+   "distinct_test": "Is the concern a worldview about global integration, rather than a specific trade deal, relationship, or war?",
+   "aliases": [
+    "globalism",
+    "global ideology"
+   ],
+   "status": "retired",
+   "introduced_by": "020_tag",
+   "version_added": 6
+  },
+  "T033": {
+   "id": "T033",
+   "label": "Overdevelopment and green space loss",
+   "definition": "Answers complaining that building or development is excessive and is destroying parks, countryside, or other green spaces.",
+   "include": "Overdevelopment, overbuilding, destruction of green spaces, urban sprawl, loss of countryside to construction.",
+   "exclude": "Climate change or pollution framed as global warming goes to Climate and environment (T007); housing affordability goes to Economy and cost of living (T001).",
+   "parent": "T007",
+   "nearest": [
+    "T007",
+    "T019"
+   ],
+   "distinct_test": "Is the main concern the loss of land and green space to building, rather than climate change or environmental damage in general?",
+   "aliases": [
+    "urban sprawl",
+    "overdevelopment",
+    "green belt loss"
+   ],
+   "status": "provisional",
+   "introduced_by": "021_tag",
+   "version_added": 6
+  },
+  "T034": {
+   "id": "T034",
+   "label": "Israel-Palestine conflict",
+   "definition": "Answers naming the Israel-Palestine conflict, Palestine, Gaza, or violence against Palestinians as the main issue.",
+   "include": "Palestine, Gaza, Israel-Palestine conflict, ethnic cleansing of Palestinians, occupation of Palestinian territories.",
+   "exclude": "Wars in Ukraine or Russia go to War in Ukraine and Russia (T022); religious tension within the country goes to Islam and religion (T013); general foreign relations go to Foreign relations and diplomacy (T025).",
+   "parent": "T028",
+   "nearest": [
+    "T028",
+    "T022",
+    "T013"
+   ],
+   "distinct_test": "Is the concern the conflict between Israel and Palestinians (or Palestine itself) rather than wars in general or religion within the country?",
+   "aliases": [
+    "Palestine",
+    "Gaza",
+    "Middle East conflict"
+   ],
+   "status": "retired",
+   "introduced_by": "023_retag",
+   "version_added": 7
+  },
+  "T035": {
+   "id": "T035",
+   "label": "Labour party and leadership",
+   "definition": "Answers naming the Labour party, its existence, or its leaders as the main problem or concern.",
+   "include": "The Labour party, Labour government, Keir Starmer, calls to remove or the survival of Labour.",
+   "exclude": "Generic complaints about government or politicians with no party named go to Government and political system (T002); Conservative party complaints go to Conservative party and government (T036).",
+   "parent": "ROOT",
+   "nearest": [
+    "T009",
+    "T002"
+   ],
+   "distinct_test": "Does the answer name a specific party (Labour) as the problem, rather than government or politicians in general?",
+   "aliases": [
+    "Labour",
+    "Labour Party"
+   ],
+   "status": "active",
+   "introduced_by": "023_retag",
+   "version_added": 7
+  },
+  "T036": {
+   "id": "T036",
+   "label": "Conservative party and government",
+   "definition": "Answers naming the Conservative party or its government, including sleaze or incompetence, as the main problem without centring one named leader.",
+   "include": "Tories, conservative government, getting rid of the Tories, conservative sleaze and Brexit, conservative incompetence, conservative cronyism and debt, a corrupt Tory government.",
+   "exclude": "Boris Johnson named as the central problem goes to Boris Johnson as leader (NEW2). Generic government corruption with no party named goes to Government and political system (T002).",
+   "parent": "T002",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Is the complaint aimed at the party or government as a whole rather than at one named person?",
+   "aliases": [
+    "Tories",
+    "Tory government"
+   ],
+   "status": "active",
+   "introduced_by": "split:T009",
+   "version_added": 7
+  },
+  "T037": {
+   "id": "T037",
+   "label": "Boris Johnson as leader",
+   "definition": "Answers naming Boris Johnson, or his scandals such as partygate, as the main problem.",
+   "include": "Boris Johnson, Boris, partygate, Boris Johnson's incompetence, and misspellings such as Bori Johnson or Boris Johnston.",
+   "exclude": "Answers about the Conservative party as a whole with no named leader go to Conservative party and government (NEW1). Generic complaints about a leader with no name go to Government and political system (T002).",
+   "parent": "T002",
+   "nearest": [
+    "T036",
+    "T002"
+   ],
+   "distinct_test": "Does the answer name Boris Johnson or one of his scandals as the core problem?",
+   "aliases": [
+    "Boris"
+   ],
+   "status": "active",
+   "introduced_by": "split:T009",
+   "version_added": 7
+  },
+  "T038": {
+   "id": "T038",
+   "label": "Energy security and supply",
+   "definition": "Answers naming the risk of not having enough energy supply or secure energy sources as the main issue.",
+   "include": "Energy security, energy supply shortages, reliance on imported energy, securing power for the country.",
+   "exclude": "Answers about what energy costs or how much bills rise go to Economy and cost of living (T001); power generation underfunding goes to Infrastructure and public investment (T019).",
+   "parent": "T019",
+   "nearest": [
+    "T019",
+    "T001"
+   ],
+   "distinct_test": "Is the concern whether the country will have enough secure energy, or how much energy costs households?",
+   "aliases": [
+    "energy security",
+    "energy supply"
+   ],
+   "status": "provisional",
+   "introduced_by": "031_tag",
+   "version_added": 9
+  },
+  "T039": {
+   "id": "T039",
+   "label": "Cultural decline and wokeness",
+   "definition": "Answers complaining that the country's culture, values, or social norms are declining or being corrupted, including by woke ideology.",
+   "include": "Erosion of western culture, degeneration of culture, wokeism, selfishness, loss of social values.",
+   "exclude": "Specific social problems such as crime, racism, or discrimination go to Social and cultural issues (T003); general moral-value decline with no specific cultural focus stays in T003.",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T013"
+   ],
+   "distinct_test": "Is the complaint about society's cultural or moral values in general, rather than a specific social problem such as crime or religion?",
+   "aliases": [
+    "woke ideology",
+    "cultural erosion"
+   ],
+   "status": "active",
+   "introduced_by": "031_tag",
+   "version_added": 9
+  },
+  "T040": {
+   "id": "T040",
+   "label": "Genocide and ethnic cleansing abroad",
+   "definition": "Answers naming mass atrocities such as ethnic cleansing or genocide against a population in another country as the main concern.",
+   "include": "Ethnic cleansing, genocide, mass killings of civilians abroad, atrocities against a national or religious group overseas.",
+   "exclude": "Wars or conflicts with no atrocity or targeting-of-a-population focus stay in War in Ukraine and Russia (T022) or Security and foreign affairs (T028); nuclear or world-war threats go to Nuclear and world war threat (T024).",
+   "parent": "T028",
+   "nearest": [
+    "T028",
+    "T024",
+    "T022"
+   ],
+   "distinct_test": "Is the main concern the deliberate destruction or expulsion of a population (ethnic cleansing, genocide) rather than armed conflict in general?",
+   "aliases": [
+    "Ethnic cleansing",
+    "Genocide",
+    "Atrocities abroad"
+   ],
+   "status": "provisional",
+   "introduced_by": "034_retag",
+   "version_added": 10
+  },
+  "T041": {
+   "id": "T041",
+   "label": "Globalism and global elites",
+   "definition": "Answers complaining that global institutions, supranational agendas, or a globalist ideology are imposed on or threaten the country.",
+   "include": "Global ideology, globalism, globalists, world government or elite agendas, international bodies overriding national interests.",
+   "exclude": "Specific foreign relations with named countries or regions go to Foreign relations and diplomacy (T025); cultural decline or woke ideology framed as moral decay goes to Cultural decline and wokeness (T039).",
+   "parent": "ROOT",
+   "nearest": [
+    "T025",
+    "T039",
+    "T028"
+   ],
+   "distinct_test": "Is the concern about an overarching global ideology or elite control of the nation, rather than about the country's relations with a particular other country?",
+   "aliases": [
+    "Globalism",
+    "Global ideology",
+    "Globalists"
+   ],
+   "status": "provisional",
+   "introduced_by": "034_retag",
+   "version_added": 10
+  },
+  "T042": {
+   "id": "T042",
+   "label": "Social care funding and provision",
+   "definition": "Answers about the adequacy, funding, or availability of social care services for elderly, disabled, or dependent people.",
+   "include": "Social care, adult social care, care homes, care for elderly or disabled people, underfunding of social care.",
+   "exclude": "NHS hospital or GP capacity goes to NHS service capacity (T010); general welfare benefits go to Welfare and social support (T030).",
+   "parent": "T030",
+   "nearest": [
+    "T030",
+    "T010",
+    "T003"
+   ],
+   "distinct_test": "Is the concern about personal care services for dependent people (social care) rather than NHS medical services or cash benefits?",
+   "aliases": [
+    "Social care",
+    "Adult social care",
+    "Care services"
+   ],
+   "status": "provisional",
+   "introduced_by": "034_retag",
+   "version_added": 10
+  },
+  "T043": {
+   "id": "T043",
+   "label": "Drug policy and prohibition",
+   "definition": "Answers naming drug laws, the war on drugs, or cannabis prohibition as the main issue.",
+   "include": "War on drugs, cannabis legalisation, drug prohibition, drug law reform.",
+   "exclude": "Drug use or crime treated as a general social problem goes to Social and cultural issues (T003).",
+   "parent": "T003",
+   "nearest": [
+    "T003",
+    "T002"
+   ],
+   "distinct_test": "Is the concern about how drugs are legally controlled rather than about crime or addiction in general?",
+   "aliases": [
+    "cannabis policy"
+   ],
+   "status": "provisional",
+   "introduced_by": "035_tag",
+   "version_added": 10
+  },
+  "T044": {
+   "id": "T044",
+   "label": "Political extremism and ideology",
+   "definition": "Answers naming extreme political ideologies or movements, such as the far right or leftism, as the main concern.",
+   "include": "Far right, leftism, political extremism, extremist movements.",
+   "exclude": "Loss of freedoms under authoritarian rule goes to Civil liberties and human rights (T020); globalist agendas go to Globalism and global elites (T041).",
+   "parent": "T002",
+   "nearest": [
+    "T002",
+    "T041",
+    "T020"
+   ],
+   "distinct_test": "Is the problem a named extreme political movement rather than government conduct or lost freedoms?",
+   "aliases": [
+    "extremism"
+   ],
+   "status": "provisional",
+   "introduced_by": "035_tag",
+   "version_added": 10
+  },
+  "T045": {
+   "id": "T045",
+   "label": "Run-down towns and high streets",
+   "definition": "Answers complaining that town centres or high streets are neglected, run down, or in decline.",
+   "include": "Run-down town centres, empty high streets, neglected local towns.",
+   "exclude": "Underfunded public works go to Infrastructure and public investment (T019); excessive building goes to Overdevelopment and green space loss (T033).",
+   "parent": "ROOT",
+   "nearest": [
+    "T019",
+    "T033",
+    "T001"
+   ],
+   "distinct_test": "Is the complaint about the physical state of local town centres rather than about budgets or building levels?",
+   "aliases": [
+    "high street decline"
+   ],
+   "status": "provisional",
+   "introduced_by": "035_tag",
+   "version_added": 10
+  },
+  "T046": {
+   "id": "T046",
+   "label": "Emigration and people leaving",
+   "definition": "Answers naming people emigrating or leaving the country as the main issue.",
+   "include": "Emigration, emigrating, people leaving the country, brain drain.",
+   "exclude": "Immigration or arrivals of migrants go to Immigration and asylum (T011); economic reasons for leaving with no emigration focus go to Economy and cost of living (T001).",
+   "parent": "ROOT",
+   "nearest": [
+    "T011",
+    "T001"
+   ],
+   "distinct_test": "Is the concern about people leaving the country (emigration) rather than arriving in it (T011) or economic hardship (T001)?",
+   "aliases": [
+    "Emigration",
+    "Brain drain"
+   ],
+   "status": "provisional",
+   "introduced_by": "036_tag",
+   "version_added": 10
+  }
+ },
+ "log": [
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:40:56",
+   "term": "T001",
+   "label": "Economy and cost of living",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:40:56",
+   "term": "T002",
+   "label": "Government and political system",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:40:56",
+   "term": "T003",
+   "label": "Social and cultural issues",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:40:56",
+   "term": "T004",
+   "label": "Security and foreign affairs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:40:56",
+   "term": "T005",
+   "label": "No issue or other",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "seed"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-04T16:40:56",
+   "term": "T001",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-04T16:40:56",
+   "term": "T002",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-04T16:40:56",
+   "term": "T003",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-04T16:40:56",
+   "term": "T004",
+   "evidence": "seed term"
+  },
+  {
+   "version": 0,
+   "action": "promote",
+   "at": "2026-12-04T16:40:56",
+   "term": "T005",
+   "evidence": "seed term"
+  },
+  {
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T16:40:56",
+   "note": "seed"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T16:41:21",
+   "term": "T006",
+   "label": "COVID-19 pandemic and lockdowns",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T16:41:21",
+   "term": "T007",
+   "label": "Climate and environment",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T16:41:21",
+   "term": "T008",
+   "label": "Brexit, union and devolution",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T16:41:49",
+   "term": "T009",
+   "label": "Conservative party and leadership",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T16:41:49",
+   "term": "T010",
+   "label": "NHS service capacity",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T16:41:49",
+   "term": "T011",
+   "label": "Immigration and asylum",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "003_tag"
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T16:41:56",
+   "term": "T006",
+   "evidence": {
+    "uses": 181,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T16:41:56",
+   "term": "T007",
+   "evidence": {
+    "uses": 29,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T16:41:56",
+   "term": "T008",
+   "evidence": {
+    "uses": 15,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T16:41:56",
+   "term": "T009",
+   "evidence": {
+    "uses": 8,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T16:41:56",
+   "term": "T010",
+   "evidence": {
+    "uses": 5,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T16:41:56",
+   "term": "T011",
+   "evidence": {
+    "uses": 5,
+    "window_end": 500
+   }
+  },
+  {
+   "version": 1,
+   "action": "set_rule",
+   "at": "2026-12-04T16:42:03",
+   "term": "T002",
+   "field": "exclude",
+   "old": "Specific policy positions on healthcare or immigration go to the policy-area terms; general complaints about political divisiveness belong here.",
+   "new": "Specific policy positions on healthcare go to NHS service capacity (T010) when about NHS capacity, waiting lists, or staffing, and to Social and cultural issues (T003) otherwise; immigration policy positions go to Immigration and asylum (T011). General complaints about political divisiveness belong here.",
+   "reason": "The rule named 'policy-area terms', which is not a codebook term. It now names the existing terms that cover healthcare and immigration policy.",
+   "evidence": {
+    "named": "policyarea"
+   }
+  },
+  {
+   "version": 1,
+   "action": "set_rule",
+   "at": "2026-12-04T16:42:03",
+   "term": "T005",
+   "field": "exclude",
+   "old": "Any answer that names a substantive issue, even briefly, belongs under the matching issue term.",
+   "new": "Any answer that names a substantive issue, even briefly, belongs under that issue's own term in this codebook, not here.",
+   "reason": "The rule named 'matching issue', which is not a codebook term. It now refers to the issue terms generically so that it does not depend on a term name that does not exist.",
+   "evidence": {
+    "named": "matching issue"
+   }
+  },
+  {
+   "version": 2,
+   "action": "version",
+   "at": "2026-12-04T16:42:03",
+   "note": "review at 500 answers"
+  },
+  {
+   "version": 2,
+   "action": "add",
+   "at": "2026-12-04T16:42:25",
+   "term": "T012",
+   "label": "Israel-Palestine conflict",
+   "parent": "T004",
+   "status": "provisional",
+   "introduced_by": "006_tag"
+  },
+  {
+   "version": 2,
+   "action": "add",
+   "at": "2026-12-04T16:42:25",
+   "term": "T013",
+   "label": "Islam and religion",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "006_tag"
+  },
+  {
+   "version": 2,
+   "action": "add",
+   "at": "2026-12-04T16:42:25",
+   "term": "T014",
+   "label": "Mental health",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "006_tag"
+  },
+  {
+   "version": 2,
+   "action": "add",
+   "at": "2026-12-04T16:42:25",
+   "term": "T015",
+   "label": "Inequality and wealth distribution",
+   "parent": "T001",
+   "status": "provisional",
+   "introduced_by": "006_tag"
+  },
+  {
+   "version": 2,
+   "action": "promote",
+   "at": "2026-12-04T16:42:39",
+   "term": "T015",
+   "evidence": {
+    "uses": 5,
+    "window_end": 1000
+   }
+  },
+  {
+   "version": 2,
+   "action": "set_rule",
+   "at": "2026-12-04T16:42:48",
+   "term": "T013",
+   "field": "exclude",
+   "old": "Religious conflict abroad, such as wars in the Middle East, goes to Security and foreign affairs (T004); the Israel-Palestine conflict goes to NEW1.",
+   "new": "Religious conflict abroad, such as wars in the Middle East, goes to Security and foreign affairs (T004); the Israel-Palestine conflict goes to Israel-Palestine conflict (T012).",
+   "reason": "The rule pointed to 'NEW1', which is not a term in the codebook. The Israel-Palestine conflict already exists as T012, so the rule now names that term.",
+   "evidence": {
+    "named": "new1"
+   }
+  },
+  {
+   "version": 3,
+   "action": "version",
+   "at": "2026-12-04T16:42:48",
+   "note": "review at 1000 answers"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:16",
+   "term": "T016",
+   "label": "Covid passes and civil liberties",
+   "parent": "T006",
+   "status": "provisional",
+   "introduced_by": "009_tag"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:16",
+   "term": "T017",
+   "label": "Other infectious disease outbreaks",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "009_tag"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:16",
+   "term": "T018",
+   "label": "Opposition and other parties",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "009_tag"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:39",
+   "term": "T019",
+   "label": "Infrastructure and public investment",
+   "parent": "T001",
+   "status": "provisional",
+   "introduced_by": "010_tag"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:39",
+   "term": "T020",
+   "label": "Civil liberties and human rights",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "010_tag"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:39",
+   "term": "T021",
+   "label": "Media bias and misinformation",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "010_tag"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:59",
+   "term": "T022",
+   "label": "War in Ukraine and Russia",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "split:T004"
+  },
+  {
+   "version": 3,
+   "action": "add",
+   "at": "2026-12-04T16:43:59",
+   "term": "T023",
+   "label": "China and general security threats",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "split:T004"
+  },
+  {
+   "version": 3,
+   "action": "split",
+   "at": "2026-12-04T16:43:59",
+   "term": "T004",
+   "into": [
+    "T022",
+    "T023"
+   ],
+   "reason": "Group A (illegal immigration, illegal migrants) is misfiled. Under the codebook, immigration belongs in Immigration and asylum (T011) and should be reassigned there. Group B mixes a specific war cluster (Ukraine, Russia) with general security and China references, so it is split into two narrower T004 children. The reassignment of Group A is handled by the existing T011 rule rather than a new term.",
+   "evidence": {
+    "term": "T004",
+    "n": 71,
+    "unique": 35,
+    "silhouette": 0.289,
+    "share_group0": 0.225
+   }
+  },
+  {
+   "version": 3,
+   "action": "set_rule",
+   "at": "2026-12-04T16:43:59",
+   "term": "T019",
+   "field": "exclude",
+   "old": "Household energy bills or fuel prices go to Economy and cost of living (T001); general economic complaints with no investment focus go to T001.",
+   "new": "Household energy bills or fuel prices go to Economy and cost of living (T001); general economic complaints with no investment focus go to Economy and cost of living (T001).",
+   "reason": "The exclude rule referred to 't001', which is not a term in the codebook. It now names the existing term Economy and cost of living (T001).",
+   "evidence": {
+    "named": "t001"
+   }
+  },
+  {
+   "version": 4,
+   "action": "version",
+   "at": "2026-12-04T16:43:59",
+   "note": "review at 1500 answers"
+  },
+  {
+   "version": 4,
+   "action": "add",
+   "at": "2026-12-04T16:44:14",
+   "term": "T024",
+   "label": "Nuclear and world war threat",
+   "parent": "T023",
+   "status": "provisional",
+   "introduced_by": "012_retag"
+  },
+  {
+   "version": 4,
+   "action": "add",
+   "at": "2026-12-04T16:44:14",
+   "term": "T025",
+   "label": "Foreign relations and diplomacy",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "012_retag"
+  },
+  {
+   "version": 4,
+   "action": "promote",
+   "at": "2026-12-04T16:44:42",
+   "term": "T013",
+   "evidence": {
+    "uses": 3,
+    "window_end": 2000
+   }
+  },
+  {
+   "version": 4,
+   "action": "promote",
+   "at": "2026-12-04T16:44:42",
+   "term": "T014",
+   "evidence": {
+    "uses": 3,
+    "window_end": 2000
+   }
+  },
+  {
+   "version": 4,
+   "action": "promote",
+   "at": "2026-12-04T16:44:42",
+   "term": "T019",
+   "evidence": {
+    "uses": 3,
+    "window_end": 2000
+   }
+  },
+  {
+   "version": 4,
+   "action": "promote",
+   "at": "2026-12-04T16:44:42",
+   "term": "T020",
+   "evidence": {
+    "uses": 5,
+    "window_end": 2000
+   }
+  },
+  {
+   "version": 4,
+   "action": "promote",
+   "at": "2026-12-04T16:44:42",
+   "term": "T024",
+   "evidence": {
+    "uses": 4,
+    "window_end": 2000
+   }
+  },
+  {
+   "version": 4,
+   "action": "promote",
+   "at": "2026-12-04T16:44:42",
+   "term": "T025",
+   "evidence": {
+    "uses": 3,
+    "window_end": 2000
+   }
+  },
+  {
+   "version": 4,
+   "action": "add",
+   "at": "2026-12-04T16:45:09",
+   "term": "T026",
+   "label": "Brexit",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "split:T008"
+  },
+  {
+   "version": 4,
+   "action": "add",
+   "at": "2026-12-04T16:45:09",
+   "term": "T027",
+   "label": "Scottish independence and union",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "split:T008"
+  },
+  {
+   "version": 4,
+   "action": "split",
+   "at": "2026-12-04T16:45:09",
+   "term": "T008",
+   "into": [
+    "T026",
+    "T027"
+   ],
+   "reason": "Group A (Scottish independence, the SNP, Sturgeon, the Northern Ireland protocol, the union) concerns the internal relationship between the UK's nations. Group B (Brexit, rejoining the EU, Brexit trade and price effects) concerns the EU relationship. Respondents treat these as different issues, so the term is split. T008 is retired and its answers are reassigned to the two new parts.",
+   "evidence": {
+    "term": "T008",
+    "n": 85,
+    "unique": 31,
+    "silhouette": 0.276,
+    "share_group0": 0.165
+   }
+  },
+  {
+   "version": 4,
+   "action": "add",
+   "at": "2026-12-04T16:45:09",
+   "term": "T028",
+   "label": "Security and foreign affairs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "review"
+  },
+  {
+   "version": 4,
+   "action": "set_parent",
+   "at": "2026-12-04T16:45:09",
+   "term": "T022",
+   "old": "ROOT",
+   "new": "T028",
+   "reason": "The three terms (War in Ukraine and Russia, China and general security threats, Foreign relations and diplomacy) are close neighbours and are the destination the existing rules point to. Grouping them under one parent gives the 'Security and foreign affairs' name that rules R1 to R6 reference a real term. The remaining top-level terms are distinct themes and are not grouped.",
+   "evidence": {
+    "terms": [
+     "T001",
+     "T002",
+     "T003",
+     "T005",
+     "T007",
+     "T008",
+     "T022",
+     "T023",
+     "T025"
+    ],
+    "labels": [
+     "Economy and cost of living",
+     "Government and political system",
+     "Social and cultural issues",
+     "No issue or other",
+     "Climate and environment",
+     "Brexit, union and devolution",
+     "War in Ukraine and Russia",
+     "China and general security threats",
+     "Foreign relations and diplomacy"
+    ]
+   }
+  },
+  {
+   "version": 4,
+   "action": "set_parent",
+   "at": "2026-12-04T16:45:09",
+   "term": "T023",
+   "old": "ROOT",
+   "new": "T028",
+   "reason": "The three terms (War in Ukraine and Russia, China and general security threats, Foreign relations and diplomacy) are close neighbours and are the destination the existing rules point to. Grouping them under one parent gives the 'Security and foreign affairs' name that rules R1 to R6 reference a real term. The remaining top-level terms are distinct themes and are not grouped.",
+   "evidence": {
+    "terms": [
+     "T001",
+     "T002",
+     "T003",
+     "T005",
+     "T007",
+     "T008",
+     "T022",
+     "T023",
+     "T025"
+    ],
+    "labels": [
+     "Economy and cost of living",
+     "Government and political system",
+     "Social and cultural issues",
+     "No issue or other",
+     "Climate and environment",
+     "Brexit, union and devolution",
+     "War in Ukraine and Russia",
+     "China and general security threats",
+     "Foreign relations and diplomacy"
+    ]
+   }
+  },
+  {
+   "version": 4,
+   "action": "set_parent",
+   "at": "2026-12-04T16:45:09",
+   "term": "T025",
+   "old": "ROOT",
+   "new": "T028",
+   "reason": "The three terms (War in Ukraine and Russia, China and general security threats, Foreign relations and diplomacy) are close neighbours and are the destination the existing rules point to. Grouping them under one parent gives the 'Security and foreign affairs' name that rules R1 to R6 reference a real term. The remaining top-level terms are distinct themes and are not grouped.",
+   "evidence": {
+    "terms": [
+     "T001",
+     "T002",
+     "T003",
+     "T005",
+     "T007",
+     "T008",
+     "T022",
+     "T023",
+     "T025"
+    ],
+    "labels": [
+     "Economy and cost of living",
+     "Government and political system",
+     "Social and cultural issues",
+     "No issue or other",
+     "Climate and environment",
+     "Brexit, union and devolution",
+     "War in Ukraine and Russia",
+     "China and general security threats",
+     "Foreign relations and diplomacy"
+    ]
+   }
+  },
+  {
+   "version": 4,
+   "action": "set_rule",
+   "at": "2026-12-04T16:45:09",
+   "term": "T003",
+   "field": "exclude",
+   "old": "Economic framings of the same topic, such as healthcare costs or housing prices, go to Economy and cost of living; foreign wars go to Security and foreign affairs.",
+   "new": "Economic framings of the same topic, such as healthcare costs or housing prices, go to Economy and cost of living (T001); foreign wars go to Security and foreign affairs (NEW3).",
+   "reason": "The rule named a term that did not exist. It now points to the new parent term and to the existing T001 by id.",
+   "evidence": {
+    "named": "security and foreign affairs"
+   }
+  },
+  {
+   "version": 4,
+   "action": "set_rule",
+   "at": "2026-12-04T16:45:09",
+   "term": "T011",
+   "field": "exclude",
+   "old": "Border security framed as a national-defence matter goes to Security and foreign affairs (T004). Immigration framed purely as job competition goes to Economy and cost of living (T001).",
+   "new": "Border security framed as a national-defence matter goes to Security and foreign affairs (NEW3). Immigration framed purely as job competition goes to Economy and cost of living (T001).",
+   "reason": "Replaces the nonexistent T004 id with the new parent term, and keeps the existing T001 reference.",
+   "evidence": {
+    "named": "security and foreign affairs"
+   }
+  },
+  {
+   "version": 4,
+   "action": "set_rule",
+   "at": "2026-12-04T16:45:09",
+   "term": "T012",
+   "field": "exclude",
+   "old": "Wars not involving Israel or Palestine, such as Ukraine, go to Security and foreign affairs (T004) without this narrower term.",
+   "new": "Wars not involving Israel or Palestine, such as Ukraine, go to Security and foreign affairs (NEW3) without this narrower term.",
+   "reason": "Replaces the nonexistent T004 id with the new parent term.",
+   "evidence": {
+    "named": "security and foreign affairs"
+   }
+  },
+  {
+   "version": 4,
+   "action": "set_rule",
+   "at": "2026-12-04T16:45:09",
+   "term": "T013",
+   "field": "exclude",
+   "old": "Religious conflict abroad, such as wars in the Middle East, goes to Security and foreign affairs (T004); the Israel-Palestine conflict goes to Israel-Palestine conflict (T012).",
+   "new": "Religious conflict abroad, such as wars in the Middle East, goes to Security and foreign affairs (NEW3); the Israel-Palestine conflict goes to Israel-Palestine conflict (T012).",
+   "reason": "Replaces the nonexistent T004 id with the new parent term, and keeps the existing T012 reference.",
+   "evidence": {
+    "named": "security and foreign affairs"
+   }
+  },
+  {
+   "version": 4,
+   "action": "set_rule",
+   "at": "2026-12-04T16:45:09",
+   "term": "T021",
+   "field": "exclude",
+   "old": "General government distrust goes to Government and political system (T002); foreign wars without a media focus go to Security and foreign affairs (T004).",
+   "new": "General government distrust goes to Government and political system (T002); foreign wars without a media focus go to Security and foreign affairs (NEW3).",
+   "reason": "Replaces the nonexistent T004 id with the new parent term.",
+   "evidence": {
+    "named": "security and foreign affairs"
+   }
+  },
+  {
+   "version": 5,
+   "action": "version",
+   "at": "2026-12-04T16:45:09",
+   "note": "review at 2000 answers"
+  },
+  {
+   "version": 5,
+   "action": "add",
+   "at": "2026-12-04T16:45:41",
+   "term": "T029",
+   "label": "Public service backlogs and delays",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "017_tag"
+  },
+  {
+   "version": 5,
+   "action": "add",
+   "at": "2026-12-04T16:45:54",
+   "term": "T030",
+   "label": "Welfare and social support",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "018_tag"
+  },
+  {
+   "version": 5,
+   "action": "promote",
+   "at": "2026-12-04T16:45:59",
+   "term": "T017",
+   "evidence": {
+    "uses": 3,
+    "window_end": 2500
+   }
+  },
+  {
+   "version": 5,
+   "action": "promote",
+   "at": "2026-12-04T16:45:59",
+   "term": "T021",
+   "evidence": {
+    "uses": 3,
+    "window_end": 2500
+   }
+  },
+  {
+   "version": 5,
+   "action": "promote",
+   "at": "2026-12-04T16:45:59",
+   "term": "T030",
+   "evidence": {
+    "uses": 3,
+    "window_end": 2500
+   }
+  },
+  {
+   "version": 6,
+   "action": "version",
+   "at": "2026-12-04T16:46:04",
+   "note": "review at 2500 answers"
+  },
+  {
+   "version": 6,
+   "action": "add",
+   "at": "2026-12-04T16:46:30",
+   "term": "T031",
+   "label": "Social care services",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "020_tag"
+  },
+  {
+   "version": 6,
+   "action": "add",
+   "at": "2026-12-04T16:46:30",
+   "term": "T032",
+   "label": "Globalism and globalisation",
+   "parent": "T028",
+   "status": "provisional",
+   "introduced_by": "020_tag"
+  },
+  {
+   "version": 6,
+   "action": "add",
+   "at": "2026-12-04T16:46:39",
+   "term": "T033",
+   "label": "Overdevelopment and green space loss",
+   "parent": "T007",
+   "status": "provisional",
+   "introduced_by": "021_tag"
+  },
+  {
+   "version": 6,
+   "action": "promote",
+   "at": "2026-12-04T16:46:43",
+   "term": "T016",
+   "evidence": {
+    "uses": 4,
+    "window_end": 3000
+   }
+  },
+  {
+   "version": 6,
+   "action": "promote",
+   "at": "2026-12-04T16:46:43",
+   "term": "T028",
+   "evidence": {
+    "uses": 3,
+    "window_end": 3000
+   }
+  },
+  {
+   "version": 6,
+   "action": "retire",
+   "at": "2026-12-04T16:46:43",
+   "term": "T012",
+   "reason": "unused provisional term",
+   "evidence": {
+    "term": "T012",
+    "uses": 2,
+    "idle_reviews": 2
+   }
+  },
+  {
+   "version": 6,
+   "action": "retire",
+   "at": "2026-12-04T16:46:43",
+   "term": "T018",
+   "reason": "unused provisional term",
+   "evidence": {
+    "term": "T018",
+    "uses": 1,
+    "idle_reviews": 2
+   }
+  },
+  {
+   "version": 6,
+   "action": "set_rule",
+   "at": "2026-12-04T16:46:55",
+   "term": "T013",
+   "field": "exclude",
+   "old": "Religious conflict abroad, such as wars in the Middle East, goes to Security and foreign affairs (NEW3); the Israel-Palestine conflict goes to Israel-Palestine conflict (T012).",
+   "new": "Religious conflict abroad, such as wars in the Middle East or the Israel-Palestine conflict, goes to Security and foreign affairs (T028).",
+   "reason": "The rule referenced 'israelpalestine conflict' and T012, neither of which is in the codebook, and used the stale NEW3 label. Israel-Palestine is an armed conflict abroad, so it now routes to the existing umbrella term T028.",
+   "evidence": {
+    "named": "israelpalestine conflict"
+   }
+  },
+  {
+   "version": 7,
+   "action": "version",
+   "at": "2026-12-04T16:46:55",
+   "note": "review at 3000 answers"
+  },
+  {
+   "version": 7,
+   "action": "add",
+   "at": "2026-12-04T16:47:06",
+   "term": "T034",
+   "label": "Israel-Palestine conflict",
+   "parent": "T028",
+   "status": "provisional",
+   "introduced_by": "023_retag"
+  },
+  {
+   "version": 7,
+   "action": "add",
+   "at": "2026-12-04T16:47:06",
+   "term": "T035",
+   "label": "Labour party and leadership",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "023_retag"
+  },
+  {
+   "version": 7,
+   "action": "add",
+   "at": "2026-12-04T16:47:58",
+   "term": "T036",
+   "label": "Conservative party and government",
+   "parent": "T002",
+   "status": "active",
+   "introduced_by": "split:T009"
+  },
+  {
+   "version": 7,
+   "action": "add",
+   "at": "2026-12-04T16:47:58",
+   "term": "T037",
+   "label": "Boris Johnson as leader",
+   "parent": "T002",
+   "status": "active",
+   "introduced_by": "split:T009"
+  },
+  {
+   "version": 7,
+   "action": "split",
+   "at": "2026-12-04T16:47:58",
+   "term": "T009",
+   "into": [
+    "T036",
+    "T037"
+   ],
+   "reason": "Answers in T009 fall into two groups that respondents treat differently: complaints about the Conservative party or government as a whole, and complaints centred on Boris Johnson as a person and his scandals. Both parts stay under T009 as narrower cases, so the top-level Conservative term still covers both.",
+   "evidence": {
+    "term": "T009",
+    "n": 59,
+    "unique": 45,
+    "silhouette": 0.317,
+    "share_group0": 0.61
+   }
+  },
+  {
+   "version": 8,
+   "action": "version",
+   "at": "2026-12-04T16:47:58",
+   "note": "review at 3500 answers"
+  },
+  {
+   "version": 8,
+   "action": "retire",
+   "at": "2026-12-04T16:48:30",
+   "term": "T029",
+   "reason": "unused provisional term",
+   "evidence": {
+    "term": "T029",
+    "uses": 1,
+    "idle_reviews": 2
+   }
+  },
+  {
+   "version": 8,
+   "action": "set_rule",
+   "at": "2026-12-04T16:48:40",
+   "term": "T020",
+   "field": "exclude",
+   "old": "Vaccine or covid pass freedom goes to Covid passes and civil liberties (T016); generic government distrust or corruption goes to Government and political system (T002); a named Tory government goes to Conservative party and leadership (T009) as well.",
+   "new": "Vaccine or covid pass freedom goes to Covid passes and civil liberties (T016); generic government distrust or corruption goes to Government and political system (T002); a named Tory government goes to Conservative party and government (T036) as well.",
+   "reason": "The rule named 'Conservative party and leadership (T009)', which is not in the codebook. The existing term for Conservative party complaints is T036, 'Conservative party and government'.",
+   "evidence": {
+    "named": "conservative party and leadership"
+   }
+  },
+  {
+   "version": 8,
+   "action": "set_rule",
+   "at": "2026-12-04T16:48:40",
+   "term": "T035",
+   "field": "exclude",
+   "old": "Generic complaints about government or politicians with no party named go to Government and political system (T002); Conservative party complaints go to Conservative party and leadership (T009).",
+   "new": "Generic complaints about government or politicians with no party named go to Government and political system (T002); Conservative party complaints go to Conservative party and government (T036).",
+   "reason": "The rule pointed to 'Conservative party and leadership (T009)', which does not exist. The matching existing term is T036, 'Conservative party and government'.",
+   "evidence": {
+    "named": "conservative party and leadership"
+   }
+  },
+  {
+   "version": 9,
+   "action": "version",
+   "at": "2026-12-04T16:48:40",
+   "note": "review at 4000 answers"
+  },
+  {
+   "version": 9,
+   "action": "add",
+   "at": "2026-12-04T16:49:10",
+   "term": "T038",
+   "label": "Energy security and supply",
+   "parent": "T019",
+   "status": "provisional",
+   "introduced_by": "031_tag"
+  },
+  {
+   "version": 9,
+   "action": "add",
+   "at": "2026-12-04T16:49:10",
+   "term": "T039",
+   "label": "Cultural decline and wokeness",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "031_tag"
+  },
+  {
+   "version": 9,
+   "action": "promote",
+   "at": "2026-12-04T16:49:19",
+   "term": "T035",
+   "evidence": {
+    "uses": 3,
+    "window_end": 4500
+   }
+  },
+  {
+   "version": 9,
+   "action": "promote",
+   "at": "2026-12-04T16:49:19",
+   "term": "T039",
+   "evidence": {
+    "uses": 4,
+    "window_end": 4500
+   }
+  },
+  {
+   "version": 9,
+   "action": "retire",
+   "at": "2026-12-04T16:49:19",
+   "term": "T031",
+   "reason": "unused provisional term",
+   "evidence": {
+    "term": "T031",
+    "uses": 2,
+    "idle_reviews": 2
+   }
+  },
+  {
+   "version": 9,
+   "action": "retire",
+   "at": "2026-12-04T16:49:19",
+   "term": "T032",
+   "reason": "unused provisional term",
+   "evidence": {
+    "term": "T032",
+    "uses": 1,
+    "idle_reviews": 2
+   }
+  },
+  {
+   "version": 9,
+   "action": "retire",
+   "at": "2026-12-04T16:49:19",
+   "term": "T034",
+   "reason": "unused provisional term",
+   "evidence": {
+    "term": "T034",
+    "uses": 2,
+    "idle_reviews": 2
+   }
+  },
+  {
+   "version": 10,
+   "action": "version",
+   "at": "2026-12-04T16:49:29",
+   "note": "review at 4500 answers"
+  },
+  {
+   "version": 10,
+   "action": "add",
+   "at": "2026-12-04T16:49:40",
+   "term": "T040",
+   "label": "Genocide and ethnic cleansing abroad",
+   "parent": "T028",
+   "status": "provisional",
+   "introduced_by": "034_retag"
+  },
+  {
+   "version": 10,
+   "action": "add",
+   "at": "2026-12-04T16:49:40",
+   "term": "T041",
+   "label": "Globalism and global elites",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "034_retag"
+  },
+  {
+   "version": 10,
+   "action": "add",
+   "at": "2026-12-04T16:49:40",
+   "term": "T042",
+   "label": "Social care funding and provision",
+   "parent": "T030",
+   "status": "provisional",
+   "introduced_by": "034_retag"
+  },
+  {
+   "version": 10,
+   "action": "add",
+   "at": "2026-12-04T16:50:08",
+   "term": "T043",
+   "label": "Drug policy and prohibition",
+   "parent": "T003",
+   "status": "provisional",
+   "introduced_by": "035_tag"
+  },
+  {
+   "version": 10,
+   "action": "add",
+   "at": "2026-12-04T16:50:08",
+   "term": "T044",
+   "label": "Political extremism and ideology",
+   "parent": "T002",
+   "status": "provisional",
+   "introduced_by": "035_tag"
+  },
+  {
+   "version": 10,
+   "action": "add",
+   "at": "2026-12-04T16:50:08",
+   "term": "T045",
+   "label": "Run-down towns and high streets",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "035_tag"
+  },
+  {
+   "version": 10,
+   "action": "add",
+   "at": "2026-12-04T16:50:18",
+   "term": "T046",
+   "label": "Emigration and people leaving",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "036_tag"
+  },
+  {
+   "version": 11,
+   "action": "version",
+   "at": "2026-12-04T16:50:27",
+   "note": "review at 5000 answers"
+  }
+ ]
+}

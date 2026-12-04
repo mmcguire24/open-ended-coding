@@ -1,0 +1,485 @@
+{
+ "version": 0,
+ "question": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+ "n": 16,
+ "terms": {
+  "ROOT": {
+   "id": "ROOT",
+   "label": "issue facing the country",
+   "definition": "As far as you're concerned, what is the SINGLE MOST important issue facing the country at the present time?",
+   "include": "",
+   "exclude": "",
+   "parent": null,
+   "status": "active",
+   "nearest": [],
+   "distinct_test": "",
+   "aliases": [],
+   "introduced_by": null,
+   "version_added": 0
+  },
+  "T001": {
+   "id": "T001",
+   "label": "COVID-19 pandemic",
+   "definition": "The answer names the COVID-19 pandemic, coronavirus, its variants, lockdowns, or its aftermath as the top issue.",
+   "include": "Covid, Covid-19, coronavirus, corona virus, covid variants, Indian variant, omicron, lockdown, pandemic (when clearly COVID), getting over or recovering from Covid, keeping covid deaths down, vaccinations and vaccine passports in a Covid context, misspellings such as 'coronovirus', 'Coved 19', 'Caronna', 'pandemuc'.",
+   "exclude": "Economic fallout framed mainly as prices or cost of living (use Cost of living); NHS capacity or privatisation (use Health service); generic 'pandemic' with no COVID link is ambiguous, so code here only if context implies COVID.",
+   "parent": "ROOT",
+   "nearest": [],
+   "distinct_test": "Does the answer name the virus or its pandemic response itself rather than the economic or health-service consequences?",
+   "aliases": [
+    "Covid",
+    "Coronavirus",
+    "Pandemic response"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T002": {
+   "id": "T002",
+   "label": "Economy general",
+   "definition": "The answer names the economy, economic recovery, growth, or the state of finances at a national level without a specific price focus.",
+   "include": "The economy, economy, econemy, economic growth, economic crisis, economic recovery post-Covid, finances, national debt, taxation, sorting out the economy post-Brexit, wasteful government spending.",
+   "exclude": "Prices, bills, or inflation framed at household level (use Cost of living); corporate tax avoidance (use Corruption and dishonesty or Taxation fairness if such term is created).",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Does the answer refer to the national economy or public finances rather than what households pay?",
+   "aliases": [
+    "The economy",
+    "National debt"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T003": {
+   "id": "T003",
+   "label": "Brexit and EU relations",
+   "definition": "The answer names Brexit, the EU, rejoining the EU, or relations with Europe as the top issue.",
+   "include": "Brexit, effect of Brexit, Brexit effects on prices, rejoining the EU, relations with Europe, Brexit plus immigration when Brexit is the focus.",
+   "exclude": "Immigration alone (use Immigration and asylum); economic problems not linked to Brexit (use Economy or Cost of living).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Is the answer about Britain's relationship with the EU?",
+   "aliases": [
+    "Brexit"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T004": {
+   "id": "T004",
+   "label": "Immigration and asylum",
+   "definition": "The answer names immigration, migrants, asylum seekers, or illegal immigration as the top issue.",
+   "include": "Immigration, imigration, illegal immigrants, illegal immigration, migrants, migration, asylum seekers, excess immigration, xenophobia in an immigration context, illegals.",
+   "exclude": "Brexit as the main concern (use Brexit and EU relations); general racism or discrimination with no immigration link (use Discrimination and racism).",
+   "parent": "ROOT",
+   "nearest": [
+    "T003"
+   ],
+   "distinct_test": "Does the answer concern people arriving in or living in the country as migrants?",
+   "aliases": [
+    "Immigration",
+    "Illegal immigration",
+    "Asylum"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T005": {
+   "id": "T005",
+   "label": "Crime and justice",
+   "definition": "The answer names crime, lawlessness, sentencing, or the justice system as the top issue.",
+   "include": "Crime, lawlessness, convicted criminals not jailed, justice failures.",
+   "exclude": "Crime linked to immigrants (code both if clearly stated, primary to the framing); corruption by officials (use Government corruption and dishonesty).",
+   "parent": "ROOT",
+   "nearest": [
+    "T004"
+   ],
+   "distinct_test": "Is the concern about crime and punishment rather than about who is arriving?",
+   "aliases": [
+    "Crime"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T006": {
+   "id": "T006",
+   "label": "Health service",
+   "definition": "The answer names the NHS, health care, or access to health services as the top issue.",
+   "include": "NHS, National Health Service, NHS privatisation, unable to access GPs, health service, health, keeping the NHS free, Tories dismantling the NHS.",
+   "exclude": "Covid-related health responses (use COVID-19 pandemic); social care or pensions (use Pensions and social care).",
+   "parent": "ROOT",
+   "nearest": [
+    "T001"
+   ],
+   "distinct_test": "Is the concern about health care provision rather than the virus itself?",
+   "aliases": [
+    "NHS",
+    "Healthcare"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T007": {
+   "id": "T007",
+   "label": "Housing",
+   "definition": "The answer names housing, homes, or property costs as the top issue.",
+   "include": "Housing, housing crisis, homes, rent.",
+   "exclude": "Housing costs framed as general living costs (use Cost of living).",
+   "parent": "ROOT",
+   "nearest": [
+    "T006"
+   ],
+   "distinct_test": "Is the concern specifically about homes and housing supply or costs?",
+   "aliases": [
+    "Housing crisis"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T008": {
+   "id": "T008",
+   "label": "Climate and environment",
+   "definition": "The answer names climate change, global warming, the environment, or litter and green spaces as the top issue.",
+   "include": "Climate change, climate crisis, global warming, environment, damage to the environment, loss of countryside or green spaces, litter.",
+   "exclude": "Energy or fuel prices (use Energy and fuel prices); immigration pressure on countryside (code under Immigration with environment note).",
+   "parent": "ROOT",
+   "nearest": [
+    "T004"
+   ],
+   "distinct_test": "Does the answer concern the natural environment or climate rather than costs?",
+   "aliases": [
+    "Climate change",
+    "Environment"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T009": {
+   "id": "T009",
+   "label": "Foreign conflict and war",
+   "definition": "The answer names war, Ukraine, Russia, Putin, or the threat of world war as the top issue.",
+   "include": "War in Ukraine, Ukraine, Ugrain, Russia, Russua, what Putin does next, threat of war, WW3.",
+   "exclude": "Energy prices caused by war (code under Energy and fuel prices if price is the focus); the wider Covid pandemic (use COVID-19 pandemic).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Is the concern about military conflict or foreign aggression?",
+   "aliases": [
+    "Ukraine war",
+    "Geopolitics"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T010": {
+   "id": "T010",
+   "label": "Pensions and social care",
+   "definition": "The answer names pensions, social care, or retirement income as the top issue.",
+   "include": "Pensions, social care, elderly care.",
+   "exclude": "General poverty or inequality (use Poverty and inequality); NHS services (use Health service).",
+   "parent": "ROOT",
+   "nearest": [
+    "T006"
+   ],
+   "distinct_test": "Is the concern about retirement or care for older people?",
+   "aliases": [
+    "Pensions"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T011": {
+   "id": "T011",
+   "label": "Discrimination and racism",
+   "definition": "The answer names racism, xenophobia, discrimination, or cancel culture as the top issue.",
+   "include": "Racism, the rise of xenophobia (no immigration focus), discrimination against marginalised groups, cancel culture, free speech.",
+   "exclude": "Immigration-linked xenophobia (use Immigration and asylum); inequality of wealth (use Poverty and inequality).",
+   "parent": "ROOT",
+   "nearest": [
+    "T004"
+   ],
+   "distinct_test": "Is the concern about prejudice or speech rights rather than wealth or migration?",
+   "aliases": [
+    "Racism",
+    "Free speech"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T012": {
+   "id": "T012",
+   "label": "No issue or abuse",
+   "definition": "The answer names no policy issue, is an insult, or is meaningless.",
+   "include": "Insults ('Arseholes', 'Full of idiots', 'kurwo'), 'everything', 'Being able to see distant family', one-word unrelated entries, blank or unintelligible answers.",
+   "exclude": "Answers that name an issue even in rude form (code under that issue).",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Does the answer name an identifiable policy issue at all?",
+   "aliases": [
+    "Non-substantive",
+    "Other"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T013": {
+   "id": "T013",
+   "label": "Cost of living",
+   "definition": "The answer names rising prices, bills, living costs, or pressure on household finances as the top issue.",
+   "include": "Cost of living (any spelling), rising prices, inflation as felt by households, energy and fuel bills or prices, food prices, utility prices, wages not keeping up with costs, food or fuel poverty, 'heating and food', 'people don't have enough money for living', 'all household bills going up', 'Cost of living simples'.",
+   "exclude": "Macroeconomic growth, recession, or national debt without a household price focus (use Economy); poverty with no cost or bill link can be coded here or Poverty and inequality, so prefer Poverty and inequality for general poverty.",
+   "parent": "ROOT",
+   "nearest": [
+    "T002"
+   ],
+   "distinct_test": "Is the complaint about what ordinary households pay or earn day to day?",
+   "aliases": [
+    "Living costs",
+    "Energy and fuel prices",
+    "Inflation"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T014": {
+   "id": "T014",
+   "label": "Government competence and trust",
+   "definition": "The answer names incompetent, failing, or untrustworthy government, politicians, or a specific party or leader as the top issue.",
+   "include": "Incompetent government, useless government, the Tory government or party, Boris Johnson, trust in politicians, government sleaze, populism, a government throwing money at the wrong people, no trust in government and media.",
+   "exclude": "Corruption specifically (use Government corruption and dishonesty); insults with no issue (use No issue or abuse).",
+   "parent": "ROOT",
+   "nearest": [
+    "T006"
+   ],
+   "distinct_test": "Is the complaint about how well government performs or whether it can be trusted?",
+   "aliases": [
+    "Government performance",
+    "Political trust"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T015": {
+   "id": "T015",
+   "label": "Government corruption and dishonesty",
+   "definition": "The answer names corruption, sleaze, dishonesty, or lying by officials or institutions as the top issue.",
+   "include": "Government corruption, Tory party corruption, corruption and imbalance in a flawed societal structure, corporate tax avoidance, lying prime minister, sleaze.",
+   "exclude": "General incompetence without dishonesty (use Government competence and trust); crime by ordinary people (use Crime and justice).",
+   "parent": "T014",
+   "nearest": [
+    "T014",
+    "T006"
+   ],
+   "distinct_test": "Does the answer allege dishonesty or corruption rather than mere incompetence?",
+   "aliases": [
+    "Corruption"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  },
+  "T016": {
+   "id": "T016",
+   "label": "Poverty and inequality",
+   "definition": "The answer names poverty, inequality, wealth gaps, or equality as the top issue.",
+   "include": "Poverty, inequality, wealth inequality, equality, cost of living and the poorer getting poorer, employment and jobs insecurity, discrimination against marginalised groups.",
+   "exclude": "Food or fuel poverty framed as bills or prices (use Cost of living); racism or xenophobia with no inequality frame (use Discrimination and racism).",
+   "parent": "ROOT",
+   "nearest": [
+    "T013",
+    "T011"
+   ],
+   "distinct_test": "Is the complaint about unequal distribution of wealth or opportunity?",
+   "aliases": [
+    "Inequality",
+    "Poverty"
+   ],
+   "status": "active",
+   "introduced_by": "b1",
+   "version_added": 0
+  }
+ },
+ "log": [
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T001",
+   "label": "COVID-19 pandemic",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T002",
+   "label": "Economy general",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T003",
+   "label": "Brexit and EU relations",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T004",
+   "label": "Immigration and asylum",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T005",
+   "label": "Crime and justice",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T006",
+   "label": "Health service",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T007",
+   "label": "Housing",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T008",
+   "label": "Climate and environment",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T009",
+   "label": "Foreign conflict and war",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T010",
+   "label": "Pensions and social care",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T011",
+   "label": "Discrimination and racism",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T012",
+   "label": "No issue or abuse",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T013",
+   "label": "Cost of living",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T014",
+   "label": "Government competence and trust",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T015",
+   "label": "Government corruption and dishonesty",
+   "parent": "T014",
+   "status": "active",
+   "introduced_by": "b1"
+  },
+  {
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T16:43:56",
+   "term": "T016",
+   "label": "Poverty and inequality",
+   "parent": "ROOT",
+   "status": "active",
+   "introduced_by": "b1"
+  }
+ ]
+}

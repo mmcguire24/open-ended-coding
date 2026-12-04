@@ -1,0 +1,322 @@
+{
+ "issue_topic": [
+  {
+   "id": "T001",
+   "label": "no_issue",
+   "definition": "The respondent names no issue: don't know, none, nothing, can't think, or refusal.",
+   "status": "active"
+  },
+  {
+   "id": "T002",
+   "label": "cost_of_living_economy",
+   "definition": "The economy as a whole, cost of living, inflation, wages, jobs, or taxes.",
+   "status": "active"
+  },
+  {
+   "id": "T003",
+   "label": "health_and_care",
+   "definition": "The NHS, healthcare, GP services, or social care.",
+   "status": "active"
+  },
+  {
+   "id": "T004",
+   "label": "immigration_asylum",
+   "definition": "Immigration, asylum seekers, borders, or small boats.",
+   "status": "active"
+  },
+  {
+   "id": "T005",
+   "label": "housing",
+   "definition": "Housing supply, rents, mortgages, or homelessness.",
+   "status": "active"
+  },
+  {
+   "id": "T006",
+   "label": "brexit_eu",
+   "definition": "Brexit, the EU, or the UK's trade and relations with Europe.",
+   "status": "active"
+  },
+  {
+   "id": "T007",
+   "label": "pandemic_covid",
+   "definition": "The Covid-19 pandemic or coronavirus itself, including lockdowns and their ending, new variants, and returning to normal after the pandemic.",
+   "status": "active"
+  },
+  {
+   "id": "T008",
+   "label": "climate_environment",
+   "definition": "Climate change, the environment, and pollution.",
+   "status": "active"
+  },
+  {
+   "id": "T009",
+   "label": "foreign_war_security",
+   "definition": "Armed conflict, war, and international security, including the war in Ukraine and foreign leaders such as Putin.",
+   "status": "active"
+  },
+  {
+   "id": "T010",
+   "label": "government_politics",
+   "definition": "The government, political parties, politicians, or political conduct in general, including corruption and the government's overall performance, with no specific policy area named.",
+   "status": "active"
+  },
+  {
+   "id": "T011",
+   "label": "regional_inequality",
+   "definition": "The unequal distribution of money, investment or opportunity between regions or nations of the UK.",
+   "status": "provisional"
+  },
+  {
+   "id": "T012",
+   "label": "union_constitution",
+   "definition": "The future or unity of the United Kingdom, including Scottish independence and the break-up of the UK.",
+   "status": "active"
+  },
+  {
+   "id": "T013",
+   "label": "energy_supply",
+   "definition": "Energy supply, energy prices and energy security as a subject in their own right, including energy crises.",
+   "status": "active"
+  },
+  {
+   "id": "T014",
+   "label": "moral_social_decline",
+   "definition": "Declining moral, spiritual or social values and direction in society.",
+   "status": "active"
+  },
+  {
+   "id": "T015",
+   "label": "crime_policing",
+   "definition": "Crime, policing, police, and public safety named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T016",
+   "label": "education",
+   "definition": "Schools, universities, teaching, and education provision named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T017",
+   "label": "inequality_injustice",
+   "definition": "Unfair or unequal treatment or outcomes between people or social groups in general, with no specific policy area and no regional element named.",
+   "status": "active"
+  },
+  {
+   "id": "T018",
+   "label": "population_size",
+   "definition": "The overall size or growth of the population, framed as too high or too fast-growing, including birth rates and 'breeding'.",
+   "status": "active"
+  },
+  {
+   "id": "T019",
+   "label": "democracy_civil_liberties",
+   "definition": "The erosion, decline or threat to democracy, democratic institutions or civil liberties and freedoms.",
+   "status": "active"
+  },
+  {
+   "id": "T020",
+   "label": "religion",
+   "definition": "Religion, religious groups or religious practice named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T021",
+   "label": "international_relations",
+   "definition": "The UK's diplomatic and international relations with other countries or the wider world, with no specific war or EU focus named.",
+   "status": "active"
+  },
+  {
+   "id": "T022",
+   "label": "pensions_welfare",
+   "definition": "Pensions and state welfare costs or provision for retired or non-working people.",
+   "status": "active"
+  },
+  {
+   "id": "T023",
+   "label": "general_unspecified",
+   "definition": "The respondent names a broad, unspecific subject (for example 'the future' or the state of the country) with no policy area, problem or cause that can be identified.",
+   "status": "active"
+  },
+  {
+   "id": "T024",
+   "label": "global_poverty_aid",
+   "definition": "Poverty, deprivation or development in poorer countries abroad, including foreign aid and the UK's responsibility towards people in other countries.",
+   "status": "provisional"
+  },
+  {
+   "id": "T025",
+   "label": "extremism_intolerance",
+   "definition": "Political or social extremism, intolerance, hostility or bigotry in society, named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T026",
+   "label": "domestic_poverty",
+   "definition": "Poverty or deprivation within the UK named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T027",
+   "label": "misinformation",
+   "definition": "False or misleading information spreading through society or the media, named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T028",
+   "label": "infrastructure_investment",
+   "definition": "Investment in physical infrastructure such as water supply, reservoirs, roads, power generation and food production capacity.",
+   "status": "active"
+  },
+  {
+   "id": "T029",
+   "label": "political_correctness_cancel_culture",
+   "definition": "Social pressure to avoid offence, public censure or 'cancelling' of people and opinions, and political correctness, named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T030",
+   "label": "political_polarisation",
+   "definition": "Division, polarisation or hostility between political camps or sections of the public, named as the most important issue.",
+   "status": "active"
+  },
+  {
+   "id": "T031",
+   "label": "drug_policy",
+   "definition": "Drug laws and drug policy, including the legal status of cannabis or other drugs, named as the most important issue.",
+   "status": "provisional"
+  },
+  {
+   "id": "T032",
+   "label": "public_admin_services",
+   "definition": "Delivery and backlogs of non-health public services and administrative processes, such as driving tests, passports, visas or courts.",
+   "status": "provisional"
+  },
+  {
+   "id": "T033",
+   "label": "gender_sex_rights",
+   "definition": "The rights, status or protections of women or sex-based categories, including the loss or erosion of single-sex spaces, named as the most important issue.",
+   "status": "provisional"
+  },
+  {
+   "id": "T034",
+   "label": "arts_culture_venues",
+   "definition": "The arts, theatres, museums, or cultural and live-entertainment venues, including their reopening or funding, named as the most important issue.",
+   "status": "provisional"
+  },
+  {
+   "id": "T035",
+   "label": "nationalism",
+   "definition": "Nationalism or nationalist sentiment in society, named as the most important issue, as an ideology or attitude that is rising or harmful.",
+   "status": "provisional"
+  },
+  {
+   "id": "T036",
+   "label": "media_journalism_standards",
+   "definition": "The conduct, tone or bias of the news media, such as negative or biased journalism, named as the most important issue.",
+   "status": "provisional"
+  },
+  {
+   "id": "T037",
+   "label": "town_centre_decline",
+   "definition": "The decline, neglect or rundown state of local town centres and high streets, such as empty shops and a dilapidated centre.",
+   "status": "provisional"
+  }
+ ],
+ "problem_aspect": [
+  {
+   "id": "T001",
+   "label": "prices_costs",
+   "definition": "The problem is that things are too expensive or costs are rising.",
+   "status": "active"
+  },
+  {
+   "id": "T002",
+   "label": "access_or_supply",
+   "definition": "The problem is that something is hard to get or in short supply.",
+   "status": "active"
+  },
+  {
+   "id": "T003",
+   "label": "funding_or_spending",
+   "definition": "The problem is that too little money is spent or has been cut.",
+   "status": "active"
+  },
+  {
+   "id": "T004",
+   "label": "management_or_competence",
+   "definition": "The problem is that things are badly run, wasted, or not delivered.",
+   "status": "active"
+  },
+  {
+   "id": "T005",
+   "label": "fairness_or_inequality",
+   "definition": "The problem is that outcomes are unfair or unequal between people or groups.",
+   "status": "active"
+  },
+  {
+   "id": "T006",
+   "label": "corruption_or_misconduct",
+   "definition": "The problem is dishonesty, corruption, or misconduct by people in power.",
+   "status": "active"
+  },
+  {
+   "id": "T007",
+   "label": "privatisation_or_sale",
+   "definition": "The problem is that public services or assets are being sold off or handed to private, often foreign, owners.",
+   "status": "active"
+  }
+ ],
+ "attribution": [
+  {
+   "id": "T001",
+   "label": "no_attribution",
+   "definition": "No cause or blame is given.",
+   "status": "active"
+  },
+  {
+   "id": "T002",
+   "label": "current_government",
+   "definition": "Blames the current government, its ministers, or its policies.",
+   "status": "active"
+  },
+  {
+   "id": "T003",
+   "label": "previous_governments_politicians",
+   "definition": "Blames past governments, past decades of policy, or politicians in general.",
+   "status": "active"
+  },
+  {
+   "id": "T004",
+   "label": "external_events",
+   "definition": "Blames events outside UK control such as global shocks, war, pandemics, or world markets.",
+   "status": "active"
+  },
+  {
+   "id": "T005",
+   "label": "groups_or_businesses",
+   "definition": "Blames a specific group of people or organisations.",
+   "status": "active"
+  },
+  {
+   "id": "T006",
+   "label": "renewables_energy_policy",
+   "definition": "Blames reliance on renewable energy or the energy transition strategy as the cause of an issue.",
+   "status": "provisional"
+  }
+ ],
+ "stance": [
+  {
+   "id": "T001",
+   "label": "alarm_crisis",
+   "definition": "Describes the issue as a crisis, urgent, or out of control.",
+   "status": "active"
+  },
+  {
+   "id": "T002",
+   "label": "worsening",
+   "definition": "Says the issue is getting worse or deteriorating over time.",
+   "status": "active"
+  }
+ ]
+}

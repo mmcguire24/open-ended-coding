@@ -1,0 +1,6938 @@
+{
+ "note": "Confirmatory BES run, plan_inductive_codebook section 12. Mapping fixed on map; scored on test.",
+ "answers": {
+  "map": 2001,
+  "test": 10000,
+  "test_respondents": 5363
+ },
+ "bootstrap": {
+  "resamples": 1000,
+  "ami_resamples": 200,
+  "seed": 20261204,
+  "unit": "respondent"
+ },
+ "results": {
+  "h8_run1|label": {
+   "method": "h8_run1",
+   "level": "label",
+   "categories": 44,
+   "recovered": 18,
+   "recovered_share": 0.409,
+   "recovered_share_ci": [
+    0.35,
+    0.468
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 7,
+   "mean_f1": 0.365,
+   "ami": 0.819,
+   "ami_ci": [
+    0.812,
+    0.825
+   ],
+   "uncodable_share": 0.0001,
+   "prevalence_tvd": 1.769,
+   "n_predictors": 47,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "T006+ COVID-19 pandemic and lockdowns (subtree)",
+     "f1": 0.992,
+     "precision": 0.989,
+     "recall": 0.994,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.3787
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.643,
+     "precision": 0.479,
+     "recall": 0.978,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.502,
+     "precision": 0.336,
+     "recall": 0.995,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "T011 Immigration and asylum",
+     "f1": 0.974,
+     "precision": 0.959,
+     "recall": 0.99,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0615
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T007 Climate and environment",
+     "f1": 0.992,
+     "precision": 0.997,
+     "recall": 0.988,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0585
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "T002 Government and political system",
+     "f1": 0.926,
+     "precision": 0.93,
+     "recall": 0.922,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0345
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "T010 NHS service capacity",
+     "f1": 0.747,
+     "precision": 0.988,
+     "recall": 0.6,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.017
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T026 Brexit",
+     "f1": 0.97,
+     "precision": 0.985,
+     "recall": 0.956,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0266
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.163,
+     "precision": 0.089,
+     "recall": 1.0,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "T022 War in Ukraine and Russia",
+     "f1": 0.733,
+     "precision": 0.624,
+     "recall": 0.889,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.0282
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "T036 Conservative party and government",
+     "f1": 0.662,
+     "precision": 0.989,
+     "recall": 0.497,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.0094
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "T022 War in Ukraine and Russia",
+     "f1": 0.524,
+     "precision": 0.372,
+     "recall": 0.882,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.0282
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.068,
+     "precision": 0.035,
+     "recall": 0.955,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "T003 Social and cultural issues",
+     "f1": 0.536,
+     "precision": 0.369,
+     "recall": 0.979,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0249
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "T015 Inequality and wealth distribution",
+     "f1": 0.92,
+     "precision": 0.904,
+     "recall": 0.938,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.0083
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.029,
+     "precision": 0.015,
+     "recall": 0.597,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.035,
+     "precision": 0.018,
+     "recall": 0.871,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "T005 No issue or other",
+     "f1": 0.56,
+     "precision": 0.491,
+     "recall": 0.651,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0057
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "T003 Social and cultural issues",
+     "f1": 0.226,
+     "precision": 0.129,
+     "recall": 0.941,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0249
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.021,
+     "precision": 0.01,
+     "recall": 0.97,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "T027 Scottish independence and union",
+     "f1": 0.771,
+     "precision": 0.627,
+     "recall": 1.0,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0051
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "T020 Civil liberties and human rights",
+     "f1": 0.677,
+     "precision": 0.618,
+     "recall": 0.75,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0034
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.016,
+     "precision": 0.008,
+     "recall": 0.96,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "T039 Cultural decline and wokeness",
+     "f1": 0.735,
+     "precision": 0.75,
+     "recall": 0.72,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0024
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "T028 Security and foreign affairs",
+     "f1": 0.333,
+     "precision": 0.333,
+     "recall": 0.333,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.0021
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "T033 Overdevelopment and green space loss",
+     "f1": 0.467,
+     "precision": 0.636,
+     "recall": 0.368,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0011
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "T039 Cultural decline and wokeness",
+     "f1": 0.14,
+     "precision": 0.125,
+     "recall": 0.158,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0024
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "T042 Social care funding and provision",
+     "f1": 0.489,
+     "precision": 0.407,
+     "recall": 0.611,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0027
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "T011 Immigration and asylum",
+     "f1": 0.045,
+     "precision": 0.023,
+     "recall": 1.0,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0615
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.005,
+     "precision": 0.003,
+     "recall": 0.615,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "T003 Social and cultural issues",
+     "f1": 0.092,
+     "precision": 0.048,
+     "recall": 0.923,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0249
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "T027 Scottish independence and union",
+     "f1": 0.067,
+     "precision": 0.039,
+     "recall": 0.222,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0051
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "T030 Welfare and social support",
+     "f1": 0.621,
+     "precision": 0.45,
+     "recall": 1.0,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.002
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "T019 Infrastructure and public investment",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0006
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.002,
+     "precision": 0.001,
+     "recall": 0.6,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.002,
+     "precision": 0.001,
+     "recall": 1.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "T039 Cultural decline and wokeness",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0024
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.001,
+     "precision": 0.0,
+     "recall": 0.5,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "T044 Political extremism and ideology",
+     "f1": 0.364,
+     "precision": 0.222,
+     "recall": 1.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0009
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "h9_run1|label": {
+   "method": "h9_run1",
+   "level": "label",
+   "categories": 44,
+   "recovered": 23,
+   "recovered_share": 0.523,
+   "recovered_share_ci": [
+    0.467,
+    0.579
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 12,
+   "mean_f1": 0.436,
+   "ami": 0.841,
+   "ami_ci": [
+    0.835,
+    0.848
+   ],
+   "uncodable_share": 0.0006,
+   "prevalence_tvd": 1.339,
+   "n_predictors": 32,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "T007 pandemic_covid",
+     "f1": 0.993,
+     "precision": 0.994,
+     "recall": 0.992,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.3764
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.616,
+     "precision": 0.475,
+     "recall": 0.877,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.539,
+     "precision": 0.37,
+     "recall": 0.991,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "T004 immigration_asylum",
+     "f1": 0.978,
+     "precision": 0.969,
+     "recall": 0.988,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0608
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T008 climate_environment",
+     "f1": 0.994,
+     "precision": 0.997,
+     "recall": 0.992,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0587
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "T010 government_politics",
+     "f1": 0.743,
+     "precision": 0.628,
+     "recall": 0.911,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0505
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "T003 health_and_care",
+     "f1": 0.957,
+     "precision": 0.924,
+     "recall": 0.993,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.0301
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T006 brexit_eu",
+     "f1": 0.97,
+     "precision": 0.996,
+     "recall": 0.945,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.026
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.179,
+     "precision": 0.098,
+     "recall": 1.0,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "T009 foreign_war_security",
+     "f1": 0.724,
+     "precision": 0.567,
+     "recall": 1.0,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.0349
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "T010 government_politics",
+     "f1": 0.512,
+     "precision": 0.35,
+     "recall": 0.947,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.0505
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "T009 foreign_war_security",
+     "f1": 0.474,
+     "precision": 0.318,
+     "recall": 0.933,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.0349
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "T026 domestic_poverty",
+     "f1": 0.961,
+     "precision": 0.933,
+     "recall": 0.991,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.0119
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "T015 crime_policing",
+     "f1": 0.973,
+     "precision": 0.978,
+     "recall": 0.968,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0093
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "T017 inequality_injustice",
+     "f1": 0.899,
+     "precision": 0.854,
+     "recall": 0.95,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.0089
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.042,
+     "precision": 0.021,
+     "recall": 0.766,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "T005 housing",
+     "f1": 1.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.0062
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "T023 general_unspecified",
+     "f1": 0.396,
+     "precision": 0.358,
+     "recall": 0.442,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0053
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "T016 education",
+     "f1": 0.917,
+     "precision": 0.868,
+     "recall": 0.971,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0038
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.021,
+     "precision": 0.011,
+     "recall": 0.879,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "T012 union_constitution",
+     "f1": 0.838,
+     "precision": 0.738,
+     "recall": 0.969,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0042
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "T035 nationalism",
+     "f1": 0.067,
+     "precision": 0.5,
+     "recall": 0.036,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0002
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.017,
+     "precision": 0.009,
+     "recall": 0.96,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "T029 political_correctness_cancel_culture",
+     "f1": 0.75,
+     "precision": 1.0,
+     "recall": 0.6,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0015
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "T028 infrastructure_investment",
+     "f1": 0.154,
+     "precision": 0.4,
+     "recall": 0.095,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.0005
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "T018 population_size",
+     "f1": 0.683,
+     "precision": 0.636,
+     "recall": 0.737,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0022
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "T014 moral_social_decline",
+     "f1": 0.5,
+     "precision": 0.615,
+     "recall": 0.421,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0013
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "T022 pensions_welfare",
+     "f1": 0.5,
+     "precision": 0.571,
+     "recall": 0.444,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0014
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "T004 immigration_asylum",
+     "f1": 0.045,
+     "precision": 0.023,
+     "recall": 1.0,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0608
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.006,
+     "precision": 0.003,
+     "recall": 0.615,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "T025 extremism_intolerance",
+     "f1": 0.583,
+     "precision": 0.636,
+     "recall": 0.538,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0011
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "T030 political_polarisation",
+     "f1": 0.625,
+     "precision": 0.714,
+     "recall": 0.556,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0007
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "T022 pensions_welfare",
+     "f1": 0.522,
+     "precision": 0.429,
+     "recall": 0.667,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0014
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "T032 public_admin_services",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0002
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.002,
+     "precision": 0.001,
+     "recall": 0.6,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.002,
+     "precision": 0.001,
+     "recall": 1.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "T035 nationalism",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0002
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.001,
+     "precision": 0.0,
+     "recall": 0.5,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "T010 government_politics",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0505
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "b1|label": {
+   "method": "b1",
+   "level": "label",
+   "categories": 44,
+   "recovered": 17,
+   "recovered_share": 0.386,
+   "recovered_share_ci": [
+    0.345,
+    0.428
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 5,
+   "mean_f1": 0.376,
+   "ami": 0.882,
+   "ami_ci": [
+    0.876,
+    0.889
+   ],
+   "uncodable_share": 0.0147,
+   "prevalence_tvd": 0.562,
+   "n_predictors": 18,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "T001 COVID-19 pandemic",
+     "f1": 0.992,
+     "precision": 0.989,
+     "recall": 0.996,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.3799
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "T013 Cost of living",
+     "f1": 0.907,
+     "precision": 0.833,
+     "recall": 0.995,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.1785
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "T002 Economy general",
+     "f1": 0.935,
+     "precision": 0.89,
+     "recall": 0.984,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.1138
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "T004 Immigration and asylum",
+     "f1": 0.976,
+     "precision": 0.961,
+     "recall": 0.992,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0615
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T008 Climate and environment",
+     "f1": 0.992,
+     "precision": 0.992,
+     "recall": 0.992,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.059
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "T014+ Government competence and trust (subtree)",
+     "f1": 0.756,
+     "precision": 0.621,
+     "recall": 0.966,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0541
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "T006 Health service",
+     "f1": 0.978,
+     "precision": 0.986,
+     "recall": 0.971,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.0276
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T003 Brexit and EU relations",
+     "f1": 0.973,
+     "precision": 0.961,
+     "recall": 0.985,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0281
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "T013 Cost of living",
+     "f1": 0.262,
+     "precision": 0.151,
+     "recall": 0.993,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.1785
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "T009 Foreign conflict and war",
+     "f1": 0.773,
+     "precision": 0.631,
+     "recall": 1.0,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.0314
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "T014 Government competence and trust",
+     "f1": 0.555,
+     "precision": 0.423,
+     "recall": 0.807,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.0357
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "T009 Foreign conflict and war",
+     "f1": 0.517,
+     "precision": 0.357,
+     "recall": 0.941,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.0314
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "T016 Poverty and inequality",
+     "f1": 0.613,
+     "precision": 0.451,
+     "recall": 0.955,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.0237
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "T005 Crime and justice",
+     "f1": 0.948,
+     "precision": 0.929,
+     "recall": 0.968,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0098
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "T016 Poverty and inequality",
+     "f1": 0.498,
+     "precision": 0.333,
+     "recall": 0.988,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.0237
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "T002 Economy general",
+     "f1": 0.066,
+     "precision": 0.035,
+     "recall": 0.519,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.1138
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "T007 Housing",
+     "f1": 0.976,
+     "precision": 0.984,
+     "recall": 0.968,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.0061
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "T012 No issue or abuse",
+     "f1": 0.588,
+     "precision": 0.595,
+     "recall": 0.581,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0042
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "UNCODABLE",
+     "f1": 0.309,
+     "precision": 0.19,
+     "recall": 0.824,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0147
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "T016 Poverty and inequality",
+     "f1": 0.193,
+     "precision": 0.11,
+     "recall": 0.788,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.0237
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "T003 Brexit and EU relations",
+     "f1": 0.032,
+     "precision": 0.018,
+     "recall": 0.156,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0281
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "T011 Discrimination and racism",
+     "f1": 0.26,
+     "precision": 0.204,
+     "recall": 0.357,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0049
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "T002 Economy general",
+     "f1": 0.04,
+     "precision": 0.02,
+     "recall": 0.92,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.1138
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "T011 Discrimination and racism",
+     "f1": 0.568,
+     "precision": 0.429,
+     "recall": 0.84,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0049
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "UNCODABLE",
+     "f1": 0.131,
+     "precision": 0.075,
+     "recall": 0.524,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.0147
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "T012 No issue or abuse",
+     "f1": 0.033,
+     "precision": 0.024,
+     "recall": 0.053,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0042
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "T012 No issue or abuse",
+     "f1": 0.295,
+     "precision": 0.214,
+     "recall": 0.474,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0042
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "T010 Pensions and social care",
+     "f1": 0.8,
+     "precision": 0.667,
+     "recall": 1.0,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0027
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "T004 Immigration and asylum",
+     "f1": 0.045,
+     "precision": 0.023,
+     "recall": 1.0,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0615
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "T002 Economy general",
+     "f1": 0.014,
+     "precision": 0.007,
+     "recall": 0.615,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.1138
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "T011 Discrimination and racism",
+     "f1": 0.387,
+     "precision": 0.245,
+     "recall": 0.923,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0049
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "UNCODABLE",
+     "f1": 0.051,
+     "precision": 0.027,
+     "recall": 0.444,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0147
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "T016 Poverty and inequality",
+     "f1": 0.049,
+     "precision": 0.025,
+     "recall": 0.667,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0237
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "T006 Health service",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0276
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "T002 Economy general",
+     "f1": 0.005,
+     "precision": 0.003,
+     "recall": 0.6,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.1138
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "T016 Poverty and inequality",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0237
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "T011 Discrimination and racism",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0049
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "T002 Economy general",
+     "f1": 0.002,
+     "precision": 0.001,
+     "recall": 0.5,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.1138
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "T014 Government competence and trust",
+     "f1": 0.011,
+     "precision": 0.006,
+     "recall": 1.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0357
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "b2_k12_s1|label": {
+   "method": "b2_k12_s1",
+   "level": "label",
+   "categories": 44,
+   "recovered": 11,
+   "recovered_share": 0.25,
+   "recovered_share_ci": [
+    0.218,
+    0.282
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 1,
+   "mean_f1": 0.25,
+   "ami": 0.757,
+   "ami_ci": [
+    0.749,
+    0.765
+   ],
+   "uncodable_share": 0.0,
+   "prevalence_tvd": 1.157,
+   "n_predictors": 12,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "C01",
+     "f1": 0.826,
+     "precision": 0.999,
+     "recall": 0.703,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.2654
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "C03",
+     "f1": 0.872,
+     "precision": 0.982,
+     "recall": 0.784,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.1193
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "C04",
+     "f1": 0.936,
+     "precision": 0.965,
+     "recall": 0.909,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.0969
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "C08",
+     "f1": 0.953,
+     "precision": 0.97,
+     "recall": 0.936,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0575
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "C09",
+     "f1": 0.982,
+     "precision": 0.99,
+     "recall": 0.975,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0581
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "C07",
+     "f1": 0.71,
+     "precision": 0.567,
+     "recall": 0.951,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "C00",
+     "f1": 0.438,
+     "precision": 0.283,
+     "recall": 0.968,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "C05",
+     "f1": 0.88,
+     "precision": 0.82,
+     "recall": 0.949,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0317
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "C02",
+     "f1": 0.594,
+     "precision": 0.428,
+     "recall": 0.97,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.0614
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "C06",
+     "f1": 0.768,
+     "precision": 0.629,
+     "recall": 0.985,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.031
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "C07",
+     "f1": 0.371,
+     "precision": 0.245,
+     "recall": 0.765,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "C06",
+     "f1": 0.499,
+     "precision": 0.345,
+     "recall": 0.899,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.031
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "C11",
+     "f1": 0.669,
+     "precision": 0.512,
+     "recall": 0.964,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.0211
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "C00",
+     "f1": 0.171,
+     "precision": 0.094,
+     "recall": 0.957,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "C11",
+     "f1": 0.522,
+     "precision": 0.36,
+     "recall": 0.95,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.0211
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "C04",
+     "f1": 0.04,
+     "precision": 0.022,
+     "recall": 0.273,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.0969
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "C00",
+     "f1": 0.09,
+     "precision": 0.048,
+     "recall": 0.742,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "C00",
+     "f1": 0.07,
+     "precision": 0.037,
+     "recall": 0.814,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "C00",
+     "f1": 0.057,
+     "precision": 0.029,
+     "recall": 0.824,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "C00",
+     "f1": 0.061,
+     "precision": 0.031,
+     "recall": 0.909,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "C05",
+     "f1": 0.103,
+     "precision": 0.057,
+     "recall": 0.562,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0317
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "C07",
+     "f1": 0.056,
+     "precision": 0.029,
+     "recall": 0.607,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "C00",
+     "f1": 0.016,
+     "precision": 0.008,
+     "recall": 0.32,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "C07",
+     "f1": 0.049,
+     "precision": 0.026,
+     "recall": 0.6,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "C00",
+     "f1": 0.039,
+     "precision": 0.02,
+     "recall": 0.905,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "C00",
+     "f1": 0.039,
+     "precision": 0.02,
+     "recall": 1.0,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "C00",
+     "f1": 0.018,
+     "precision": 0.009,
+     "recall": 0.474,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "C00",
+     "f1": 0.035,
+     "precision": 0.018,
+     "recall": 0.944,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "C08",
+     "f1": 0.044,
+     "precision": 0.023,
+     "recall": 0.929,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0575
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "C04",
+     "f1": 0.012,
+     "precision": 0.006,
+     "recall": 0.462,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0969
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "C00",
+     "f1": 0.023,
+     "precision": 0.011,
+     "recall": 0.846,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "C07",
+     "f1": 0.003,
+     "precision": 0.002,
+     "recall": 0.111,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "C00",
+     "f1": 0.012,
+     "precision": 0.006,
+     "recall": 0.667,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "C07",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "C00",
+     "f1": 0.008,
+     "precision": 0.004,
+     "recall": 0.8,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "C02",
+     "f1": 0.003,
+     "precision": 0.002,
+     "recall": 0.333,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0614
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "C07",
+     "f1": 0.007,
+     "precision": 0.003,
+     "recall": 0.667,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "C07",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "C07",
+     "f1": 0.007,
+     "precision": 0.003,
+     "recall": 1.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "b2_k50_s1|label": {
+   "method": "b2_k50_s1",
+   "level": "label",
+   "categories": 44,
+   "recovered": 17,
+   "recovered_share": 0.386,
+   "recovered_share_ci": [
+    0.351,
+    0.421
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 4,
+   "mean_f1": 0.387,
+   "ami": 0.696,
+   "ami_ci": [
+    0.689,
+    0.702
+   ],
+   "uncodable_share": 0.0,
+   "prevalence_tvd": 0.313,
+   "n_predictors": 50,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "C01",
+     "f1": 0.673,
+     "precision": 0.999,
+     "recall": 0.508,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.1915
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "C02",
+     "f1": 0.741,
+     "precision": 0.988,
+     "recall": 0.592,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.0896
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "C06",
+     "f1": 0.753,
+     "precision": 0.989,
+     "recall": 0.608,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.0633
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "C30",
+     "f1": 0.758,
+     "precision": 1.0,
+     "recall": 0.611,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0364
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "C03",
+     "f1": 0.78,
+     "precision": 0.997,
+     "recall": 0.641,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0379
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "C35",
+     "f1": 0.507,
+     "precision": 0.846,
+     "recall": 0.362,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0149
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "C16",
+     "f1": 0.682,
+     "precision": 0.916,
+     "recall": 0.543,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.0166
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "C05",
+     "f1": 0.951,
+     "precision": 0.973,
+     "recall": 0.931,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0262
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "C08",
+     "f1": 0.946,
+     "precision": 0.988,
+     "recall": 0.908,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.0249
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "C12",
+     "f1": 0.745,
+     "precision": 0.776,
+     "recall": 0.717,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.0183
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "C32",
+     "f1": 0.685,
+     "precision": 0.952,
+     "recall": 0.535,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.0105
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "C11",
+     "f1": 0.694,
+     "precision": 0.883,
+     "recall": 0.571,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.0077
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "C13",
+     "f1": 0.938,
+     "precision": 0.93,
+     "recall": 0.946,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.0114
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "C10",
+     "f1": 0.909,
+     "precision": 0.976,
+     "recall": 0.851,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0082
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "C19",
+     "f1": 0.889,
+     "precision": 1.0,
+     "recall": 0.8,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.0064
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "C20",
+     "f1": 0.389,
+     "precision": 0.34,
+     "recall": 0.455,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.0103
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "C40",
+     "f1": 0.932,
+     "precision": 0.982,
+     "recall": 0.887,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.0056
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "C48",
+     "f1": 0.188,
+     "precision": 0.117,
+     "recall": 0.488,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.018
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "C22",
+     "f1": 0.26,
+     "precision": 0.161,
+     "recall": 0.676,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0143
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "C25",
+     "f1": 0.439,
+     "precision": 0.3,
+     "recall": 0.818,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.009
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "C49",
+     "f1": 0.857,
+     "precision": 1.0,
+     "recall": 0.75,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0024
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "C47",
+     "f1": 0.326,
+     "precision": 0.206,
+     "recall": 0.786,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0107
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "C43",
+     "f1": 0.429,
+     "precision": 0.288,
+     "recall": 0.84,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0073
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "C47",
+     "f1": 0.273,
+     "precision": 0.168,
+     "recall": 0.72,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0107
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "C46",
+     "f1": 0.084,
+     "precision": 0.054,
+     "recall": 0.19,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.0074
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "C00",
+     "f1": 0.236,
+     "precision": 0.139,
+     "recall": 0.789,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0108
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "C00",
+     "f1": 0.047,
+     "precision": 0.028,
+     "recall": 0.158,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0108
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "C22",
+     "f1": 0.124,
+     "precision": 0.07,
+     "recall": 0.556,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0143
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "C21",
+     "f1": 0.214,
+     "precision": 0.122,
+     "recall": 0.857,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0098
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "C06",
+     "f1": 0.019,
+     "precision": 0.009,
+     "recall": 0.462,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0633
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "C47",
+     "f1": 0.183,
+     "precision": 0.103,
+     "recall": 0.846,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0107
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "C47",
+     "f1": 0.052,
+     "precision": 0.028,
+     "recall": 0.333,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0107
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "C00",
+     "f1": 0.12,
+     "precision": 0.065,
+     "recall": 0.778,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0108
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "C25",
+     "f1": 0.083,
+     "precision": 0.044,
+     "recall": 0.667,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.009
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "C25",
+     "f1": 0.042,
+     "precision": 0.022,
+     "recall": 0.4,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.009
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "C43",
+     "f1": 0.053,
+     "precision": 0.027,
+     "recall": 0.667,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0073
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "C47",
+     "f1": 0.036,
+     "precision": 0.019,
+     "recall": 0.667,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0107
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "C04",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0073
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "C25",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.009
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "b2_hdbscan|label": {
+   "method": "b2_hdbscan",
+   "level": "label",
+   "categories": 44,
+   "recovered": 16,
+   "recovered_share": 0.364,
+   "recovered_share_ci": [
+    0.344,
+    0.384
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 4,
+   "mean_f1": 0.333,
+   "ami": 0.679,
+   "ami_ci": [
+    0.673,
+    0.686
+   ],
+   "uncodable_share": 0.0,
+   "prevalence_tvd": 0.361,
+   "n_predictors": 54,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "C37",
+     "f1": 0.689,
+     "precision": 0.998,
+     "recall": 0.526,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.1987
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "C53",
+     "f1": 0.718,
+     "precision": 0.991,
+     "recall": 0.563,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.0849
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "C28",
+     "f1": 0.752,
+     "precision": 0.952,
+     "recall": 0.621,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.0671
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "C22",
+     "f1": 0.811,
+     "precision": 0.952,
+     "recall": 0.706,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0442
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "C15",
+     "f1": 0.776,
+     "precision": 0.974,
+     "recall": 0.644,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.039
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "C20",
+     "f1": 0.419,
+     "precision": 0.905,
+     "recall": 0.273,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0105
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "C09",
+     "f1": 0.733,
+     "precision": 0.822,
+     "recall": 0.661,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.0225
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "C29",
+     "f1": 0.955,
+     "precision": 0.946,
+     "recall": 0.964,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0279
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "C34",
+     "f1": 0.94,
+     "precision": 0.961,
+     "recall": 0.919,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.0259
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "C06",
+     "f1": 0.701,
+     "precision": 0.982,
+     "recall": 0.545,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.011
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "C16",
+     "f1": 0.556,
+     "precision": 0.567,
+     "recall": 0.545,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.018
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "C04",
+     "f1": 0.663,
+     "precision": 0.844,
+     "recall": 0.546,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.0077
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "C31",
+     "f1": 0.824,
+     "precision": 0.72,
+     "recall": 0.964,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.015
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "C01",
+     "f1": 0.946,
+     "precision": 0.957,
+     "recall": 0.936,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0092
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "C30",
+     "f1": 0.8,
+     "precision": 0.756,
+     "recall": 0.85,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.009
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "C44",
+     "f1": 0.431,
+     "precision": 0.341,
+     "recall": 0.584,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.0132
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "C08",
+     "f1": 0.772,
+     "precision": 0.846,
+     "recall": 0.71,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.0052
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "C02",
+     "f1": 0.132,
+     "precision": 0.084,
+     "recall": 0.302,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0154
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "C02",
+     "f1": 0.255,
+     "precision": 0.156,
+     "recall": 0.706,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0154
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "C08",
+     "f1": 0.024,
+     "precision": 0.019,
+     "recall": 0.03,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.0052
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "C00",
+     "f1": 0.675,
+     "precision": 0.578,
+     "recall": 0.812,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0045
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "C00",
+     "f1": 0.247,
+     "precision": 0.2,
+     "recall": 0.321,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0045
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "C02",
+     "f1": 0.212,
+     "precision": 0.123,
+     "recall": 0.76,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0154
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "C05",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0041
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "C26",
+     "f1": 0.175,
+     "precision": 0.108,
+     "recall": 0.476,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.0093
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "C15",
+     "f1": 0.034,
+     "precision": 0.018,
+     "recall": 0.368,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.039
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "C31",
+     "f1": 0.047,
+     "precision": 0.027,
+     "recall": 0.211,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.015
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "C09",
+     "f1": 0.091,
+     "precision": 0.049,
+     "recall": 0.611,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0225
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "C22",
+     "f1": 0.053,
+     "precision": 0.027,
+     "recall": 0.857,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0442
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "C28",
+     "f1": 0.018,
+     "precision": 0.009,
+     "recall": 0.462,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0671
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "C03",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0061
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "C30",
+     "f1": 0.101,
+     "precision": 0.056,
+     "recall": 0.556,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.009
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "C31",
+     "f1": 0.063,
+     "precision": 0.033,
+     "recall": 0.556,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.015
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "C12",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0097
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "C25",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.0136
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "C02",
+     "f1": 0.025,
+     "precision": 0.013,
+     "recall": 0.667,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0154
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "C16",
+     "f1": 0.011,
+     "precision": 0.006,
+     "recall": 0.333,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.018
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "C13",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0124
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "C27",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.024
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "probe|label": {
+   "method": "probe",
+   "level": "label",
+   "categories": 44,
+   "recovered": 18,
+   "recovered_share": 0.409,
+   "recovered_share_ci": [
+    0.356,
+    0.462
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 7,
+   "mean_f1": 0.354,
+   "ami": 0.805,
+   "ami_ci": [
+    0.798,
+    0.812
+   ],
+   "uncodable_share": 0.0006,
+   "prevalence_tvd": 1.317,
+   "n_predictors": 20,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "T009 Other",
+     "f1": 0.793,
+     "precision": 0.925,
+     "recall": 0.694,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.2829
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "T002 Cost of living",
+     "f1": 0.909,
+     "precision": 0.84,
+     "recall": 0.991,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.1762
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.902,
+     "precision": 0.844,
+     "recall": 0.968,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "T010 Immigration",
+     "f1": 0.978,
+     "precision": 0.969,
+     "recall": 0.988,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0608
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T004 Environment and climate",
+     "f1": 0.993,
+     "precision": 0.992,
+     "recall": 0.995,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0592
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "T007 Politicians and government",
+     "f1": 0.747,
+     "precision": 0.616,
+     "recall": 0.948,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0536
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "T015 Health and NHS",
+     "f1": 0.334,
+     "precision": 0.201,
+     "recall": 0.989,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.1379
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T014 Brexit",
+     "f1": 0.974,
+     "precision": 0.974,
+     "recall": 0.974,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0274
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "T002 Cost of living",
+     "f1": 0.266,
+     "precision": 0.153,
+     "recall": 0.996,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.1762
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "T012 Defence and foreign affairs",
+     "f1": 0.723,
+     "precision": 0.566,
+     "recall": 1.0,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.035
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "T007 Politicians and government",
+     "f1": 0.503,
+     "precision": 0.34,
+     "recall": 0.973,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.0536
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "T012 Defence and foreign affairs",
+     "f1": 0.503,
+     "precision": 0.337,
+     "recall": 0.992,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.035
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "T006 Poverty and inequality",
+     "f1": 0.713,
+     "precision": 0.554,
+     "recall": 1.0,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.0202
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "T011 Crime and policing",
+     "f1": 0.939,
+     "precision": 0.902,
+     "recall": 0.979,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0102
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "T006 Poverty and inequality",
+     "f1": 0.546,
+     "precision": 0.381,
+     "recall": 0.962,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.0202
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.103,
+     "precision": 0.055,
+     "recall": 0.844,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "T003 Housing",
+     "f1": 0.984,
+     "precision": 0.969,
+     "recall": 1.0,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.0064
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "UNCODABLE",
+     "f1": 0.245,
+     "precision": 1.0,
+     "recall": 0.14,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0006
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "T017 Education",
+     "f1": 0.904,
+     "precision": 0.846,
+     "recall": 0.971,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0039
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.046,
+     "precision": 0.024,
+     "recall": 0.848,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "T014 Brexit",
+     "f1": 0.007,
+     "precision": 0.004,
+     "recall": 0.031,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0274
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "T008 Race and equality",
+     "f1": 0.031,
+     "precision": 0.027,
+     "recall": 0.036,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0037
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.037,
+     "precision": 0.019,
+     "recall": 0.88,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "T008 Race and equality",
+     "f1": 0.548,
+     "precision": 0.459,
+     "recall": 0.68,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0037
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "T012 Defence and foreign affairs",
+     "f1": 0.054,
+     "precision": 0.029,
+     "recall": 0.476,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.035
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "T009 Other",
+     "f1": 0.013,
+     "precision": 0.006,
+     "recall": 0.947,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.2829
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "T009 Other",
+     "f1": 0.013,
+     "precision": 0.006,
+     "recall": 0.947,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.2829
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "T016 Social care",
+     "f1": 0.564,
+     "precision": 0.524,
+     "recall": 0.611,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0021
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "T010 Immigration",
+     "f1": 0.045,
+     "precision": 0.023,
+     "recall": 1.0,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0608
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "T009 Other",
+     "f1": 0.004,
+     "precision": 0.002,
+     "recall": 0.462,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.2829
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "T008 Race and equality",
+     "f1": 0.48,
+     "precision": 0.324,
+     "recall": 0.923,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0037
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "T007 Politicians and government",
+     "f1": 0.004,
+     "precision": 0.002,
+     "recall": 0.111,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0536
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "T013 Welfare and benefits",
+     "f1": 0.636,
+     "precision": 0.538,
+     "recall": 0.778,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.0013
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.008,
+     "precision": 0.004,
+     "recall": 0.833,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "T009 Other",
+     "f1": 0.001,
+     "precision": 0.001,
+     "recall": 0.4,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.2829
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.003,
+     "precision": 0.002,
+     "recall": 0.667,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "T008 Race and equality",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.0037
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.002,
+     "precision": 0.001,
+     "recall": 0.5,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.118
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "h8_run2|label": {
+   "method": "h8_run2",
+   "level": "label",
+   "categories": 44,
+   "recovered": 15,
+   "recovered_share": 0.341,
+   "recovered_share_ci": [
+    0.302,
+    0.38
+   ],
+   "rare_categories": 31,
+   "rare_recovered": 5,
+   "mean_f1": 0.34,
+   "ami": 0.812,
+   "ami_ci": [
+    0.805,
+    0.818
+   ],
+   "uncodable_share": 0.0002,
+   "prevalence_tvd": 1.481,
+   "n_predictors": 37,
+   "per_category": [
+    {
+     "category": "coronavirus",
+     "n_test": 3771,
+     "n_map": 730,
+     "mapped_to": "T008+ COVID-19 pandemic (subtree)",
+     "f1": 0.993,
+     "precision": 0.991,
+     "recall": 0.994,
+     "prevalence": 0.3771,
+     "pred_prevalence": 0.3781
+    },
+    {
+     "category": "living costs",
+     "n_test": 1494,
+     "n_map": 312,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.644,
+     "precision": 0.481,
+     "recall": 0.973,
+     "prevalence": 0.1494,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "economy-general",
+     "n_test": 1029,
+     "n_map": 192,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.506,
+     "precision": 0.339,
+     "recall": 0.995,
+     "prevalence": 0.1029,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "immigration",
+     "n_test": 596,
+     "n_map": 141,
+     "mapped_to": "T010 Immigration and asylum",
+     "f1": 0.981,
+     "precision": 0.974,
+     "recall": 0.988,
+     "prevalence": 0.0596,
+     "pred_prevalence": 0.0605
+    },
+    {
+     "category": "environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T012 Environment, energy and infrastructure",
+     "f1": 0.966,
+     "precision": 0.936,
+     "recall": 0.997,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0628
+    },
+    {
+     "category": "pol-neg",
+     "n_test": 348,
+     "n_map": 58,
+     "mapped_to": "T002+ Government and governance (subtree)",
+     "f1": 0.751,
+     "precision": 0.616,
+     "recall": 0.963,
+     "prevalence": 0.0348,
+     "pred_prevalence": 0.0544
+    },
+    {
+     "category": "health",
+     "n_test": 280,
+     "n_map": 38,
+     "mapped_to": "T011 Healthcare and NHS",
+     "f1": 0.959,
+     "precision": 0.924,
+     "recall": 0.996,
+     "prevalence": 0.028,
+     "pred_prevalence": 0.0302
+    },
+    {
+     "category": "europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T007 Brexit and EU relations",
+     "f1": 0.98,
+     "precision": 0.993,
+     "recall": 0.967,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0267
+    },
+    {
+     "category": "inflation",
+     "n_test": 271,
+     "n_map": 45,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.165,
+     "precision": 0.09,
+     "recall": 1.0,
+     "prevalence": 0.0271,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "war",
+     "n_test": 198,
+     "n_map": 30,
+     "mapped_to": "T017 Russia-Ukraine war",
+     "f1": 0.732,
+     "precision": 0.713,
+     "recall": 0.753,
+     "prevalence": 0.0198,
+     "pred_prevalence": 0.0209
+    },
+    {
+     "category": "partisan-neg",
+     "n_test": 187,
+     "n_map": 46,
+     "mapped_to": "T002 Government and governance",
+     "f1": 0.529,
+     "precision": 0.406,
+     "recall": 0.759,
+     "prevalence": 0.0187,
+     "pred_prevalence": 0.035
+    },
+    {
+     "category": "foreign affairs",
+     "n_test": 119,
+     "n_map": 32,
+     "mapped_to": "T017 Russia-Ukraine war",
+     "f1": 0.36,
+     "precision": 0.282,
+     "recall": 0.496,
+     "prevalence": 0.0119,
+     "pred_prevalence": 0.0209
+    },
+    {
+     "category": "poverty",
+     "n_test": 112,
+     "n_map": 31,
+     "mapped_to": "T001+ Economy and cost of living (subtree)",
+     "f1": 0.066,
+     "precision": 0.034,
+     "recall": 0.964,
+     "prevalence": 0.0112,
+     "pred_prevalence": 0.3172
+    },
+    {
+     "category": "crime",
+     "n_test": 94,
+     "n_map": 20,
+     "mapped_to": "T004 Social and cultural issues",
+     "f1": 0.625,
+     "precision": 0.466,
+     "recall": 0.947,
+     "prevalence": 0.0094,
+     "pred_prevalence": 0.0191
+    },
+    {
+     "category": "inequality",
+     "n_test": 80,
+     "n_map": 29,
+     "mapped_to": "T022 Inequality and wealth gap",
+     "f1": 0.963,
+     "precision": 0.94,
+     "recall": 0.988,
+     "prevalence": 0.008,
+     "pred_prevalence": 0.0084
+    },
+    {
+     "category": "covid-economy",
+     "n_test": 77,
+     "n_map": 18,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.037,
+     "precision": 0.019,
+     "recall": 0.753,
+     "prevalence": 0.0077,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "housing",
+     "n_test": 62,
+     "n_map": 10,
+     "mapped_to": "T029 Housing shortage and market",
+     "f1": 0.932,
+     "precision": 0.982,
+     "recall": 0.887,
+     "prevalence": 0.0062,
+     "pred_prevalence": 0.0056
+    },
+    {
+     "category": "uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "UNCODABLE",
+     "f1": 0.089,
+     "precision": 1.0,
+     "recall": 0.047,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0002
+    },
+    {
+     "category": "education",
+     "n_test": 34,
+     "n_map": 3,
+     "mapped_to": "T004 Social and cultural issues",
+     "f1": 0.267,
+     "precision": 0.157,
+     "recall": 0.882,
+     "prevalence": 0.0034,
+     "pred_prevalence": 0.0191
+    },
+    {
+     "category": "unemployment",
+     "n_test": 33,
+     "n_map": 7,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.022,
+     "precision": 0.011,
+     "recall": 1.0,
+     "prevalence": 0.0033,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "scot-ind",
+     "n_test": 32,
+     "n_map": 2,
+     "mapped_to": "T009 Scottish independence",
+     "f1": 0.781,
+     "precision": 0.781,
+     "recall": 0.781,
+     "prevalence": 0.0032,
+     "pred_prevalence": 0.0032
+    },
+    {
+     "category": "pol values-liberal",
+     "n_test": 28,
+     "n_map": 6,
+     "mapped_to": "T023 Political ideology and populism",
+     "f1": 0.109,
+     "precision": 0.111,
+     "recall": 0.107,
+     "prevalence": 0.0028,
+     "pred_prevalence": 0.0027
+    },
+    {
+     "category": "debt/deficit",
+     "n_test": 25,
+     "n_map": 2,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.014,
+     "precision": 0.007,
+     "recall": 0.88,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "pol value-auth",
+     "n_test": 25,
+     "n_map": 5,
+     "mapped_to": "T004 Social and cultural issues",
+     "f1": 0.194,
+     "precision": 0.11,
+     "recall": 0.84,
+     "prevalence": 0.0025,
+     "pred_prevalence": 0.0191
+    },
+    {
+     "category": "terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "defence",
+     "n_test": 21,
+     "n_map": 6,
+     "mapped_to": "T030 Food and essentials shortages",
+     "f1": 0.182,
+     "precision": 0.25,
+     "recall": 0.143,
+     "prevalence": 0.0021,
+     "pred_prevalence": 0.0012
+    },
+    {
+     "category": "other",
+     "n_test": 19,
+     "n_map": 5,
+     "mapped_to": "T016 Population size and growth",
+     "f1": 0.683,
+     "precision": 0.636,
+     "recall": 0.737,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0022
+    },
+    {
+     "category": "morals",
+     "n_test": 19,
+     "n_map": 1,
+     "mapped_to": "T004 Social and cultural issues",
+     "f1": 0.133,
+     "precision": 0.073,
+     "recall": 0.737,
+     "prevalence": 0.0019,
+     "pred_prevalence": 0.0191
+    },
+    {
+     "category": "pensions/ageing",
+     "n_test": 18,
+     "n_map": 5,
+     "mapped_to": "T011 Healthcare and NHS",
+     "f1": 0.069,
+     "precision": 0.036,
+     "recall": 0.611,
+     "prevalence": 0.0018,
+     "pred_prevalence": 0.0302
+    },
+    {
+     "category": "asylum",
+     "n_test": 14,
+     "n_map": 1,
+     "mapped_to": "T010 Immigration and asylum",
+     "f1": 0.045,
+     "precision": 0.023,
+     "recall": 1.0,
+     "prevalence": 0.0014,
+     "pred_prevalence": 0.0605
+    },
+    {
+     "category": "pol values-left",
+     "n_test": 13,
+     "n_map": 1,
+     "mapped_to": "T023 Political ideology and populism",
+     "f1": 0.4,
+     "precision": 0.296,
+     "recall": 0.615,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0027
+    },
+    {
+     "category": "racism/discrimination",
+     "n_test": 13,
+     "n_map": 5,
+     "mapped_to": "T031 Xenophobia and racism",
+     "f1": 0.143,
+     "precision": 1.0,
+     "recall": 0.077,
+     "prevalence": 0.0013,
+     "pred_prevalence": 0.0001
+    },
+    {
+     "category": "social care",
+     "n_test": 10,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.001,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "societal divides",
+     "n_test": 9,
+     "n_map": 6,
+     "mapped_to": "T015 UK constitutional break-up",
+     "f1": 0.211,
+     "precision": 0.2,
+     "recall": 0.222,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.001
+    },
+    {
+     "category": "welfare",
+     "n_test": 9,
+     "n_map": 1,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.006,
+     "precision": 0.003,
+     "recall": 1.0,
+     "prevalence": 0.0009,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "austerity",
+     "n_test": 6,
+     "n_map": 2,
+     "mapped_to": "T021 Underinvestment in public services",
+     "f1": 0.25,
+     "precision": 0.5,
+     "recall": 0.167,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0002
+    },
+    {
+     "category": "taxation",
+     "n_test": 6,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0006,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "transport/infrastructure",
+     "n_test": 5,
+     "n_map": 1,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.001,
+     "precision": 0.001,
+     "recall": 0.4,
+     "prevalence": 0.0005,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "economy-personal",
+     "n_test": 3,
+     "n_map": 2,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.002,
+     "precision": 0.001,
+     "recall": 1.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "nat ident, goals-loss",
+     "n_test": 3,
+     "n_map": 4,
+     "mapped_to": "T015 UK constitutional break-up",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0003,
+     "pred_prevalence": 0.001
+    },
+    {
+     "category": "constitutional",
+     "n_test": 2,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "international trade",
+     "n_test": 2,
+     "n_map": 1,
+     "mapped_to": "T005 Security and foreign affairs",
+     "f1": 0.013,
+     "precision": 0.007,
+     "recall": 0.5,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.015
+    },
+    {
+     "category": "pol values-right",
+     "n_test": 2,
+     "n_map": 2,
+     "mapped_to": "T023 Political ideology and populism",
+     "f1": 0.138,
+     "precision": 0.074,
+     "recall": 1.0,
+     "prevalence": 0.0002,
+     "pred_prevalence": 0.0027
+    },
+    {
+     "category": "election outcome",
+     "n_test": 1,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0001,
+     "pred_prevalence": 0.0
+    }
+   ]
+  },
+  "h8_run1|label_small": {
+   "method": "h8_run1",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 9,
+   "recovered_share": 0.692,
+   "recovered_share_ci": [
+    0.594,
+    0.791
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 2,
+   "mean_f1": 0.658,
+   "ami": 0.83,
+   "ami_ci": [
+    0.821,
+    0.839
+   ],
+   "uncodable_share": 0.0001,
+   "prevalence_tvd": 0.051,
+   "n_predictors": 47,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "T006+ COVID-19 pandemic and lockdowns (subtree)",
+     "f1": 0.955,
+     "precision": 0.998,
+     "recall": 0.916,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.3787
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.954,
+     "precision": 0.925,
+     "recall": 0.986,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.305
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "T011 Immigration and asylum",
+     "f1": 0.986,
+     "precision": 0.982,
+     "recall": 0.99,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0615
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T007 Climate and environment",
+     "f1": 0.992,
+     "precision": 0.997,
+     "recall": 0.988,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0585
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "T002+ Government and political system (subtree)",
+     "f1": 0.926,
+     "precision": 0.907,
+     "recall": 0.947,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.0568
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "T028+ Security and foreign affairs (subtree)",
+     "f1": 0.755,
+     "precision": 0.915,
+     "recall": 0.642,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.0365
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T026 Brexit",
+     "f1": 0.97,
+     "precision": 0.985,
+     "recall": 0.956,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0266
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "T015 Inequality and wealth distribution",
+     "f1": 0.457,
+     "precision": 0.928,
+     "recall": 0.303,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.0083
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "T030+ Welfare and social support (subtree)",
+     "f1": 0.543,
+     "precision": 0.745,
+     "recall": 0.427,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0047
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "T033 Overdevelopment and green space loss",
+     "f1": 0.209,
+     "precision": 0.636,
+     "recall": 0.125,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0011
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "T005 No issue or other",
+     "f1": 0.56,
+     "precision": 0.491,
+     "recall": 0.651,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0057
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "T044 Political extremism and ideology",
+     "f1": 0.25,
+     "precision": 0.333,
+     "recall": 0.2,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.0009
+    }
+   ]
+  },
+  "h9_run1|label_small": {
+   "method": "h9_run1",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 9,
+   "recovered_share": 0.692,
+   "recovered_share_ci": [
+    0.615,
+    0.77
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 1,
+   "mean_f1": 0.65,
+   "ami": 0.851,
+   "ami_ci": [
+    0.843,
+    0.859
+   ],
+   "uncodable_share": 0.0006,
+   "prevalence_tvd": 0.072,
+   "n_predictors": 32,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "T007 pandemic_covid",
+     "f1": 0.953,
+     "precision": 0.999,
+     "recall": 0.911,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.3764
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "T002 cost_of_living_economy",
+     "f1": 0.948,
+     "precision": 0.966,
+     "recall": 0.931,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.2756
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "T004 immigration_asylum",
+     "f1": 0.99,
+     "precision": 0.992,
+     "recall": 0.989,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0608
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T008 climate_environment",
+     "f1": 0.994,
+     "precision": 0.997,
+     "recall": 0.992,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0587
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "T010 government_politics",
+     "f1": 0.942,
+     "precision": 0.978,
+     "recall": 0.908,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.0505
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "T009 foreign_war_security",
+     "f1": 0.75,
+     "precision": 0.934,
+     "recall": 0.627,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.0349
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T006 brexit_eu",
+     "f1": 0.97,
+     "precision": 0.996,
+     "recall": 0.945,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.026
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "T026 domestic_poverty",
+     "f1": 0.595,
+     "precision": 0.933,
+     "recall": 0.437,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.0119
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "T016 education",
+     "f1": 0.55,
+     "precision": 0.868,
+     "recall": 0.402,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0038
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "T018 population_size",
+     "f1": 0.359,
+     "precision": 0.636,
+     "recall": 0.25,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0022
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "T023 general_unspecified",
+     "f1": 0.396,
+     "precision": 0.358,
+     "recall": 0.442,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0053
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "T010 government_politics",
+     "f1": 0.008,
+     "precision": 0.004,
+     "recall": 0.133,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.0505
+    }
+   ]
+  },
+  "b1|label_small": {
+   "method": "b1",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 9,
+   "recovered_share": 0.692,
+   "recovered_share_ci": [
+    0.606,
+    0.778
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 1,
+   "mean_f1": 0.636,
+   "ami": 0.823,
+   "ami_ci": [
+    0.816,
+    0.83
+   ],
+   "uncodable_share": 0.0147,
+   "prevalence_tvd": 0.104,
+   "n_predictors": 18,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "T001 COVID-19 pandemic",
+     "f1": 0.957,
+     "precision": 0.999,
+     "recall": 0.919,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.3799
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "T013 Cost of living",
+     "f1": 0.763,
+     "precision": 0.993,
+     "recall": 0.62,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.1785
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "T004 Immigration and asylum",
+     "f1": 0.988,
+     "precision": 0.984,
+     "recall": 0.992,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0615
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T008 Climate and environment",
+     "f1": 0.992,
+     "precision": 0.992,
+     "recall": 0.992,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.059
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "T014+ Government competence and trust (subtree)",
+     "f1": 0.959,
+     "precision": 0.961,
+     "recall": 0.956,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.0541
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "T009 Foreign conflict and war",
+     "f1": 0.751,
+     "precision": 0.997,
+     "recall": 0.602,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.0314
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T003 Brexit and EU relations",
+     "f1": 0.973,
+     "precision": 0.961,
+     "recall": 0.985,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0281
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "T016 Poverty and inequality",
+     "f1": 0.758,
+     "precision": 0.785,
+     "recall": 0.732,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.0237
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "T010 Pensions and social care",
+     "f1": 0.495,
+     "precision": 1.0,
+     "recall": 0.329,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0027
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "T012 No issue or abuse",
+     "f1": 0.02,
+     "precision": 0.024,
+     "recall": 0.018,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0042
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "T012 No issue or abuse",
+     "f1": 0.588,
+     "precision": 0.595,
+     "recall": 0.581,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0042
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "T014 Government competence and trust",
+     "f1": 0.022,
+     "precision": 0.011,
+     "recall": 0.267,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.0357
+    }
+   ]
+  },
+  "b2_k12_s1|label_small": {
+   "method": "b2_k12_s1",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 8,
+   "recovered_share": 0.615,
+   "recovered_share_ci": [
+    0.615,
+    0.615
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 0,
+   "mean_f1": 0.524,
+   "ami": 0.698,
+   "ami_ci": [
+    0.69,
+    0.707
+   ],
+   "uncodable_share": 0.0,
+   "prevalence_tvd": 0.322,
+   "n_predictors": 12,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "C01",
+     "f1": 0.783,
+     "precision": 1.0,
+     "recall": 0.643,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.2654
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "C03",
+     "f1": 0.584,
+     "precision": 0.992,
+     "recall": 0.413,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.1193
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "C08",
+     "f1": 0.964,
+     "precision": 0.993,
+     "recall": 0.936,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0575
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "C09",
+     "f1": 0.982,
+     "precision": 0.99,
+     "recall": 0.975,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0581
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "C07",
+     "f1": 0.842,
+     "precision": 0.813,
+     "recall": 0.873,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "C06",
+     "f1": 0.73,
+     "precision": 0.977,
+     "recall": 0.583,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.031
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "C05",
+     "f1": 0.88,
+     "precision": 0.82,
+     "recall": 0.949,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0317
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "C11",
+     "f1": 0.826,
+     "precision": 0.91,
+     "recall": 0.756,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.0211
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "C00",
+     "f1": 0.125,
+     "precision": 0.068,
+     "recall": 0.793,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "C07",
+     "f1": 0.009,
+     "precision": 0.005,
+     "recall": 0.054,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0584
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "C00",
+     "f1": 0.07,
+     "precision": 0.037,
+     "recall": 0.814,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0957
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "C07",
+     "f1": 0.023,
+     "precision": 0.012,
+     "recall": 0.467,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.0584
+    }
+   ]
+  },
+  "b2_k50_s1|label_small": {
+   "method": "b2_k50_s1",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 7,
+   "recovered_share": 0.538,
+   "recovered_share_ci": [
+    0.457,
+    0.62
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 1,
+   "mean_f1": 0.467,
+   "ami": 0.589,
+   "ami_ci": [
+    0.582,
+    0.596
+   ],
+   "uncodable_share": 0.0,
+   "prevalence_tvd": 0.295,
+   "n_predictors": 50,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "C01",
+     "f1": 0.634,
+     "precision": 1.0,
+     "recall": 0.464,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.1915
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "C02",
+     "f1": 0.474,
+     "precision": 0.994,
+     "recall": 0.311,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.0896
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "C30",
+     "f1": 0.747,
+     "precision": 1.0,
+     "recall": 0.597,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0364
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "C03",
+     "f1": 0.78,
+     "precision": 0.997,
+     "recall": 0.641,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0379
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "C32",
+     "f1": 0.317,
+     "precision": 0.981,
+     "recall": 0.189,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.0105
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "C12",
+     "f1": 0.515,
+     "precision": 0.989,
+     "recall": 0.348,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.0183
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "C05",
+     "f1": 0.951,
+     "precision": 0.973,
+     "recall": 0.931,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0262
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "C13",
+     "f1": 0.576,
+     "precision": 0.93,
+     "recall": 0.417,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.0114
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "C22",
+     "f1": 0.293,
+     "precision": 0.231,
+     "recall": 0.402,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0143
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "C49",
+     "f1": 0.6,
+     "precision": 1.0,
+     "recall": 0.429,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0024
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "C48",
+     "f1": 0.188,
+     "precision": 0.117,
+     "recall": 0.488,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.018
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "C25",
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.009
+    }
+   ]
+  },
+  "b2_hdbscan|label_small": {
+   "method": "b2_hdbscan",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 6,
+   "recovered_share": 0.462,
+   "recovered_share_ci": [
+    0.385,
+    0.538
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 1,
+   "mean_f1": 0.452,
+   "ami": 0.572,
+   "ami_ci": [
+    0.565,
+    0.579
+   ],
+   "uncodable_share": 0.0,
+   "prevalence_tvd": 0.293,
+   "n_predictors": 54,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "C37",
+     "f1": 0.65,
+     "precision": 1.0,
+     "recall": 0.481,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.1987
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "C53",
+     "f1": 0.454,
+     "precision": 0.993,
+     "recall": 0.295,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.0849
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "C22",
+     "f1": 0.823,
+     "precision": 0.98,
+     "recall": 0.71,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0442
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "C15",
+     "f1": 0.776,
+     "precision": 0.974,
+     "recall": 0.644,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.039
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "C16",
+     "f1": 0.42,
+     "precision": 0.844,
+     "recall": 0.279,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.018
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "C01",
+     "f1": 0.294,
+     "precision": 0.978,
+     "recall": 0.173,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.0092
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "C29",
+     "f1": 0.955,
+     "precision": 0.946,
+     "recall": 0.964,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0279
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "C31",
+     "f1": 0.579,
+     "precision": 0.78,
+     "recall": 0.461,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.015
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "C02",
+     "f1": 0.271,
+     "precision": 0.208,
+     "recall": 0.39,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0154
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "C00",
+     "f1": 0.515,
+     "precision": 0.578,
+     "recall": 0.464,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0045
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "C02",
+     "f1": 0.132,
+     "precision": 0.084,
+     "recall": 0.302,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0154
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "C27",
+     "f1": 0.008,
+     "precision": 0.004,
+     "recall": 0.067,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.024
+    }
+   ]
+  },
+  "probe|label_small": {
+   "method": "probe",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 8,
+   "recovered_share": 0.615,
+   "recovered_share_ci": [
+    0.571,
+    0.66
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 0,
+   "mean_f1": 0.606,
+   "ami": 0.769,
+   "ami_ci": [
+    0.76,
+    0.777
+   ],
+   "uncodable_share": 0.0006,
+   "prevalence_tvd": 0.156,
+   "n_predictors": 20,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "T009 Other",
+     "f1": 0.755,
+     "precision": 0.928,
+     "recall": 0.636,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.2829
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "T001+ Economy general (subtree)",
+     "f1": 0.968,
+     "precision": 0.955,
+     "recall": 0.982,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.2942
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "T010 Immigration",
+     "f1": 0.99,
+     "precision": 0.992,
+     "recall": 0.989,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0608
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T004 Environment and climate",
+     "f1": 0.993,
+     "precision": 0.992,
+     "recall": 0.995,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0592
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "T007 Politicians and government",
+     "f1": 0.95,
+     "precision": 0.957,
+     "recall": 0.943,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.0536
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "T012 Defence and foreign affairs",
+     "f1": 0.749,
+     "precision": 0.931,
+     "recall": 0.627,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.035
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T014 Brexit",
+     "f1": 0.974,
+     "precision": 0.974,
+     "recall": 0.974,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0274
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "T006 Poverty and inequality",
+     "f1": 0.829,
+     "precision": 0.936,
+     "recall": 0.744,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.0202
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "T016 Social care",
+     "f1": 0.408,
+     "precision": 1.0,
+     "recall": 0.256,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0021
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "T014 Brexit",
+     "f1": 0.012,
+     "precision": 0.007,
+     "recall": 0.036,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0274
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "UNCODABLE",
+     "f1": 0.245,
+     "precision": 1.0,
+     "recall": 0.14,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0006
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "T001 Economy general",
+     "f1": 0.003,
+     "precision": 0.002,
+     "recall": 0.133,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.118
+    }
+   ]
+  },
+  "h8_run2|label_small": {
+   "method": "h8_run2",
+   "level": "label_small",
+   "categories": 13,
+   "recovered": 7,
+   "recovered_share": 0.538,
+   "recovered_share_ci": [
+    0.436,
+    0.641
+   ],
+   "rare_categories": 5,
+   "rare_recovered": 0,
+   "mean_f1": 0.602,
+   "ami": 0.832,
+   "ami_ci": [
+    0.824,
+    0.841
+   ],
+   "uncodable_share": 0.0002,
+   "prevalence_tvd": 0.036,
+   "n_predictors": 37,
+   "per_category": [
+    {
+     "category": "Health",
+     "n_test": 4128,
+     "n_map": 786,
+     "mapped_to": "T011+ Healthcare and NHS (subtree)",
+     "f1": 0.986,
+     "precision": 0.991,
+     "recall": 0.98,
+     "prevalence": 0.4128,
+     "pred_prevalence": 0.4083
+    },
+    {
+     "category": "Economy",
+     "n_test": 2861,
+     "n_map": 560,
+     "mapped_to": "T001 Economy and cost of living",
+     "f1": 0.957,
+     "precision": 0.931,
+     "recall": 0.983,
+     "prevalence": 0.2861,
+     "pred_prevalence": 0.302
+    },
+    {
+     "category": "Immigration",
+     "n_test": 610,
+     "n_map": 142,
+     "mapped_to": "T010 Immigration and asylum",
+     "f1": 0.993,
+     "precision": 0.997,
+     "recall": 0.989,
+     "prevalence": 0.061,
+     "pred_prevalence": 0.0605
+    },
+    {
+     "category": "Environment",
+     "n_test": 590,
+     "n_map": 132,
+     "mapped_to": "T012 Environment, energy and infrastructure",
+     "f1": 0.966,
+     "precision": 0.936,
+     "recall": 0.997,
+     "prevalence": 0.059,
+     "pred_prevalence": 0.0628
+    },
+    {
+     "category": "Negativity",
+     "n_test": 544,
+     "n_map": 110,
+     "mapped_to": "T002+ Government and governance (subtree)",
+     "f1": 0.939,
+     "precision": 0.939,
+     "recall": 0.939,
+     "prevalence": 0.0544,
+     "pred_prevalence": 0.0544
+    },
+    {
+     "category": "Other lib-auth",
+     "n_test": 520,
+     "n_map": 109,
+     "mapped_to": "T005+ Security and foreign affairs (subtree)",
+     "f1": 0.583,
+     "precision": 0.532,
+     "recall": 0.644,
+     "prevalence": 0.052,
+     "pred_prevalence": 0.063
+    },
+    {
+     "category": "Europe",
+     "n_test": 274,
+     "n_map": 59,
+     "mapped_to": "T007 Brexit and EU relations",
+     "f1": 0.98,
+     "precision": 0.993,
+     "recall": 0.967,
+     "prevalence": 0.0274,
+     "pred_prevalence": 0.0267
+    },
+    {
+     "category": "Inequality",
+     "n_test": 254,
+     "n_map": 70,
+     "mapped_to": "T022 Inequality and wealth gap",
+     "f1": 0.479,
+     "precision": 0.964,
+     "recall": 0.319,
+     "prevalence": 0.0254,
+     "pred_prevalence": 0.0084
+    },
+    {
+     "category": "Austerity/Services",
+     "n_test": 82,
+     "n_map": 12,
+     "mapped_to": "T021 Underinvestment in public services",
+     "f1": 0.024,
+     "precision": 0.5,
+     "recall": 0.012,
+     "prevalence": 0.0082,
+     "pred_prevalence": 0.0002
+    },
+    {
+     "category": "Other",
+     "n_test": 56,
+     "n_map": 8,
+     "mapped_to": "T016 Population size and growth",
+     "f1": 0.359,
+     "precision": 0.636,
+     "recall": 0.25,
+     "prevalence": 0.0056,
+     "pred_prevalence": 0.0022
+    },
+    {
+     "category": "Uncoded",
+     "n_test": 43,
+     "n_map": 10,
+     "mapped_to": "UNCODABLE",
+     "f1": 0.089,
+     "precision": 1.0,
+     "recall": 0.047,
+     "prevalence": 0.0043,
+     "pred_prevalence": 0.0002
+    },
+    {
+     "category": "Terrorism",
+     "n_test": 23,
+     "n_map": 0,
+     "mapped_to": null,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "prevalence": 0.0023,
+     "pred_prevalence": 0.0
+    },
+    {
+     "category": "Other Left-right",
+     "n_test": 15,
+     "n_map": 3,
+     "mapped_to": "T023 Political ideology and populism",
+     "f1": 0.476,
+     "precision": 0.37,
+     "recall": 0.667,
+     "prevalence": 0.0015,
+     "pred_prevalence": 0.0027
+    }
+   ]
+  }
+ },
+ "paired_differences": {
+  "h8_run1 - h9_run1 | label": {
+   "recovered": -0.114,
+   "recovered_ci": [
+    -0.192,
+    -0.036
+   ],
+   "ami": -0.022,
+   "ami_ci": [
+    -0.028,
+    -0.016
+   ]
+  },
+  "h8_run1 - b1 | label": {
+   "recovered": 0.023,
+   "recovered_ci": [
+    -0.042,
+    0.088
+   ],
+   "ami": -0.063,
+   "ami_ci": [
+    -0.07,
+    -0.056
+   ]
+  },
+  "h8_run1 - b2_k12_s1 | label": {
+   "recovered": 0.159,
+   "recovered_ci": [
+    0.097,
+    0.221
+   ],
+   "ami": 0.062,
+   "ami_ci": [
+    0.054,
+    0.07
+   ]
+  },
+  "h8_run1 - b2_k50_s1 | label": {
+   "recovered": 0.023,
+   "recovered_ci": [
+    -0.041,
+    0.087
+   ],
+   "ami": 0.123,
+   "ami_ci": [
+    0.115,
+    0.131
+   ]
+  },
+  "h8_run1 - b2_hdbscan | label": {
+   "recovered": 0.045,
+   "recovered_ci": [
+    -0.014,
+    0.104
+   ],
+   "ami": 0.14,
+   "ami_ci": [
+    0.132,
+    0.148
+   ]
+  },
+  "h8_run1 - probe | label": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.067,
+    0.067
+   ],
+   "ami": 0.014,
+   "ami_ci": [
+    0.006,
+    0.022
+   ]
+  },
+  "h8_run1 - h8_run2 | label": {
+   "recovered": 0.068,
+   "recovered_ci": [
+    0.007,
+    0.129
+   ],
+   "ami": 0.007,
+   "ami_ci": [
+    0.002,
+    0.012
+   ]
+  },
+  "h9_run1 - h8_run1 | label": {
+   "recovered": 0.114,
+   "recovered_ci": [
+    0.036,
+    0.192
+   ],
+   "ami": 0.022,
+   "ami_ci": [
+    0.016,
+    0.028
+   ]
+  },
+  "h9_run1 - b1 | label": {
+   "recovered": 0.137,
+   "recovered_ci": [
+    0.075,
+    0.199
+   ],
+   "ami": -0.041,
+   "ami_ci": [
+    -0.047,
+    -0.035
+   ]
+  },
+  "h9_run1 - b2_k12_s1 | label": {
+   "recovered": 0.273,
+   "recovered_ci": [
+    0.215,
+    0.331
+   ],
+   "ami": 0.084,
+   "ami_ci": [
+    0.076,
+    0.092
+   ]
+  },
+  "h9_run1 - b2_k50_s1 | label": {
+   "recovered": 0.137,
+   "recovered_ci": [
+    0.075,
+    0.199
+   ],
+   "ami": 0.145,
+   "ami_ci": [
+    0.138,
+    0.152
+   ]
+  },
+  "h9_run1 - b2_hdbscan | label": {
+   "recovered": 0.159,
+   "recovered_ci": [
+    0.105,
+    0.213
+   ],
+   "ami": 0.162,
+   "ami_ci": [
+    0.155,
+    0.169
+   ]
+  },
+  "h9_run1 - probe | label": {
+   "recovered": 0.114,
+   "recovered_ci": [
+    0.051,
+    0.177
+   ],
+   "ami": 0.036,
+   "ami_ci": [
+    0.03,
+    0.042
+   ]
+  },
+  "h9_run1 - h8_run2 | label": {
+   "recovered": 0.182,
+   "recovered_ci": [
+    0.123,
+    0.241
+   ],
+   "ami": 0.029,
+   "ami_ci": [
+    0.024,
+    0.034
+   ]
+  },
+  "b1 - h8_run1 | label": {
+   "recovered": -0.023,
+   "recovered_ci": [
+    -0.088,
+    0.042
+   ],
+   "ami": 0.063,
+   "ami_ci": [
+    0.056,
+    0.07
+   ]
+  },
+  "b1 - h9_run1 | label": {
+   "recovered": -0.137,
+   "recovered_ci": [
+    -0.199,
+    -0.075
+   ],
+   "ami": 0.041,
+   "ami_ci": [
+    0.035,
+    0.047
+   ]
+  },
+  "b1 - b2_k12_s1 | label": {
+   "recovered": 0.136,
+   "recovered_ci": [
+    0.101,
+    0.171
+   ],
+   "ami": 0.125,
+   "ami_ci": [
+    0.117,
+    0.133
+   ]
+  },
+  "b1 - b2_k50_s1 | label": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.05,
+    0.05
+   ],
+   "ami": 0.186,
+   "ami_ci": [
+    0.178,
+    0.194
+   ]
+  },
+  "b1 - b2_hdbscan | label": {
+   "recovered": 0.022,
+   "recovered_ci": [
+    -0.019,
+    0.063
+   ],
+   "ami": 0.203,
+   "ami_ci": [
+    0.195,
+    0.211
+   ]
+  },
+  "b1 - probe | label": {
+   "recovered": -0.023,
+   "recovered_ci": [
+    -0.078,
+    0.032
+   ],
+   "ami": 0.077,
+   "ami_ci": [
+    0.071,
+    0.083
+   ]
+  },
+  "b1 - h8_run2 | label": {
+   "recovered": 0.045,
+   "recovered_ci": [
+    -0.004,
+    0.094
+   ],
+   "ami": 0.07,
+   "ami_ci": [
+    0.064,
+    0.076
+   ]
+  },
+  "b2_k12_s1 - h8_run1 | label": {
+   "recovered": -0.159,
+   "recovered_ci": [
+    -0.221,
+    -0.097
+   ],
+   "ami": -0.062,
+   "ami_ci": [
+    -0.07,
+    -0.054
+   ]
+  },
+  "b2_k12_s1 - h9_run1 | label": {
+   "recovered": -0.273,
+   "recovered_ci": [
+    -0.331,
+    -0.215
+   ],
+   "ami": -0.084,
+   "ami_ci": [
+    -0.092,
+    -0.076
+   ]
+  },
+  "b2_k12_s1 - b1 | label": {
+   "recovered": -0.136,
+   "recovered_ci": [
+    -0.171,
+    -0.101
+   ],
+   "ami": -0.125,
+   "ami_ci": [
+    -0.133,
+    -0.117
+   ]
+  },
+  "b2_k12_s1 - b2_k50_s1 | label": {
+   "recovered": -0.136,
+   "recovered_ci": [
+    -0.18,
+    -0.092
+   ],
+   "ami": 0.061,
+   "ami_ci": [
+    0.055,
+    0.067
+   ]
+  },
+  "b2_k12_s1 - b2_hdbscan | label": {
+   "recovered": -0.114,
+   "recovered_ci": [
+    -0.147,
+    -0.081
+   ],
+   "ami": 0.078,
+   "ami_ci": [
+    0.072,
+    0.084
+   ]
+  },
+  "b2_k12_s1 - probe | label": {
+   "recovered": -0.159,
+   "recovered_ci": [
+    -0.209,
+    -0.109
+   ],
+   "ami": -0.048,
+   "ami_ci": [
+    -0.056,
+    -0.04
+   ]
+  },
+  "b2_k12_s1 - h8_run2 | label": {
+   "recovered": -0.091,
+   "recovered_ci": [
+    -0.137,
+    -0.045
+   ],
+   "ami": -0.055,
+   "ami_ci": [
+    -0.063,
+    -0.047
+   ]
+  },
+  "b2_k50_s1 - h8_run1 | label": {
+   "recovered": -0.023,
+   "recovered_ci": [
+    -0.087,
+    0.041
+   ],
+   "ami": -0.123,
+   "ami_ci": [
+    -0.131,
+    -0.115
+   ]
+  },
+  "b2_k50_s1 - h9_run1 | label": {
+   "recovered": -0.137,
+   "recovered_ci": [
+    -0.199,
+    -0.075
+   ],
+   "ami": -0.145,
+   "ami_ci": [
+    -0.152,
+    -0.138
+   ]
+  },
+  "b2_k50_s1 - b1 | label": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.05,
+    0.05
+   ],
+   "ami": -0.186,
+   "ami_ci": [
+    -0.194,
+    -0.178
+   ]
+  },
+  "b2_k50_s1 - b2_k12_s1 | label": {
+   "recovered": 0.136,
+   "recovered_ci": [
+    0.092,
+    0.18
+   ],
+   "ami": -0.061,
+   "ami_ci": [
+    -0.067,
+    -0.055
+   ]
+  },
+  "b2_k50_s1 - b2_hdbscan | label": {
+   "recovered": 0.022,
+   "recovered_ci": [
+    -0.012,
+    0.056
+   ],
+   "ami": 0.017,
+   "ami_ci": [
+    0.013,
+    0.021
+   ]
+  },
+  "b2_k50_s1 - probe | label": {
+   "recovered": -0.023,
+   "recovered_ci": [
+    -0.082,
+    0.036
+   ],
+   "ami": -0.109,
+   "ami_ci": [
+    -0.117,
+    -0.101
+   ]
+  },
+  "b2_k50_s1 - h8_run2 | label": {
+   "recovered": 0.045,
+   "recovered_ci": [
+    -0.004,
+    0.094
+   ],
+   "ami": -0.116,
+   "ami_ci": [
+    -0.123,
+    -0.109
+   ]
+  },
+  "b2_hdbscan - h8_run1 | label": {
+   "recovered": -0.045,
+   "recovered_ci": [
+    -0.104,
+    0.014
+   ],
+   "ami": -0.14,
+   "ami_ci": [
+    -0.148,
+    -0.132
+   ]
+  },
+  "b2_hdbscan - h9_run1 | label": {
+   "recovered": -0.159,
+   "recovered_ci": [
+    -0.213,
+    -0.105
+   ],
+   "ami": -0.162,
+   "ami_ci": [
+    -0.169,
+    -0.155
+   ]
+  },
+  "b2_hdbscan - b1 | label": {
+   "recovered": -0.022,
+   "recovered_ci": [
+    -0.063,
+    0.019
+   ],
+   "ami": -0.203,
+   "ami_ci": [
+    -0.211,
+    -0.195
+   ]
+  },
+  "b2_hdbscan - b2_k12_s1 | label": {
+   "recovered": 0.114,
+   "recovered_ci": [
+    0.081,
+    0.147
+   ],
+   "ami": -0.078,
+   "ami_ci": [
+    -0.084,
+    -0.072
+   ]
+  },
+  "b2_hdbscan - b2_k50_s1 | label": {
+   "recovered": -0.022,
+   "recovered_ci": [
+    -0.056,
+    0.012
+   ],
+   "ami": -0.017,
+   "ami_ci": [
+    -0.021,
+    -0.013
+   ]
+  },
+  "b2_hdbscan - probe | label": {
+   "recovered": -0.045,
+   "recovered_ci": [
+    -0.096,
+    0.006
+   ],
+   "ami": -0.126,
+   "ami_ci": [
+    -0.133,
+    -0.119
+   ]
+  },
+  "b2_hdbscan - h8_run2 | label": {
+   "recovered": 0.023,
+   "recovered_ci": [
+    -0.016,
+    0.062
+   ],
+   "ami": -0.133,
+   "ami_ci": [
+    -0.14,
+    -0.126
+   ]
+  },
+  "probe - h8_run1 | label": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.067,
+    0.067
+   ],
+   "ami": -0.014,
+   "ami_ci": [
+    -0.022,
+    -0.006
+   ]
+  },
+  "probe - h9_run1 | label": {
+   "recovered": -0.114,
+   "recovered_ci": [
+    -0.177,
+    -0.051
+   ],
+   "ami": -0.036,
+   "ami_ci": [
+    -0.042,
+    -0.03
+   ]
+  },
+  "probe - b1 | label": {
+   "recovered": 0.023,
+   "recovered_ci": [
+    -0.032,
+    0.078
+   ],
+   "ami": -0.077,
+   "ami_ci": [
+    -0.083,
+    -0.071
+   ]
+  },
+  "probe - b2_k12_s1 | label": {
+   "recovered": 0.159,
+   "recovered_ci": [
+    0.109,
+    0.209
+   ],
+   "ami": 0.048,
+   "ami_ci": [
+    0.04,
+    0.056
+   ]
+  },
+  "probe - b2_k50_s1 | label": {
+   "recovered": 0.023,
+   "recovered_ci": [
+    -0.036,
+    0.082
+   ],
+   "ami": 0.109,
+   "ami_ci": [
+    0.101,
+    0.117
+   ]
+  },
+  "probe - b2_hdbscan | label": {
+   "recovered": 0.045,
+   "recovered_ci": [
+    -0.006,
+    0.096
+   ],
+   "ami": 0.126,
+   "ami_ci": [
+    0.119,
+    0.133
+   ]
+  },
+  "probe - h8_run2 | label": {
+   "recovered": 0.068,
+   "recovered_ci": [
+    0.007,
+    0.129
+   ],
+   "ami": -0.007,
+   "ami_ci": [
+    -0.014,
+    -0.0
+   ]
+  },
+  "h8_run2 - h8_run1 | label": {
+   "recovered": -0.068,
+   "recovered_ci": [
+    -0.129,
+    -0.007
+   ],
+   "ami": -0.007,
+   "ami_ci": [
+    -0.012,
+    -0.002
+   ]
+  },
+  "h8_run2 - h9_run1 | label": {
+   "recovered": -0.182,
+   "recovered_ci": [
+    -0.241,
+    -0.123
+   ],
+   "ami": -0.029,
+   "ami_ci": [
+    -0.034,
+    -0.024
+   ]
+  },
+  "h8_run2 - b1 | label": {
+   "recovered": -0.045,
+   "recovered_ci": [
+    -0.094,
+    0.004
+   ],
+   "ami": -0.07,
+   "ami_ci": [
+    -0.076,
+    -0.064
+   ]
+  },
+  "h8_run2 - b2_k12_s1 | label": {
+   "recovered": 0.091,
+   "recovered_ci": [
+    0.045,
+    0.137
+   ],
+   "ami": 0.055,
+   "ami_ci": [
+    0.047,
+    0.063
+   ]
+  },
+  "h8_run2 - b2_k50_s1 | label": {
+   "recovered": -0.045,
+   "recovered_ci": [
+    -0.094,
+    0.004
+   ],
+   "ami": 0.116,
+   "ami_ci": [
+    0.109,
+    0.123
+   ]
+  },
+  "h8_run2 - b2_hdbscan | label": {
+   "recovered": -0.023,
+   "recovered_ci": [
+    -0.062,
+    0.016
+   ],
+   "ami": 0.133,
+   "ami_ci": [
+    0.126,
+    0.14
+   ]
+  },
+  "h8_run2 - probe | label": {
+   "recovered": -0.068,
+   "recovered_ci": [
+    -0.129,
+    -0.007
+   ],
+   "ami": 0.007,
+   "ami_ci": [
+    0.0,
+    0.014
+   ]
+  },
+  "h8_run1 - h9_run1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.132,
+    0.132
+   ],
+   "ami": -0.021,
+   "ami_ci": [
+    -0.027,
+    -0.015
+   ]
+  },
+  "h8_run1 - b1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.111,
+    0.111
+   ],
+   "ami": 0.007,
+   "ami_ci": [
+    0.001,
+    0.013
+   ]
+  },
+  "h8_run1 - b2_k12_s1 | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.021,
+    0.175
+   ],
+   "ami": 0.132,
+   "ami_ci": [
+    0.124,
+    0.14
+   ]
+  },
+  "h8_run1 - b2_k50_s1 | label_small": {
+   "recovered": 0.154,
+   "recovered_ci": [
+    0.024,
+    0.284
+   ],
+   "ami": 0.241,
+   "ami_ci": [
+    0.232,
+    0.25
+   ]
+  },
+  "h8_run1 - b2_hdbscan | label_small": {
+   "recovered": 0.23,
+   "recovered_ci": [
+    0.105,
+    0.355
+   ],
+   "ami": 0.258,
+   "ami_ci": [
+    0.249,
+    0.267
+   ]
+  },
+  "h8_run1 - probe | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.027,
+    0.181
+   ],
+   "ami": 0.061,
+   "ami_ci": [
+    0.052,
+    0.07
+   ]
+  },
+  "h8_run1 - h8_run2 | label_small": {
+   "recovered": 0.154,
+   "recovered_ci": [
+    0.031,
+    0.277
+   ],
+   "ami": -0.002,
+   "ami_ci": [
+    -0.008,
+    0.004
+   ]
+  },
+  "h9_run1 - h8_run1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.132,
+    0.132
+   ],
+   "ami": 0.021,
+   "ami_ci": [
+    0.015,
+    0.027
+   ]
+  },
+  "h9_run1 - b1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.131,
+    0.131
+   ],
+   "ami": 0.028,
+   "ami_ci": [
+    0.022,
+    0.034
+   ]
+  },
+  "h9_run1 - b2_k12_s1 | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.001,
+    0.155
+   ],
+   "ami": 0.153,
+   "ami_ci": [
+    0.145,
+    0.161
+   ]
+  },
+  "h9_run1 - b2_k50_s1 | label_small": {
+   "recovered": 0.154,
+   "recovered_ci": [
+    0.038,
+    0.27
+   ],
+   "ami": 0.262,
+   "ami_ci": [
+    0.254,
+    0.27
+   ]
+  },
+  "h9_run1 - b2_hdbscan | label_small": {
+   "recovered": 0.23,
+   "recovered_ci": [
+    0.116,
+    0.344
+   ],
+   "ami": 0.279,
+   "ami_ci": [
+    0.272,
+    0.286
+   ]
+  },
+  "h9_run1 - probe | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.022,
+    0.176
+   ],
+   "ami": 0.082,
+   "ami_ci": [
+    0.074,
+    0.09
+   ]
+  },
+  "h9_run1 - h8_run2 | label_small": {
+   "recovered": 0.154,
+   "recovered_ci": [
+    0.03,
+    0.278
+   ],
+   "ami": 0.019,
+   "ami_ci": [
+    0.013,
+    0.025
+   ]
+  },
+  "b1 - h8_run1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.111,
+    0.111
+   ],
+   "ami": -0.007,
+   "ami_ci": [
+    -0.013,
+    -0.001
+   ]
+  },
+  "b1 - h9_run1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.131,
+    0.131
+   ],
+   "ami": -0.028,
+   "ami_ci": [
+    -0.034,
+    -0.022
+   ]
+  },
+  "b1 - b2_k12_s1 | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.009,
+    0.163
+   ],
+   "ami": 0.125,
+   "ami_ci": [
+    0.118,
+    0.132
+   ]
+  },
+  "b1 - b2_k50_s1 | label_small": {
+   "recovered": 0.154,
+   "recovered_ci": [
+    0.038,
+    0.27
+   ],
+   "ami": 0.234,
+   "ami_ci": [
+    0.227,
+    0.241
+   ]
+  },
+  "b1 - b2_hdbscan | label_small": {
+   "recovered": 0.23,
+   "recovered_ci": [
+    0.116,
+    0.344
+   ],
+   "ami": 0.251,
+   "ami_ci": [
+    0.244,
+    0.258
+   ]
+  },
+  "b1 - probe | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.008,
+    0.162
+   ],
+   "ami": 0.054,
+   "ami_ci": [
+    0.047,
+    0.061
+   ]
+  },
+  "b1 - h8_run2 | label_small": {
+   "recovered": 0.154,
+   "recovered_ci": [
+    0.02,
+    0.288
+   ],
+   "ami": -0.009,
+   "ami_ci": [
+    -0.015,
+    -0.003
+   ]
+  },
+  "b2_k12_s1 - h8_run1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.175,
+    0.021
+   ],
+   "ami": -0.132,
+   "ami_ci": [
+    -0.14,
+    -0.124
+   ]
+  },
+  "b2_k12_s1 - h9_run1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.155,
+    0.001
+   ],
+   "ami": -0.153,
+   "ami_ci": [
+    -0.161,
+    -0.145
+   ]
+  },
+  "b2_k12_s1 - b1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.163,
+    0.009
+   ],
+   "ami": -0.125,
+   "ami_ci": [
+    -0.132,
+    -0.118
+   ]
+  },
+  "b2_k12_s1 - b2_k50_s1 | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.005,
+    0.159
+   ],
+   "ami": 0.109,
+   "ami_ci": [
+    0.103,
+    0.115
+   ]
+  },
+  "b2_k12_s1 - b2_hdbscan | label_small": {
+   "recovered": 0.153,
+   "recovered_ci": [
+    0.077,
+    0.229
+   ],
+   "ami": 0.126,
+   "ami_ci": [
+    0.12,
+    0.132
+   ]
+  },
+  "b2_k12_s1 - probe | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.044,
+    0.044
+   ],
+   "ami": -0.071,
+   "ami_ci": [
+    -0.079,
+    -0.063
+   ]
+  },
+  "b2_k12_s1 - h8_run2 | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.026,
+    0.18
+   ],
+   "ami": -0.134,
+   "ami_ci": [
+    -0.142,
+    -0.126
+   ]
+  },
+  "b2_k50_s1 - h8_run1 | label_small": {
+   "recovered": -0.154,
+   "recovered_ci": [
+    -0.284,
+    -0.024
+   ],
+   "ami": -0.241,
+   "ami_ci": [
+    -0.25,
+    -0.232
+   ]
+  },
+  "b2_k50_s1 - h9_run1 | label_small": {
+   "recovered": -0.154,
+   "recovered_ci": [
+    -0.27,
+    -0.038
+   ],
+   "ami": -0.262,
+   "ami_ci": [
+    -0.27,
+    -0.254
+   ]
+  },
+  "b2_k50_s1 - b1 | label_small": {
+   "recovered": -0.154,
+   "recovered_ci": [
+    -0.27,
+    -0.038
+   ],
+   "ami": -0.234,
+   "ami_ci": [
+    -0.241,
+    -0.227
+   ]
+  },
+  "b2_k50_s1 - b2_k12_s1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.159,
+    0.005
+   ],
+   "ami": -0.109,
+   "ami_ci": [
+    -0.115,
+    -0.103
+   ]
+  },
+  "b2_k50_s1 - b2_hdbscan | label_small": {
+   "recovered": 0.076,
+   "recovered_ci": [
+    -0.024,
+    0.176
+   ],
+   "ami": 0.017,
+   "ami_ci": [
+    0.013,
+    0.021
+   ]
+  },
+  "b2_k50_s1 - probe | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.17,
+    0.016
+   ],
+   "ami": -0.18,
+   "ami_ci": [
+    -0.188,
+    -0.172
+   ]
+  },
+  "b2_k50_s1 - h8_run2 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.134,
+    0.134
+   ],
+   "ami": -0.243,
+   "ami_ci": [
+    -0.252,
+    -0.234
+   ]
+  },
+  "b2_hdbscan - h8_run1 | label_small": {
+   "recovered": -0.23,
+   "recovered_ci": [
+    -0.355,
+    -0.105
+   ],
+   "ami": -0.258,
+   "ami_ci": [
+    -0.267,
+    -0.249
+   ]
+  },
+  "b2_hdbscan - h9_run1 | label_small": {
+   "recovered": -0.23,
+   "recovered_ci": [
+    -0.344,
+    -0.116
+   ],
+   "ami": -0.279,
+   "ami_ci": [
+    -0.286,
+    -0.272
+   ]
+  },
+  "b2_hdbscan - b1 | label_small": {
+   "recovered": -0.23,
+   "recovered_ci": [
+    -0.344,
+    -0.116
+   ],
+   "ami": -0.251,
+   "ami_ci": [
+    -0.258,
+    -0.244
+   ]
+  },
+  "b2_hdbscan - b2_k12_s1 | label_small": {
+   "recovered": -0.153,
+   "recovered_ci": [
+    -0.229,
+    -0.077
+   ],
+   "ami": -0.126,
+   "ami_ci": [
+    -0.132,
+    -0.12
+   ]
+  },
+  "b2_hdbscan - b2_k50_s1 | label_small": {
+   "recovered": -0.076,
+   "recovered_ci": [
+    -0.176,
+    0.024
+   ],
+   "ami": -0.017,
+   "ami_ci": [
+    -0.021,
+    -0.013
+   ]
+  },
+  "b2_hdbscan - probe | label_small": {
+   "recovered": -0.153,
+   "recovered_ci": [
+    -0.241,
+    -0.065
+   ],
+   "ami": -0.197,
+   "ami_ci": [
+    -0.204,
+    -0.19
+   ]
+  },
+  "b2_hdbscan - h8_run2 | label_small": {
+   "recovered": -0.076,
+   "recovered_ci": [
+    -0.207,
+    0.055
+   ],
+   "ami": -0.26,
+   "ami_ci": [
+    -0.268,
+    -0.252
+   ]
+  },
+  "probe - h8_run1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.181,
+    0.027
+   ],
+   "ami": -0.061,
+   "ami_ci": [
+    -0.07,
+    -0.052
+   ]
+  },
+  "probe - h9_run1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.176,
+    0.022
+   ],
+   "ami": -0.082,
+   "ami_ci": [
+    -0.09,
+    -0.074
+   ]
+  },
+  "probe - b1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.162,
+    0.008
+   ],
+   "ami": -0.054,
+   "ami_ci": [
+    -0.061,
+    -0.047
+   ]
+  },
+  "probe - b2_k12_s1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.044,
+    0.044
+   ],
+   "ami": 0.071,
+   "ami_ci": [
+    0.063,
+    0.079
+   ]
+  },
+  "probe - b2_k50_s1 | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.016,
+    0.17
+   ],
+   "ami": 0.18,
+   "ami_ci": [
+    0.172,
+    0.188
+   ]
+  },
+  "probe - b2_hdbscan | label_small": {
+   "recovered": 0.153,
+   "recovered_ci": [
+    0.065,
+    0.241
+   ],
+   "ami": 0.197,
+   "ami_ci": [
+    0.19,
+    0.204
+   ]
+  },
+  "probe - h8_run2 | label_small": {
+   "recovered": 0.077,
+   "recovered_ci": [
+    -0.034,
+    0.188
+   ],
+   "ami": -0.063,
+   "ami_ci": [
+    -0.071,
+    -0.055
+   ]
+  },
+  "h8_run2 - h8_run1 | label_small": {
+   "recovered": -0.154,
+   "recovered_ci": [
+    -0.277,
+    -0.031
+   ],
+   "ami": 0.002,
+   "ami_ci": [
+    -0.004,
+    0.008
+   ]
+  },
+  "h8_run2 - h9_run1 | label_small": {
+   "recovered": -0.154,
+   "recovered_ci": [
+    -0.278,
+    -0.03
+   ],
+   "ami": -0.019,
+   "ami_ci": [
+    -0.025,
+    -0.013
+   ]
+  },
+  "h8_run2 - b1 | label_small": {
+   "recovered": -0.154,
+   "recovered_ci": [
+    -0.288,
+    -0.02
+   ],
+   "ami": 0.009,
+   "ami_ci": [
+    0.003,
+    0.015
+   ]
+  },
+  "h8_run2 - b2_k12_s1 | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.18,
+    0.026
+   ],
+   "ami": 0.134,
+   "ami_ci": [
+    0.126,
+    0.142
+   ]
+  },
+  "h8_run2 - b2_k50_s1 | label_small": {
+   "recovered": 0.0,
+   "recovered_ci": [
+    -0.134,
+    0.134
+   ],
+   "ami": 0.243,
+   "ami_ci": [
+    0.234,
+    0.252
+   ]
+  },
+  "h8_run2 - b2_hdbscan | label_small": {
+   "recovered": 0.076,
+   "recovered_ci": [
+    -0.055,
+    0.207
+   ],
+   "ami": 0.26,
+   "ami_ci": [
+    0.252,
+    0.268
+   ]
+  },
+  "h8_run2 - probe | label_small": {
+   "recovered": -0.077,
+   "recovered_ci": [
+    -0.188,
+    0.034
+   ],
+   "ami": 0.063,
+   "ami_ci": [
+    0.055,
+    0.071
+   ]
+  }
+ },
+ "stability_ari": {
+  "h8_run1 vs h8_run2": 0.958,
+  "b2_k50_s1 vs b2_k50_s2": 0.961,
+  "b2_k12_s1 vs b2_k12_s2": 0.913
+ },
+ "human_ceiling": {
+  "answers": 340,
+  "ami": 0.872,
+  "categories": 30,
+  "recovered": 26,
+  "recovered_share": 0.867,
+  "per_category": [
+   {
+    "category": "coronavirus",
+    "n": 96,
+    "f1": 0.974
+   },
+   {
+    "category": "living costs",
+    "n": 45,
+    "f1": 0.977
+   },
+   {
+    "category": "economy-general",
+    "n": 28,
+    "f1": 0.906
+   },
+   {
+    "category": "pol-neg",
+    "n": 26,
+    "f1": 0.943
+   },
+   {
+    "category": "environment",
+    "n": 20,
+    "f1": 0.95
+   },
+   {
+    "category": "immigration",
+    "n": 16,
+    "f1": 0.968
+   },
+   {
+    "category": "partisan-neg",
+    "n": 13,
+    "f1": 0.87
+   },
+   {
+    "category": "health",
+    "n": 12,
+    "f1": 0.737
+   },
+   {
+    "category": "war",
+    "n": 10,
+    "f1": 0.909
+   },
+   {
+    "category": "covid-economy",
+    "n": 10,
+    "f1": 0.889
+   },
+   {
+    "category": "europe",
+    "n": 9,
+    "f1": 1.0
+   },
+   {
+    "category": "crime",
+    "n": 8,
+    "f1": 0.857
+   },
+   {
+    "category": "foreign affairs",
+    "n": 7,
+    "f1": 0.833
+   },
+   {
+    "category": "inflation",
+    "n": 6,
+    "f1": 0.857
+   },
+   {
+    "category": "uncoded",
+    "n": 5,
+    "f1": 0.4
+   },
+   {
+    "category": "pol values-liberal",
+    "n": 4,
+    "f1": 0.75
+   },
+   {
+    "category": "debt/deficit",
+    "n": 3,
+    "f1": 1.0
+   },
+   {
+    "category": "education",
+    "n": 3,
+    "f1": 0.8
+   },
+   {
+    "category": "scot-ind",
+    "n": 3,
+    "f1": 0.667
+   },
+   {
+    "category": "inequality",
+    "n": 3,
+    "f1": 0.8
+   },
+   {
+    "category": "pensions/ageing",
+    "n": 2,
+    "f1": 0.667
+   },
+   {
+    "category": "unemployment",
+    "n": 2,
+    "f1": 0.444
+   },
+   {
+    "category": "pol value-auth",
+    "n": 2,
+    "f1": 1.0
+   },
+   {
+    "category": "transport/infrastructure",
+    "n": 1,
+    "f1": 0.0
+   },
+   {
+    "category": "social care",
+    "n": 1,
+    "f1": 0.5
+   },
+   {
+    "category": "housing",
+    "n": 1,
+    "f1": 1.0
+   },
+   {
+    "category": "welfare",
+    "n": 1,
+    "f1": 1.0
+   },
+   {
+    "category": "societal divides",
+    "n": 1,
+    "f1": 0.0
+   },
+   {
+    "category": "nat ident, goals-loss",
+    "n": 1,
+    "f1": 1.0
+   },
+   {
+    "category": "morals",
+    "n": 1,
+    "f1": 1.0
+   }
+  ]
+ },
+ "ami_on_double_coded_test": {
+  "human2": 0.872,
+  "n": 340,
+  "h8_run1": 0.78,
+  "h8_run2": 0.749,
+  "h9_run1": 0.8,
+  "b1": 0.819,
+  "b2_k12_s1": 0.615,
+  "b2_k50_s1": 0.546,
+  "b2_hdbscan": 0.537,
+  "probe": 0.768
+ }
+}
