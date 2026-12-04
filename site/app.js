@@ -204,6 +204,7 @@ function renderGraph() {
   $('#qg-run').innerHTML = D.qgraph.filter(r => dsOf(r.id) === ds).map(r => `<option value="${r.id}"${r.id === QB.id ? ' selected' : ''}>${esc(runPart(r.name))}</option>`).join('');
   const layout = QLAYOUT || (QB.graph.groups ? 'net' : 'cols');
   $$('#qg-layout [data-l]').forEach(b => b.classList.toggle('active', b.dataset.l === layout));
+  $('#qg-layout [data-l="net"]').textContent = QB.graph.groups && !QG.party ? 'party lean' : 'network';
   $('#qg-sort').style.display = layout === 'cols' ? '' : 'none';
   $$('#qg-sort [data-s]').forEach(b => b.classList.toggle('active', b.dataset.s === QSORT));
   $('#qg-note').textContent = QG.note;
@@ -218,7 +219,7 @@ function renderGraph() {
   $('#qg-legend').innerHTML = (QCOLOR === 'lean' && G
     ? `<span><i class="dot" style="background:${leanColor(1)}"></i>said mostly about the ${esc(Object.keys(G.answers).sort().reverse()[0])}</span><span><i class="dot" style="background:${leanColor(0)}"></i>about both equally</span><span><i class="dot" style="background:${leanColor(-1)}"></i>mostly about the ${esc(Object.keys(G.answers).sort().reverse()[1])}</span><span class="rel-note">Lean: share of one party's answers using the value against the other party's share, so the two parties' different numbers of answers do not tilt it.</span>`
     : s.facets.map((f, i) => `<span><i class="dot" style="background:${REL_COLORS[i % REL_COLORS.length]}"></i>${esc(f.name)}</span>`).join(''))
-    + (G ? `<span class="rel-note">Ringed nodes: the ${esc(G.name.toLowerCase())}. Each value is pulled toward a party in proportion to the share of that party's answers using it; dashed lines show those shares.</span>` : '')
+    + (G && layout === 'net' ? `<span class="rel-note">One lane per facet. Left-right position: how much more a value is said about one party than the other, using each party's share of its own answers. Dot area: respondents. Select a value to highlight its relations.</span>` : '')
     + (QG.party ? `<span class="rel-note">Showing only the ${QG.answers} answers about the ${esc(QG.party)}. Dot area and line width keep the scale of the view with both parties.</span>` : '')
     + `<span class="rel-note">Lines: ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}</span>`;
   drawGraph();
@@ -306,6 +307,72 @@ function drawColumns() {
   $$('#qg-svg .n').forEach(n => { n.onclick = () => go(n.dataset.v); n.onkeydown = ev => { if (ev.key === 'Enter') go(n.dataset.v); }; });
 }
 function drawNetwork() {
+  if (QG.graph.groups) return drawLanes();
+  return drawForce();
+}
+function drawLanes() {
+  // Party-lean map. One horizontal lane per facet. A value's x is its lean: the share of Republican answers using it
+  // against the share of Democratic answers, (r - d) / (r + d), so the two parties' different numbers of answers do
+  // not tilt it; Republican left, Democratic right, as the party rings. Dot area: respondents. Within a lane, larger
+  // values are placed first on the lane's centre line and smaller ones move to the nearest free row.
+  const s = QG.schema, min = +$('#qg-min').value, G = QG.graph.groups;
+  const gnames = Object.keys(G.answers).sort().reverse(), [ga, gb] = gnames;
+  const lean = id => { const b = qNode(id).by_group || {}, ra = (b[ga] || 0) / G.answers[ga], rb = (b[gb] || 0) / G.answers[gb]; return ra + rb ? (ra - rb) / (ra + rb) : 0; };
+  const fcol = Object.fromEntries(s.facets.map((f, i) => [f.id, REL_COLORS[i % REL_COLORS.length]]));
+  const W = 1040, L = 190, Rt = 900, cx = (L + Rt) / 2, hw = (Rt - L) / 2, ROW = 21, maxN = QG.scaleN || Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
+  const X = id => cx - lean(id) * hw;
+  const pos = {}, lanes = [];
+  let y = 70;
+  s.facets.forEach(f => {
+    const vals = (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0).sort((a, b) => qN(b.id) - qN(a.id));
+    if (!vals.length) return;
+    const boxes = [], rows = [];
+    vals.forEach(v => {
+      const n = qN(v.id), r = 3.5 + 11 * Math.sqrt(n / maxN), x = X(v.id), lab = `${qLabel(v.label)} ${n}`;
+      const w = lab.length * 6.1 + r + 8, right = x + r + 4 + w <= W - 8;        // label right of the dot when it fits
+      const bx0 = right ? x - r : x - r - 4 - w + r, bw = w + r;
+      for (let k = 0; k < 40; k++) {
+        const row = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2);
+        const hit = boxes.some(o => o.row === row && bx0 < o.x + o.w + 6 && o.x < bx0 + bw + 6);
+        if (!hit) { boxes.push({ row, x: bx0, w: bw }); rows.push(row); pos[v.id] = { x, row, r, n, f: f.id, right, lab }; break; }
+      }
+    });
+    const lo = Math.min(0, ...rows), hi = Math.max(0, ...rows);
+    const mid = y + 26 + (-lo) * ROW;
+    vals.forEach(v => { if (pos[v.id]) pos[v.id].y = mid + pos[v.id].row * ROW; });
+    lanes.push({ f, top: y, mid, bottom: mid + hi * ROW + 18 });
+    y = mid + hi * ROW + 30;
+  });
+  const H = y + 10;
+  let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Party-lean map: one lane per facet; a value's left-right position is how much more it is said about one party than the other">`;
+  // axis: party ends, centre line, lane bands
+  g += `<line x1="${cx}" y1="44" x2="${cx}" y2="${H - 8}" stroke="#c9d3d7" stroke-dasharray="3 4"/>`;
+  [[L, ga], [Rt, gb]].forEach(([x, gname]) => {
+    g += `<circle cx="${x}" cy="26" r="11" fill="#fff" stroke="${PARTY[gname] || '#172b3a'}" stroke-width="3"/><text class="gl" x="${x}" y="30" text-anchor="middle">${esc(gname[0])}</text>`
+      + `<text class="axis" x="${x + (x < cx ? 18 : -18)}" y="30" text-anchor="${x < cx ? 'start' : 'end'}">said more about the ${esc(gname)} (${G.answers[gname]} answers)</text>`;
+  });
+  g += `<text class="axis" x="${cx}" y="58" text-anchor="middle">equally about both</text>`;
+  lanes.forEach((ln, i) => {
+    if (i % 2 === 0) g += `<rect x="0" y="${ln.top + 8}" width="${W}" height="${ln.bottom - ln.top}" fill="#f6f8f7"/>`;
+    g += `<text class="col" x="8" y="${ln.top + 24}">${esc(ln.f.name.toUpperCase())}</text>`;
+  });
+  // relations: faint curves, highlighted on selection
+  const all = QG.graph.edges.filter(e => pos[e.source] && pos[e.target] && e.respondents >= min);
+  const maxE = QG.scaleE || Math.max(1, ...all.map(e => e.respondents));
+  all.forEach(e => {
+    const a = pos[e.source], b = pos[e.target], my = (a.y + b.y) / 2, mx = (a.x + b.x) / 2 + (a.y < b.y ? 30 : -30);
+    g += `<path class="e lane" data-s="${esc(e.source)}" data-t="${esc(e.target)}" d="M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}" stroke="#8a9aa3" stroke-width="${(0.8 + 6 * e.respondents / maxE).toFixed(1)}"><title>${esc(qLabel(e.source_label))} ${esc(e.name)} ${esc(qLabel(e.target_label))}: ${e.respondents} respondents</title></path>`;
+  });
+  Object.entries(pos).forEach(([id, p]) => {
+    const v = qVal(id), fill = QCOLOR === 'lean' ? leanColor(lean(id)) : fcol[p.f];
+    g += `<g class="n" data-v="${esc(id)}" tabindex="0"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${fill}" fill-opacity="${v.status === 'active' ? 1 : 0.45}" stroke="#fff" stroke-width="1.5"/>`
+      + `<text x="${(p.x + (p.right ? 1 : -1) * (p.r + 4)).toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="${p.right ? 'start' : 'end'}">${esc(qLabel(v.label))} <tspan class="cnt">${p.n}</tspan></text>`
+      + `<title>${esc(qLabel(v.label))} (${esc(p.f)}): ${p.n} respondents; lean ${lean(id).toFixed(2)} (+1: only about the ${esc(ga)}, -1: only about the ${esc(gb)})</title></g>`;
+  });
+  $('#qg-svg').innerHTML = g + '</svg>';
+  $$('#qg-svg .n').forEach(n => { n.onclick = () => go(n.dataset.v); n.onkeydown = ev => { if (ev.key === 'Enter') go(n.dataset.v); }; });
+}
+function drawForce() {
   // Force-directed network: one dot per facet value, coloured by facet; lines join values held in the same
   // statement by a schema relation. The layout is deterministic (fixed start, fixed number of steps).
   const s = QG.schema, min = +$('#qg-min').value;

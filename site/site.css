@@ -96,3 +96,4 @@ td.cnt{width:150px;position:relative;white-space:nowrap}td.cnt b{position:relati
 td.cnt .cbar{position:absolute;left:15px;top:50%;height:16px;margin-top:-8px;max-width:110px;background:#dcebe8;border-radius:3px}
 td.cnt b{padding-left:6px}
 @media(max-width:700px){.run-select{width:100%}.run-select select{flex:1}.graph-toolbar{height:auto;flex-wrap:wrap;gap:8px;padding:8px 12px}}
+.qg-svg text.axis{font:500 11px 'DM Sans';fill:#5f7079}.qg-svg .e.lane{opacity:.07}.qg-svg .e.lane.hi{opacity:.9}
