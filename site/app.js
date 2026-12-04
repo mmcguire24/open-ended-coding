@@ -173,7 +173,7 @@ const QDS = [['narr', 'Inflation narratives'], ['cfpb', 'CFPB student loans'], [
              ['anes', 'ANES party dislikes'], ['v', 'NHS patient feedback']];
 const dsOf = id => (QDS.find(([k]) => id.startsWith(k)) || QDS[QDS.length - 1])[0];
 const runPart = name => name.includes(' · ') ? name.slice(name.indexOf(' · ') + 3) : name;
-let QLAYOUT = null;      // null: columns unless the question defines groups (then network)
+let QLAYOUT = null, QSORT = 'link';      // null: columns unless the question defines groups (then network)
 function initGraph() {
   QG = D.qgraph[0];
   const have = new Set(D.qgraph.map(r => dsOf(r.id)));
@@ -183,6 +183,7 @@ function initGraph() {
   $$('#qg-color [data-c]').forEach(b => b.onclick = () => { QCOLOR = b.dataset.c; renderGraph(); });
   $$('#qg-party [data-p]').forEach(b => b.onclick = () => { QPARTY = b.dataset.p; renderGraph(); });
   $$('#qg-layout [data-l]').forEach(b => b.onclick = () => { QLAYOUT = b.dataset.l; renderGraph(); });
+  $$('#qg-sort [data-s]').forEach(b => b.onclick = () => { QSORT = b.dataset.s; renderGraph(); });
   $('#qg-min').onchange = () => { drawGraph(); selectValue(QSEL, false); };
   renderGraph();
 }
@@ -203,6 +204,8 @@ function renderGraph() {
   $('#qg-run').innerHTML = D.qgraph.filter(r => dsOf(r.id) === ds).map(r => `<option value="${r.id}"${r.id === QB.id ? ' selected' : ''}>${esc(runPart(r.name))}</option>`).join('');
   const layout = QLAYOUT || (QB.graph.groups ? 'net' : 'cols');
   $$('#qg-layout [data-l]').forEach(b => b.classList.toggle('active', b.dataset.l === layout));
+  $('#qg-sort').style.display = layout === 'cols' ? '' : 'none';
+  $$('#qg-sort [data-s]').forEach(b => b.classList.toggle('active', b.dataset.s === QSORT));
   $('#qg-note').textContent = QG.note;
   $('#qg-answers').textContent = QB.answers;
   $('#qg-question').textContent = s.question;
@@ -252,12 +255,34 @@ function drawColumns() {
     ...s.facets.filter(f => lvl[f.id] === 0).map(f => f.name.length * 7.4 - 14)) + 30;       // the first column's labels sit left of its dots
   const X0 = L === 1 ? 40 : Math.min(380, lw0), X = l => L === 1 ? X0 : X0 + l * (W - X0 - 270) / (L - 1);
   const pos = {}, heads = [], colH = Array(L).fill(16);
-  s.facets.forEach(f => {
-    const l = lvl[f.id], vals = (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0).sort((a, b) => qN(b.id) - qN(a.id));
-    if (!vals.length) return;
+  // Order. "size": each facet's values by respondents. "link": the level with the fewest values is the anchor and is
+  // sorted by size; every other level, working outward from the anchor, groups each value under the already-placed
+  // neighbour it shares most respondents with (in that neighbour's order), by size within a group, unlinked last.
+  const vals = Object.fromEntries(s.facets.map(f => [f.id, (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0).map(v => v.id)
+    .sort((a, b) => qN(b) - qN(a))]));
+  const levels = [...Array(L).keys()], nOf = l => s.facets.filter(f => lvl[f.id] === l).reduce((k, f) => k + vals[f.id].length, 0);
+  const anchor = levels.reduce((a, b) => nOf(b) < nOf(a) ? b : a, 0);
+  const place = l => s.facets.filter(f => lvl[f.id] === l).forEach(f => {
+    if (!vals[f.id].length) return;
     heads.push({ x: X(l), y: colH[l] + 12, t: f.name, l, c: fcol[f.id] }); colH[l] += HEAD;
-    vals.forEach(v => { pos[v.id] = { x: X(l), y: colH[l] + ROW / 2, l, f: f.id, n: qN(v.id), r: 3.5 + 9 * Math.sqrt(qN(v.id) / maxN) }; colH[l] += ROW; });
+    vals[f.id].forEach(id => { pos[id] = { x: X(l), y: colH[l] + ROW / 2, l, f: f.id, n: qN(id), r: 3.5 + 9 * Math.sqrt(qN(id) / maxN) }; colH[l] += ROW; });
     colH[l] += 14;
+  });
+  const w = {};    // respondents shared by two values, both directions
+  QG.graph.edges.forEach(e => {
+    w[e.source] = w[e.source] || {}; w[e.target] = w[e.target] || {};
+    w[e.source][e.target] = e.respondents; w[e.target][e.source] = e.respondents;
+  });
+  place(anchor);
+  [...levels].sort((a, b) => Math.abs(a - anchor) - Math.abs(b - anchor)).filter(l => l !== anchor).forEach(l => {
+    if (QSORT === 'link') s.facets.filter(f => lvl[f.id] === l).forEach(f => {
+      const key = id => {
+        const nb = Object.entries(w[id] || {}).filter(([t]) => pos[t]).sort((a, b) => b[1] - a[1])[0];
+        return nb ? pos[nb[0]].y : 1e9;
+      };
+      vals[f.id].sort((a, b) => key(a) - key(b) || qN(b) - qN(a));
+    });
+    place(l);
   });
   const H = Math.max(...colH) + 10;
   const lw = id => qLabel(qVal(id).label).length * 6.1 + 30;      // label plus count, approximate width
