@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
+    ("reflect", "docs/reflection_2026-12-04.md", "Project", "Reflection: what would help survey researchers?"),
 DOCS = [  # (id, path, group, title)
     ("nhs1500", "docs/results/H8_nhs_dev1500.md", "H8 experiment", "NHS run: all 1,500 dev answers"),
     ("nhs1500v6", "docs/results/H8_nhs_dev1500_vs_v6.md", "H8 experiment", "NHS run vs the human v6 framework (exploratory)"),
