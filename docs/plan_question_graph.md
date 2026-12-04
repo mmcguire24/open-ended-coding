@@ -259,4 +259,19 @@ Written 2026-12-04, after step E was reported and before any of these answers wa
      | group_served_or_harmed | **0.62** [0.43, 0.79] | 0.78 [0.67, 0.89] |
 
      Target and group fall below 0.667. The intervals overlap with step E's on every facet, and the two checks use different answers. Encoding beyond the first 50 new answers is stopped pending the user's decision.
+   - **Gate 2b, paired** (user's go-ahead 2026-12-04, written before running):
+     - *Design:* the CLI encoder re-encodes the same 100 answers that step E's re-encoding check used (run 3, seed 1), with run 3's vocabulary frozen. Both encoders are then compared with run 3's codes on the same answers.
+     - *Outcome:* per facet, α(CLI) − α(step E agent), with a 95 % paired bootstrap interval over answers (2,000 resamples, seed 20261204).
+     - *Rule:* stop if any facet's interval lies entirely below zero, meaning the CLI encoder is clearly worse. Otherwise go on to 2,000 answers, and report any facet with α < 0.667 as low reliability next to its graphs.
+     - *Result (`docs/results/H9_anes_gate2b.json`):* passed. The requests were byte-identical to step E's, so only the encoder differed. 4 calls, 76,410 tokens. α against run 3's codes on the same 100 answers:
+
+       | Facet | Step E agent | CLI encoder | CLI − E (95 % paired CI) | CLI vs E agent |
+       |---|---|---|---|---|
+       | stance_fault | 0.73 | 0.74 | +0.01 (−0.09, 0.10) | 0.74 |
+       | conduct_fault | 0.72 | 0.80 | +0.08 (−0.01, 0.17) | 0.82 |
+       | target | 0.68 | **0.63** | −0.05 (−0.19, 0.09) | 0.66 |
+       | issue_area | 0.93 | 0.88 | −0.05 (−0.14, 0.04) | 0.85 |
+       | group_served_or_harmed | 0.78 | 0.71 | −0.07 (−0.18, 0.03) | 0.81 |
+
+       No interval lies below zero. `target` is below 0.667 and is reported as low reliability.
 

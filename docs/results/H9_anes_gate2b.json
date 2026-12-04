@@ -1,0 +1,112 @@
+{
+ "a": "data/raw/induce_anes/qgraph/run_3/review/reliability_pairs.json",
+ "b": "data/raw/induce_anes/qgraph/run_3/review/reliability_pairs_cli100.json",
+ "resamples": 2000,
+ "seed": 20261204,
+ "facets": {
+  "stance_fault": {
+   "n": 100,
+   "alpha_a": 0.729,
+   "ci_a": [
+    0.628,
+    0.829
+   ],
+   "alpha_b": 0.736,
+   "ci_b": [
+    0.633,
+    0.825
+   ],
+   "diff": 0.007,
+   "ci_diff": [
+    -0.088,
+    0.1
+   ],
+   "alpha_a_vs_b": 0.744,
+   "clearly_worse": false
+  },
+  "conduct_fault": {
+   "n": 100,
+   "alpha_a": 0.722,
+   "ci_a": [
+    0.619,
+    0.815
+   ],
+   "alpha_b": 0.801,
+   "ci_b": [
+    0.711,
+    0.883
+   ],
+   "diff": 0.079,
+   "ci_diff": [
+    -0.005,
+    0.17
+   ],
+   "alpha_a_vs_b": 0.817,
+   "clearly_worse": false
+  },
+  "target": {
+   "n": 100,
+   "alpha_a": 0.678,
+   "ci_a": [
+    0.522,
+    0.809
+   ],
+   "alpha_b": 0.629,
+   "ci_b": [
+    0.484,
+    0.755
+   ],
+   "diff": -0.049,
+   "ci_diff": [
+    -0.187,
+    0.089
+   ],
+   "alpha_a_vs_b": 0.657,
+   "clearly_worse": false
+  },
+  "issue_area": {
+   "n": 100,
+   "alpha_a": 0.927,
+   "ci_a": [
+    0.861,
+    0.976
+   ],
+   "alpha_b": 0.879,
+   "ci_b": [
+    0.796,
+    0.947
+   ],
+   "diff": -0.049,
+   "ci_diff": [
+    -0.136,
+    0.035
+   ],
+   "alpha_a_vs_b": 0.847,
+   "clearly_worse": false
+  },
+  "group_served_or_harmed": {
+   "n": 100,
+   "alpha_a": 0.78,
+   "ci_a": [
+    0.663,
+    0.876
+   ],
+   "alpha_b": 0.708,
+   "ci_b": [
+    0.573,
+    0.822
+   ],
+   "diff": -0.072,
+   "ci_diff": [
+    -0.183,
+    0.033
+   ],
+   "alpha_a_vs_b": 0.805,
+   "clearly_worse": false
+  }
+ },
+ "stop": false,
+ "low_reliability": [
+  "target"
+ ]
+}
