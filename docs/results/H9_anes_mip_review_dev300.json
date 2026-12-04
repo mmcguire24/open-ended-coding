@@ -1,0 +1,345 @@
+{
+ "run": 1,
+ "thresholds": {
+  "use_min": 0.05,
+  "nmi_max": 0.8,
+  "relation_min": 5,
+  "alpha_min": 0.667
+ },
+ "metrics": {
+  "answers": 300,
+  "statements": 1006,
+  "use": {
+   "problem_domain": 0.991,
+   "problem_direction": 0.75,
+   "stated_cause": 0.159,
+   "stated_remedy": 0.067,
+   "nothing_to_report": 0.005
+  },
+  "values_added_during_encoding": {
+   "problem_domain": 12,
+   "stated_remedy": 1
+  },
+  "values_per_facet": {
+   "problem_domain": 17,
+   "problem_direction": 3,
+   "stated_cause": 3,
+   "stated_remedy": 4,
+   "nothing_to_report": 2
+  },
+  "uncodable": {
+   "n": 1,
+   "texts": [
+    [
+     "",
+     1
+    ]
+   ]
+  },
+  "redundancy": {
+   "problem_domain~problem_direction": {
+    "statements": 750,
+    "nmi": 0.03
+   },
+   "problem_domain~stated_cause": {
+    "statements": 160,
+    "nmi": 0.143
+   },
+   "problem_domain~stated_remedy": {
+    "statements": 67,
+    "nmi": 0.343
+   },
+   "problem_domain~nothing_to_report": {
+    "statements": 0,
+    "nmi": NaN
+   },
+   "problem_direction~stated_cause": {
+    "statements": 114,
+    "nmi": 0.046
+   },
+   "problem_direction~stated_remedy": {
+    "statements": 49,
+    "nmi": 0.007
+   },
+   "problem_direction~nothing_to_report": {
+    "statements": 0,
+    "nmi": NaN
+   },
+   "stated_cause~stated_remedy": {
+    "statements": 10,
+    "nmi": 0.29
+   },
+   "stated_cause~nothing_to_report": {
+    "statements": 0,
+    "nmi": NaN
+   },
+   "stated_remedy~nothing_to_report": {
+    "statements": 0,
+    "nmi": NaN
+   }
+  },
+  "relations": {
+   "problem_to_remedy": {
+    "name": "problem_domain -is addressed by-> stated_remedy",
+    "edges": 25,
+    "max_respondents": 8,
+    "top": [
+     {
+      "pair": [
+       "government_institutions",
+       "institutional_reform"
+      ],
+      "respondents": 8
+     },
+     {
+      "pair": [
+       "economy_jobs",
+       "more_government_action"
+      ],
+      "respondents": 8
+     },
+     {
+      "pair": [
+       "healthcare",
+       "more_government_action"
+      ],
+      "respondents": 7
+     },
+     {
+      "pair": [
+       "Crime, policing, and firearms",
+       "more_government_action"
+      ],
+      "respondents": 6
+     },
+     {
+      "pair": [
+       "social_division",
+       "private_action"
+      ],
+      "respondents": 5
+     }
+    ]
+   },
+   "problem_to_cause": {
+    "name": "problem_domain -is blamed on-> stated_cause",
+    "edges": 29,
+    "max_respondents": 29,
+    "top": [
+     {
+      "pair": [
+       "government_institutions",
+       "named_party_or_politician"
+      ],
+      "respondents": 29
+     },
+     {
+      "pair": [
+       "government_institutions",
+       "unspecified_government"
+      ],
+      "respondents": 16
+     },
+     {
+      "pair": [
+       "economy_jobs",
+       "outside_actor"
+      ],
+      "respondents": 14
+     },
+     {
+      "pair": [
+       "social_division",
+       "outside_actor"
+      ],
+      "respondents": 12
+     },
+     {
+      "pair": [
+       "social_division",
+       "named_party_or_politician"
+      ],
+      "respondents": 9
+     }
+    ]
+   },
+   "direction_to_domain": {
+    "name": "problem_direction -is described as-> problem_domain",
+    "edges": 39,
+    "max_respondents": 101,
+    "top": [
+     {
+      "pair": [
+       "named_only",
+       "social_division"
+      ],
+      "respondents": 101
+     },
+     {
+      "pair": [
+       "named_only",
+       "healthcare"
+      ],
+      "respondents": 100
+     },
+     {
+      "pair": [
+       "named_only",
+       "economy_jobs"
+      ],
+      "respondents": 72
+     },
+     {
+      "pair": [
+       "named_only",
+       "government_institutions"
+      ],
+      "respondents": 46
+     },
+     {
+      "pair": [
+       "too_much_or_too_little",
+       "government_institutions"
+      ],
+      "respondents": 32
+     }
+    ]
+   }
+  },
+  "flags": [
+   "facet nothing_to_report: used in 0% of statements (< 5%)"
+  ]
+ },
+ "reliability": {
+  "answers": 100,
+  "missing_or_invalid": 0,
+  "alpha": {
+   "problem_domain": 0.851,
+   "problem_direction": 0.491,
+   "stated_cause": 0.745,
+   "stated_remedy": 0.816,
+   "nothing_to_report": 1.0
+  },
+  "exact_agreement": {
+   "problem_domain": 0.81,
+   "problem_direction": 0.6,
+   "stated_cause": 0.87,
+   "stated_remedy": 0.95,
+   "nothing_to_report": 1.0
+  },
+  "flags": [
+   "facet problem_direction: alpha 0.491 (< 0.667)"
+  ]
+ },
+ "missing": {
+  "answers": 50,
+  "answers_with_missed_point": 20,
+  "not_returned": 0,
+  "per_answer": {
+   "2020_217860.0_mip": [
+    "economic system (capitalism) as target"
+   ],
+   "2020_431505.0_mip": [
+    "alleged government motive",
+    "wasteful spending with poor results"
+   ],
+   "2020_301581.0_mip": [
+    "government should defer to popular decision"
+   ],
+   "2020_354202.0_mip": [
+    "systemic/structural cause"
+   ],
+   "2020_431420.0_mip": [
+    "stated consequence (future debt burden)"
+   ],
+   "2020_412597.0_mip": [],
+   "2020_511098.0_mip": [],
+   "2020_227447.0_mip": [
+    "causal mechanism (denying science)",
+    "stated consequence (more harm)"
+   ],
+   "2020_409508.0_mip": [],
+   "2020_216584.0_mip": [],
+   "2020_448381.0_mip": [
+    "accept election outcome as norm"
+   ],
+   "2020_527611.0_mip": [
+    "bipartisan cooperation remedy",
+    "restore alliances remedy"
+   ],
+   "2020_332790.0_mip": [
+    "bias accusation against named target",
+    "quality of government performance"
+   ],
+   "2020_417295.0_mip": [],
+   "2020_437459.0_mip": [
+    "historical comparison of party change"
+   ],
+   "2020_230726.0_mip": [
+    "stated consequence (deaths)"
+   ],
+   "2020_365585.0_mip": [],
+   "2020_224516.0_mip": [
+    "individual responsibility as cause"
+   ],
+   "2020_440837.0_mip": [],
+   "2020_450728.0_mip": [],
+   "2020_362067.0_mip": [],
+   "2020_439776.0_mip": [],
+   "2020_204727.0_mip": [],
+   "2020_304092.0_mip": [],
+   "2020_331032.0_mip": [],
+   "2020_312147.0_mip": [
+    "misuse of public funds"
+   ],
+   "2020_234469.0_mip": [],
+   "2020_327613.0_mip": [],
+   "2020_414302.0_mip": [
+    "affected population (veterans)",
+    "food insecurity domain"
+   ],
+   "2020_212537.0_mip": [],
+   "2020_360207.0_mip": [],
+   "2020_364285.0_mip": [],
+   "2020_210111.0_mip": [
+    "individual non-compliance as cause"
+   ],
+   "2020_525226.0_mip": [],
+   "2020_312024.0_mip": [],
+   "2020_338316.0_mip": [],
+   "2020_432300.0_mip": [],
+   "2020_452243.0_mip": [],
+   "2020_223384.0_mip": [],
+   "2020_500340.0_mip": [],
+   "2020_331124.0_mip": [],
+   "2020_332011.0_mip": [],
+   "2020_232791.0_mip": [],
+   "2020_321509.0_mip": [
+    "policy stance on legalization",
+    "social media/technology domain"
+   ],
+   "2020_226321.0_mip": [
+    "stated consequence (country at risk)"
+   ],
+   "2020_358457.0_mip": [],
+   "2020_460374.0_mip": [
+    "causal mechanism (immigrants limit jobs)"
+   ],
+   "2020_308391.0_mip": [],
+   "2020_459237.0_mip": [
+    "ideology as problem (socialism, left-of-center)"
+   ],
+   "2020_218177.0_mip": [
+    "stated consequence (deaths)"
+   ]
+  },
+  "recurring": [
+   "stated consequence or harm of the problem (M5, M8, M16, M45, M50)",
+   "individual or public behavior as cause (M18, M33, M47)",
+   "ideology or economic system as problem (M1, M49)",
+   "causal mechanism linking cause to problem (M8, M47)",
+   "norm-based or bipartisan cooperation remedy (M3, M11, M12)",
+   "waste or misuse of public funds (M2, M26)"
+  ]
+ }
+}
