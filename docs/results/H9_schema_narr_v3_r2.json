@@ -1,0 +1,215 @@
+{
+ "dataset": "narr",
+ "schema_version": "v3",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "To find out which factors respondents believe caused the recent rise in US inflation, and who or what they hold responsible for it.",
+ "facets": [
+  {
+   "id": "cause_factor",
+   "name": "Cause factor",
+   "captures": "The economic or external factor the respondent names as causing the inflation rise.",
+   "distinct_test": "If you can change the named factor without changing the mechanism it operates through, they are different factors.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "no cause given",
+     "definition": "The respondent says they don't know, name no cause, or give a non-answer.",
+     "include": "\"don't know\", \"no idea\", \"none\", \"can't say\", \"not sure\", or a blank-equivalent reply.",
+     "exclude": "Any answer that names a factor, even vaguely (for example \"the economy\" counts as a factor only if it names a mechanism).",
+     "distinct_test": "This is the only value for statements that name no cause at all."
+    },
+    {
+     "label": "pandemic supply disruption",
+     "definition": "The respondent says reduced production or disrupted supply chains, shortages, or shipping delays caused prices to rise.",
+     "include": "supply chain problems, shortages of goods, factory shutdowns, shipping or port delays, COVID disruption to production.",
+     "exclude": "Labor shortages framed as workers quitting or being unavailable; government money injected into the economy.",
+     "nearest": [
+      "no cause given"
+     ],
+     "distinct_test": "Concerns the supply of goods being limited, not the amount of money or spending."
+    },
+    {
+     "label": "government spending and stimulus",
+     "definition": "The respondent says government spending, relief payments, or budget deficits pushed up demand or the money supply.",
+     "include": "stimulus checks, relief packages, federal spending, budget deficits, government borrowing.",
+     "exclude": "Central bank interest rates or money creation by the Federal Reserve; supply shortages.",
+     "nearest": [
+      "pandemic supply disruption"
+     ],
+     "distinct_test": "Names government spending as the source of extra demand rather than a limit on supply."
+    },
+    {
+     "label": "monetary policy and money supply",
+     "definition": "The respondent says Federal Reserve interest rate decisions or money creation caused prices to rise.",
+     "include": "low interest rates, the Fed printing money, quantitative easing, expanding the money supply.",
+     "exclude": "Government budgets, spending programs, or taxes.",
+     "nearest": [
+      "government spending and stimulus"
+     ],
+     "distinct_test": "Concerns the central bank's rates or money creation, not the government's budget."
+    },
+    {
+     "label": "energy and commodity prices",
+     "definition": "The respondent says rising oil, gas, food, or other commodity prices, including effects of war or sanctions, drove inflation.",
+     "include": "gas or oil prices, energy costs, food prices, Russia-Ukraine war effects on fuel or grain.",
+     "exclude": "General shortages of manufactured goods without a commodity price named.",
+     "nearest": [
+      "pandemic supply disruption"
+     ],
+     "distinct_test": "Names a specific commodity price as the cause rather than general shortages of goods."
+    },
+    {
+     "label": "corporate profits",
+     "definition": "The respondent says companies or sellers raised prices to increase profits or took advantage of conditions.",
+     "include": "greedy companies, price gouging, higher profit margins, businesses charging more than needed.",
+     "exclude": "Companies explaining rising costs without a profit motive; supply shortages with no profit claim.",
+     "nearest": [
+      "energy and commodity prices",
+      "government spending and stimulus"
+     ],
+     "distinct_test": "Locates the cause in sellers' pricing decisions rather than in external supply, money, or government action."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Responsible party",
+   "captures": "The actor the respondent names or blames for the cause of the inflation rise.",
+   "distinct_test": "If you can change who is blamed without changing the named cause, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "no party named",
+     "definition": "The respondent names a cause but no actor, or names no cause or actor.",
+     "include": "A statement that describes a mechanism without saying who is responsible.",
+     "exclude": "Any named person, group, institution, or country.",
+     "distinct_test": "Marks the absence of any named actor."
+    },
+    {
+     "label": "federal government",
+     "definition": "The respondent names the federal government, Congress, or the president or administration as responsible.",
+     "include": "Congress, the administration, elected officials, the government in general.",
+     "exclude": "The Federal Reserve as a separate body; businesses; consumers.",
+     "nearest": [
+      "no party named"
+     ],
+     "distinct_test": "The responsible actor is an elected or governmental body."
+    },
+    {
+     "label": "Federal Reserve",
+     "definition": "The respondent names the Federal Reserve or central bank as responsible.",
+     "include": "the Fed, the central bank, Fed chair, interest rate setters.",
+     "exclude": "Government budgets or Congress.",
+     "nearest": [
+      "federal government"
+     ],
+     "distinct_test": "The responsible actor is the central bank rather than the government."
+    },
+    {
+     "label": "businesses and corporations",
+     "definition": "The respondent names companies, retailers, or corporations as responsible.",
+     "include": "companies, corporations, retailers, manufacturers, sellers.",
+     "exclude": "Workers or consumers; the government.",
+     "nearest": [
+      "federal government",
+      "Federal Reserve"
+     ],
+     "distinct_test": "The responsible actor is a private company or seller."
+    },
+    {
+     "label": "consumers and the public",
+     "definition": "The respondent names ordinary people, consumers, or workers as responsible through their spending or behaviour.",
+     "include": "people spending too much, consumers buying more, workers demanding higher wages.",
+     "exclude": "Companies or governments.",
+     "nearest": [
+      "businesses and corporations"
+     ],
+     "distinct_test": "The responsible actor is ordinary people rather than organisations."
+    },
+    {
+     "label": "outside countries and events",
+     "definition": "The respondent names foreign countries, the pandemic, war, or other outside events as responsible.",
+     "include": "Russia, China, other countries, the pandemic, war, natural disasters.",
+     "exclude": "US government or US companies.",
+     "nearest": [
+      "consumers and the public"
+     ],
+     "distinct_test": "The responsible actor lies outside the US or is a non-human event."
+    }
+   ]
+  },
+  {
+   "id": "judgment_of_cause",
+   "name": "Judgment of cause",
+   "captures": "The evaluative stance the respondent takes toward the named cause: whether it was intentional, a mistake, unavoidable, or stated neutrally.",
+   "distinct_test": "If you can change the stance (for example from blame to neutral) without changing the named cause, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "neutral explanation",
+     "definition": "The respondent states the cause without praise, blame, or claimed inevitability.",
+     "include": "A plain causal statement with no fault or intent attached.",
+     "exclude": "Any words signalling fault, intent, or inevitability.",
+     "distinct_test": "Carries no evaluative stance."
+    },
+    {
+     "label": "deliberate blame",
+     "definition": "The respondent says the cause was done on purpose or through bad choices, such as greed or reckless spending.",
+     "include": "greedy, intentionally, on purpose, reckless, irresponsible choices.",
+     "exclude": "Honest mistakes or poor planning without intent.",
+     "nearest": [
+      "neutral explanation"
+     ],
+     "distinct_test": "Attributes intent or wrongdoing to the cause."
+    },
+    {
+     "label": "mistake or negligence",
+     "definition": "The respondent says the cause was an error, failure to plan, or poor management rather than intended harm.",
+     "include": "poor planning, bad decisions, failure to prepare, mistakes.",
+     "exclude": "Intentional wrongdoing; unavoidable events.",
+     "nearest": [
+      "deliberate blame"
+     ],
+     "distinct_test": "Attributes fault as an error rather than intended harm."
+    },
+    {
+     "label": "unavoidable shock",
+     "definition": "The respondent says the cause could not have been prevented or was beyond anyone's control.",
+     "include": "could not be helped, unforeseeable, beyond control, just happened.",
+     "exclude": "Any claim that the cause was someone's fault.",
+     "nearest": [
+      "neutral explanation",
+      "mistake or negligence"
+     ],
+     "distinct_test": "Denies that anyone could have prevented the cause."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "r_cause_to_party",
+   "from": "cause_factor",
+   "to": "responsible_party",
+   "name": "is attributed to",
+   "meaning": "A named cause is linked to the actor the respondent holds responsible for it."
+  },
+  {
+   "id": "r_judgment_on_cause",
+   "from": "judgment_of_cause",
+   "to": "cause_factor",
+   "name": "is judged as",
+   "meaning": "An evaluative stance (such as blame or inevitability) attaches to the cause it describes."
+  },
+  {
+   "id": "r_cause_leads_to_cause",
+   "from": "cause_factor",
+   "to": "cause_factor",
+   "name": "leads to",
+   "meaning": "Within one answer, one named cause is described as producing another, forming a causal chain such as stimulus raising demand and prices."
+  }
+ ],
+ "statement_rule": "One statement is one causal claim naming one cause factor; an answer naming two separate factors becomes two statements, each with its own responsible party and judgment if given. A \"don't know\" or empty reply is one statement with the value \"no cause given\".",
+ "replicate": 2
+}

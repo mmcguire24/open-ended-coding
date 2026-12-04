@@ -236,3 +236,38 @@ Reply with ONE JSON object and nothing else:
 {{"intent": "...", "facets": [...], "relations": [...], "statement_rule": "...",
  "changes": [{{"change": "...", "reason": "..."}}]}}
 """
+
+
+# ---- chains: within-facet links between statements (docs/plan_question_graph.md section 15)
+def _schema_v3(t):
+    a = t.index("- 0 to 6 relations.")
+    b = t.index("- statement_rule:")
+    rel = ("- 0 to 6 relations. Each joins two facets: {{\"id\",\"from\",\"to\",\"name\",\"meaning\"}}, where \"name\" is a\n"
+           "  short verb phrase read as \"<from value> <name> <to value>\". A relation may join a facet to ITSELF (a\n"
+           "  within-facet relation, \"from\" = \"to\") when one value of that facet can cause, lead to, or be compared\n"
+           "  with another value of the same facet within one answer. Declare one only if the question invites such\n"
+           "  links; it then joins two statements of the same answer, not two facets of one statement.\n")
+    return t[:a] + rel + t[b:]
+
+
+SCHEMA_V3 = _schema_v3(SCHEMA)
+
+
+def _encode_v3(t):
+    t = t.replace("RELATIONS (they hold automatically between two values in the SAME statement; you do not tag them):\n{relations}",
+                  "RELATIONS between two DIFFERENT facets hold automatically between two values in the SAME statement; you do not\n"
+                  "tag them. Relations from a facet to ITSELF are LINKS between two statements of one answer; you tag those:\n{relations}")
+    a = t.index("5. Every answer id must appear")
+    links = ("5. LINKS: for a relation from a facet to itself, add a link {{\"from\": i, \"to\": j, \"relation\": \"relation id\"}}\n"
+             "   between statement i and statement j of the same answer (statements numbered 1, 2, ... in the order you\n"
+             "   list them), both of which fill that facet. Link ONLY where the answer itself states the connection in\n"
+             "   words (\"because\", \"caused\", \"led to\", \"due to\", \"which made\", \"so\", or a comparison word for a comparison\n"
+             "   relation). Never link values that are only listed together. Most answers have no links.\n")
+    t = t[:a] + links + t[a:].replace("5. Every answer id must appear", "6. Every answer id must appear", 1)
+    return t.replace(''' "answers": {{"A1": [{{"facet_id": "value id or NEWn", "other_facet_id": "..."}}], "A2": "UNCODABLE"}}}}''',
+                     ''' "answers": {{"A1": [{{"facet_id": "value id or NEWn", "other_facet_id": "..."}}], "A2": "UNCODABLE"}},
+ "links": {{"A1": [{{"from": 1, "to": 2, "relation": "relation id"}}]}}}}''')
+
+
+ENCODE_V3 = _encode_v3(ENCODE)
+REENCODE_V3 = _frozen(ENCODE_V3)

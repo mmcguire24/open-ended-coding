@@ -1,0 +1,375 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "embed_hashes": {
+  "onnx/model.onnx": "828e1496d7fabb79",
+  "tokenizer.json": "d241a60d5e8f04cc"
+ },
+ "reps": 5,
+ "facets_per_schema": [
+  3,
+  3,
+  2,
+  2,
+  2
+ ],
+ "relations_per_schema": [
+  2,
+  3,
+  2,
+  2,
+  2
+ ],
+ "mean_matched_similarity": [
+  [
+   1.0,
+   0.827,
+   0.903,
+   0.866,
+   0.951
+  ],
+  [
+   0.827,
+   1.0,
+   0.755,
+   0.955,
+   0.823
+  ],
+  [
+   0.903,
+   0.755,
+   1.0,
+   0.821,
+   0.871
+  ],
+  [
+   0.866,
+   0.955,
+   0.821,
+   1.0,
+   0.874
+  ],
+  [
+   0.951,
+   0.823,
+   0.871,
+   0.874,
+   1.0
+  ]
+ ],
+ "medoid_score": [
+  0.887,
+  0.84,
+  0.838,
+  0.879,
+  0.88
+ ],
+ "medoid": "r1",
+ "medoid_facets": [
+  {
+   "facet": "cause",
+   "name": "Named cause",
+   "others": {
+    "r2": {
+     "best": "cause_factor",
+     "best_sim": 0.877,
+     "matched": "cause_factor",
+     "matched_sim": 0.877
+    },
+    "r3": {
+     "best": "causal_factor",
+     "best_sim": 0.855,
+     "matched": "causal_factor",
+     "matched_sim": 0.855
+    },
+    "r4": {
+     "best": "cause_factor",
+     "best_sim": 0.876,
+     "matched": "cause_factor",
+     "matched_sim": 0.876
+    },
+    "r5": {
+     "best": "cause",
+     "best_sim": 0.92,
+     "matched": "cause",
+     "matched_sim": 0.92
+    }
+   }
+  },
+  {
+   "facet": "responsible_actor",
+   "name": "Party held responsible",
+   "others": {
+    "r2": {
+     "best": "responsible_party",
+     "best_sim": 0.745,
+     "matched": "responsible_party",
+     "matched_sim": 0.745
+    },
+    "r3": {
+     "best": "responsible_party",
+     "best_sim": 0.952,
+     "matched": "responsible_party",
+     "matched_sim": 0.952
+    },
+    "r4": {
+     "best": "responsible_party",
+     "best_sim": 0.857,
+     "matched": "responsible_party",
+     "matched_sim": 0.857
+    },
+    "r5": {
+     "best": "responsible_party",
+     "best_sim": 0.983,
+     "matched": "responsible_party",
+     "matched_sim": 0.983
+    }
+   }
+  },
+  {
+   "facet": "judgment",
+   "name": "Evaluation of the cause",
+   "others": {
+    "r2": {
+     "best": "judgment_of_cause",
+     "best_sim": 0.858,
+     "matched": "judgment_of_cause",
+     "matched_sim": 0.858
+    },
+    "r3": {
+     "best": "causal_factor",
+     "best_sim": 0.736,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r4": {
+     "best": "responsible_party",
+     "best_sim": 0.72,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r5": {
+     "best": "responsible_party",
+     "best_sim": 0.715,
+     "matched": null,
+     "matched_sim": null
+    }
+   }
+  }
+ ],
+ "schemas": [
+  {
+   "rep": 1,
+   "intent": "Find out which causes respondents believe drove the recent rise in US inflation, who they hold responsible, and how they judge those causes.",
+   "facets": [
+    {
+     "id": "cause",
+     "name": "Named cause",
+     "captures": "The specific factor the respondent says produced the inflation increase, or that they name no factor.",
+     "cardinality": "one",
+     "starters": [
+      "supply disruption",
+      "fiscal stimulus and government spending",
+      "monetary policy",
+      "strong demand",
+      "energy and fuel prices",
+      "nothing named or don't know"
+     ]
+    },
+    {
+     "id": "responsible_actor",
+     "name": "Party held responsible",
+     "captures": "The person, group, or institution the respondent says is responsible for the cause.",
+     "cardinality": "optional",
+     "starters": [
+      "government or politicians",
+      "Federal Reserve",
+      "businesses and corporations",
+      "consumers",
+      "foreign countries or war"
+     ]
+    },
+    {
+     "id": "judgment",
+     "name": "Evaluation of the cause",
+     "captures": "How the respondent characterizes the cause: as a deliberate choice, a mistake, an unavoidable shock, greed, or simply as an explanation.",
+     "cardinality": "optional",
+     "starters": [
+      "deliberate policy choice",
+      "mistake or poor management",
+      "unavoidable external shock",
+      "greed or profiteering",
+      "neutral explanation"
+     ]
+    }
+   ],
+   "relations": [
+    "cause -leads to-> cause",
+    "cause -is blamed on-> responsible_actor"
+   ]
+  },
+  {
+   "rep": 2,
+   "intent": "To find out which factors respondents believe caused the recent rise in US inflation, and who or what they hold responsible for it.",
+   "facets": [
+    {
+     "id": "cause_factor",
+     "name": "Cause factor",
+     "captures": "The economic or external factor the respondent names as causing the inflation rise.",
+     "cardinality": "one",
+     "starters": [
+      "no cause given",
+      "pandemic supply disruption",
+      "government spending and stimulus",
+      "monetary policy and money supply",
+      "energy and commodity prices",
+      "corporate profits"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Responsible party",
+     "captures": "The actor the respondent names or blames for the cause of the inflation rise.",
+     "cardinality": "optional",
+     "starters": [
+      "no party named",
+      "federal government",
+      "Federal Reserve",
+      "businesses and corporations",
+      "consumers and the public",
+      "outside countries and events"
+     ]
+    },
+    {
+     "id": "judgment_of_cause",
+     "name": "Judgment of cause",
+     "captures": "The evaluative stance the respondent takes toward the named cause: whether it was intentional, a mistake, unavoidable, or stated neutrally.",
+     "cardinality": "optional",
+     "starters": [
+      "neutral explanation",
+      "deliberate blame",
+      "mistake or negligence",
+      "unavoidable shock"
+     ]
+    }
+   ],
+   "relations": [
+    "cause_factor -is attributed to-> responsible_party",
+    "judgment_of_cause -is judged as-> cause_factor",
+    "cause_factor -leads to-> cause_factor"
+   ]
+  },
+  {
+   "rep": 3,
+   "intent": "Determine which causes US adults attribute to the recent rise in inflation, and who or what they hold responsible for it.",
+   "facets": [
+    {
+     "id": "causal_factor",
+     "name": "Named cause",
+     "captures": "The economic or external mechanism the respondent says produced the price increase, or the fact that they name none.",
+     "cardinality": "one",
+     "starters": [
+      "no_cause_named",
+      "supply_chain_disruption",
+      "pandemic_effects",
+      "government_spending_stimulus",
+      "money_supply_low_rates",
+      "energy_prices"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Party held responsible",
+     "captures": "The person, institution, or group the respondent holds responsible for the cause or names as its agent, if any.",
+     "cardinality": "optional",
+     "starters": [
+      "government_or_politicians",
+      "federal_reserve",
+      "businesses_corporations",
+      "consumers_public",
+      "foreign_countries",
+      "impersonal_circumstances"
+     ]
+    }
+   ],
+   "relations": [
+    "causal_factor -is blamed on-> responsible_party",
+    "causal_factor -leads to-> causal_factor"
+   ]
+  },
+  {
+   "rep": 4,
+   "intent": "Determine which factors respondents believe caused the recent rise in US inflation, and who or what they hold responsible for it.",
+   "facets": [
+    {
+     "id": "cause_factor",
+     "name": "Cause factor",
+     "captures": "The economic or external mechanism the respondent names as causing inflation to rise.",
+     "cardinality": "one",
+     "starters": [
+      "Supply chain disruption",
+      "Pandemic reopening demand",
+      "Government spending and stimulus",
+      "Federal Reserve monetary policy",
+      "Energy, food, and war price shocks",
+      "No cause given"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Responsible party",
+     "captures": "The actor or institution the respondent blames for the cause or for allowing inflation to rise.",
+     "cardinality": "optional",
+     "starters": [
+      "Government or Biden administration",
+      "Federal Reserve",
+      "Businesses and corporations",
+      "Consumers",
+      "External or global events",
+      "No party named"
+     ]
+    }
+   ],
+   "relations": [
+    "cause_factor -leads to-> cause_factor",
+    "cause_factor -is attributed to-> responsible_party"
+   ]
+  },
+  {
+   "rep": 5,
+   "intent": "Which causes respondents attribute to the recent rise in US inflation, and who or what they hold responsible for it.",
+   "facets": [
+    {
+     "id": "cause",
+     "name": "Named cause",
+     "captures": "The specific factor the respondent says drove inflation up.",
+     "cardinality": "one",
+     "starters": [
+      "no cause given or don't know",
+      "pandemic supply disruption",
+      "government stimulus and spending",
+      "Federal Reserve money policy",
+      "energy and war prices",
+      "corporate profiteering"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Party held responsible",
+     "captures": "The person, institution, or group the respondent says is responsible for the cause they name.",
+     "cardinality": "optional",
+     "starters": [
+      "government or elected officials",
+      "Federal Reserve",
+      "businesses and corporations",
+      "foreign countries and global events",
+      "no one or nobody named"
+     ]
+    }
+   ],
+   "relations": [
+    "cause -is attributed to-> responsible_party",
+    "cause -leads to-> cause"
+   ]
+  }
+ ]
+}

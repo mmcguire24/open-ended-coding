@@ -39,8 +39,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--version", default="v2")
     a = ap.parse_args(argv)
-    S = [json.load(open(schema_path("v2", k))) for k in range(1, a.reps + 1)]
+    S = [json.load(open(schema_path(a.version, k))) for k in range(1, a.reps + 1)]
     emb = Embedder()
     V = [emb.encode([facet_text(f) for f in s["facets"]]) for s in S]
     k = len(S)
@@ -72,9 +73,9 @@ def main(argv=None):
                              relations=[f"{r['from']} -{r['name']}-> {r['to']}" for r in s.get("relations") or []])
                         for i, s in enumerate(S)])
     json.dump(out, open(a.out + ".json", "w"), indent=1, ensure_ascii=False)
-    sch = json.load(open(schema_path("v2", m + 1)))
+    sch = json.load(open(schema_path(a.version, m + 1)))
     sch["chosen_as"] = f"medoid of {k} replicates (plan section 10.3 A)"
-    json.dump(sch, open(schema_path("v2"), "w"), indent=1, ensure_ascii=False)
+    json.dump(sch, open(schema_path(a.version), "w"), indent=1, ensure_ascii=False)
     print(json.dumps({x: out[x] for x in ("facets_per_schema", "medoid_score", "medoid")}))
 
 

@@ -1,0 +1,160 @@
+{
+ "dataset": "narr",
+ "schema_version": "v3",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which factors respondents believe caused the recent rise in US inflation, and who or what they hold responsible for it.",
+ "facets": [
+  {
+   "id": "cause_factor",
+   "name": "Cause factor",
+   "captures": "The economic or external mechanism the respondent names as causing inflation to rise.",
+   "distinct_test": "If you can change the named mechanism while keeping the same blamed actor, they are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "Supply chain disruption",
+     "definition": "Shortages or higher costs of goods caused by disrupted production, shipping, or logistics.",
+     "include": "Mentions of supply chains, shipping delays, port backlogs, factory shutdowns, or semiconductor or goods shortages.",
+     "exclude": "Shortages of energy or food specifically; labour shortages.",
+     "distinct_test": "Supply chain disruption concerns the flow of goods; energy and food shocks concern commodity prices."
+    },
+    {
+     "label": "Pandemic reopening demand",
+     "definition": "A surge in consumer demand as the economy reopened after COVID-19 lockdowns.",
+     "include": "Mentions of reopening, pent-up demand, people spending savings, or post-pandemic recovery.",
+     "exclude": "Government payments or stimulus cheques as the source of the demand.",
+     "nearest": [
+      "Supply chain disruption"
+     ],
+     "distinct_test": "Pandemic reopening is a change in demand; supply chain disruption is a change in supply."
+    },
+    {
+     "label": "Government spending and stimulus",
+     "definition": "Inflation caused by large government spending, relief payments, or fiscal programmes.",
+     "include": "Mentions of stimulus, relief cheques, deficit spending, or government programmes adding money to the economy.",
+     "exclude": "Central bank money creation or interest rate policy, which are monetary rather than fiscal.",
+     "nearest": [
+      "Pandemic reopening demand"
+     ],
+     "distinct_test": "Government spending is fiscal action by the state; reopening demand is private spending after lockdowns."
+    },
+    {
+     "label": "Federal Reserve monetary policy",
+     "definition": "Inflation attributed to the Federal Reserve's money supply, interest rate, or bond-buying decisions.",
+     "include": "Mentions of the Fed, printing money, low interest rates, quantitative easing, or money supply growth.",
+     "exclude": "Government spending that is not linked to the Fed or money creation.",
+     "nearest": [
+      "Government spending and stimulus"
+     ],
+     "distinct_test": "Monetary policy is action by the central bank on money and rates; government spending is fiscal action by the state."
+    },
+    {
+     "label": "Energy, food, and war price shocks",
+     "definition": "Inflation caused by rising prices of oil, gas, food, or other commodities, including from conflict abroad.",
+     "include": "Mentions of gas or oil prices, food costs, Russia, Ukraine, war, or global commodity prices.",
+     "exclude": "General shortages of manufactured goods.",
+     "nearest": [
+      "Supply chain disruption"
+     ],
+     "distinct_test": "Energy and food shocks are price changes in commodities; supply chain disruption is a shortage of goods."
+    },
+    {
+     "label": "No cause given",
+     "definition": "The respondent gives no specific cause, or says they do not know.",
+     "include": "Answers such as \"don't know\", \"no idea\", \"nothing\", or complaints with no causal factor named.",
+     "exclude": "Any answer that names a specific mechanism, even vaguely such as \"the economy\".",
+     "nearest": [
+      "Pandemic reopening demand"
+     ],
+     "distinct_test": "No cause given names no mechanism at all; every other value names one."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Responsible party",
+   "captures": "The actor or institution the respondent blames for the cause or for allowing inflation to rise.",
+   "distinct_test": "If you can change the blamed actor while the named mechanism stays the same, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Government or Biden administration",
+     "definition": "The US government, Congress, or the current administration held responsible.",
+     "include": "Mentions of the government, Congress, Biden, the administration, or politicians in general.",
+     "exclude": "The Federal Reserve, which is an independent central bank.",
+     "distinct_test": "This value names elected government; the Federal Reserve is a separate central bank."
+    },
+    {
+     "label": "Federal Reserve",
+     "definition": "The Federal Reserve held responsible for the inflation rise.",
+     "include": "Mentions of the Fed, the central bank, or Jerome Powell.",
+     "exclude": "The government or administration.",
+     "nearest": [
+      "Government or Biden administration"
+     ],
+     "distinct_test": "The Federal Reserve is an independent central bank; the government is elected."
+    },
+    {
+     "label": "Businesses and corporations",
+     "definition": "Companies or corporations blamed for raising prices.",
+     "include": "Mentions of corporations, companies, profit gouging, greed, or retailers.",
+     "exclude": "Blame placed on suppliers or shipping firms for physical disruption rather than pricing.",
+     "nearest": [
+      "Government or Biden administration"
+     ],
+     "distinct_test": "Businesses are private firms setting prices; government and the Fed are public institutions."
+    },
+    {
+     "label": "Consumers",
+     "definition": "Ordinary people or consumers blamed for spending too much.",
+     "include": "Mentions of people spending, consumer demand, or households being overspending.",
+     "exclude": "Demand described as a result of reopening or government payments without blaming people.",
+     "nearest": [
+      "Businesses and corporations"
+     ],
+     "distinct_test": "Consumers are the buyers; businesses are the sellers."
+    },
+    {
+     "label": "External or global events",
+     "definition": "No domestic actor is blamed; the cause is attributed to events outside the US.",
+     "include": "Mentions of foreign countries, China, the world economy, or the war as the responsible agent.",
+     "exclude": "Foreign events described only as the mechanism, where no actor is blamed.",
+     "nearest": [
+      "Businesses and corporations",
+      "Consumers"
+     ],
+     "distinct_test": "External events are foreign or global forces; the other values are domestic actors."
+    },
+    {
+     "label": "No party named",
+     "definition": "The respondent names a cause but no actor is blamed.",
+     "include": "Causal statements with no blamed actor, or answers saying they do not know who is responsible.",
+     "exclude": "Any answer naming a specific actor.",
+     "nearest": [
+      "External or global events"
+     ],
+     "distinct_test": "No party named means no actor is blamed; every other value names one."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "factor_leads_to_factor",
+   "from": "cause_factor",
+   "to": "cause_factor",
+   "name": "leads to",
+   "meaning": "One named cause is stated as producing another named cause within the same answer, for example stimulus leading to a demand surge."
+  },
+  {
+   "id": "factor_attributed_to_party",
+   "from": "cause_factor",
+   "to": "responsible_party",
+   "name": "is attributed to",
+   "meaning": "A named cause is linked to the actor the respondent blames for it within the same statement."
+  }
+ ],
+ "statement_rule": "Each distinct causal claim naming a factor is one statement, so an answer naming two causes becomes two statements. A claim that links one cause to another, or to a blamed party, counts as one statement and is related by the matching relation.",
+ "replicate": 4
+}

@@ -457,6 +457,11 @@ Written before any code or model call for it, at the user's request (option B of
 - the number of the 5 replicates that declared a within-facet relation;
 - link α and facet α.
 
+### 15.3 Run notes
+
+- **Schema replicates.** Replicate 2's first reply was refused by `validate_schema` (a facet with more than 6 starter values). As with BES replicate 3, it was redone with one fresh call, which validated; the refused reply is kept in the scratch folder.
+- **Stop rule: not triggered.** All 5 replicates declared a within-facet *leads to* relation on their cause facet. The medoid is r1 (`H9_schema_narr_v3.json`, scores in `H9_narr_schema_v3_stability.json`): facets `cause`, `responsible_actor`, `judgment`; relations *cause leads to cause* and *cause is blamed on responsible_actor*.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).

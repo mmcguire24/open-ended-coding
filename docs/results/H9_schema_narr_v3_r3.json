@@ -1,0 +1,161 @@
+{
+ "dataset": "narr",
+ "schema_version": "v3",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which causes US adults attribute to the recent rise in inflation, and who or what they hold responsible for it.",
+ "facets": [
+  {
+   "id": "causal_factor",
+   "name": "Named cause",
+   "captures": "The economic or external mechanism the respondent says produced the price increase, or the fact that they name none.",
+   "distinct_test": "If you can change the named mechanism without changing who the respondent blames for it, it belongs here and not in responsible_party.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "no_cause_named",
+     "definition": "The respondent gives no cause, or says they do not know.",
+     "include": "\"don't know\", \"no idea\", \"none\", \"not sure\", or an empty or unrelated reply.",
+     "exclude": "Any mechanism or actor, even a vague one such as \"the economy\".",
+     "distinct_test": "Covers non-answers, so it is separate from every named cause."
+    },
+    {
+     "label": "supply_chain_disruption",
+     "definition": "Shortages or delays in producing or shipping goods, such as ports, freight, factories, or semiconductor chips.",
+     "include": "Shipping backlogs, factory shutdowns, parts or chip shortages, logistics problems.",
+     "exclude": "Pandemic as an event without a stated delivery problem; generic \"shortages\" with no supply link.",
+     "nearest": [
+      "no_cause_named"
+     ],
+     "distinct_test": "Separates a named cause from a non-answer."
+    },
+    {
+     "label": "pandemic_effects",
+     "definition": "The COVID-19 pandemic or its aftermath named as the cause, such as reopening demand or changed spending habits.",
+     "include": "COVID, lockdowns, reopening surge, pandemic-era spending shifts.",
+     "exclude": "A delivery or shipping problem described on its own; that is supply_chain_disruption.",
+     "nearest": [
+      "supply_chain_disruption"
+     ],
+     "distinct_test": "Names the pandemic as the event, not the logistics breakdown it caused."
+    },
+    {
+     "label": "government_spending_stimulus",
+     "definition": "Government payments or deficit spending, such as stimulus checks, relief bills, or large budgets.",
+     "include": "Stimulus, relief packages, \"too much spending\", government handouts, deficits.",
+     "exclude": "Central bank actions or interest rates; the pandemic itself.",
+     "nearest": [
+      "pandemic_effects"
+     ],
+     "distinct_test": "Fiscal payments and spending by government, not the pandemic event itself."
+    },
+    {
+     "label": "money_supply_low_rates",
+     "definition": "Central bank money creation or low interest rates, such as printing money or quantitative easing.",
+     "include": "\"Printing money\", Federal Reserve policy, low interest rates, quantitative easing, money supply.",
+     "exclude": "Government spending or taxes handed out by Congress.",
+     "nearest": [
+      "government_spending_stimulus"
+     ],
+     "distinct_test": "Central bank money creation or interest rates, not government spending."
+    },
+    {
+     "label": "energy_prices",
+     "definition": "Rising fuel, gas, oil, or energy costs that feed into prices.",
+     "include": "Gas prices, oil prices, energy costs, war-driven fuel price rises.",
+     "exclude": "Shipping or factory shortages without an energy cost link.",
+     "nearest": [
+      "supply_chain_disruption"
+     ],
+     "distinct_test": "Fuel and energy cost rises, not general shipping or supply problems."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Party held responsible",
+   "captures": "The person, institution, or group the respondent holds responsible for the cause or names as its agent, if any.",
+   "distinct_test": "If you can change the blamed party without changing the mechanism named, the two are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "government_or_politicians",
+     "definition": "Congress, the president, the administration, or politicians in general.",
+     "include": "Government, Biden, Congress, the administration, politicians, elected officials.",
+     "exclude": "The Federal Reserve as an institution.",
+     "nearest": [],
+     "distinct_test": "Elected officials and government, not the central bank."
+    },
+    {
+     "label": "federal_reserve",
+     "definition": "The Federal Reserve or the central bank as an institution.",
+     "include": "The Fed, central bankers, the Federal Reserve Board.",
+     "exclude": "Elected officials or politicians.",
+     "nearest": [
+      "government_or_politicians"
+     ],
+     "distinct_test": "The central bank as an institution, not elected officials."
+    },
+    {
+     "label": "businesses_corporations",
+     "definition": "Companies, sellers, or corporations that set prices or run production and shipping.",
+     "include": "Companies, corporations, sellers, retailers, \"greedy businesses\", manufacturers.",
+     "exclude": "Government or central bank actors; ordinary consumers.",
+     "nearest": [
+      "government_or_politicians",
+      "federal_reserve"
+     ],
+     "distinct_test": "Companies and sellers setting prices or running supply, not government or the central bank."
+    },
+    {
+     "label": "consumers_public",
+     "definition": "Ordinary people, buyers, or the public spending or demanding more.",
+     "include": "People spending too much, shoppers, consumers, the public's demand.",
+     "exclude": "Firms or sellers.",
+     "nearest": [
+      "businesses_corporations"
+     ],
+     "distinct_test": "Ordinary people spending or demanding, not firms."
+    },
+    {
+     "label": "foreign_countries",
+     "definition": "Other countries or foreign governments, such as China or Russia.",
+     "include": "China, Russia, Ukraine war actors, other nations, foreign trade partners.",
+     "exclude": "The US government or US companies.",
+     "nearest": [
+      "consumers_public"
+     ],
+     "distinct_test": "Actors outside the US."
+    },
+    {
+     "label": "impersonal_circumstances",
+     "definition": "No human agent is named; the cause is described as the economy, the market, or circumstances in general.",
+     "include": "\"The economy\", \"the market\", \"just how things are\", natural or systemic forces.",
+     "exclude": "Any named person, group, or nation.",
+     "nearest": [
+      "foreign_countries"
+     ],
+     "distinct_test": "No human agent named, only systemic or general circumstances."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "factor_blamed_on_party",
+   "from": "causal_factor",
+   "to": "responsible_party",
+   "name": "is blamed on",
+   "meaning": "The named mechanism is attributed to a particular party, as in \"government spending is blamed on Congress\"."
+  },
+  {
+   "id": "factor_leads_to_factor",
+   "from": "causal_factor",
+   "to": "causal_factor",
+   "name": "leads to",
+   "meaning": "Within one answer, one named cause is described as producing another, as in \"the pandemic led to shipping delays\"."
+  }
+ ],
+ "statement_rule": "One statement is one named cause, together with any party the respondent attaches to it; an answer with no cause or a \"don't know\" reply is one statement with the no_cause_named value. Two separate causes in one answer become two statements, and a chain where one cause produces another is two statements linked by leads to.",
+ "replicate": 3
+}

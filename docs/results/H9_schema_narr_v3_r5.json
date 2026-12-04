@@ -1,0 +1,155 @@
+{
+ "dataset": "narr",
+ "schema_version": "v3",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Which causes respondents attribute to the recent rise in US inflation, and who or what they hold responsible for it.",
+ "facets": [
+  {
+   "id": "cause",
+   "name": "Named cause",
+   "captures": "The specific factor the respondent says drove inflation up.",
+   "distinct_test": "If you can change the named mechanism (for example, from shipping delays to government spending) without changing who is blamed, they are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "no cause given or don't know",
+     "definition": "The respondent names no factor, or says they don't know, have no idea, or have nothing to add.",
+     "include": "\"don't know\", \"no idea\", \"none\", \"not sure\", blank-equivalent replies, and replies that only restate the inflation rate.",
+     "exclude": "Any answer that names a specific factor, even a vague one such as \"the economy\" (code that as a different value).",
+     "distinct_test": "This is the only value for answers with no causal claim; every other value needs a named factor."
+    },
+    {
+     "label": "pandemic supply disruption",
+     "definition": "Shortages or bottlenecks in production, shipping, or materials caused by COVID-19 or its aftermath.",
+     "include": "Supply chain problems, shipping delays, port congestion, factory closures, semiconductor or chip shortages, lockdown-related production loss.",
+     "exclude": "Higher spending or demand from stimulus payments (government stimulus and spending).",
+     "nearest": [
+      "no cause given or don't know"
+     ],
+     "distinct_test": "Physical or logistical limits on producing and moving goods, not a rise in what people want to buy."
+    },
+    {
+     "label": "government stimulus and spending",
+     "definition": "Government fiscal policy, such as relief checks, pandemic aid, or deficit spending, that the respondent says increased demand or money in the economy.",
+     "include": "Stimulus checks, relief packages, the American Rescue Plan, government debt or deficits, large federal spending.",
+     "exclude": "Interest rates or money creation by the Federal Reserve (Federal Reserve money policy).",
+     "nearest": [
+      "pandemic supply disruption",
+      "no cause given or don't know"
+     ],
+     "distinct_test": "A choice by elected government to spend, as opposed to a physical disruption to production."
+    },
+    {
+     "label": "Federal Reserve money policy",
+     "definition": "Monetary policy by the central bank, such as low interest rates, quantitative easing, or money printing.",
+     "include": "The Fed, interest rates kept near zero, bond buying, \"printing money\", money supply growth.",
+     "exclude": "Government spending or relief payments by Congress or the President (government stimulus and spending).",
+     "nearest": [
+      "government stimulus and spending",
+      "pandemic supply disruption"
+     ],
+     "distinct_test": "Central bank control of money and credit, as opposed to government spending by elected officials."
+    },
+    {
+     "label": "energy and war prices",
+     "definition": "Rises in oil, gas, or energy costs, including effects of the Russia-Ukraine war or OPEC decisions.",
+     "include": "Gas prices, oil prices, energy costs, sanctions on Russian oil, the war in Ukraine as an energy shock.",
+     "exclude": "General shipping or supply-chain problems that do not mention energy (pandemic supply disruption).",
+     "nearest": [
+      "pandemic supply disruption",
+      "government stimulus and spending"
+     ],
+     "distinct_test": "Price of energy as an input cost, as opposed to general production or transport bottlenecks."
+    },
+    {
+     "label": "corporate profiteering",
+     "definition": "Businesses raising prices beyond their costs to increase profit margins.",
+     "include": "Greed, price gouging, companies using inflation as cover, large profit margins.",
+     "exclude": "Higher pay for workers or labor shortages, which are not named here.",
+     "nearest": [
+      "pandemic supply disruption",
+      "energy and war prices"
+     ],
+     "distinct_test": "A company's deliberate choice to keep prices high for profit, as opposed to a cost or supply constraint it faces."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Party held responsible",
+   "captures": "The person, institution, or group the respondent says is responsible for the cause they name.",
+   "distinct_test": "If you can change who is blamed without changing the named mechanism, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "government or elected officials",
+     "definition": "The President, Congress, the administration, or government in general is blamed.",
+     "include": "Biden, the Democrats, Congress, the administration, lawmakers, federal government as an actor.",
+     "exclude": "The Federal Reserve as an institution, even though it is a government body.",
+     "nearest": [],
+     "distinct_test": "Elected government as the responsible actor."
+    },
+    {
+     "label": "Federal Reserve",
+     "definition": "The central bank is blamed for inflation.",
+     "include": "The Fed, the central bank, Jerome Powell, the Federal Reserve's policies.",
+     "exclude": "Government spending by Congress or the President (government or elected officials).",
+     "nearest": [
+      "government or elected officials"
+     ],
+     "distinct_test": "The central bank as the actor, as opposed to elected officials."
+    },
+    {
+     "label": "businesses and corporations",
+     "definition": "Companies or industries are blamed for raising prices or for failing to supply goods.",
+     "include": "Companies, corporations, manufacturers, retailers, landlords, specific industries.",
+     "exclude": "Foreign governments or global events (foreign countries and global events).",
+     "nearest": [
+      "government or elected officials",
+      "Federal Reserve"
+     ],
+     "distinct_test": "Private firms as the responsible actor, as opposed to public institutions."
+    },
+    {
+     "label": "foreign countries and global events",
+     "definition": "Other countries, global forces, or world events are blamed.",
+     "include": "China, Russia, Ukraine war, other countries, the pandemic as a global event, global supply conditions.",
+     "exclude": "A US company or US government actor (businesses and corporations; government or elected officials).",
+     "nearest": [
+      "businesses and corporations"
+     ],
+     "distinct_test": "Actors or events outside the US, as opposed to domestic actors."
+    },
+    {
+     "label": "no one or nobody named",
+     "definition": "The respondent names a cause but does not assign it to any actor.",
+     "include": "A cause given with no blame, such as \"the pandemic did it\" when the pandemic is read as a general event, or \"it just happened\".",
+     "exclude": "Any answer naming a specific actor (pick the actor value instead).",
+     "nearest": [
+      "foreign countries and global events"
+     ],
+     "distinct_test": "A cause with no responsible actor at all, as opposed to one assigned to a foreign or global actor."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "r1",
+   "from": "cause",
+   "to": "responsible_party",
+   "name": "is attributed to",
+   "meaning": "A named cause is paired with the party the respondent holds responsible for it."
+  },
+  {
+   "id": "r2",
+   "from": "cause",
+   "to": "cause",
+   "name": "leads to",
+   "meaning": "Within one answer, one named cause is said to produce or amplify another named cause, such as stimulus spending driving demand that outpaces supply."
+  }
+ ],
+ "statement_rule": "Each separate causal claim is one statement, so an answer naming two factors becomes two statements, one per factor. A link between two factors in one answer is recorded as the leads-to relation between their statements, and a \"don't know\" or \"none\" answer is one statement with no cause named.",
+ "replicate": 5
+}

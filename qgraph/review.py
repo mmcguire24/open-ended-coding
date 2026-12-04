@@ -16,8 +16,8 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from .build import Q, Run, UNCODABLE, _dev, _vocab_text, parse_reply, schema_path, validate_schema
-from .prompts import MISSING, REENCODE, REVISE
+from .build import Q, Run, UNCODABLE, _dev, _vocab_text, parse_reply, schema_path, validate_schema, rel_text, links_of, is_link
+from .prompts import MISSING, REENCODE, REENCODE_V3, REVISE
 from induce.data import ROOT, norm_text
 
 USE_MIN, NMI_MAX, REL_MIN, ALPHA_MIN = 0.05, 0.8, 5, 0.667
@@ -149,14 +149,15 @@ def reencode_requests(run, out_dir, n=N_REENCODE, seed=1, tag="", skip=0):
         first.setdefault(norm_text(text[a]), text[a])
     s = run.schema
     fac = "\n".join(f"- {f['id']} ({f['cardinality']}): {f['name']}. {f['captures']} Test: {f['distinct_test']}" for f in s["facets"])
-    rel = "\n".join(f"- {r['from']} --{r['name']}--> {r['to']}: {r['meaning']}" for r in s.get("relations", [])) or "(none)"
+    rel = rel_text(s)
+    P = REENCODE_V3 if run.state.get("schema_version") == "v3" else REENCODE
     meta, paths = dict(aids=aids, batches=[]), []
     for b in range(0, len(keys), BATCH):
         local = {f"A{i + 1}": k for i, k in enumerate(keys[b:b + BATCH])}
         ans = "\n".join(f"{l}: {json.dumps(first[k], ensure_ascii=False)}" for l, k in local.items())
         p = os.path.join(out_dir, f"reencode_{len(paths) + 1:03d}.txt")
-        open(p, "w").write(REENCODE.format(q=Q, intent=s["intent"], statement_rule=s["statement_rule"], facets=fac,
-                                           relations=rel, vocab=_vocab_text(run), answers=ans))
+        open(p, "w").write(P.format(q=Q, intent=s["intent"], statement_rule=s["statement_rule"], facets=fac,
+                                    relations=rel, vocab=_vocab_text(run), answers=ans))
         meta["batches"].append(local)
         paths.append(p)
     json.dump(meta, open(os.path.join(_review_dir(run), f"reencode_meta{tag}.json"), "w"), indent=1)
@@ -173,9 +174,10 @@ def _by_label(cb, t):
 def reencode_apply(run, replies, tag=""):
     meta = json.load(open(os.path.join(_review_dir(run), f"reencode_meta{tag}.json")))
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    second, bad = {}, 0
+    second, bad, links2 = {}, 0, {}
     for local, path in zip(meta["batches"], replies):
-        data = parse_reply(open(path).read()).get("answers") or {}
+        whole = parse_reply(open(path).read())
+        data = whole.get("answers") or {}
         for l, k in local.items():
             x = data.get(l)
             if x is None:
@@ -198,6 +200,7 @@ def reencode_apply(run, replies, tag=""):
                     if v:
                         enc.append(v)
             second[k] = enc or UNCODABLE
+            links2[k] = links_of(run, second[k], (whole.get("links") or {}).get(l))
     out = dict(answers=0, missing_or_invalid=bad, alpha={}, exact_agreement={})
     pairs = [(_sets(run, run.state["enc"][a]), _sets(run, second[norm_text(text[a])]))
              for a in meta["aids"] if norm_text(text[a]) in second]
@@ -208,6 +211,23 @@ def reencode_apply(run, replies, tag=""):
         units = [[frozenset(p[0][f]), frozenset(p[1][f])] for p in pairs]
         out["alpha"][f] = round(kalpha(units, masi), 3)
         out["exact_agreement"][f] = round(np.mean([u[0] == u[1] for u in units]), 3)
+    if any(is_link(r) for r in run.schema.get("relations") or []):     # plan section 15: link reliability
+        def lset(enc, lk):
+            if enc == UNCODABLE:
+                return frozenset()
+            res = set()
+            for i, j, rid in lk:
+                f = next(r for r in run.schema["relations"] if r["id"] == rid)["from"]
+                x, y = run.cbs[f].resolve(enc[i - 1][f]), run.cbs[f].resolve(enc[j - 1][f])
+                if x and y and x != y:
+                    res.add((rid, x, y))
+            return frozenset(res)
+        lu = [[lset(run.state["enc"][a], run.state.get("links", {}).get(a, [])),
+               lset(second[norm_text(text[a])], links2.get(norm_text(text[a]), []))]
+              for a in meta["aids"] if norm_text(text[a]) in second]
+        out["links"] = dict(alpha=round(kalpha(lu, masi), 3), exact_agreement=round(np.mean([u[0] == u[1] for u in lu]), 3),
+                            answers_with_link=[sum(bool(u[0]) for u in lu), sum(bool(u[1]) for u in lu)])
+        out["alpha"]["_links"] = out["links"]["alpha"]
     out["flags"] = [f"facet {f}: alpha {a} (< {ALPHA_MIN})" for f, a in out["alpha"].items() if a < ALPHA_MIN]
     json.dump(out, open(os.path.join(_review_dir(run), f"reliability{tag}.json"), "w"), indent=1)
     return out

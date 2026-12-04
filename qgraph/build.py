@@ -18,7 +18,7 @@ import numpy as np
 
 from induce.codebook import Codebook, Refused, ROOT_ID
 from induce.data import CACHE, DATASET, QUESTION, ROOT, load_builder, norm_text, splits
-from .prompts import ENCODE, ENCODE_V1, SCHEMA, SCHEMA_V1
+from .prompts import ENCODE, ENCODE_V1, ENCODE_V3, SCHEMA, SCHEMA_V1, SCHEMA_V3
 
 def schema_path(version="v2", rep=None):
     """rep: replicate number for the schema-stability step (plan section 10); None is the schema a run uses."""
@@ -60,8 +60,10 @@ def validate_schema(s):
     if len(rel) > 6:
         errs.append("more than 6 relations")
     for r in rel:
-        if r.get("from") not in ids or r.get("to") not in ids or r.get("from") == r.get("to"):
-            errs.append(f"relation {r.get('id')}: must join two different existing facets")
+        if r.get("from") not in ids or r.get("to") not in ids:
+            errs.append(f"relation {r.get('id')}: must join existing facets")
+        if r.get("from") == r.get("to") and s.get("schema_version") not in (None, "v3"):
+            errs.append(f"relation {r.get('id')}: a within-facet relation needs schema v3")
         if not str(r.get("name", "")).strip():
             errs.append(f"relation {r.get('id')}: missing name")
     if not str(s.get("statement_rule", "")).strip() or not str(s.get("intent", "")).strip():
@@ -72,14 +74,17 @@ def validate_schema(s):
 def schema_request(out_dir, version="v2", rep=None):
     os.makedirs(out_dir, exist_ok=True)
     p = os.path.join(out_dir, f"schema_request{'' if version == 'v1' else '_' + version}{'' if rep is None else f'_r{rep}'}.txt")
-    open(p, "w").write((SCHEMA_V1 if version == "v1" else SCHEMA).format(q=Q))
+    open(p, "w").write((SCHEMA_V1 if version == "v1" else SCHEMA_V3 if version == "v3" else SCHEMA).format(q=Q))
     return p
 
 
 def schema_apply(path, version="v2", rep=None):
     raw = open(path).read()
     s = parse_reply(raw)
+    if version != "v3":
+        s["schema_version"] = version
     errs = validate_schema(s)
+    s.pop("schema_version", None)
     if errs:
         raise SystemExit("schema refused:\n- " + "\n- ".join(errs))
     s = dict(dataset=DATASET, schema_version=version, question=Q, derived_from="question text only (docs/plan_question_graph.md section 3)", **s)
@@ -203,12 +208,48 @@ def _vocab_text(run):
     return "\n".join(out)
 
 
+def is_link(r):
+    """A within-facet relation: a link between two statements of one answer (plan section 15)."""
+    return r.get("from") == r.get("to")
+
+
+def rel_text(schema):
+    rs = schema.get("relations") or []
+    if not any(is_link(r) for r in rs):
+        return "\n".join(f"- {r['from']} --{r['name']}--> {r['to']}: {r['meaning']}" for r in rs) or "(none)"
+    return "\n".join(f"- [{r['id']}] {r['from']} --{r['name']}--> {r['to']}: {r['meaning']}"
+                     + (" (LINK between two statements)" if is_link(r) else "") for r in rs)
+
+
+def links_of(run, enc, raw):
+    """Validated links of one answer: [[i, j, relation id]] (1-based statement numbers), both statements filling
+    the relation's facet with different values."""
+    if not isinstance(raw, list) or enc == UNCODABLE:
+        return []
+    rel = {r["id"]: r for r in run.schema.get("relations") or [] if is_link(r)}
+    out = []
+    for x in raw:
+        if not isinstance(x, dict):
+            continue
+        try:
+            i, j, rid = int(x.get("from")), int(x.get("to")), str(x.get("relation", "")).strip()
+        except (TypeError, ValueError):
+            continue
+        if rid not in rel or not (1 <= i <= len(enc) and 1 <= j <= len(enc)) or i == j:
+            continue
+        f = rel[rid]["from"]
+        if f in enc[i - 1] and f in enc[j - 1] and [i, j, rid] not in out:
+            out.append([i, j, rid])
+    return out
+
+
 def _prompt(run, items):
     s = run.schema
     fac = "\n".join(f"- {f['id']} ({f['cardinality']}): {f['name']}. {f['captures']} Test: {f['distinct_test']}" for f in s["facets"])
-    rel = "\n".join(f"- {r['from']} --{r['name']}--> {r['to']}: {r['meaning']}" for r in s.get("relations", [])) or "(none)"
+    rel = rel_text(s)
     ans = "\n".join(f"{lid}: {json.dumps(t, ensure_ascii=False)}" for lid, t in items)
-    return (ENCODE_V1 if run.state.get("schema_version", "v1") == "v1" else ENCODE).format(q=Q, intent=s["intent"], statement_rule=s["statement_rule"], facets=fac,
+    v = run.state.get("schema_version", "v1")
+    return (ENCODE_V1 if v == "v1" else ENCODE_V3 if v == "v3" else ENCODE).format(q=Q, intent=s["intent"], statement_rule=s["statement_rule"], facets=fac,
                          relations=rel, vocab=_vocab_text(run), answers=ans)
 
 
@@ -253,6 +294,8 @@ def _assign_cached(run, text):
         k = norm_text(text[a])
         if k in st["text_enc"]:
             st["enc"][a] = st["text_enc"][k]
+            if k in st.get("text_links", {}):
+                st.setdefault("links", {})[a] = st["text_links"][k]
 
 
 # ------------------------------------------------------------------ applying replies
@@ -372,6 +415,11 @@ def apply_reply(run, raw):
                     st["retry"].append(key)
                 continue
             st["text_enc"][key] = enc
+            lk = links_of(run, enc, (data.get("links") or {}).get(lid))
+            if lk:
+                st.setdefault("text_links", {})[key] = lk
+            elif key in st.get("text_links", {}):
+                del st["text_links"][key]
         if key in st["retry"]:
             st["retry"].remove(key)
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
@@ -430,8 +478,14 @@ def graph(run):
             for f, t in v.items():
                 node.setdefault((f, t), set()).add((resp[a], gof(a) if gof else None))
             for r in rels:
-                if r["from"] in v and r["to"] in v:
+                if not is_link(r) and r["from"] in v and r["to"] in v:
                     edge.setdefault((r["id"], v[r["from"]], v[r["to"]]), set()).add((resp[a], gof(a) if gof else None))
+        rmap = {r["id"]: r for r in rels}
+        for i, j, rid in st.get("links", {}).get(a, []):
+            f = rmap[rid]["from"]
+            x, y = run.cbs[f].resolve(enc[i - 1][f]), run.cbs[f].resolve(enc[j - 1][f])
+            if x and y and x != y:
+                edge.setdefault((rid, x, y), set()).add((resp[a], gof(a) if gof else None))
     lab = lambda f, t: run.cbs[f].terms[t]["label"]
     nresp = lambda r: len({x for x, _ in r})                    # respondents, whatever the group
     bygrp = lambda r: dict(Counter(g for _, g in r)) if gof else None
@@ -467,7 +521,7 @@ def main(argv=None):
     ap.add_argument("arg2", nargs="?")
     ap.add_argument("--limit", type=int, default=300)
     ap.add_argument("--batch", type=int, default=25)
-    ap.add_argument("--schema", default="v2", choices=["v1", "v2", "v2_rev"])
+    ap.add_argument("--schema", default="v2", choices=["v1", "v2", "v2_rev", "v3"])
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
     ap.add_argument("--rep", type=int, default=None, help="schema replicate number (stability step)")
     ap.add_argument("--from", dest="src", type=int, default=None, help="extend: the run to continue")
