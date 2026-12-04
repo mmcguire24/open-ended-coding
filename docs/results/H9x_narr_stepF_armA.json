@@ -1,0 +1,228 @@
+{
+ "run": 4,
+ "answers": 200,
+ "with_reference_edges": 184,
+ "uncodable": 0,
+ "frozen_fresh": true,
+ "reference_edges": 558,
+ "reference_chain_edges": 158,
+ "relations": {
+  "factor_attributed_to_party": "effect_to_cause"
+ },
+ "alignment_unanswered": [],
+ "induced": {
+  "precision": 0.6909090909090909,
+  "recall": 0.5448028673835126,
+  "f1": 0.6092184368737475,
+  "ci": [
+   0.5702981704027639,
+   0.6461631419939576
+  ]
+ },
+ "star": {
+  "precision": 0.6778042959427207,
+  "recall": 0.5089605734767025,
+  "f1": 0.5813715455475946,
+  "ci": [
+   0.5438006919807951,
+   0.6199639961745935
+  ]
+ },
+ "difference": {
+  "point": 0.027846891326152923,
+  "ci": [
+   0.005842134439168878,
+   0.04972262725684442
+  ],
+  "resamples": 2000,
+  "counts": true
+ },
+ "nodes": {
+  "precision": 0.7852028639618138,
+  "recall": 0.6825726141078838,
+  "f1": 0.730299667036626
+ },
+ "chain_recall": {
+  "hit": 44,
+  "of": 158,
+  "recall": 0.27848101265822783
+ },
+ "induced_chain_edges": 75,
+ "values": 41,
+ "values_to_none": 27,
+ "map": {
+  "causal_factor:T001": {
+   "label": "supply_chain_shortages",
+   "node": "supchain"
+  },
+  "causal_factor:T002": {
+   "label": "demand_stimulus_spending",
+   "node": "govspend"
+  },
+  "causal_factor:T003": {
+   "label": "money_printing_low_rates",
+   "node": "monpol"
+  },
+  "causal_factor:T004": {
+   "label": "energy_commodity_prices",
+   "node": "energy"
+  },
+  "causal_factor:T005": {
+   "label": "corporate_greed_markups",
+   "node": "profits"
+  },
+  "causal_factor:T006": {
+   "label": "pandemic_general",
+   "node": "c19"
+  },
+  "causal_factor:T007": {
+   "label": "wage_labor_costs",
+   "node": "none"
+  },
+  "causal_factor:T008": {
+   "label": "labor_workforce_issues",
+   "node": "labshort"
+  },
+  "causal_factor:T009": {
+   "label": "tax_regulatory_costs",
+   "node": "tax"
+  },
+  "causal_factor:T010": {
+   "label": "geopolitical_market_uncertainty",
+   "node": "ukr"
+  },
+  "causal_factor:T011": {
+   "label": "government_policy_unspecified",
+   "node": "pol"
+  },
+  "causal_factor:T012": {
+   "label": "no_specific_cause",
+   "node": "none"
+  },
+  "causal_factor:T013": {
+   "label": "immigration_border_policy",
+   "node": "none"
+  },
+  "causal_factor:T014": {
+   "label": "industry_concentration",
+   "node": "none"
+  },
+  "causal_factor:T015": {
+   "label": "natural_environmental_events",
+   "node": "none"
+  },
+  "causal_factor:T016": {
+   "label": "housing_rental_market",
+   "node": "none"
+  },
+  "causal_factor:T017": {
+   "label": "shipping_freight_costs",
+   "node": "none"
+  },
+  "causal_factor:T018": {
+   "label": "sustainability_transition_costs",
+   "node": "none"
+  },
+  "causal_factor:T019": {
+   "label": "currency_weakness",
+   "node": "none"
+  },
+  "causal_factor:T020": {
+   "label": "infrastructure_inadequacy",
+   "node": "none"
+  },
+  "causal_factor:T021": {
+   "label": "firm_cost_passthrough",
+   "node": "none"
+  },
+  "causal_factor:T022": {
+   "label": "homelessness_social_crisis",
+   "node": "none"
+  },
+  "causal_factor:T023": {
+   "label": "cryptocurrency",
+   "node": "none"
+  },
+  "causal_factor:T024": {
+   "label": "currency_strength",
+   "node": "none"
+  },
+  "causal_factor:T025": {
+   "label": "trade_import_export_rates",
+   "node": "none"
+  },
+  "causal_factor:T026": {
+   "label": "national_debt_foreign_borrowing",
+   "node": "debt"
+  },
+  "causal_factor:T027": {
+   "label": "business_technology_underinvestment",
+   "node": "none"
+  },
+  "causal_factor:T028": {
+   "label": "healthcare_costs",
+   "node": "none"
+  },
+  "causal_factor:T029": {
+   "label": "cyberattacks_ransomware",
+   "node": "none"
+  },
+  "causal_factor:T030": {
+   "label": "supply_demand_imbalance",
+   "node": "none"
+  },
+  "causal_factor:T031": {
+   "label": "consumer_behavior_shift",
+   "node": "demshift"
+  },
+  "causal_factor:T032": {
+   "label": "weak_wages",
+   "node": "none"
+  },
+  "causal_factor:T033": {
+   "label": "interest_rates_unspecified",
+   "node": "monpol"
+  },
+  "causal_factor:T034": {
+   "label": "stock_market_conditions",
+   "node": "none"
+  },
+  "causal_factor:T035": {
+   "label": "media_coverage",
+   "node": "none"
+  },
+  "responsible_party:T001": {
+   "label": "federal_government",
+   "node": "pol"
+  },
+  "responsible_party:T002": {
+   "label": "federal_reserve",
+   "node": "none"
+  },
+  "responsible_party:T003": {
+   "label": "businesses_corporations",
+   "node": "none"
+  },
+  "responsible_party:T004": {
+   "label": "foreign_global",
+   "node": "none"
+  },
+  "responsible_party:T005": {
+   "label": "consumers_public",
+   "node": "none"
+  },
+  "responsible_party:T006": {
+   "label": "wealthy_individuals",
+   "node": "none"
+  }
+ },
+ "second_alignment": {
+  "map_agreement": 0.926829268292683,
+  "relations": {
+   "factor_attributed_to_party": "effect_to_cause"
+  },
+  "induced_f1": 0.5369261477045908,
+  "star_f1": 0.5443425076452599,
+  "difference": -0.007416359940669137
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "answers": 200,
+ "reference_edges": 558,
+ "reference_chain_edges": 158,
+ "arms": {
+  "A_graph": {
+   "precision": 0.6909090909090909,
+   "recall": 0.5448028673835126,
+   "f1": 0.6092184368737475
+  },
+  "A_star": {
+   "precision": 0.6778042959427207,
+   "recall": 0.5089605734767025,
+   "f1": 0.5813715455475946
+  },
+  "B_graph": {
+   "precision": 0.7034482758620689,
+   "recall": 0.5483870967741935,
+   "f1": 0.6163141993957704
+  },
+  "B_star": {
+   "precision": 0.6858513189448441,
+   "recall": 0.5125448028673835,
+   "f1": 0.5866666666666667
+  }
+ },
+ "differences": {
+  "primary_B_graph_minus_B_star": {
+   "point": 0.0296,
+   "ci": [
+    0.008,
+    0.0516
+   ]
+  },
+  "B_graph_minus_A_graph": {
+   "point": 0.0071,
+   "ci": [
+    -0.0083,
+    0.0226
+   ]
+  },
+  "A_graph_minus_A_star": {
+   "point": 0.0278,
+   "ci": [
+    0.0058,
+    0.0497
+   ]
+  },
+  "B_star_minus_A_star": {
+   "point": 0.0053,
+   "ci": [
+    -0.009,
+    0.0197
+   ]
+  }
+ },
+ "chains": {
+  "A": {
+   "hit": 44,
+   "drawn": 75,
+   "of": 158
+  },
+  "B": {
+   "hit": 44,
+   "drawn": 73,
+   "of": 158
+  }
+ },
+ "rule": {
+  "counts": true
+ }
+}

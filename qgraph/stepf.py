@@ -188,6 +188,37 @@ def score(run, align_paths, out, frozen=False):
     print(json.dumps({k: v for k, v in res.items() if k != "map"}, indent=1))
 
 
+def compare(run_a, al_a, run_b, al_b, out):
+    """Plan 14.2: arms A and B on the same fresh answers and the same 2,000 answer resamples."""
+    ga = graphs(run_a, load_align(run_a, al_a), frozen_encs(run_a))
+    gb = graphs(run_b, load_align(run_b, al_b), frozen_encs(run_b))
+    aids = sorted(ga)
+    assert aids == sorted(gb)
+    ref = reference(aids)
+    C = {k: _counts({a: g[a][i] for a in aids}, ref, aids)
+         for k, g, i in (("A_graph", ga, 0), ("A_star", ga, 1), ("B_graph", gb, 0), ("B_star", gb, 1))}
+    rng = np.random.default_rng(1)
+    pairs = dict(primary_B_graph_minus_B_star=("B_graph", "B_star"), B_graph_minus_A_graph=("B_graph", "A_graph"),
+                 A_graph_minus_A_star=("A_graph", "A_star"), B_star_minus_A_star=("B_star", "A_star"))
+    boot = {k: [] for k in pairs}
+    for _ in range(B):
+        w = np.bincount(rng.integers(0, len(aids), len(aids)), minlength=len(aids))[:, None]
+        f = {k: _f1(c * w) for k, c in C.items()}
+        for k, (x, y) in pairs.items():
+            boot[k].append(f[x] - f[y])
+    pct = lambda x: [round(float(np.percentile(x, 2.5)), 4), round(float(np.percentile(x, 97.5)), 4)]
+    chain = lambda g: (sum(len({e for e in g[a][0] if e[1] != "pi"} & ref[a]) for a in aids),
+                       sum(len({e for e in g[a][0] if e[1] != "pi"}) for a in aids))
+    nch = sum(1 for a in aids for e in ref[a] if e[1] != "pi")
+    res = dict(answers=len(aids), reference_edges=int(sum(len(ref[a]) for a in aids)), reference_chain_edges=nch,
+               arms={k: _prf(c) for k, c in C.items()},
+               differences={k: dict(point=round(_f1(C[x]) - _f1(C[y]), 4), ci=pct(boot[k])) for k, (x, y) in pairs.items()},
+               chains={arm: dict(hit=chain(g)[0], drawn=chain(g)[1], of=nch) for arm, g in (("A", ga), ("B", gb))},
+               rule=dict(counts=bool(np.percentile(boot["primary_B_graph_minus_B_star"], 2.5) > 0)))
+    json.dump(res, open(out + ".json", "w"), indent=1)
+    print(json.dumps(res, indent=1))
+
+
 # ------------------------------------------------------------------ frozen encoding of fresh test answers (plan 14.2)
 FROZEN_BATCH = 25
 
@@ -272,12 +303,15 @@ def frozen_encs(run):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["request", "score", "frozen-requests", "frozen-apply"])
+    ap.add_argument("cmd", choices=["request", "score", "frozen-requests", "frozen-apply", "compare"])
     ap.add_argument("run", type=int)
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--out")
     ap.add_argument("--frozen", action="store_true", help="score: the frozen encoding of fresh test answers 201-400")
     a = ap.parse_args(argv)
+    if a.cmd == "compare":       # compare RUN_A ALIGN_A RUN_B ALIGN_B --out STEM
+        compare(Run(a.run).load(), a.rest[0], Run(int(a.rest[1])).load(), a.rest[2], a.out)
+        return
     run = Run(a.run).load()
     if a.cmd == "request":
         print(request(run, a.rest[0], a.rest[1]))

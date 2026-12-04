@@ -402,6 +402,11 @@ Written before any code or model call for it, at the user's request.
 
 **If nothing passes the gates,** arm B equals arm A, and the result is "the extension added nothing".
 
+**Result (2026-12-04):** see `results/H9x_narr_stepF.md`.
+- **Primary:** passes, B graph − B star = +0.030 (+0.008 to +0.052).
+- **But the extension adds nothing:** B − A = +0.007 (−0.008 to +0.023), and arm A passes alone.
+- **And the pass reverses under the second alignment,** because one value (stimulus spending) maps to government spending in one alignment and to demand in the other.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
