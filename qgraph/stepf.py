@@ -296,6 +296,50 @@ def compare2(arms, out, tag):
     print(json.dumps({k: v for k, v in res.items() if k != "map"}, indent=1))
 
 
+def compare_arms(arms, pairs, primary, out, tag):
+    """Plan 16: any number of arms {name: (run, align1, align2)} on the same frozen answers (tag), agreement
+    alignment, the same 2,000 resamples; pairs {label: (arm_x, arm_y)} with arm names like "8_graph", "6_star"."""
+    G, AL = {}, {}
+    for k, (run, p1, p2) in arms.items():
+        AL[k] = agree_align(run, p1, p2)
+        G[k] = graphs(run, AL[k], frozen_encs(run, tag), frozen_links(run, tag))
+    G["8_nolinks"] = graphs(arms["8"][0], AL["8"], frozen_encs(arms["8"][0], tag), {}) if "8" in arms else None
+    G = {k: v for k, v in G.items() if v is not None}
+    aids = sorted(next(iter(G.values())))
+    assert all(sorted(g) == aids for g in G.values())
+    ref = reference(aids)
+    C = {}
+    for k, g in G.items():
+        C[k + "_graph"] = _counts({a: g[a][0] for a in aids}, ref, aids)
+        C[k + "_star"] = _counts({a: g[a][1] for a in aids}, ref, aids)
+    rng = np.random.default_rng(1)
+    boot = {k: [] for k in pairs}
+    for _ in range(B):
+        w = np.bincount(rng.integers(0, len(aids), len(aids)), minlength=len(aids))[:, None]
+        f = {k: _f1(c * w) for k, c in C.items()}
+        for k, (x, y) in pairs.items():
+            boot[k].append(f[x] - f[y])
+    pct = lambda x: [round(float(np.percentile(x, 2.5)), 4), round(float(np.percentile(x, 97.5)), 4)]
+    chain_ref = {a: {e for e in ref[a] if e[1] != "pi"} for a in aids}
+    nch = sum(len(v) for v in chain_ref.values())
+    chains = {}
+    for k, g in G.items():
+        drawn = {a: {e for e in g[a][0] if e[1] != "pi"} for a in aids}
+        lk = {a: g[a][3] for a in aids}
+        chains[k] = dict(hit=sum(len(drawn[a] & chain_ref[a]) for a in aids), drawn=sum(len(v) for v in drawn.values()), of=nch,
+                         link_edges=sum(len(v) for v in lk.values()), link_hits=sum(len(lk[a] & chain_ref[a]) for a in aids))
+    res = dict(answers=len(aids), tag=tag, reference_edges=int(sum(len(ref[a]) for a in aids)), reference_chain_edges=nch,
+               alignment={k: dict(map_agreement=round(v["map_agreement"], 3), relations=v["relations"],
+                                  values=len(v["map"]), values_to_none=sum(x == "none" for x in v["map"].values()))
+                          for k, v in AL.items()},
+               arms={k: {m: (round(x, 4) if x is not None else None) for m, x in _prf(c).items()} for k, c in C.items()},
+               differences={k: dict(point=round(_f1(C[x]) - _f1(C[y]), 4), ci=pct(boot[k])) for k, (x, y) in pairs.items()},
+               chains=chains, primary=primary,
+               primary_interval_above_zero=bool(np.percentile(boot[primary], 2.5) > 0))
+    json.dump(res, open(out + ".json", "w"), indent=1)
+    return res
+
+
 # ------------------------------------------------------------------ frozen encoding of fresh test answers (plan 14.2)
 FROZEN_BATCH = 25
 
@@ -311,15 +355,23 @@ def fresh_answers(lo=200, hi=400):
     return t.set_index("aid").loc[order[lo:hi]].text
 
 
+def dev_answers(lo=0, hi=300):
+    """dev answers lo..hi-1 in run 4's order (seed 1), for frozen site graphs (plan 16)."""
+    from induce.data import load_builder
+    order = Run(4).load().state["order"][lo:hi]
+    df = load_builder().set_index("aid")
+    return df.loc[order].text
+
+
 def _frozen_meta(run, tag=""):
     return os.path.join(run.dir, f"stepf_frozen{tag}.json")
 
 
-def frozen_requests(run, out, tag="", window=(200, 400)):
+def frozen_requests(run, out, tag="", window=(200, 400), split="test"):
     from .prompts import REENCODE, REENCODE_V3
     from .build import _vocab_text, rel_text
     assert not os.path.exists(_frozen_meta(run, tag)), "frozen meta exists; use another --tag"
-    txt = fresh_answers(*window)
+    txt = fresh_answers(*window) if split == "test" else dev_answers(*window)
     keys = list(dict.fromkeys(norm_text(t) for t in txt))
     first = {}
     for t in txt:
@@ -409,6 +461,7 @@ def main(argv=None):
     ap.add_argument("--frozen", action="store_true", help="score: the frozen encoding of fresh test answers 201-400")
     ap.add_argument("--tag", default="", help="frozen encoding set (plan 15: _h9c)")
     ap.add_argument("--window", type=int, nargs=2, default=[200, 400], help="fresh test answers lo hi")
+    ap.add_argument("--split", default="test", choices=["test", "dev"], help="frozen-requests: answer source")
     a = ap.parse_args(argv)
     if a.cmd == "compare2":      # compare2 RUN_A A1 A2 RUN_C C1 C2 --tag T --out STEM
         compare2(dict(A=(Run(a.run).load(), a.rest[0], a.rest[1]), C=(Run(int(a.rest[2])).load(), a.rest[3], a.rest[4])),
@@ -421,7 +474,7 @@ def main(argv=None):
     if a.cmd == "request":
         print(request(run, a.rest[0], a.rest[1]))
     elif a.cmd == "frozen-requests":
-        print("\n".join(frozen_requests(run, a.rest[0], a.tag, tuple(a.window))))
+        print("\n".join(frozen_requests(run, a.rest[0], a.tag, tuple(a.window), a.split)))
     elif a.cmd == "frozen-apply":
         frozen_apply(run, a.rest, a.tag)
     else:

@@ -497,6 +497,15 @@ Written before any code or model call for it, at the user's request ("run a comb
   - run 8 against runs 4 and 7 on (b);
   - chain recall and link precision.
 
+### 16.3 Result (`docs/results/H9cx_narr_stepF.md`)
+
+- **Links do not count.**
+  - Primary: run 8 − run 6 = −0.022 (−0.055 to +0.008).
+  - Link α 0.39: only 8 and 6 of the 50 answers had links.
+- **Cause.** Runs 6 and 8 share a vocabulary but had separate alignment calls. Under run 8's calls, *demand / stimulus spending* went to none.
+- **Exploratory, with run 6's map for both:** run 8 − run 6 = +0.006 (−0.016 to +0.026).
+- **Section 14's pass survives agreement alignment:** run 6 − star = +0.034 (+0.013 to +0.057). Run 6 has the highest graph F1 so far (0.665).
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
