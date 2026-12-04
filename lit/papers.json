@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03 via OpenAlex resolve_references (title, authors, DOI matched); 2026-12-04 batch via OpenAlex resolve_references and get_work (abstracts read)",
+ "checked": "2026-12-03 via OpenAlex resolve_references (title, authors, DOI matched); 2026-12-04 batch via OpenAlex resolve_references and get_work (abstracts read); 2026-12-04 zhong2023kgc via OpenAlex get_work (title, authors, DOI matched), full text read from arXiv 2302.05019v1",
  "strands": [
   "llm_coding",
   "automated_coding",
@@ -715,6 +715,19 @@
    "in_memo": false,
    "open_access": null,
    "status": "abstract_read"
+  },
+  {
+   "id": "zhong2023kgc",
+   "authors": "Zhong, Wu, Li, Peng, Wu",
+   "year": 2023,
+   "title": "A Comprehensive Survey on Automatic Knowledge Graph Construction",
+   "venue": "ACM Computing Surveys 56(4)",
+   "doi": "10.1145/3618295",
+   "openalex": "W4386443326",
+   "strand": "graph_and_rules",
+   "in_memo": false,
+   "open_access": true,
+   "status": "read"
   }
  ]
 }
