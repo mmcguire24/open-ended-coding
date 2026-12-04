@@ -353,6 +353,55 @@ The alignment is a model judgment. Its map is published with the result, and a s
 
 Run 4 is run 1 continued along the same order: the first 700 `dev` answers, the same schema and vocabulary, batches of 25 (`qgraph.build extend 4 --from 1 --limit 700`). It is descriptive only, giving a fuller graph for the site. It is not a test, it uses no reference codes, and it changes nothing in 13.4. Step F stays unrun until the user asks.
 
+## 14. Extension review: provisional facets and relations from missed points (addendum, 2026-12-04)
+
+Written before any code or model call for it, at the user's request.
+
+**Why.** Missed points plateau at 40–45 % of answers on every dataset, and what is missed is structural: chains, comparisons, bare emotion. Step F (13.4) failed because the question-only schema had no relation that could express a chain. No new *value* can repair that; only a new facet or relation can. This step lets the scheme grow from the data, under governance, while the question-only core stays separately scorable.
+
+### 14.1 Method (H9x = H9 plus one extension review)
+
+1. **Audit.** A missed-point audit (the existing MISSING prompt, unchanged) covers 100 answers of the finished build, sampled with seed 2, in two chunks of 50.
+2. **Proposal** (one fresh, tool-less call). It sees:
+   - the question, the intent, the schema (facets, relations, statement rule) and the value vocabulary;
+   - the audit's missed points and recurring kinds;
+   - the answer texts the audit cites as examples (at most 3 per recurring kind).
+
+   It may propose **at most 3 additions**. Each addition is a new facet (with up to 6 starter values), a new relation, or a new facet together with the relations that join it. The prompt names no dataset-specific content.
+   - Every new facet is `optional`, so "the answer doesn't say" means the facet is simply left empty.
+   - The extended schema must pass `validate_schema` (at most 6 facets and 6 relations). If it fails, the additions that break it are dropped, in reverse order.
+3. **Backfill.** The extended schema replaces the old one in a new run.
+   - All answers of the build are encoded again, in the same order and batches, with open values.
+   - The old facets start from the old run's vocabulary; new facets start from their starter values.
+   - This is a full re-encode rather than the facet-only backfill first discussed. It reuses the tested encoder, and it avoids order bias, because every answer sees the additions.
+4. **Gates.** Each new facet must pass all three; a relation passes if both its facets pass and it has an edge in at least 3 % of answers.
+   - **Use:** filled in at least 3 % of answers.
+   - **Distinct:** NMI with every other facet at most 0.8 (the existing review threshold).
+   - **Reliable:** MASI α of at least 0.667 on a re-encode of 50 answers (the existing reliability check).
+
+   Failed additions are stripped from the schema and from every statement. What remains is H9x.
+
+### 14.2 Test on the inflation narratives (pre-stated)
+
+- **Build:** run 4, the 700 `dev` answers already encoded with the question-only schema. Arm A is run 4 as it stands. Arm B is run 4 plus the extension review (backfill run 5; after the gates, run 6).
+- **Fresh answers:** `test` answers 201–400 in the same seed-1 order as step F. Answers 1–200 were used in step F, so they are excluded.
+- **Frozen encoding:** both arms encode the same 200 answers with their vocabulary frozen, using the re-encode prompt (no new values), 25 answers per call.
+- **Alignment:** as in 13.4. The prompt is unchanged, and value keys are `facet:id`. There is one scored call per arm and one more per arm for stability.
+- **Graphs, star baseline and edge F1:** as in 13.4, pooled over the 200 answers, with a percentile bootstrap over answers (2,000 resamples, paired).
+
+**Primary outcome and rule:**
+- **Measure:** arm B graph − arm B star, edge F1.
+- **Rule:** the extension counts as giving the graph a result only if the 95 % interval lies above 0.
+
+**Secondary outcomes:**
+- arm B graph − arm A graph (does the extension help the graph?);
+- arm A graph − arm A star (a replication of step F on fresh answers);
+- chain-edge recall for each arm;
+- missed-point share for each arm, by the same audit on 50 of the fresh answers (descriptive only, since the auditor reads the schema it judges);
+- what was proposed, and which gates each addition passed.
+
+**If nothing passes the gates,** arm B equals arm A, and the result is "the extension added nothing".
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
