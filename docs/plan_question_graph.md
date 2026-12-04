@@ -335,6 +335,10 @@ It maps each value to at most one reference node or to none. For each relation, 
 
 The alignment is a model judgment. Its map is published with the result, and a second alignment call is reported for stability. Because the alignment is the same for both arms, mapping errors hit graph and star alike.
 
+### 13.5 Scale-up to 700 dev answers (descriptive, added 2026-12-04 before running, at the user's request)
+
+Run 4 is run 1 continued along the same order: the first 700 `dev` answers, the same schema and vocabulary, batches of 25 (`qgraph.build extend 4 --from 1 --limit 700`). It is descriptive only, giving a fuller graph for the site. It is not a test, it uses no reference codes, and it changes nothing in 13.4. Step F stays unrun until the user asks.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
