@@ -1,0 +1,989 @@
+{
+ "dataset": "nhs",
+ "run": 1,
+ "split": "dev",
+ "answers": 1500,
+ "exploratory": true,
+ "note": "Scoring induced H8 codebooks against hidden human codes (plan section 7).\n\nThis and data.py are the only induce modules allowed to read reference codes (tests/test_data.py).\n\n    INDUCE_DATASET=nhs python -m induce.score --run 1 --split dev --out docs/results/H8_nhs_dev1500_vs_v6\n\n`--split dev` is EXPLORATORY: the term-to-category matches are chosen on the same answers they are\nscored on, so the scores are optimistic. The pre-stated outcome fixes the matching on `map` and scores\non `test` (not tagged yet). A permutation null (induced tags shuffled across answers, same matching\nprocedure) shows how much of the score the in-sample matching alone could produce.",
+ "f1_recovered": 0.5,
+ "reference_labels": 50,
+ "labels_with_cases": 45,
+ "majors": [
+  "Access to medical care & support",
+  "Activities",
+  "Communication & involvement",
+  "Environment, equipment & catering",
+  "General",
+  "Medication & pain",
+  "Mental Health specifics",
+  "Patient journey & service coordination",
+  "Service location, travel & transport",
+  "Staff"
+ ],
+ "unmapped_labels": [
+  "Not assigned",
+  "Diagnosis & triage",
+  "Care plans",
+  "Patient records",
+  "Patient appearance & grooming",
+  "Equality, Diversity & Inclusion",
+  "Admission",
+  "Safeguarding concerns?",
+  "Impact of treatment/ care",
+  "Psychological therapy arrangements",
+  "Existence of services",
+  "Choice of services",
+  "Out of hours support (community services)",
+  "Learning organisation",
+  "Negative experience & dissatisfaction"
+ ],
+ "v6_merged_assumption": {
+  "Number & deployment of staff": "Staffing levels & responsiveness",
+  "Staff responsiveness": "Staffing levels & responsiveness",
+  "Staff continuity": "Continuity of care",
+  "Referals & continuity of care": "Continuity of care",
+  "Environment & Facilities": "Environment, facilities & equipment",
+  "Provision of medical equipment": "Environment, facilities & equipment"
+ },
+ "summary": {
+  "labels_all": [
+   11,
+   45
+  ],
+  "labels_ge1pct": [
+   6,
+   23
+  ],
+  "labels_lt1pct": [
+   5,
+   22
+  ],
+  "majors": [
+   6,
+   10
+  ],
+  "mean_f1_labels": 0.359,
+  "mean_f1_majors": 0.511
+ },
+ "permutation_null_mean": {
+  "labels_all": 0.0,
+  "labels_ge1pct": 0.0,
+  "labels_lt1pct": 0.0,
+  "majors": 0.0,
+  "mean_f1_labels": 0.11,
+  "mean_f1_majors": 0.17
+ },
+ "permutations": 20,
+ "ami": {
+  "primary_vs_first_label": 0.444,
+  "toplevel_vs_first_label": 0.417,
+  "toplevel_vs_first_major": 0.335
+ },
+ "labels": [
+  {
+   "reference": "Positive experience & gratitude",
+   "n": 434,
+   "best": "T036 No comment or no answer",
+   "f1": 0.572,
+   "precision": 0.747,
+   "recall": 0.463
+  },
+  {
+   "reference": "Staff manner & personal attributes",
+   "n": 273,
+   "best": "T040 Praise for staff manner",
+   "f1": 0.701,
+   "precision": 0.774,
+   "recall": 0.641
+  },
+  {
+   "reference": "Timeliness of care",
+   "n": 248,
+   "best": "T001+ Waiting and access (subtree)",
+   "f1": 0.55,
+   "precision": 0.556,
+   "recall": 0.544
+  },
+  {
+   "reference": "Labelling not possible",
+   "n": 143,
+   "best": "T038 Question left unanswered",
+   "f1": 0.807,
+   "precision": 0.98,
+   "recall": 0.685
+  },
+  {
+   "reference": "Staff listening, understanding & involving patients",
+   "n": 94,
+   "best": "T002 Staff and care quality",
+   "f1": 0.406,
+   "precision": 0.317,
+   "recall": 0.564
+  },
+  {
+   "reference": "Transport to/ from services",
+   "n": 74,
+   "best": "T006+ Transport timing and journey (subtree)",
+   "f1": 0.322,
+   "precision": 0.432,
+   "recall": 0.257
+  },
+  {
+   "reference": "Contacting services",
+   "n": 68,
+   "best": "T001 Waiting and access",
+   "f1": 0.364,
+   "precision": 0.249,
+   "recall": 0.676
+  },
+  {
+   "reference": "Not assigned",
+   "n": 64,
+   "best": "T012 Unrelated or out-of-scope comment",
+   "f1": 0.323,
+   "precision": 0.517,
+   "recall": 0.234
+  },
+  {
+   "reference": "Appointment arrangements",
+   "n": 60,
+   "best": "T001 Waiting and access",
+   "f1": 0.229,
+   "precision": 0.151,
+   "recall": 0.467
+  },
+  {
+   "reference": "Number & deployment of staff",
+   "n": 47,
+   "best": "T002 Staff and care quality",
+   "f1": 0.402,
+   "precision": 0.257,
+   "recall": 0.915
+  },
+  {
+   "reference": "Information directly from staff during care",
+   "n": 40,
+   "best": "T042 Praise for clear communication",
+   "f1": 0.24,
+   "precision": 0.6,
+   "recall": 0.15
+  },
+  {
+   "reference": "Being kept informed, clarity & consistency of information",
+   "n": 37,
+   "best": "T004 Information and communication",
+   "f1": 0.416,
+   "precision": 0.328,
+   "recall": 0.568
+  },
+  {
+   "reference": "Referals & continuity of care",
+   "n": 33,
+   "best": "T004 Information and communication",
+   "f1": 0.206,
+   "precision": 0.156,
+   "recall": 0.303
+  },
+  {
+   "reference": "Diagnosis & triage",
+   "n": 29,
+   "best": "T013+ Repeated or scripted questions (subtree)",
+   "f1": 0.458,
+   "precision": 0.579,
+   "recall": 0.379
+  },
+  {
+   "reference": "Impact of treatment/ care",
+   "n": 29,
+   "best": "T007 Follow-up and discharge decisions",
+   "f1": 0.231,
+   "precision": 0.261,
+   "recall": 0.207
+  },
+  {
+   "reference": "Competence & training",
+   "n": 26,
+   "best": "T025 Staff training and education",
+   "f1": 0.375,
+   "precision": 1.0,
+   "recall": 0.231
+  },
+  {
+   "reference": "Activities & access to fresh air",
+   "n": 26,
+   "best": "T009 Activities and things to do",
+   "f1": 0.766,
+   "precision": 0.857,
+   "recall": 0.692
+  },
+  {
+   "reference": "Negative experience & dissatisfaction",
+   "n": 20,
+   "best": "T014 Unspecified general improvement",
+   "f1": 0.286,
+   "precision": 0.5,
+   "recall": 0.2
+  },
+  {
+   "reference": "Food & drink provision & facilities",
+   "n": 18,
+   "best": "T003 Facilities and environment",
+   "f1": 0.643,
+   "precision": 0.474,
+   "recall": 1.0
+  },
+  {
+   "reference": "Staff responsiveness",
+   "n": 17,
+   "best": "T033 Keep agreed plans and promises",
+   "f1": 0.182,
+   "precision": 0.4,
+   "recall": 0.118
+  },
+  {
+   "reference": "Supplying & understanding medication",
+   "n": 16,
+   "best": "T026 Medication timing and supply",
+   "f1": 0.222,
+   "precision": 1.0,
+   "recall": 0.125
+  },
+  {
+   "reference": "Organisation & efficiency",
+   "n": 15,
+   "best": "T008 Service rules and restrictions",
+   "f1": 0.065,
+   "precision": 0.062,
+   "recall": 0.067
+  },
+  {
+   "reference": "Cleanliness, tidiness & infection control",
+   "n": 15,
+   "best": "T008 Service rules and restrictions",
+   "f1": 0.194,
+   "precision": 0.188,
+   "recall": 0.2
+  },
+  {
+   "reference": "Information provision & guidance",
+   "n": 14,
+   "best": "T042 Praise for clear communication",
+   "f1": 0.167,
+   "precision": 0.2,
+   "recall": 0.143
+  },
+  {
+   "reference": "Funding & use of financial resources",
+   "n": 11,
+   "best": "T010 Funding, pay and recognition",
+   "f1": 0.818,
+   "precision": 0.818,
+   "recall": 0.818
+  },
+  {
+   "reference": "Staff continuity",
+   "n": 11,
+   "best": "T031 Continuity of named clinician",
+   "f1": 0.556,
+   "precision": 0.714,
+   "recall": 0.455
+  },
+  {
+   "reference": "Mental Health Act",
+   "n": 11,
+   "best": "T030 Mental health detention and leave",
+   "f1": 0.533,
+   "precision": 1.0,
+   "recall": 0.364
+  },
+  {
+   "reference": "Unspecified communication",
+   "n": 9,
+   "best": "T004 Information and communication",
+   "f1": 0.219,
+   "precision": 0.125,
+   "recall": 0.889
+  },
+  {
+   "reference": "Environment & Facilities",
+   "n": 9,
+   "best": "T003 Facilities and environment",
+   "f1": 0.255,
+   "precision": 0.158,
+   "recall": 0.667
+  },
+  {
+   "reference": "Interaction with family/ carers",
+   "n": 9,
+   "best": "T015 Involving family in care",
+   "f1": 0.533,
+   "precision": 0.667,
+   "recall": 0.444
+  },
+  {
+   "reference": "Discharge",
+   "n": 8,
+   "best": "T007 Follow-up and discharge decisions",
+   "f1": 0.452,
+   "precision": 0.304,
+   "recall": 0.875
+  },
+  {
+   "reference": "Service location",
+   "n": 8,
+   "best": "T049 Choice of hospital destination",
+   "f1": 0.222,
+   "precision": 1.0,
+   "recall": 0.125
+  },
+  {
+   "reference": "Appointment method",
+   "n": 6,
+   "best": "T050 Phone or video contact instead of visits",
+   "f1": 0.286,
+   "precision": 1.0,
+   "recall": 0.167
+  },
+  {
+   "reference": "Care plans",
+   "n": 6,
+   "best": "T004 Information and communication",
+   "f1": 0.114,
+   "precision": 0.062,
+   "recall": 0.667
+  },
+  {
+   "reference": "Equality, Diversity & Inclusion",
+   "n": 6,
+   "best": "T032 Language and cultural support",
+   "f1": 0.286,
+   "precision": 1.0,
+   "recall": 0.167
+  },
+  {
+   "reference": "Sensory experience",
+   "n": 6,
+   "best": "T003 Facilities and environment",
+   "f1": 0.273,
+   "precision": 0.158,
+   "recall": 1.0
+  },
+  {
+   "reference": "Patient records",
+   "n": 5,
+   "best": "T027 Joined-up working with other services",
+   "f1": 0.182,
+   "precision": 0.167,
+   "recall": 0.2
+  },
+  {
+   "reference": "Provision of medical equipment",
+   "n": 5,
+   "best": "T028 Cheaper equipment or supplies",
+   "f1": 0.333,
+   "precision": 1.0,
+   "recall": 0.2
+  },
+  {
+   "reference": "Admission",
+   "n": 3,
+   "best": "T023 Handover and hospital transfer delays",
+   "f1": 0.364,
+   "precision": 0.25,
+   "recall": 0.667
+  },
+  {
+   "reference": "Pain management",
+   "n": 2,
+   "best": "T002 Staff and care quality",
+   "f1": 0.012,
+   "precision": 0.006,
+   "recall": 0.5
+  },
+  {
+   "reference": "Electronic entertainment",
+   "n": 2,
+   "best": "T016 Internet and device access",
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  {
+   "reference": "Feeling safe",
+   "n": 2,
+   "best": "T047 Assessment or treatment not offered",
+   "f1": 0.286,
+   "precision": 0.2,
+   "recall": 0.5
+  },
+  {
+   "reference": "Parking",
+   "n": 1,
+   "best": "T003 Facilities and environment",
+   "f1": 0.051,
+   "precision": 0.026,
+   "recall": 1.0
+  },
+  {
+   "reference": "Patient appearance & grooming",
+   "n": 1,
+   "best": "T003 Facilities and environment",
+   "f1": 0.051,
+   "precision": 0.026,
+   "recall": 1.0
+  },
+  {
+   "reference": "Safeguarding concerns?",
+   "n": 1,
+   "best": "T011 Acting on feedback",
+   "f1": 0.2,
+   "precision": 0.111,
+   "recall": 1.0
+  }
+ ],
+ "majors_detail": [
+  {
+   "reference": "General",
+   "n": 603,
+   "best": "T036 No comment or no answer",
+   "f1": 0.564,
+   "precision": 0.914,
+   "recall": 0.408
+  },
+  {
+   "reference": "Staff",
+   "n": 350,
+   "best": "T040 Praise for staff manner",
+   "f1": 0.628,
+   "precision": 0.801,
+   "recall": 0.517
+  },
+  {
+   "reference": "Access to medical care & support",
+   "n": 344,
+   "best": "T001+ Waiting and access (subtree)",
+   "f1": 0.644,
+   "precision": 0.778,
+   "recall": 0.549
+  },
+  {
+   "reference": "Communication & involvement",
+   "n": 183,
+   "best": "T004+ Information and communication (subtree)",
+   "f1": 0.421,
+   "precision": 0.768,
+   "recall": 0.29
+  },
+  {
+   "reference": "Service location, travel & transport",
+   "n": 83,
+   "best": "T006+ Transport timing and journey (subtree)",
+   "f1": 0.331,
+   "precision": 0.477,
+   "recall": 0.253
+  },
+  {
+   "reference": "Patient journey & service coordination",
+   "n": 50,
+   "best": "T007 Follow-up and discharge decisions",
+   "f1": 0.329,
+   "precision": 0.522,
+   "recall": 0.24
+  },
+  {
+   "reference": "Environment, equipment & catering",
+   "n": 48,
+   "best": "T003 Facilities and environment",
+   "f1": 0.721,
+   "precision": 0.816,
+   "recall": 0.646
+  },
+  {
+   "reference": "Activities",
+   "n": 28,
+   "best": "T009 Activities and things to do",
+   "f1": 0.735,
+   "precision": 0.857,
+   "recall": 0.643
+  },
+  {
+   "reference": "Medication & pain",
+   "n": 18,
+   "best": "T026 Medication timing and supply",
+   "f1": 0.2,
+   "precision": 1.0,
+   "recall": 0.111
+  },
+  {
+   "reference": "Mental Health specifics",
+   "n": 11,
+   "best": "T030 Mental health detention and leave",
+   "f1": 0.533,
+   "precision": 1.0,
+   "recall": 0.364
+  }
+ ],
+ "induced_terms": [
+  {
+   "term": "T037 Praise without a suggestion",
+   "n": 327,
+   "best_reference": "Positive experience & gratitude",
+   "f1": 0.457,
+   "precision": 0.532,
+   "recall": 0.401
+  },
+  {
+   "term": "T036 No comment or no answer",
+   "n": 269,
+   "best_reference": "Positive experience & gratitude",
+   "f1": 0.572,
+   "precision": 0.747,
+   "recall": 0.463
+  },
+  {
+   "term": "T040 Praise for staff manner",
+   "n": 226,
+   "best_reference": "Staff manner & personal attributes",
+   "f1": 0.701,
+   "precision": 0.774,
+   "recall": 0.641
+  },
+  {
+   "term": "T001 Waiting and access",
+   "n": 185,
+   "best_reference": "Timeliness of care",
+   "f1": 0.55,
+   "precision": 0.643,
+   "recall": 0.48
+  },
+  {
+   "term": "T002 Staff and care quality",
+   "n": 167,
+   "best_reference": "Staff listening, understanding & involving patients",
+   "f1": 0.406,
+   "precision": 0.317,
+   "recall": 0.564
+  },
+  {
+   "term": "T038 Question left unanswered",
+   "n": 100,
+   "best_reference": "Labelling not possible",
+   "f1": 0.807,
+   "precision": 0.98,
+   "recall": 0.685
+  },
+  {
+   "term": "T039 Praise for punctuality",
+   "n": 76,
+   "best_reference": "Timeliness of care",
+   "f1": 0.407,
+   "precision": 0.868,
+   "recall": 0.266
+  },
+  {
+   "term": "T004 Information and communication",
+   "n": 64,
+   "best_reference": "Being kept informed, clarity & consistency of information",
+   "f1": 0.416,
+   "precision": 0.328,
+   "recall": 0.568
+  },
+  {
+   "term": "T006 Transport timing and journey",
+   "n": 39,
+   "best_reference": "Transport to/ from services",
+   "f1": 0.283,
+   "precision": 0.41,
+   "recall": 0.216
+  },
+  {
+   "term": "T003 Facilities and environment",
+   "n": 38,
+   "best_reference": "Food & drink provision & facilities",
+   "f1": 0.643,
+   "precision": 0.474,
+   "recall": 1.0
+  },
+  {
+   "term": "T012 Unrelated or out-of-scope comment",
+   "n": 29,
+   "best_reference": "Not assigned",
+   "f1": 0.323,
+   "precision": 0.517,
+   "recall": 0.234
+  },
+  {
+   "term": "T007 Follow-up and discharge decisions",
+   "n": 23,
+   "best_reference": "Discharge",
+   "f1": 0.452,
+   "precision": 0.304,
+   "recall": 0.875
+  },
+  {
+   "term": "T009 Activities and things to do",
+   "n": 21,
+   "best_reference": "Activities & access to fresh air",
+   "f1": 0.766,
+   "precision": 0.857,
+   "recall": 0.692
+  },
+  {
+   "term": "T019 Passed between services without help",
+   "n": 19,
+   "best_reference": "Referals & continuity of care",
+   "f1": 0.192,
+   "precision": 0.263,
+   "recall": 0.152
+  },
+  {
+   "term": "T043 Keep the service as it is",
+   "n": 18,
+   "best_reference": "Positive experience & gratitude",
+   "f1": 0.075,
+   "precision": 0.944,
+   "recall": 0.039
+  },
+  {
+   "term": "T008 Service rules and restrictions",
+   "n": 16,
+   "best_reference": "Interaction with family/ carers",
+   "f1": 0.32,
+   "precision": 0.25,
+   "recall": 0.444
+  },
+  {
+   "term": "T013 Repeated or scripted questions",
+   "n": 16,
+   "best_reference": "Diagnosis & triage",
+   "f1": 0.444,
+   "precision": 0.625,
+   "recall": 0.345
+  },
+  {
+   "term": "T010 Funding, pay and recognition",
+   "n": 11,
+   "best_reference": "Funding & use of financial resources",
+   "f1": 0.818,
+   "precision": 0.818,
+   "recall": 0.818
+  },
+  {
+   "term": "T042 Praise for clear communication",
+   "n": 10,
+   "best_reference": "Information directly from staff during care",
+   "f1": 0.24,
+   "precision": 0.6,
+   "recall": 0.15
+  },
+  {
+   "term": "T011 Acting on feedback",
+   "n": 9,
+   "best_reference": "Mental Health Act",
+   "f1": 0.2,
+   "precision": 0.222,
+   "recall": 0.182
+  },
+  {
+   "term": "T018 Longer or unrushed sessions",
+   "n": 9,
+   "best_reference": "Appointment arrangements",
+   "f1": 0.174,
+   "precision": 0.667,
+   "recall": 0.1
+  },
+  {
+   "term": "T014 Unspecified general improvement",
+   "n": 8,
+   "best_reference": "Negative experience & dissatisfaction",
+   "f1": 0.286,
+   "precision": 0.5,
+   "recall": 0.2
+  },
+  {
+   "term": "T023 Handover and hospital transfer delays",
+   "n": 8,
+   "best_reference": "Admission",
+   "f1": 0.364,
+   "precision": 0.25,
+   "recall": 0.667
+  },
+  {
+   "term": "T031 Continuity of named clinician",
+   "n": 7,
+   "best_reference": "Staff continuity",
+   "f1": 0.556,
+   "precision": 0.714,
+   "recall": 0.455
+  },
+  {
+   "term": "T041 Praise for reliability and consistency",
+   "n": 7,
+   "best_reference": "Transport to/ from services",
+   "f1": 0.025,
+   "precision": 0.143,
+   "recall": 0.014
+  },
+  {
+   "term": "T015 Involving family in care",
+   "n": 6,
+   "best_reference": "Interaction with family/ carers",
+   "f1": 0.533,
+   "precision": 0.667,
+   "recall": 0.444
+  },
+  {
+   "term": "T024 More vehicles, beds or centres",
+   "n": 6,
+   "best_reference": "Service location",
+   "f1": 0.143,
+   "precision": 0.167,
+   "recall": 0.125
+  },
+  {
+   "term": "T025 Staff training and education",
+   "n": 6,
+   "best_reference": "Competence & training",
+   "f1": 0.375,
+   "precision": 1.0,
+   "recall": 0.231
+  },
+  {
+   "term": "T027 Joined-up working with other services",
+   "n": 6,
+   "best_reference": "Referals & continuity of care",
+   "f1": 0.205,
+   "precision": 0.667,
+   "recall": 0.121
+  },
+  {
+   "term": "T034 Help getting on and off vehicles",
+   "n": 6,
+   "best_reference": "Equality, Diversity & Inclusion",
+   "f1": 0.167,
+   "precision": 0.167,
+   "recall": 0.167
+  },
+  {
+   "term": "T035 Accessible communication support",
+   "n": 6,
+   "best_reference": "Equality, Diversity & Inclusion",
+   "f1": 0.167,
+   "precision": 0.167,
+   "recall": 0.167
+  },
+  {
+   "term": "T046 More sessions or contact",
+   "n": 6,
+   "best_reference": "Appointment arrangements",
+   "f1": 0.152,
+   "precision": 0.833,
+   "recall": 0.083
+  },
+  {
+   "term": "UNCODABLE",
+   "n": 6,
+   "best_reference": "Not assigned",
+   "f1": 0.086,
+   "precision": 0.5,
+   "recall": 0.047
+  },
+  {
+   "term": "T033 Keep agreed plans and promises",
+   "n": 5,
+   "best_reference": "Staff responsiveness",
+   "f1": 0.182,
+   "precision": 0.4,
+   "recall": 0.118
+  },
+  {
+   "term": "T047 Assessment or treatment not offered",
+   "n": 5,
+   "best_reference": "Feeling safe",
+   "f1": 0.286,
+   "precision": 0.2,
+   "recall": 0.5
+  },
+  {
+   "term": "T030 Mental health detention and leave",
+   "n": 4,
+   "best_reference": "Mental Health Act",
+   "f1": 0.533,
+   "precision": 1.0,
+   "recall": 0.364
+  },
+  {
+   "term": "T022 Patient answers intake questions directly",
+   "n": 3,
+   "best_reference": "Interaction with family/ carers",
+   "f1": 0.333,
+   "precision": 0.667,
+   "recall": 0.222
+  },
+  {
+   "term": "T016 Internet and device access",
+   "n": 2,
+   "best_reference": "Electronic entertainment",
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  {
+   "term": "T017 Extend service to more people",
+   "n": 2,
+   "best_reference": "Impact of treatment/ care",
+   "f1": 0.065,
+   "precision": 0.5,
+   "recall": 0.034
+  },
+  {
+   "term": "T021 Close or overhaul the service",
+   "n": 2,
+   "best_reference": "Impact of treatment/ care",
+   "f1": 0.065,
+   "precision": 0.5,
+   "recall": 0.034
+  },
+  {
+   "term": "T026 Medication timing and supply",
+   "n": 2,
+   "best_reference": "Supplying & understanding medication",
+   "f1": 0.222,
+   "precision": 1.0,
+   "recall": 0.125
+  },
+  {
+   "term": "T029 Face-to-face rather than video contact",
+   "n": 2,
+   "best_reference": "Appointment method",
+   "f1": 0.25,
+   "precision": 0.5,
+   "recall": 0.167
+  },
+  {
+   "term": "T044 Too early to comment",
+   "n": 2,
+   "best_reference": "Not assigned",
+   "f1": 0.061,
+   "precision": 1.0,
+   "recall": 0.031
+  },
+  {
+   "term": "T020 Placement with suitable peers",
+   "n": 1,
+   "best_reference": "Not assigned",
+   "f1": 0.031,
+   "precision": 1.0,
+   "recall": 0.016
+  },
+  {
+   "term": "T028 Cheaper equipment or supplies",
+   "n": 1,
+   "best_reference": "Provision of medical equipment",
+   "f1": 0.333,
+   "precision": 1.0,
+   "recall": 0.2
+  },
+  {
+   "term": "T032 Language and cultural support",
+   "n": 1,
+   "best_reference": "Equality, Diversity & Inclusion",
+   "f1": 0.286,
+   "precision": 1.0,
+   "recall": 0.167
+  },
+  {
+   "term": "T045 Patient involvement in own care",
+   "n": 1,
+   "best_reference": "Staff listening, understanding & involving patients",
+   "f1": 0.021,
+   "precision": 1.0,
+   "recall": 0.011
+  },
+  {
+   "term": "T048 Patients made to do chores",
+   "n": 1,
+   "best_reference": "Mental Health Act",
+   "f1": 0.167,
+   "precision": 1.0,
+   "recall": 0.091
+  },
+  {
+   "term": "T049 Choice of hospital destination",
+   "n": 1,
+   "best_reference": "Service location",
+   "f1": 0.222,
+   "precision": 1.0,
+   "recall": 0.125
+  },
+  {
+   "term": "T050 Phone or video contact instead of visits",
+   "n": 1,
+   "best_reference": "Appointment method",
+   "f1": 0.286,
+   "precision": 1.0,
+   "recall": 0.167
+  }
+ ],
+ "reference_label_counts": {
+  "Not assigned": 64,
+  "Organisation & efficiency": 15,
+  "Funding & use of financial resources": 11,
+  "Staff manner & personal attributes": 273,
+  "Number & deployment of staff": 47,
+  "Staff responsiveness": 17,
+  "Staff continuity": 11,
+  "Competence & training": 26,
+  "Unspecified communication": 9,
+  "Staff listening, understanding & involving patients": 94,
+  "Information directly from staff during care": 40,
+  "Information provision & guidance": 14,
+  "Being kept informed, clarity & consistency of information": 37,
+  "Contacting services": 68,
+  "Appointment arrangements": 60,
+  "Appointment method": 6,
+  "Timeliness of care": 248,
+  "Pain management": 2,
+  "Diagnosis & triage": 29,
+  "Referals & continuity of care": 33,
+  "Discharge": 8,
+  "Care plans": 6,
+  "Patient records": 5,
+  "Cleanliness, tidiness & infection control": 15,
+  "Provision of medical equipment": 5,
+  "Service location": 8,
+  "Transport to/ from services": 74,
+  "Parking": 1,
+  "Electronic entertainment": 2,
+  "Feeling safe": 2,
+  "Patient appearance & grooming": 1,
+  "Mental Health Act": 11,
+  "Equality, Diversity & Inclusion": 6,
+  "Admission": 3,
+  "Safeguarding concerns?": 1,
+  "Labelling not possible": 143,
+  "Environment & Facilities": 9,
+  "Supplying & understanding medication": 16,
+  "Activities & access to fresh air": 26,
+  "Food & drink provision & facilities": 18,
+  "Sensory experience": 6,
+  "Impact of treatment/ care": 29,
+  "Psychological therapy arrangements": 0,
+  "Existence of services": 0,
+  "Choice of services": 0,
+  "Out of hours support (community services)": 0,
+  "Learning organisation": 0,
+  "Interaction with family/ carers": 9,
+  "Negative experience & dissatisfaction": 20,
+  "Positive experience & gratitude": 434
+ },
+ "labels_per_answer": {
+  "1": 1184,
+  "3": 57,
+  "2": 223,
+  "4": 24,
+  "5": 9,
+  "6": 1,
+  "7": 2
+ }
+}

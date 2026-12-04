@@ -11,6 +11,7 @@ OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
     ("nhs1500", "docs/results/H8_nhs_dev1500.md", "H8 experiment", "NHS run: all 1,500 dev answers"),
+    ("nhs1500v6", "docs/results/H8_nhs_dev1500_vs_v6.md", "H8 experiment", "NHS run vs the human v6 framework (exploratory)"),
     ("nhs", "docs/results/H8_nhs_m2_pilot.md", "H8 experiment", "NHS pilot: first 500 answers"),
     ("pilot", "docs/results/H8_m2_pilot.md", "H8 experiment", "BES pilot: first 500 answers"),
     ("nhsplan", "docs/plan_nhs_pilot.md", "H8 experiment", "Plan addendum: NHS pilot"),
