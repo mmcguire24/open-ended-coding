@@ -156,13 +156,24 @@ function examplesHtml(id) {
 }
 
 // ---------------------------------------------------------------- H9 question graph
-let QG = null, QSEL = null;
+let QG = null, QSEL = null, QPARTY = '';
+// one group's view of a run (ANES: only the answers about one party). Node and edge counts become that group's
+// counts; dot area and line width keep the full run's scale so the views can be compared by eye.
+function partyView(base, gname) {
+  const pick = x => ({ ...x, respondents: (x.by_group || {})[gname] || 0, by_group: undefined });
+  const g = base.graph;
+  return { ...base, answers: g.groups.answers[gname], party: gname,
+    scaleN: Math.max(1, ...g.nodes.map(n => n.respondents)), scaleE: Math.max(1, ...g.edges.map(e => e.respondents)),
+    graph: { ...g, groups: null, nodes: g.nodes.map(pick).filter(n => n.respondents),
+      edges: g.edges.map(pick).filter(e => e.respondents).sort((a, b) => b.respondents - a.respondents) } };
+}
 const REL_COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#6a4ce2'];   // fixed categorical order
 function initGraph() {
   QG = D.qgraph[0];
   $('#qg-switch').innerHTML = D.qgraph.map(r => `<button class="nav-btn" data-qg="${r.id}">${esc(r.name)}</button>`).join('');
   $$('#qg-switch [data-qg]').forEach(b => b.onclick = () => { location.hash = '#graph/' + b.dataset.qg; });
   $$('#qg-color [data-c]').forEach(b => b.onclick = () => { QCOLOR = b.dataset.c; renderGraph(); });
+  $$('#qg-party [data-p]').forEach(b => b.onclick = () => { QPARTY = b.dataset.p; renderGraph(); });
   $('#qg-min').onchange = () => { drawGraph(); selectValue(QSEL, false); };
   renderGraph();
 }
@@ -172,22 +183,27 @@ const qLink = id => { const v = qVal(id); return v ? `<button class="vlink" data
 const qLabel = s => String(s).replace(/_/g, ' ');
 
 function renderGraph() {
+  const QB = D.qgraph.find(x => x.id === QG.id);
+  if (!QB.graph.groups) QPARTY = '';
+  QG = QPARTY ? partyView(QB, QPARTY) : QB;
   const s = QG.schema;
+  $('#qg-party').style.display = QB.graph.groups ? '' : 'none';
+  $$('#qg-party [data-p]').forEach(b => b.classList.toggle('active', b.dataset.p === QPARTY));
   $$('#qg-switch [data-qg]').forEach(b => b.classList.toggle('active', b.dataset.qg === QG.id));
   $('#qg-note').textContent = QG.note;
-  $('#qg-answers').textContent = QG.answers;
+  $('#qg-answers').textContent = QB.answers;
   $('#qg-question').textContent = s.question;
   $('#qg-intent').textContent = 'Intent: ' + s.intent;
   $('#qg-facets').innerHTML = s.facets.map(f => `<div class="qg-facet"><b>${esc(f.name)}</b><span class="card-id">${esc(f.id)} · ${f.cardinality === 'one' ? 'every statement' : 'optional'}</span><p>${esc(f.captures)}</p><p><i>Distinct because:</i> ${esc(f.distinct_test)}</p></div>`).join('')
-    + `<div class="qg-rel"><strong>Relations:</strong> ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}<br><strong>One statement:</strong> ${esc(s.statement_rule)}<br><strong>This run:</strong> ${QG.graph.statements} statements from ${QG.answers - QG.graph.uncodable} coded answers; ${QG.graph.uncodable} answers uncodable.</div>`;
+    + `<div class="qg-rel"><strong>Relations:</strong> ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}<br><strong>One statement:</strong> ${esc(s.statement_rule)}<br><strong>This run:</strong> ${QB.graph.statements} statements from ${QB.answers - QB.graph.uncodable} coded answers; ${QB.graph.uncodable} answers uncodable.</div>`;
   const G = QG.graph.groups;
   $('#qg-color').style.display = G ? '' : 'none';
-  if (!G) QCOLOR = 'facet';
   $$('#qg-color [data-c]').forEach(b => b.classList.toggle('active', b.dataset.c === QCOLOR));
   $('#qg-legend').innerHTML = (QCOLOR === 'lean' && G
     ? `<span><i class="dot" style="background:${leanColor(1)}"></i>said mostly about the ${esc(Object.keys(G.answers).sort().reverse()[0])}</span><span><i class="dot" style="background:${leanColor(0)}"></i>about both equally</span><span><i class="dot" style="background:${leanColor(-1)}"></i>mostly about the ${esc(Object.keys(G.answers).sort().reverse()[1])}</span><span class="rel-note">Lean: share of one party's answers using the value against the other party's share, so the two parties' different numbers of answers do not tilt it.</span>`
     : s.facets.map((f, i) => `<span><i class="dot" style="background:${REL_COLORS[i % REL_COLORS.length]}"></i>${esc(f.name)}</span>`).join(''))
     + (G ? `<span class="rel-note">Ringed nodes: the ${esc(G.name.toLowerCase())}. Each value is pulled toward a party in proportion to the share of that party's answers using it; dashed lines show those shares.</span>` : '')
+    + (QG.party ? `<span class="rel-note">Showing only the ${QG.answers} answers about the ${esc(QG.party)}. Dot area and line width keep the scale of the view with both parties.</span>` : '')
     + `<span class="rel-note">Lines: ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}</span>`;
   drawGraph();
   $('#qg-rows').innerHTML = QG.graph.edges.slice(0, 40).map(e => `<tr><td>${e.respondents}</td><td>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</td></tr>`).join('');
@@ -210,7 +226,7 @@ function drawGraph() {
   // statement by a schema relation. The layout is deterministic (fixed start, fixed number of steps).
   const s = QG.schema, min = +$('#qg-min').value;
   const fcol = Object.fromEntries(s.facets.map((f, i) => [f.id, REL_COLORS[i % REL_COLORS.length]]));
-  const W = 1040, H = 660, maxN = Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
+  const W = 1040, H = 660, maxN = QG.scaleN || Math.max(1, ...QG.graph.nodes.map(n => n.respondents));
   const nodes = [];
   s.facets.forEach((f, fi) => {
     const vals = (QG.vocab[f.id] || []).filter(v => qN(v.id) > 0);
@@ -226,7 +242,7 @@ function drawGraph() {
   if (G) nodes.forEach(n => { if (!n.group) n.x *= 0.5; });
   const idx = Object.fromEntries(nodes.map((n, i) => [n.id, i]));
   const all = QG.graph.edges.filter(e => e.source in idx && e.target in idx);
-  const maxE = Math.max(1, ...all.map(e => e.respondents));
+  const maxE = QG.scaleE || Math.max(1, ...all.map(e => e.respondents));
   const glinks = [];
   if (G) nodes.forEach(n => { if (!n.group) gnames.forEach(gname => {
     const k = (qNode(n.id).by_group || {})[gname] || 0;
@@ -328,7 +344,7 @@ function selectValue(id, push = true) {
   $('#qg-detail').innerHTML = `<div class="detail-type">${esc(fac ? fac.name : f)} · ${esc(v.status)}</div><div class="detail-title">${esc(qLabel(v.label))}</div>
     <p class="detail-copy">${esc(v.definition)}</p>
     <div class="term-rule"><h4>INCLUDE</h4><p>${esc(v.include)}</p></div><div class="term-rule"><h4>EXCLUDE</h4><p>${esc(v.exclude)}</p></div>
-    <div class="detail-section"><h4>RESPONDENTS</h4><p class="detail-copy">${qN(QSEL)} of ${QG.answers} answers in this run.${QG.graph.groups ? ' ' + Object.keys(QG.graph.groups.answers).sort().reverse().map(gn => `${esc(gn)}: ${(qNode(QSEL).by_group || {})[gn] || 0} of ${QG.graph.groups.answers[gn]} answers (${Math.round(100 * ((qNode(QSEL).by_group || {})[gn] || 0) / QG.graph.groups.answers[gn])} %)`).join('; ') + '.' : ''}</p></div>
+    <div class="detail-section"><h4>RESPONDENTS</h4><p class="detail-copy">${qN(QSEL)} of ${QG.answers} answers${QG.party ? ' about the ' + esc(QG.party) : ''} in this run.${QG.graph.groups ? ' ' + Object.keys(QG.graph.groups.answers).sort().reverse().map(gn => `${esc(gn)}: ${(qNode(QSEL).by_group || {})[gn] || 0} of ${QG.graph.groups.answers[gn]} answers (${Math.round(100 * ((qNode(QSEL).by_group || {})[gn] || 0) / QG.graph.groups.answers[gn])} %)`).join('; ') + '.' : ''}</p></div>
     <div class="detail-section"><h4>RELATIONS (${rel.length})</h4>${rel.slice(0, 12).map(e => `<div class="qg-edge-row"><span>${qLink(e.source)} <em>${esc(e.name)}</em> ${qLink(e.target)}</span><b>${e.respondents}</b></div>`).join('') || '<p class="detail-copy">None in this run.</p>'}</div>
     ${ex.length ? `<div class="detail-section"><h4>EXAMPLE ANSWERS</h4><ul class="examples">${ex.map(t => `<li>“${esc(t)}”</li>`).join('')}</ul><p class="ex-note">Most common wordings among answers whose first statement uses this value, by a fixed rule; possible names and sensitive health content are excluded.</p></div>` : ''}
     <div class="detail-section"><h4>HOW IT ENTERED</h4><p class="detail-copy">${v.introduced_by === 'schema' ? 'Starter value from the schema agent, which saw only the question.' : 'Proposed while encoding (' + esc(v.introduced_by) + ').'}${near ? ' Nearest values named: ' + near + '.' : ''}</p>${v.distinct_test && v.distinct_test !== 'first value' ? `<p class="detail-copy"><i>Distinctness test:</i> ${esc(v.distinct_test)}</p>` : ''}
