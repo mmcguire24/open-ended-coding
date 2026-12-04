@@ -19,6 +19,7 @@ from analysis.h8_examples import ALLOWED_CAPS  # noqa: E402
 # excludes the answer (it could be a private person or place).
 # Caveat: the ANES text in the Hobbs & Green release is lower-cased, so this check catches little. The ANES
 # examples published so far (test runs 2 and 3) were read by hand before publishing (2026-12-04).
+# Since 2026-12-04 (user decision) ANES examples are not filtered for names at all; NHS examples still are.
 ANES_PREFIX = re.compile(r"^\[(Democratic|Republican) Party\]\s*")
 ANES_PUBLIC = {
     "Democrat", "Democrats", "Democratic", "Dem", "Dems", "Republican", "Republicans", "GOP", "Party", "Parties",
@@ -33,9 +34,11 @@ ANES_PUBLIC = {
     "Liberals", "Conservative", "Conservatives", "Fox", "CNN", "Tea", "QAnon", "Capitol", "January"}
 
 
-def _possible_name(raw):
+def _possible_name(raw, anes_names=False):
     if os.environ.get("INDUCE_DATASET") != "anes":
         return possible_name(raw)
+    if anes_names:          # user decision 2026-12-04: ANES examples keep names (public figures; ANES redacts PII)
+        return False
     for sent in re.split(r"(?<=[.!?])\s+|\n", ANES_PREFIX.sub("", raw)):
         for w in re.findall(r"[A-Za-z][A-Za-z'&-]*", sent)[1:]:
             w = re.sub(r"'s$", "", w)
@@ -66,7 +69,7 @@ def main():
         if enc == UNCODABLE or aid in bad:
             continue
         raw = str(text[aid]).strip()
-        if len(raw.split()) > MAX_WORDS or _possible_name(raw) or SENSITIVE.search(raw):
+        if len(raw.split()) > MAX_WORDS or _possible_name(raw, anes_names=True) or SENSITIVE.search(raw):
             continue
         for f, t in enc[0].items():
             t = run.cbs[f].resolve(t)
