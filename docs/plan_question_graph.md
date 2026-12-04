@@ -281,6 +281,60 @@ A third question, outside surveys, with much longer answers (median 158 words ag
 - **Encoder:** the tool-less Haiku call through the headless CLI for every step (11.3).
 - **Not in this section:** the revision (D) and the held-out comparison (E). They need a new go-ahead and get their own outcomes written first. No graph-vs-flat claim.
 
+## 13. Inflation narratives: a survey question with a hand-coded causal-graph reference (addendum)
+
+Written 2026-12-04, before any model call on these answers, at the user's request.
+
+### 13.1 Why
+
+This is the first dataset here whose human reference is itself a graph. Andre, Haaland, Roth, Wiederholt and Wohlfart ("Narratives about the Macroeconomy", *Review of Economic Studies*) asked US households one open question: why has inflation risen? They hand-coded every answer as a directed causal graph over about 18 named factors, for example `c19+supchain,supchain+pi` (Covid → supply chains → price increase). So the relations H9 induces can be scored, not only its categories. In the five household waves, 91 % of answers carry a code. 45 % have an edge that does not end at inflation (a chain), so a flat list of causes cannot express them.
+
+### 13.2 Data
+
+- **Source:** replication package, Zenodo record 15311300 (CC BY-NC 4.0 per its README). Fetched by `python3 -m induce.fetch_narr` into `data/raw/narr/` (gitignored). No answer text or codes are committed.
+- **Scope:** household answers from the five descriptive waves (November 2021, December 2021, January 2022, March 2022, May 2022), 5,064 non-empty answers. The experiment and retest waves are left out, because some of those respondents first read an "expert" narrative.
+- **Question** (survey item `story_open`, from `households_nov21.qsf`): "Why has the inflation rate increased? … Which factors do you think caused the increase in the inflation rate? Please respond in full sentences." This is given with the survey context; the $1,000-bundle example is omitted (`induce/data.py`).
+- **Unit and splits:** one answer per respondent, the waves pooled. Seed 20261203: dev 1,000, map 500, test 3,564.
+- **Reference withheld:** the authors' `dag_code` and `aux_code` are written to a separate `reference.csv` that no builder step reads. No prompt, schema, example or alignment is written from the answers' codes. The reference codebook's node *names* enter only the alignment step in F, which sees no answers.
+
+### 13.3 Steps A–C (run now)
+
+As section 12.3:
+- **A:** five schemas from the question alone; the medoid is used.
+- **B:** the first 200 `dev` answers (seed 1), run 1, batches of 25.
+- **C:** facet review, with re-encoding of 100 answers and missed points on 50 (content-free prompt).
+
+Encoder: the tool-less Haiku CLI call. No revision in this section.
+
+### 13.4 Step F: edge recovery against the hand-coded graphs (outcome fixed now; run after A–C at the user's go-ahead)
+
+**Encoding.** The first 200 `test` answers (seed 1) are encoded with the question-only schema, as run 2.
+
+**Alignment** (one fresh call that sees no answers). It receives:
+- the run 2 vocabulary (value labels and definitions) and the schema's relations;
+- the reference nodes, by name only: politics/government (pol), Covid-19 (c19), war in Ukraine (ukr), government spending (govspend), monetary policy (monpol), pent-up demand (pudem), demand shift (demshift), demand in general (demand), supply chains (supchain), labour shortage (labshort), energy prices (energy), supply in general (supply), inflation expectations (exp), base effects (base), government debt (debt), taxes (tax), profits or greed (profits), price increase / inflation (pi).
+
+It maps each value to at most one reference node or to none. For each relation, it says whether the relation runs cause → effect, effect → cause, or is not causal.
+
+**Induced graph per answer:**
+- **Nodes:** the reference nodes its codes map to (except pi).
+- **Edges:** for each statement and each causal relation whose two facets are filled, an edge from the mapped cause value to the mapped effect value. Self-loops and unmapped ends are dropped.
+- **Final step:** every node with no outgoing edge gets an edge to pi.
+
+**Baseline** (the strongest non-graph structure): the **star**. The same mapped nodes, each with one edge to pi, and no chains. This is what a flat codebook plus "every cause explains inflation" gives. Since about 55 % of answers are pure stars, it is a strong baseline.
+
+**Primary outcome:**
+- **Measure:** edge-level F1, pooled over the 200 answers. Precision and recall are over directed edges, and answers whose reference has no edges count with empty sets.
+- **Comparison:** induced graph vs star, as a paired difference with a 95 % bootstrap interval over answers (2,000 resamples).
+- **Rule:** the graph counts as a result only if the interval lies above 0.
+
+**Secondary outcomes:**
+- node-level precision and recall;
+- recall of chain edges, i.e. reference edges not ending at pi (the star scores 0 here by construction, so this is descriptive);
+- the share of values that map to none.
+
+The alignment is a model judgment. Its map is published with the result, and a second alignment call is reported for stability. Because the alignment is the same for both arms, mapping errors hit graph and star alike.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).

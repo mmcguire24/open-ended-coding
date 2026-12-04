@@ -21,7 +21,7 @@ SPLIT_SEED = 20261203
 # Dataset switch: INDUCE_DATASET=bes (default) or nhs. Each dataset has its own cache
 # directory (splits, embeddings, thresholds, runs), so the two can never mix.
 DATASET = os.environ.get("INDUCE_DATASET", "bes")
-if DATASET not in ("bes", "nhs", "anes", "anes_mip", "cfpb_sl"):
+if DATASET not in ("bes", "nhs", "anes", "anes_mip", "cfpb_sl", "narr"):
     raise SystemExit(f"unknown INDUCE_DATASET {DATASET!r}")
 CACHE = os.path.join(ROOT, "data", "raw", "induce" if DATASET == "bes" else f"induce_{DATASET}")
 
@@ -58,6 +58,16 @@ elif DATASET == "cfpb_sl":
                 "own words; the Bureau replaces names, dates and some amounts with XXXX before publishing.)")
     QUESTION_VERIFIED = False  # the form's prompt wording is from the CFPB database documentation, not checked live
     CFPB_MAX_WORDS = 600       # longer narratives (5.6 %) are excluded, fixed before any model call
+elif DATASET == "narr":
+    # US households: why has inflation risen? (Andre et al., REStud; docs/plan_question_graph.md section 13).
+    # Only the answer text is read; the authors' hand-coded causal graphs are in a separate reference file.
+    SPLIT_TARGETS = {"dev": 1000, "map": 500}                   # rest -> "test"
+    QUESTION = ("Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied "
+                "between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current "
+                "rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full "
+                "sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each "
+                "respondent was shown the current inflation rate.)")
+    QUESTION_VERIFIED = True   # from the survey file households_nov21.qsf (item story_open); the $1,000-bundle example is omitted
 else:
     # NHS Friends and Family Test, "could improve" follow-up (pxtextmining v6 data; docs/plan_nhs_pilot.md).
     # Two wordings of the same follow-up are pooled, as pxtextmining's own q_map does.
@@ -68,6 +78,7 @@ else:
 NHS_FILE = os.path.join(ROOT, "data", "raw", "px", "repo", "datasets", "v6framework_230831.csv")
 ANES_FILE = os.path.join(ROOT, "data", "raw", "anes_hg", "likes_dislikes_text_formatted_v2_with_08.csv")
 CFPB_FILE = os.path.join(ROOT, "data", "raw", "cfpb_sl", "narratives.csv")   # python3 -m induce.fetch_cfpb
+NARR_FILE = os.path.join(ROOT, "data", "raw", "narr", "narratives.csv")       # python3 -m induce.fetch_narr
 ANES_QUESTIONS = {"dislike_pty_dem": "Democratic", "dislike_pty_rep": "Republican"}
 ANES_MIP_FILE = os.path.join(ROOT, "data", "raw", "anes_hg", "mips_text_formatted_v2.csv")
 NHS_QUESTIONS = ("How could we improve?", "What could we do better?")
@@ -126,6 +137,10 @@ def load_builder():
         return pd.DataFrame({"aid": ("2020_" + d.respondent_id.astype(str) + "_mip").to_numpy(),
                              "respondent": d.respondent_id.astype(str).to_numpy(), "wave": 0,
                              "text": d.text.astype(str).str.strip().to_numpy()})
+    if DATASET == "narr":
+        d = pd.read_csv(NARR_FILE, dtype=str).dropna(subset=["text"]).drop_duplicates("rid")   # text only
+        return pd.DataFrame({"aid": ("narr_" + d.rid).to_numpy(), "respondent": d.rid.to_numpy(), "wave": 0,
+                             "text": d.text.to_numpy()})
     if DATASET == "cfpb_sl":
         d = _read_cfpb()      # narrative only: no product, issue, sub-issue or company column reaches a model
         return pd.DataFrame({"aid": ("cfpb_" + d.complaint_id).to_numpy(), "respondent": d.complaint_id.to_numpy(),
