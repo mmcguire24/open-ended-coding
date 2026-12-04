@@ -1,0 +1,6326 @@
+{
+ "run": 4,
+ "respondents": 1836,
+ "answers": {
+  "Republican Party": 995,
+  "Democratic Party": 1005
+ },
+ "encoded": 2000,
+ "uncodable": 11,
+ "bootstrap": {
+  "unit": "respondent",
+  "resamples": 2000,
+  "seed": 20261204
+ },
+ "reliability": {
+  "stance_fault": 0.832,
+  "conduct_fault": 0.757,
+  "target": 0.578,
+  "issue_area": 0.866,
+  "group_served_or_harmed": 0.787
+ },
+ "shares": {
+  "conduct_fault:T001": {
+   "Republican Party": {
+    "k": 338,
+    "n": 995,
+    "share": 0.3397,
+    "ci": [
+     0.31,
+     0.3687
+    ]
+   },
+   "Democratic Party": {
+    "k": 309,
+    "n": 1005,
+    "share": 0.3075,
+    "ci": [
+     0.2785,
+     0.3366
+    ]
+   }
+  },
+  "conduct_fault:T002": {
+   "Republican Party": {
+    "k": 127,
+    "n": 995,
+    "share": 0.1276,
+    "ci": [
+     0.1074,
+     0.1489
+    ]
+   },
+   "Democratic Party": {
+    "k": 154,
+    "n": 1005,
+    "share": 0.1532,
+    "ci": [
+     0.131,
+     0.1748
+    ]
+   }
+  },
+  "conduct_fault:T003": {
+   "Republican Party": {
+    "k": 189,
+    "n": 995,
+    "share": 0.1899,
+    "ci": [
+     0.1661,
+     0.2144
+    ]
+   },
+   "Democratic Party": {
+    "k": 16,
+    "n": 1005,
+    "share": 0.0159,
+    "ci": [
+     0.0089,
+     0.0244
+    ]
+   }
+  },
+  "conduct_fault:T004": {
+   "Republican Party": {
+    "k": 60,
+    "n": 995,
+    "share": 0.0603,
+    "ci": [
+     0.0458,
+     0.0753
+    ]
+   },
+   "Democratic Party": {
+    "k": 60,
+    "n": 1005,
+    "share": 0.0597,
+    "ci": [
+     0.0458,
+     0.0744
+    ]
+   }
+  },
+  "conduct_fault:T005": {
+   "Republican Party": {
+    "k": 68,
+    "n": 995,
+    "share": 0.0683,
+    "ci": [
+     0.0533,
+     0.0846
+    ]
+   },
+   "Democratic Party": {
+    "k": 57,
+    "n": 1005,
+    "share": 0.0567,
+    "ci": [
+     0.0422,
+     0.0712
+    ]
+   }
+  },
+  "conduct_fault:T006": {
+   "Republican Party": {
+    "k": 85,
+    "n": 995,
+    "share": 0.0854,
+    "ci": [
+     0.0681,
+     0.1026
+    ]
+   },
+   "Democratic Party": {
+    "k": 76,
+    "n": 1005,
+    "share": 0.0756,
+    "ci": [
+     0.0595,
+     0.0922
+    ]
+   }
+  },
+  "conduct_fault:T007": {
+   "Republican Party": {
+    "k": 28,
+    "n": 995,
+    "share": 0.0281,
+    "ci": [
+     0.0179,
+     0.0383
+    ]
+   },
+   "Democratic Party": {
+    "k": 36,
+    "n": 1005,
+    "share": 0.0358,
+    "ci": [
+     0.0249,
+     0.0479
+    ]
+   }
+  },
+  "conduct_fault:T008": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0101
+    ]
+   },
+   "Democratic Party": {
+    "k": 16,
+    "n": 1005,
+    "share": 0.0159,
+    "ci": [
+     0.0087,
+     0.0241
+    ]
+   }
+  },
+  "conduct_fault:T009": {
+   "Republican Party": {
+    "k": 24,
+    "n": 995,
+    "share": 0.0241,
+    "ci": [
+     0.0152,
+     0.0338
+    ]
+   },
+   "Democratic Party": {
+    "k": 22,
+    "n": 1005,
+    "share": 0.0219,
+    "ci": [
+     0.0133,
+     0.032
+    ]
+   }
+  },
+  "conduct_fault:T010": {
+   "Republican Party": {
+    "k": 115,
+    "n": 995,
+    "share": 0.1156,
+    "ci": [
+     0.0954,
+     0.1357
+    ]
+   },
+   "Democratic Party": {
+    "k": 43,
+    "n": 1005,
+    "share": 0.0428,
+    "ci": [
+     0.0307,
+     0.0559
+    ]
+   }
+  },
+  "conduct_fault:T011": {
+   "Republican Party": {
+    "k": 18,
+    "n": 995,
+    "share": 0.0181,
+    "ci": [
+     0.0101,
+     0.0266
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0099
+    ]
+   }
+  },
+  "conduct_fault:T012": {
+   "Republican Party": {
+    "k": 8,
+    "n": 995,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.014
+    ]
+   },
+   "Democratic Party": {
+    "k": 6,
+    "n": 1005,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0111
+    ]
+   }
+  },
+  "conduct_fault:T013": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 14,
+    "n": 1005,
+    "share": 0.0139,
+    "ci": [
+     0.0078,
+     0.0221
+    ]
+   }
+  },
+  "conduct_fault:T014": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.01
+    ]
+   },
+   "Democratic Party": {
+    "k": 10,
+    "n": 1005,
+    "share": 0.01,
+    "ci": [
+     0.004,
+     0.0162
+    ]
+   }
+  },
+  "conduct_fault:T015": {
+   "Republican Party": {
+    "k": 7,
+    "n": 995,
+    "share": 0.007,
+    "ci": [
+     0.002,
+     0.0128
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0081
+    ]
+   }
+  },
+  "conduct_fault:T016": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "conduct_fault:T017": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0039
+    ]
+   },
+   "Democratic Party": {
+    "k": 6,
+    "n": 1005,
+    "share": 0.006,
+    "ci": [
+     0.0019,
+     0.011
+    ]
+   }
+  },
+  "conduct_fault:T018": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "conduct_fault:T019": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.01
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "conduct_fault:T020": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 105,
+    "n": 995,
+    "share": 0.1055,
+    "ci": [
+     0.0865,
+     0.1244
+    ]
+   },
+   "Democratic Party": {
+    "k": 27,
+    "n": 1005,
+    "share": 0.0269,
+    "ci": [
+     0.0168,
+     0.037
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0068
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 13,
+    "n": 995,
+    "share": 0.0131,
+    "ci": [
+     0.0068,
+     0.0202
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T011": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T015": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 7,
+    "n": 995,
+    "share": 0.007,
+    "ci": [
+     0.0021,
+     0.0129
+    ]
+   },
+   "Democratic Party": {
+    "k": 11,
+    "n": 1005,
+    "share": 0.0109,
+    "ci": [
+     0.0049,
+     0.018
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T008": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0141
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 18,
+    "n": 995,
+    "share": 0.0181,
+    "ci": [
+     0.0102,
+     0.0268
+    ]
+   },
+   "Democratic Party": {
+    "k": 6,
+    "n": 1005,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0111
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T012": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T015": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.0029,
+     0.0139
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T006": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 18,
+    "n": 995,
+    "share": 0.0181,
+    "ci": [
+     0.0101,
+     0.0267
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0088
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T015": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T020": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0097
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 54,
+    "n": 995,
+    "share": 0.0543,
+    "ci": [
+     0.0403,
+     0.0685
+    ]
+   },
+   "Democratic Party": {
+    "k": 15,
+    "n": 1005,
+    "share": 0.0149,
+    "ci": [
+     0.008,
+     0.0229
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.01
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T008": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 8,
+    "n": 995,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0143
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T011": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0083
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T015": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0098
+    ]
+   },
+   "Democratic Party": {
+    "k": 11,
+    "n": 1005,
+    "share": 0.0109,
+    "ci": [
+     0.0049,
+     0.0175
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0068
+    ]
+   },
+   "Democratic Party": {
+    "k": 15,
+    "n": 1005,
+    "share": 0.0149,
+    "ci": [
+     0.0079,
+     0.0225
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0083
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T006": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0083
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 21,
+    "n": 995,
+    "share": 0.0211,
+    "ci": [
+     0.0126,
+     0.0302
+    ]
+   },
+   "Democratic Party": {
+    "k": 14,
+    "n": 1005,
+    "share": 0.0139,
+    "ci": [
+     0.0071,
+     0.0216
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T014": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T015": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 61,
+    "n": 995,
+    "share": 0.0613,
+    "ci": [
+     0.0462,
+     0.0759
+    ]
+   },
+   "Democratic Party": {
+    "k": 41,
+    "n": 1005,
+    "share": 0.0408,
+    "ci": [
+     0.0291,
+     0.0528
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0086
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0088
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0099
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 12,
+    "n": 995,
+    "share": 0.0121,
+    "ci": [
+     0.006,
+     0.0192
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.01
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0101
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0032
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T011": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T008|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T008|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_conduct|group_served_or_harmed:T008|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "group_served_or_harmed:T001": {
+   "Republican Party": {
+    "k": 167,
+    "n": 995,
+    "share": 0.1678,
+    "ci": [
+     0.1448,
+     0.1914
+    ]
+   },
+   "Democratic Party": {
+    "k": 31,
+    "n": 1005,
+    "share": 0.0308,
+    "ci": [
+     0.0201,
+     0.0418
+    ]
+   }
+  },
+  "group_served_or_harmed:T002": {
+   "Republican Party": {
+    "k": 34,
+    "n": 995,
+    "share": 0.0342,
+    "ci": [
+     0.023,
+     0.0459
+    ]
+   },
+   "Democratic Party": {
+    "k": 50,
+    "n": 1005,
+    "share": 0.0498,
+    "ci": [
+     0.0366,
+     0.0631
+    ]
+   }
+  },
+  "group_served_or_harmed:T003": {
+   "Republican Party": {
+    "k": 39,
+    "n": 995,
+    "share": 0.0392,
+    "ci": [
+     0.027,
+     0.0514
+    ]
+   },
+   "Democratic Party": {
+    "k": 48,
+    "n": 1005,
+    "share": 0.0478,
+    "ci": [
+     0.0345,
+     0.0617
+    ]
+   }
+  },
+  "group_served_or_harmed:T004": {
+   "Republican Party": {
+    "k": 101,
+    "n": 995,
+    "share": 0.1015,
+    "ci": [
+     0.0833,
+     0.1211
+    ]
+   },
+   "Democratic Party": {
+    "k": 35,
+    "n": 1005,
+    "share": 0.0348,
+    "ci": [
+     0.0238,
+     0.0462
+    ]
+   }
+  },
+  "group_served_or_harmed:T005": {
+   "Republican Party": {
+    "k": 46,
+    "n": 995,
+    "share": 0.0462,
+    "ci": [
+     0.0334,
+     0.0592
+    ]
+   },
+   "Democratic Party": {
+    "k": 60,
+    "n": 1005,
+    "share": 0.0597,
+    "ci": [
+     0.0457,
+     0.0747
+    ]
+   }
+  },
+  "group_served_or_harmed:T006": {
+   "Republican Party": {
+    "k": 96,
+    "n": 995,
+    "share": 0.0965,
+    "ci": [
+     0.0768,
+     0.1148
+    ]
+   },
+   "Democratic Party": {
+    "k": 56,
+    "n": 1005,
+    "share": 0.0557,
+    "ci": [
+     0.0417,
+     0.0705
+    ]
+   }
+  },
+  "group_served_or_harmed:T007": {
+   "Republican Party": {
+    "k": 25,
+    "n": 995,
+    "share": 0.0251,
+    "ci": [
+     0.0155,
+     0.0356
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "group_served_or_harmed:T008": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0081
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_area:T001": {
+   "Republican Party": {
+    "k": 112,
+    "n": 995,
+    "share": 0.1126,
+    "ci": [
+     0.0934,
+     0.1335
+    ]
+   },
+   "Democratic Party": {
+    "k": 140,
+    "n": 1005,
+    "share": 0.1393,
+    "ci": [
+     0.1195,
+     0.1602
+    ]
+   }
+  },
+  "issue_area:T002": {
+   "Republican Party": {
+    "k": 84,
+    "n": 995,
+    "share": 0.0844,
+    "ci": [
+     0.0678,
+     0.1017
+    ]
+   },
+   "Democratic Party": {
+    "k": 109,
+    "n": 1005,
+    "share": 0.1085,
+    "ci": [
+     0.0886,
+     0.1277
+    ]
+   }
+  },
+  "issue_area:T003": {
+   "Republican Party": {
+    "k": 55,
+    "n": 995,
+    "share": 0.0553,
+    "ci": [
+     0.0415,
+     0.0698
+    ]
+   },
+   "Democratic Party": {
+    "k": 65,
+    "n": 1005,
+    "share": 0.0647,
+    "ci": [
+     0.0503,
+     0.0799
+    ]
+   }
+  },
+  "issue_area:T004": {
+   "Republican Party": {
+    "k": 53,
+    "n": 995,
+    "share": 0.0533,
+    "ci": [
+     0.0401,
+     0.0678
+    ]
+   },
+   "Democratic Party": {
+    "k": 64,
+    "n": 1005,
+    "share": 0.0637,
+    "ci": [
+     0.0491,
+     0.0785
+    ]
+   }
+  },
+  "issue_area:T005": {
+   "Republican Party": {
+    "k": 138,
+    "n": 995,
+    "share": 0.1387,
+    "ci": [
+     0.1181,
+     0.1595
+    ]
+   },
+   "Democratic Party": {
+    "k": 131,
+    "n": 1005,
+    "share": 0.1303,
+    "ci": [
+     0.1113,
+     0.1516
+    ]
+   }
+  },
+  "issue_area:T006": {
+   "Republican Party": {
+    "k": 39,
+    "n": 995,
+    "share": 0.0392,
+    "ci": [
+     0.0277,
+     0.0514
+    ]
+   },
+   "Democratic Party": {
+    "k": 26,
+    "n": 1005,
+    "share": 0.0259,
+    "ci": [
+     0.0165,
+     0.0361
+    ]
+   }
+  },
+  "issue_area:T007": {
+   "Republican Party": {
+    "k": 22,
+    "n": 995,
+    "share": 0.0221,
+    "ci": [
+     0.0135,
+     0.0318
+    ]
+   },
+   "Democratic Party": {
+    "k": 51,
+    "n": 1005,
+    "share": 0.0507,
+    "ci": [
+     0.0379,
+     0.0647
+    ]
+   }
+  },
+  "issue_area:T008": {
+   "Republican Party": {
+    "k": 54,
+    "n": 995,
+    "share": 0.0543,
+    "ci": [
+     0.0403,
+     0.0693
+    ]
+   },
+   "Democratic Party": {
+    "k": 17,
+    "n": 1005,
+    "share": 0.0169,
+    "ci": [
+     0.009,
+     0.0251
+    ]
+   }
+  },
+  "issue_area:T009": {
+   "Republican Party": {
+    "k": 24,
+    "n": 995,
+    "share": 0.0241,
+    "ci": [
+     0.0152,
+     0.0339
+    ]
+   },
+   "Democratic Party": {
+    "k": 12,
+    "n": 1005,
+    "share": 0.0119,
+    "ci": [
+     0.0059,
+     0.0189
+    ]
+   }
+  },
+  "issue_area:T010": {
+   "Republican Party": {
+    "k": 8,
+    "n": 995,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0142
+    ]
+   },
+   "Democratic Party": {
+    "k": 11,
+    "n": 1005,
+    "share": 0.0109,
+    "ci": [
+     0.005,
+     0.0179
+    ]
+   }
+  },
+  "issue_area:T011": {
+   "Republican Party": {
+    "k": 8,
+    "n": 995,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0142
+    ]
+   },
+   "Democratic Party": {
+    "k": 37,
+    "n": 1005,
+    "share": 0.0368,
+    "ci": [
+     0.0255,
+     0.0485
+    ]
+   }
+  },
+  "issue_area:T012": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0082
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "issue_area:T013": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0082
+    ]
+   }
+  },
+  "issue_area:T014": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0094
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T001|stance_fault:T003": {
+   "Republican Party": {
+    "k": 70,
+    "n": 995,
+    "share": 0.0704,
+    "ci": [
+     0.0552,
+     0.0859
+    ]
+   },
+   "Democratic Party": {
+    "k": 91,
+    "n": 1005,
+    "share": 0.0905,
+    "ci": [
+     0.0734,
+     0.1081
+    ]
+   }
+  },
+  "issue_stance|issue_area:T001|stance_fault:T004": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0083
+    ]
+   },
+   "Democratic Party": {
+    "k": 12,
+    "n": 1005,
+    "share": 0.0119,
+    "ci": [
+     0.0059,
+     0.0196
+    ]
+   }
+  },
+  "issue_stance|issue_area:T001|stance_fault:T005": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "issue_stance|issue_area:T002|stance_fault:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "issue_stance|issue_area:T002|stance_fault:T003": {
+   "Republican Party": {
+    "k": 61,
+    "n": 995,
+    "share": 0.0613,
+    "ci": [
+     0.0473,
+     0.0765
+    ]
+   },
+   "Democratic Party": {
+    "k": 71,
+    "n": 1005,
+    "share": 0.0706,
+    "ci": [
+     0.0546,
+     0.0859
+    ]
+   }
+  },
+  "issue_stance|issue_area:T002|stance_fault:T004": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0137
+    ]
+   }
+  },
+  "issue_stance|issue_area:T002|stance_fault:T005": {
+   "Republican Party": {
+    "k": 6,
+    "n": 995,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0112
+    ]
+   },
+   "Democratic Party": {
+    "k": 9,
+    "n": 1005,
+    "share": 0.009,
+    "ci": [
+     0.0039,
+     0.0151
+    ]
+   }
+  },
+  "issue_stance|issue_area:T002|stance_fault:T006": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "issue_stance|issue_area:T003|stance_fault:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T003|stance_fault:T003": {
+   "Republican Party": {
+    "k": 45,
+    "n": 995,
+    "share": 0.0452,
+    "ci": [
+     0.0325,
+     0.0589
+    ]
+   },
+   "Democratic Party": {
+    "k": 48,
+    "n": 1005,
+    "share": 0.0478,
+    "ci": [
+     0.0351,
+     0.0614
+    ]
+   }
+  },
+  "issue_stance|issue_area:T003|stance_fault:T004": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0086
+    ]
+   }
+  },
+  "issue_stance|issue_area:T003|stance_fault:T005": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 9,
+    "n": 1005,
+    "share": 0.009,
+    "ci": [
+     0.004,
+     0.0156
+    ]
+   }
+  },
+  "issue_stance|issue_area:T004|stance_fault:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "issue_stance|issue_area:T004|stance_fault:T003": {
+   "Republican Party": {
+    "k": 24,
+    "n": 995,
+    "share": 0.0241,
+    "ci": [
+     0.0152,
+     0.0347
+    ]
+   },
+   "Democratic Party": {
+    "k": 29,
+    "n": 1005,
+    "share": 0.0289,
+    "ci": [
+     0.0193,
+     0.0393
+    ]
+   }
+  },
+  "issue_stance|issue_area:T004|stance_fault:T004": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0137
+    ]
+   }
+  },
+  "issue_stance|issue_area:T004|stance_fault:T005": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0052
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   }
+  },
+  "issue_stance|issue_area:T005|stance_fault:T003": {
+   "Republican Party": {
+    "k": 107,
+    "n": 995,
+    "share": 0.1075,
+    "ci": [
+     0.089,
+     0.1272
+    ]
+   },
+   "Democratic Party": {
+    "k": 117,
+    "n": 1005,
+    "share": 0.1164,
+    "ci": [
+     0.0981,
+     0.1362
+    ]
+   }
+  },
+  "issue_stance|issue_area:T005|stance_fault:T004": {
+   "Republican Party": {
+    "k": 14,
+    "n": 995,
+    "share": 0.0141,
+    "ci": [
+     0.0072,
+     0.0217
+    ]
+   },
+   "Democratic Party": {
+    "k": 10,
+    "n": 1005,
+    "share": 0.01,
+    "ci": [
+     0.0042,
+     0.0163
+    ]
+   }
+  },
+  "issue_stance|issue_area:T005|stance_fault:T005": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "issue_stance|issue_area:T005|stance_fault:T006": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T006|stance_fault:T003": {
+   "Republican Party": {
+    "k": 22,
+    "n": 995,
+    "share": 0.0221,
+    "ci": [
+     0.0135,
+     0.0315
+    ]
+   },
+   "Democratic Party": {
+    "k": 15,
+    "n": 1005,
+    "share": 0.0149,
+    "ci": [
+     0.0079,
+     0.0229
+    ]
+   }
+  },
+  "issue_stance|issue_area:T006|stance_fault:T004": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0098
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   }
+  },
+  "issue_stance|issue_area:T006|stance_fault:T005": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   }
+  },
+  "issue_stance|issue_area:T007|stance_fault:T003": {
+   "Republican Party": {
+    "k": 18,
+    "n": 995,
+    "share": 0.0181,
+    "ci": [
+     0.0103,
+     0.0269
+    ]
+   },
+   "Democratic Party": {
+    "k": 49,
+    "n": 1005,
+    "share": 0.0488,
+    "ci": [
+     0.0367,
+     0.0626
+    ]
+   }
+  },
+  "issue_stance|issue_area:T007|stance_fault:T004": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "issue_stance|issue_area:T007|stance_fault:T005": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "issue_stance|issue_area:T008|stance_fault:T003": {
+   "Republican Party": {
+    "k": 40,
+    "n": 995,
+    "share": 0.0402,
+    "ci": [
+     0.0277,
+     0.053
+    ]
+   },
+   "Democratic Party": {
+    "k": 12,
+    "n": 1005,
+    "share": 0.0119,
+    "ci": [
+     0.0058,
+     0.0188
+    ]
+   }
+  },
+  "issue_stance|issue_area:T008|stance_fault:T004": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "issue_stance|issue_area:T008|stance_fault:T005": {
+   "Republican Party": {
+    "k": 7,
+    "n": 995,
+    "share": 0.007,
+    "ci": [
+     0.002,
+     0.0128
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0068
+    ]
+   }
+  },
+  "issue_stance|issue_area:T009|stance_fault:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T009|stance_fault:T003": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "issue_stance|issue_area:T009|stance_fault:T004": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "issue_stance|issue_area:T010|stance_fault:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T010|stance_fault:T003": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0101
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.014
+    ]
+   }
+  },
+  "issue_stance|issue_area:T010|stance_fault:T004": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "issue_stance|issue_area:T010|stance_fault:T005": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T011|stance_fault:T003": {
+   "Republican Party": {
+    "k": 6,
+    "n": 995,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0114
+    ]
+   },
+   "Democratic Party": {
+    "k": 17,
+    "n": 1005,
+    "share": 0.0169,
+    "ci": [
+     0.0097,
+     0.0257
+    ]
+   }
+  },
+  "issue_stance|issue_area:T011|stance_fault:T004": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   }
+  },
+  "issue_stance|issue_area:T011|stance_fault:T005": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "issue_stance|issue_area:T012|stance_fault:T003": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T012|stance_fault:T004": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "issue_stance|issue_area:T012|stance_fault:T005": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "issue_stance|issue_area:T013|stance_fault:T003": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "issue_stance|issue_area:T014|stance_fault:T003": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "stance_fault:T001": {
+   "Republican Party": {
+    "k": 9,
+    "n": 995,
+    "share": 0.009,
+    "ci": [
+     0.0039,
+     0.0153
+    ]
+   },
+   "Democratic Party": {
+    "k": 6,
+    "n": 1005,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.011
+    ]
+   }
+  },
+  "stance_fault:T002": {
+   "Republican Party": {
+    "k": 73,
+    "n": 995,
+    "share": 0.0734,
+    "ci": [
+     0.0572,
+     0.0899
+    ]
+   },
+   "Democratic Party": {
+    "k": 83,
+    "n": 1005,
+    "share": 0.0826,
+    "ci": [
+     0.066,
+     0.0998
+    ]
+   }
+  },
+  "stance_fault:T003": {
+   "Republican Party": {
+    "k": 278,
+    "n": 995,
+    "share": 0.2794,
+    "ci": [
+     0.252,
+     0.3086
+    ]
+   },
+   "Democratic Party": {
+    "k": 323,
+    "n": 1005,
+    "share": 0.3214,
+    "ci": [
+     0.2932,
+     0.3488
+    ]
+   }
+  },
+  "stance_fault:T004": {
+   "Republican Party": {
+    "k": 65,
+    "n": 995,
+    "share": 0.0653,
+    "ci": [
+     0.0512,
+     0.0806
+    ]
+   },
+   "Democratic Party": {
+    "k": 237,
+    "n": 1005,
+    "share": 0.2358,
+    "ci": [
+     0.2103,
+     0.261
+    ]
+   }
+  },
+  "stance_fault:T005": {
+   "Republican Party": {
+    "k": 79,
+    "n": 995,
+    "share": 0.0794,
+    "ci": [
+     0.064,
+     0.097
+    ]
+   },
+   "Democratic Party": {
+    "k": 94,
+    "n": 1005,
+    "share": 0.0935,
+    "ci": [
+     0.0765,
+     0.1119
+    ]
+   }
+  },
+  "stance_fault:T006": {
+   "Republican Party": {
+    "k": 24,
+    "n": 995,
+    "share": 0.0241,
+    "ci": [
+     0.0151,
+     0.0342
+    ]
+   },
+   "Democratic Party": {
+    "k": 20,
+    "n": 1005,
+    "share": 0.0199,
+    "ci": [
+     0.0119,
+     0.0288
+    ]
+   }
+  },
+  "target:T001": {
+   "Republican Party": {
+    "k": 209,
+    "n": 995,
+    "share": 0.2101,
+    "ci": [
+     0.184,
+     0.2358
+    ]
+   },
+   "Democratic Party": {
+    "k": 107,
+    "n": 1005,
+    "share": 0.1065,
+    "ci": [
+     0.088,
+     0.1255
+    ]
+   }
+  },
+  "target:T002": {
+   "Republican Party": {
+    "k": 64,
+    "n": 995,
+    "share": 0.0643,
+    "ci": [
+     0.0489,
+     0.0808
+    ]
+   },
+   "Democratic Party": {
+    "k": 33,
+    "n": 1005,
+    "share": 0.0328,
+    "ci": [
+     0.0219,
+     0.0442
+    ]
+   }
+  },
+  "target:T003": {
+   "Republican Party": {
+    "k": 750,
+    "n": 995,
+    "share": 0.7538,
+    "ci": [
+     0.7252,
+     0.7803
+    ]
+   },
+   "Democratic Party": {
+    "k": 839,
+    "n": 1005,
+    "share": 0.8348,
+    "ci": [
+     0.8124,
+     0.8566
+    ]
+   }
+  },
+  "target:T004": {
+   "Republican Party": {
+    "k": 64,
+    "n": 995,
+    "share": 0.0643,
+    "ci": [
+     0.0495,
+     0.0797
+    ]
+   },
+   "Democratic Party": {
+    "k": 71,
+    "n": 1005,
+    "share": 0.0706,
+    "ci": [
+     0.0551,
+     0.0874
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 44,
+    "n": 995,
+    "share": 0.0442,
+    "ci": [
+     0.032,
+     0.0582
+    ]
+   },
+   "Democratic Party": {
+    "k": 42,
+    "n": 1005,
+    "share": 0.0418,
+    "ci": [
+     0.0301,
+     0.0544
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 15,
+    "n": 995,
+    "share": 0.0151,
+    "ci": [
+     0.0081,
+     0.0228
+    ]
+   },
+   "Democratic Party": {
+    "k": 15,
+    "n": 1005,
+    "share": 0.0149,
+    "ci": [
+     0.0079,
+     0.0225
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 95,
+    "n": 995,
+    "share": 0.0955,
+    "ci": [
+     0.0775,
+     0.1131
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0099
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 29,
+    "n": 995,
+    "share": 0.0291,
+    "ci": [
+     0.0194,
+     0.0402
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0081
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T006": {
+   "Republican Party": {
+    "k": 7,
+    "n": 995,
+    "share": 0.007,
+    "ci": [
+     0.002,
+     0.0125
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0099
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T007": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0081
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0038
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T011": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T013": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T014": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T001|conduct_fault:T017": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0039
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 13,
+    "n": 995,
+    "share": 0.0131,
+    "ci": [
+     0.0061,
+     0.0204
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0099
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 17,
+    "n": 995,
+    "share": 0.0171,
+    "ci": [
+     0.0094,
+     0.026
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0138
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 12,
+    "n": 995,
+    "share": 0.0121,
+    "ci": [
+     0.006,
+     0.0195
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 4,
+    "n": 995,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0082
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0081
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T006": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T007": {
+   "Republican Party": {
+    "k": 8,
+    "n": 995,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0142
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T008": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T011": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T018": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "target_conduct|target:T002|conduct_fault:T020": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 250,
+    "n": 995,
+    "share": 0.2513,
+    "ci": [
+     0.2245,
+     0.2776
+    ]
+   },
+   "Democratic Party": {
+    "k": 220,
+    "n": 1005,
+    "share": 0.2189,
+    "ci": [
+     0.1938,
+     0.2453
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 88,
+    "n": 995,
+    "share": 0.0884,
+    "ci": [
+     0.0711,
+     0.1066
+    ]
+   },
+   "Democratic Party": {
+    "k": 123,
+    "n": 1005,
+    "share": 0.1224,
+    "ci": [
+     0.1016,
+     0.1421
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T003": {
+   "Republican Party": {
+    "k": 86,
+    "n": 995,
+    "share": 0.0864,
+    "ci": [
+     0.0703,
+     0.1037
+    ]
+   },
+   "Democratic Party": {
+    "k": 14,
+    "n": 1005,
+    "share": 0.0139,
+    "ci": [
+     0.0071,
+     0.022
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 48,
+    "n": 995,
+    "share": 0.0482,
+    "ci": [
+     0.0352,
+     0.0617
+    ]
+   },
+   "Democratic Party": {
+    "k": 50,
+    "n": 1005,
+    "share": 0.0498,
+    "ci": [
+     0.0365,
+     0.0635
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 29,
+    "n": 995,
+    "share": 0.0291,
+    "ci": [
+     0.0196,
+     0.0406
+    ]
+   },
+   "Democratic Party": {
+    "k": 45,
+    "n": 1005,
+    "share": 0.0448,
+    "ci": [
+     0.0319,
+     0.0579
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T006": {
+   "Republican Party": {
+    "k": 56,
+    "n": 995,
+    "share": 0.0563,
+    "ci": [
+     0.0421,
+     0.0711
+    ]
+   },
+   "Democratic Party": {
+    "k": 59,
+    "n": 1005,
+    "share": 0.0587,
+    "ci": [
+     0.0442,
+     0.074
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T007": {
+   "Republican Party": {
+    "k": 17,
+    "n": 995,
+    "share": 0.0171,
+    "ci": [
+     0.0093,
+     0.0249
+    ]
+   },
+   "Democratic Party": {
+    "k": 29,
+    "n": 1005,
+    "share": 0.0289,
+    "ci": [
+     0.019,
+     0.0398
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T008": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0101
+    ]
+   },
+   "Democratic Party": {
+    "k": 15,
+    "n": 1005,
+    "share": 0.0149,
+    "ci": [
+     0.0079,
+     0.0227
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T009": {
+   "Republican Party": {
+    "k": 19,
+    "n": 995,
+    "share": 0.0191,
+    "ci": [
+     0.0109,
+     0.0275
+    ]
+   },
+   "Democratic Party": {
+    "k": 16,
+    "n": 1005,
+    "share": 0.0159,
+    "ci": [
+     0.0088,
+     0.0246
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 96,
+    "n": 995,
+    "share": 0.0965,
+    "ci": [
+     0.0779,
+     0.1157
+    ]
+   },
+   "Democratic Party": {
+    "k": 35,
+    "n": 1005,
+    "share": 0.0348,
+    "ci": [
+     0.024,
+     0.0467
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T011": {
+   "Republican Party": {
+    "k": 11,
+    "n": 995,
+    "share": 0.0111,
+    "ci": [
+     0.005,
+     0.0179
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0083
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T012": {
+   "Republican Party": {
+    "k": 8,
+    "n": 995,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.014
+    ]
+   },
+   "Democratic Party": {
+    "k": 6,
+    "n": 1005,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0111
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T013": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 11,
+    "n": 1005,
+    "share": 0.0109,
+    "ci": [
+     0.005,
+     0.0182
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T014": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.0029,
+     0.014
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T015": {
+   "Republican Party": {
+    "k": 7,
+    "n": 995,
+    "share": 0.007,
+    "ci": [
+     0.002,
+     0.0128
+    ]
+   },
+   "Democratic Party": {
+    "k": 4,
+    "n": 1005,
+    "share": 0.004,
+    "ci": [
+     0.001,
+     0.0081
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T016": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T017": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0094
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T018": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T019": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.01
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_conduct|target:T003|conduct_fault:T020": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   }
+  },
+  "target_conduct|target:T004|conduct_fault:T001": {
+   "Republican Party": {
+    "k": 34,
+    "n": 995,
+    "share": 0.0342,
+    "ci": [
+     0.0234,
+     0.0461
+    ]
+   },
+   "Democratic Party": {
+    "k": 52,
+    "n": 1005,
+    "share": 0.0517,
+    "ci": [
+     0.038,
+     0.0661
+    ]
+   }
+  },
+  "target_conduct|target:T004|conduct_fault:T002": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 7,
+    "n": 1005,
+    "share": 0.007,
+    "ci": [
+     0.002,
+     0.0122
+    ]
+   }
+  },
+  "target_conduct|target:T004|conduct_fault:T004": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0099
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0068
+    ]
+   }
+  },
+  "target_conduct|target:T004|conduct_fault:T005": {
+   "Republican Party": {
+    "k": 8,
+    "n": 995,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.0141
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "target_conduct|target:T004|conduct_fault:T006": {
+   "Republican Party": {
+    "k": 19,
+    "n": 995,
+    "share": 0.0191,
+    "ci": [
+     0.0112,
+     0.0281
+    ]
+   },
+   "Democratic Party": {
+    "k": 10,
+    "n": 1005,
+    "share": 0.01,
+    "ci": [
+     0.0041,
+     0.0165
+    ]
+   }
+  },
+  "target_conduct|target:T004|conduct_fault:T010": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "target_conduct|target:T004|conduct_fault:T014": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "target_issue|target:T001|issue_area:T001": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0052
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "target_issue|target:T001|issue_area:T002": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0039
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T001|issue_area:T005": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0032
+    ]
+   }
+  },
+  "target_issue|target:T001|issue_area:T009": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0063
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T001|issue_area:T011": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   }
+  },
+  "target_issue|target:T001|issue_area:T013": {
+   "Republican Party": {
+    "k": 0,
+    "n": 995,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   }
+  },
+  "target_issue|target:T002|issue_area:T004": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "target_issue|target:T002|issue_area:T005": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.01
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T002|issue_area:T007": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T002|issue_area:T009": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T001": {
+   "Republican Party": {
+    "k": 88,
+    "n": 995,
+    "share": 0.0884,
+    "ci": [
+     0.0706,
+     0.1072
+    ]
+   },
+   "Democratic Party": {
+    "k": 119,
+    "n": 1005,
+    "share": 0.1184,
+    "ci": [
+     0.0996,
+     0.1385
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T002": {
+   "Republican Party": {
+    "k": 65,
+    "n": 995,
+    "share": 0.0653,
+    "ci": [
+     0.0501,
+     0.0808
+    ]
+   },
+   "Democratic Party": {
+    "k": 92,
+    "n": 1005,
+    "share": 0.0915,
+    "ci": [
+     0.0739,
+     0.1096
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T003": {
+   "Republican Party": {
+    "k": 44,
+    "n": 995,
+    "share": 0.0442,
+    "ci": [
+     0.0324,
+     0.0568
+    ]
+   },
+   "Democratic Party": {
+    "k": 59,
+    "n": 1005,
+    "share": 0.0587,
+    "ci": [
+     0.0449,
+     0.0728
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T004": {
+   "Republican Party": {
+    "k": 47,
+    "n": 995,
+    "share": 0.0472,
+    "ci": [
+     0.0345,
+     0.061
+    ]
+   },
+   "Democratic Party": {
+    "k": 58,
+    "n": 1005,
+    "share": 0.0577,
+    "ci": [
+     0.0442,
+     0.0717
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T005": {
+   "Republican Party": {
+    "k": 103,
+    "n": 995,
+    "share": 0.1035,
+    "ci": [
+     0.0858,
+     0.1223
+    ]
+   },
+   "Democratic Party": {
+    "k": 115,
+    "n": 1005,
+    "share": 0.1144,
+    "ci": [
+     0.0965,
+     0.1342
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T006": {
+   "Republican Party": {
+    "k": 27,
+    "n": 995,
+    "share": 0.0271,
+    "ci": [
+     0.0175,
+     0.0371
+    ]
+   },
+   "Democratic Party": {
+    "k": 22,
+    "n": 1005,
+    "share": 0.0219,
+    "ci": [
+     0.0132,
+     0.0314
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T007": {
+   "Republican Party": {
+    "k": 17,
+    "n": 995,
+    "share": 0.0171,
+    "ci": [
+     0.0098,
+     0.0259
+    ]
+   },
+   "Democratic Party": {
+    "k": 43,
+    "n": 1005,
+    "share": 0.0428,
+    "ci": [
+     0.0304,
+     0.056
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T008": {
+   "Republican Party": {
+    "k": 45,
+    "n": 995,
+    "share": 0.0452,
+    "ci": [
+     0.0324,
+     0.0587
+    ]
+   },
+   "Democratic Party": {
+    "k": 16,
+    "n": 1005,
+    "share": 0.0159,
+    "ci": [
+     0.0087,
+     0.0239
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T009": {
+   "Republican Party": {
+    "k": 14,
+    "n": 995,
+    "share": 0.0141,
+    "ci": [
+     0.0073,
+     0.0217
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0094
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T010": {
+   "Republican Party": {
+    "k": 7,
+    "n": 995,
+    "share": 0.007,
+    "ci": [
+     0.0028,
+     0.0128
+    ]
+   },
+   "Democratic Party": {
+    "k": 10,
+    "n": 1005,
+    "share": 0.01,
+    "ci": [
+     0.0048,
+     0.0169
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T011": {
+   "Republican Party": {
+    "k": 6,
+    "n": 995,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0113
+    ]
+   },
+   "Democratic Party": {
+    "k": 35,
+    "n": 1005,
+    "share": 0.0348,
+    "ci": [
+     0.0238,
+     0.0466
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T012": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T013": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   }
+  },
+  "target_issue|target:T003|issue_area:T014": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0094
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T001": {
+   "Republican Party": {
+    "k": 6,
+    "n": 995,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0111
+    ]
+   },
+   "Democratic Party": {
+    "k": 8,
+    "n": 1005,
+    "share": 0.008,
+    "ci": [
+     0.003,
+     0.014
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T002": {
+   "Republican Party": {
+    "k": 5,
+    "n": 995,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.01
+    ]
+   },
+   "Democratic Party": {
+    "k": 5,
+    "n": 1005,
+    "share": 0.005,
+    "ci": [
+     0.001,
+     0.0098
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T003": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T006": {
+   "Republican Party": {
+    "k": 3,
+    "n": 995,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.007
+    ]
+   },
+   "Democratic Party": {
+    "k": 3,
+    "n": 1005,
+    "share": 0.003,
+    "ci": [
+     0.0,
+     0.0069
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T007": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 1,
+    "n": 1005,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.003
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T008": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T009": {
+   "Republican Party": {
+    "k": 7,
+    "n": 995,
+    "share": 0.007,
+    "ci": [
+     0.002,
+     0.0127
+    ]
+   },
+   "Democratic Party": {
+    "k": 6,
+    "n": 1005,
+    "share": 0.006,
+    "ci": [
+     0.002,
+     0.0111
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T011": {
+   "Republican Party": {
+    "k": 1,
+    "n": 995,
+    "share": 0.001,
+    "ci": [
+     0.0,
+     0.0031
+    ]
+   },
+   "Democratic Party": {
+    "k": 2,
+    "n": 1005,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.005
+    ]
+   }
+  },
+  "target_issue|target:T004|issue_area:T012": {
+   "Republican Party": {
+    "k": 2,
+    "n": 995,
+    "share": 0.002,
+    "ci": [
+     0.0,
+     0.0051
+    ]
+   },
+   "Democratic Party": {
+    "k": 0,
+    "n": 1005,
+    "share": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "labels": {
+  "conduct_fault:T001": "dishonest, corrupt or incompetent",
+  "conduct_fault:T002": "divisive, hostile or arrogant",
+  "conduct_fault:T003": "subservient to a leader or faction",
+  "conduct_fault:T006": "inflexible or unwilling to compromise",
+  "conduct_fault:T010": "indifferent or uncaring toward people",
+  "conduct_fault:T005": "tolerates or excuses wrongdoing or bigotry",
+  "conduct_fault:T004": "undermines democracy or freedom",
+  "conduct_fault:T007": "internally divided or fractious",
+  "conduct_fault:T009": "out of touch with voters",
+  "conduct_fault:T011": "exclusive or not diverse",
+  "conduct_fault:T008": "poor messaging or communication",
+  "conduct_fault:T013": "unfair internal nomination or selection process",
+  "conduct_fault:T014": "unprofessional or immature conduct",
+  "conduct_fault:T012": "unfair or manipulative campaigning",
+  "conduct_fault:T015": "treats people badly, unspecified",
+  "conduct_fault:T017": "partisan media influence",
+  "conduct_fault:T019": "disregards science or experts",
+  "conduct_fault:T018": "reactive or uninformed judgement",
+  "conduct_fault:T020": "encourages victimhood or dependence",
+  "conduct_fault:T016": "fails to unite or bridge the country",
+  "group_served_or_harmed:T001": "the wealthy, corporations or donors",
+  "group_served_or_harmed:T006": "the party itself or its leaders",
+  "group_served_or_harmed:T004": "minorities, women or immigrants",
+  "group_served_or_harmed:T005": "the country or the public as a whole",
+  "group_served_or_harmed:T003": "the poor or dependent on benefits",
+  "group_served_or_harmed:T002": "working people or the middle class",
+  "group_served_or_harmed:T007": "evangelical or religious Christians",
+  "group_served_or_harmed:T008": "extremists or bigots",
+  "issue_area:T005": "social and moral issues",
+  "issue_area:T001": "economy and taxes",
+  "issue_area:T002": "health care and social programs",
+  "issue_area:T003": "immigration",
+  "issue_area:T004": "race and civil rights",
+  "issue_area:T007": "guns and gun control",
+  "issue_area:T008": "environment and climate change",
+  "issue_area:T006": "foreign policy and defence",
+  "issue_area:T011": "crime, drugs and criminal justice",
+  "issue_area:T009": "pandemic and public health",
+  "issue_area:T010": "education",
+  "issue_area:T012": "courts and the judiciary",
+  "issue_area:T013": "elections and government structure",
+  "issue_area:T014": "gender equality and women's rights",
+  "stance_fault:T003": "opposes its policy positions",
+  "stance_fault:T004": "too extreme",
+  "stance_fault:T005": "too weak or moderate",
+  "stance_fault:T002": "general dislike, no stated fault",
+  "stance_fault:T006": "inconsistent or unclear positions",
+  "stance_fault:T001": "no complaint given",
+  "target:T003": "party as an organisation or image",
+  "target:T001": "party leaders or candidates",
+  "target:T004": "conduct in government",
+  "target:T002": "party supporters or voters",
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T001": "the wealthy, corporations or donors is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T002": "the wealthy, corporations or donors is criticized as divisive, hostile or arrogant",
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T003": "the wealthy, corporations or donors is criticized as subservient to a leader or faction",
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T009": "the wealthy, corporations or donors is criticized as out of touch with voters",
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T010": "the wealthy, corporations or donors is criticized as indifferent or uncaring toward people",
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T011": "the wealthy, corporations or donors is criticized as exclusive or not diverse",
+  "group_conduct|group_served_or_harmed:T001|conduct_fault:T015": "the wealthy, corporations or donors is criticized as treats people badly, unspecified",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T001": "working people or the middle class is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T002": "working people or the middle class is criticized as divisive, hostile or arrogant",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T005": "working people or the middle class is criticized as tolerates or excuses wrongdoing or bigotry",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T008": "working people or the middle class is criticized as poor messaging or communication",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T009": "working people or the middle class is criticized as out of touch with voters",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T010": "working people or the middle class is criticized as indifferent or uncaring toward people",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T012": "working people or the middle class is criticized as unfair or manipulative campaigning",
+  "group_conduct|group_served_or_harmed:T002|conduct_fault:T015": "working people or the middle class is criticized as treats people badly, unspecified",
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T001": "the poor or dependent on benefits is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T002": "the poor or dependent on benefits is criticized as divisive, hostile or arrogant",
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T006": "the poor or dependent on benefits is criticized as inflexible or unwilling to compromise",
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T009": "the poor or dependent on benefits is criticized as out of touch with voters",
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T010": "the poor or dependent on benefits is criticized as indifferent or uncaring toward people",
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T015": "the poor or dependent on benefits is criticized as treats people badly, unspecified",
+  "group_conduct|group_served_or_harmed:T003|conduct_fault:T020": "the poor or dependent on benefits is criticized as encourages victimhood or dependence",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T001": "minorities, women or immigrants is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T002": "minorities, women or immigrants is criticized as divisive, hostile or arrogant",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T003": "minorities, women or immigrants is criticized as subservient to a leader or faction",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T004": "minorities, women or immigrants is criticized as undermines democracy or freedom",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T005": "minorities, women or immigrants is criticized as tolerates or excuses wrongdoing or bigotry",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T008": "minorities, women or immigrants is criticized as poor messaging or communication",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T009": "minorities, women or immigrants is criticized as out of touch with voters",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T010": "minorities, women or immigrants is criticized as indifferent or uncaring toward people",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T011": "minorities, women or immigrants is criticized as exclusive or not diverse",
+  "group_conduct|group_served_or_harmed:T004|conduct_fault:T015": "minorities, women or immigrants is criticized as treats people badly, unspecified",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T001": "the country or the public as a whole is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T002": "the country or the public as a whole is criticized as divisive, hostile or arrogant",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T003": "the country or the public as a whole is criticized as subservient to a leader or faction",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T004": "the country or the public as a whole is criticized as undermines democracy or freedom",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T005": "the country or the public as a whole is criticized as tolerates or excuses wrongdoing or bigotry",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T006": "the country or the public as a whole is criticized as inflexible or unwilling to compromise",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T009": "the country or the public as a whole is criticized as out of touch with voters",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T010": "the country or the public as a whole is criticized as indifferent or uncaring toward people",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T014": "the country or the public as a whole is criticized as unprofessional or immature conduct",
+  "group_conduct|group_served_or_harmed:T005|conduct_fault:T015": "the country or the public as a whole is criticized as treats people badly, unspecified",
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T001": "the party itself or its leaders is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T003": "the party itself or its leaders is criticized as subservient to a leader or faction",
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T004": "the party itself or its leaders is criticized as undermines democracy or freedom",
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T005": "the party itself or its leaders is criticized as tolerates or excuses wrongdoing or bigotry",
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T009": "the party itself or its leaders is criticized as out of touch with voters",
+  "group_conduct|group_served_or_harmed:T006|conduct_fault:T010": "the party itself or its leaders is criticized as indifferent or uncaring toward people",
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T001": "evangelical or religious Christians is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T002": "evangelical or religious Christians is criticized as divisive, hostile or arrogant",
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T003": "evangelical or religious Christians is criticized as subservient to a leader or faction",
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T004": "evangelical or religious Christians is criticized as undermines democracy or freedom",
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T009": "evangelical or religious Christians is criticized as out of touch with voters",
+  "group_conduct|group_served_or_harmed:T007|conduct_fault:T011": "evangelical or religious Christians is criticized as exclusive or not diverse",
+  "group_conduct|group_served_or_harmed:T008|conduct_fault:T001": "extremists or bigots is criticized as dishonest, corrupt or incompetent",
+  "group_conduct|group_served_or_harmed:T008|conduct_fault:T002": "extremists or bigots is criticized as divisive, hostile or arrogant",
+  "group_conduct|group_served_or_harmed:T008|conduct_fault:T005": "extremists or bigots is criticized as tolerates or excuses wrongdoing or bigotry",
+  "issue_stance|issue_area:T001|stance_fault:T003": "economy and taxes is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T001|stance_fault:T004": "economy and taxes is criticized as too extreme",
+  "issue_stance|issue_area:T001|stance_fault:T005": "economy and taxes is criticized as too weak or moderate",
+  "issue_stance|issue_area:T002|stance_fault:T002": "health care and social programs is criticized as general dislike, no stated fault",
+  "issue_stance|issue_area:T002|stance_fault:T003": "health care and social programs is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T002|stance_fault:T004": "health care and social programs is criticized as too extreme",
+  "issue_stance|issue_area:T002|stance_fault:T005": "health care and social programs is criticized as too weak or moderate",
+  "issue_stance|issue_area:T002|stance_fault:T006": "health care and social programs is criticized as inconsistent or unclear positions",
+  "issue_stance|issue_area:T003|stance_fault:T002": "immigration is criticized as general dislike, no stated fault",
+  "issue_stance|issue_area:T003|stance_fault:T003": "immigration is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T003|stance_fault:T004": "immigration is criticized as too extreme",
+  "issue_stance|issue_area:T003|stance_fault:T005": "immigration is criticized as too weak or moderate",
+  "issue_stance|issue_area:T004|stance_fault:T002": "race and civil rights is criticized as general dislike, no stated fault",
+  "issue_stance|issue_area:T004|stance_fault:T003": "race and civil rights is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T004|stance_fault:T004": "race and civil rights is criticized as too extreme",
+  "issue_stance|issue_area:T004|stance_fault:T005": "race and civil rights is criticized as too weak or moderate",
+  "issue_stance|issue_area:T005|stance_fault:T003": "social and moral issues is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T005|stance_fault:T004": "social and moral issues is criticized as too extreme",
+  "issue_stance|issue_area:T005|stance_fault:T005": "social and moral issues is criticized as too weak or moderate",
+  "issue_stance|issue_area:T005|stance_fault:T006": "social and moral issues is criticized as inconsistent or unclear positions",
+  "issue_stance|issue_area:T006|stance_fault:T003": "foreign policy and defence is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T006|stance_fault:T004": "foreign policy and defence is criticized as too extreme",
+  "issue_stance|issue_area:T006|stance_fault:T005": "foreign policy and defence is criticized as too weak or moderate",
+  "issue_stance|issue_area:T007|stance_fault:T003": "guns and gun control is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T007|stance_fault:T004": "guns and gun control is criticized as too extreme",
+  "issue_stance|issue_area:T007|stance_fault:T005": "guns and gun control is criticized as too weak or moderate",
+  "issue_stance|issue_area:T008|stance_fault:T003": "environment and climate change is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T008|stance_fault:T004": "environment and climate change is criticized as too extreme",
+  "issue_stance|issue_area:T008|stance_fault:T005": "environment and climate change is criticized as too weak or moderate",
+  "issue_stance|issue_area:T009|stance_fault:T002": "pandemic and public health is criticized as general dislike, no stated fault",
+  "issue_stance|issue_area:T009|stance_fault:T003": "pandemic and public health is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T009|stance_fault:T004": "pandemic and public health is criticized as too extreme",
+  "issue_stance|issue_area:T010|stance_fault:T002": "education is criticized as general dislike, no stated fault",
+  "issue_stance|issue_area:T010|stance_fault:T003": "education is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T010|stance_fault:T004": "education is criticized as too extreme",
+  "issue_stance|issue_area:T010|stance_fault:T005": "education is criticized as too weak or moderate",
+  "issue_stance|issue_area:T011|stance_fault:T003": "crime, drugs and criminal justice is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T011|stance_fault:T004": "crime, drugs and criminal justice is criticized as too extreme",
+  "issue_stance|issue_area:T011|stance_fault:T005": "crime, drugs and criminal justice is criticized as too weak or moderate",
+  "issue_stance|issue_area:T012|stance_fault:T003": "courts and the judiciary is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T012|stance_fault:T004": "courts and the judiciary is criticized as too extreme",
+  "issue_stance|issue_area:T012|stance_fault:T005": "courts and the judiciary is criticized as too weak or moderate",
+  "issue_stance|issue_area:T013|stance_fault:T003": "elections and government structure is criticized as opposes its policy positions",
+  "issue_stance|issue_area:T014|stance_fault:T003": "gender equality and women's rights is criticized as opposes its policy positions",
+  "target_conduct|target:T001|conduct_fault:T001": "party leaders or candidates is criticized as dishonest, corrupt or incompetent",
+  "target_conduct|target:T001|conduct_fault:T002": "party leaders or candidates is criticized as divisive, hostile or arrogant",
+  "target_conduct|target:T001|conduct_fault:T003": "party leaders or candidates is criticized as subservient to a leader or faction",
+  "target_conduct|target:T001|conduct_fault:T004": "party leaders or candidates is criticized as undermines democracy or freedom",
+  "target_conduct|target:T001|conduct_fault:T005": "party leaders or candidates is criticized as tolerates or excuses wrongdoing or bigotry",
+  "target_conduct|target:T001|conduct_fault:T006": "party leaders or candidates is criticized as inflexible or unwilling to compromise",
+  "target_conduct|target:T001|conduct_fault:T007": "party leaders or candidates is criticized as internally divided or fractious",
+  "target_conduct|target:T001|conduct_fault:T009": "party leaders or candidates is criticized as out of touch with voters",
+  "target_conduct|target:T001|conduct_fault:T010": "party leaders or candidates is criticized as indifferent or uncaring toward people",
+  "target_conduct|target:T001|conduct_fault:T011": "party leaders or candidates is criticized as exclusive or not diverse",
+  "target_conduct|target:T001|conduct_fault:T013": "party leaders or candidates is criticized as unfair internal nomination or selection process",
+  "target_conduct|target:T001|conduct_fault:T014": "party leaders or candidates is criticized as unprofessional or immature conduct",
+  "target_conduct|target:T001|conduct_fault:T017": "party leaders or candidates is criticized as partisan media influence",
+  "target_conduct|target:T002|conduct_fault:T001": "party supporters or voters is criticized as dishonest, corrupt or incompetent",
+  "target_conduct|target:T002|conduct_fault:T002": "party supporters or voters is criticized as divisive, hostile or arrogant",
+  "target_conduct|target:T002|conduct_fault:T003": "party supporters or voters is criticized as subservient to a leader or faction",
+  "target_conduct|target:T002|conduct_fault:T004": "party supporters or voters is criticized as undermines democracy or freedom",
+  "target_conduct|target:T002|conduct_fault:T005": "party supporters or voters is criticized as tolerates or excuses wrongdoing or bigotry",
+  "target_conduct|target:T002|conduct_fault:T006": "party supporters or voters is criticized as inflexible or unwilling to compromise",
+  "target_conduct|target:T002|conduct_fault:T007": "party supporters or voters is criticized as internally divided or fractious",
+  "target_conduct|target:T002|conduct_fault:T008": "party supporters or voters is criticized as poor messaging or communication",
+  "target_conduct|target:T002|conduct_fault:T009": "party supporters or voters is criticized as out of touch with voters",
+  "target_conduct|target:T002|conduct_fault:T010": "party supporters or voters is criticized as indifferent or uncaring toward people",
+  "target_conduct|target:T002|conduct_fault:T011": "party supporters or voters is criticized as exclusive or not diverse",
+  "target_conduct|target:T002|conduct_fault:T018": "party supporters or voters is criticized as reactive or uninformed judgement",
+  "target_conduct|target:T002|conduct_fault:T020": "party supporters or voters is criticized as encourages victimhood or dependence",
+  "target_conduct|target:T003|conduct_fault:T001": "party as an organisation or image is criticized as dishonest, corrupt or incompetent",
+  "target_conduct|target:T003|conduct_fault:T002": "party as an organisation or image is criticized as divisive, hostile or arrogant",
+  "target_conduct|target:T003|conduct_fault:T003": "party as an organisation or image is criticized as subservient to a leader or faction",
+  "target_conduct|target:T003|conduct_fault:T004": "party as an organisation or image is criticized as undermines democracy or freedom",
+  "target_conduct|target:T003|conduct_fault:T005": "party as an organisation or image is criticized as tolerates or excuses wrongdoing or bigotry",
+  "target_conduct|target:T003|conduct_fault:T006": "party as an organisation or image is criticized as inflexible or unwilling to compromise",
+  "target_conduct|target:T003|conduct_fault:T007": "party as an organisation or image is criticized as internally divided or fractious",
+  "target_conduct|target:T003|conduct_fault:T008": "party as an organisation or image is criticized as poor messaging or communication",
+  "target_conduct|target:T003|conduct_fault:T009": "party as an organisation or image is criticized as out of touch with voters",
+  "target_conduct|target:T003|conduct_fault:T010": "party as an organisation or image is criticized as indifferent or uncaring toward people",
+  "target_conduct|target:T003|conduct_fault:T011": "party as an organisation or image is criticized as exclusive or not diverse",
+  "target_conduct|target:T003|conduct_fault:T012": "party as an organisation or image is criticized as unfair or manipulative campaigning",
+  "target_conduct|target:T003|conduct_fault:T013": "party as an organisation or image is criticized as unfair internal nomination or selection process",
+  "target_conduct|target:T003|conduct_fault:T014": "party as an organisation or image is criticized as unprofessional or immature conduct",
+  "target_conduct|target:T003|conduct_fault:T015": "party as an organisation or image is criticized as treats people badly, unspecified",
+  "target_conduct|target:T003|conduct_fault:T016": "party as an organisation or image is criticized as fails to unite or bridge the country",
+  "target_conduct|target:T003|conduct_fault:T017": "party as an organisation or image is criticized as partisan media influence",
+  "target_conduct|target:T003|conduct_fault:T018": "party as an organisation or image is criticized as reactive or uninformed judgement",
+  "target_conduct|target:T003|conduct_fault:T019": "party as an organisation or image is criticized as disregards science or experts",
+  "target_conduct|target:T003|conduct_fault:T020": "party as an organisation or image is criticized as encourages victimhood or dependence",
+  "target_conduct|target:T004|conduct_fault:T001": "conduct in government is criticized as dishonest, corrupt or incompetent",
+  "target_conduct|target:T004|conduct_fault:T002": "conduct in government is criticized as divisive, hostile or arrogant",
+  "target_conduct|target:T004|conduct_fault:T004": "conduct in government is criticized as undermines democracy or freedom",
+  "target_conduct|target:T004|conduct_fault:T005": "conduct in government is criticized as tolerates or excuses wrongdoing or bigotry",
+  "target_conduct|target:T004|conduct_fault:T006": "conduct in government is criticized as inflexible or unwilling to compromise",
+  "target_conduct|target:T004|conduct_fault:T010": "conduct in government is criticized as indifferent or uncaring toward people",
+  "target_conduct|target:T004|conduct_fault:T014": "conduct in government is criticized as unprofessional or immature conduct",
+  "target_issue|target:T001|issue_area:T001": "party leaders or candidates is faulted over economy and taxes",
+  "target_issue|target:T001|issue_area:T002": "party leaders or candidates is faulted over health care and social programs",
+  "target_issue|target:T001|issue_area:T005": "party leaders or candidates is faulted over social and moral issues",
+  "target_issue|target:T001|issue_area:T009": "party leaders or candidates is faulted over pandemic and public health",
+  "target_issue|target:T001|issue_area:T011": "party leaders or candidates is faulted over crime, drugs and criminal justice",
+  "target_issue|target:T001|issue_area:T013": "party leaders or candidates is faulted over elections and government structure",
+  "target_issue|target:T002|issue_area:T004": "party supporters or voters is faulted over race and civil rights",
+  "target_issue|target:T002|issue_area:T005": "party supporters or voters is faulted over social and moral issues",
+  "target_issue|target:T002|issue_area:T007": "party supporters or voters is faulted over guns and gun control",
+  "target_issue|target:T002|issue_area:T009": "party supporters or voters is faulted over pandemic and public health",
+  "target_issue|target:T003|issue_area:T001": "party as an organisation or image is faulted over economy and taxes",
+  "target_issue|target:T003|issue_area:T002": "party as an organisation or image is faulted over health care and social programs",
+  "target_issue|target:T003|issue_area:T003": "party as an organisation or image is faulted over immigration",
+  "target_issue|target:T003|issue_area:T004": "party as an organisation or image is faulted over race and civil rights",
+  "target_issue|target:T003|issue_area:T005": "party as an organisation or image is faulted over social and moral issues",
+  "target_issue|target:T003|issue_area:T006": "party as an organisation or image is faulted over foreign policy and defence",
+  "target_issue|target:T003|issue_area:T007": "party as an organisation or image is faulted over guns and gun control",
+  "target_issue|target:T003|issue_area:T008": "party as an organisation or image is faulted over environment and climate change",
+  "target_issue|target:T003|issue_area:T009": "party as an organisation or image is faulted over pandemic and public health",
+  "target_issue|target:T003|issue_area:T010": "party as an organisation or image is faulted over education",
+  "target_issue|target:T003|issue_area:T011": "party as an organisation or image is faulted over crime, drugs and criminal justice",
+  "target_issue|target:T003|issue_area:T012": "party as an organisation or image is faulted over courts and the judiciary",
+  "target_issue|target:T003|issue_area:T013": "party as an organisation or image is faulted over elections and government structure",
+  "target_issue|target:T003|issue_area:T014": "party as an organisation or image is faulted over gender equality and women's rights",
+  "target_issue|target:T004|issue_area:T001": "conduct in government is faulted over economy and taxes",
+  "target_issue|target:T004|issue_area:T002": "conduct in government is faulted over health care and social programs",
+  "target_issue|target:T004|issue_area:T003": "conduct in government is faulted over immigration",
+  "target_issue|target:T004|issue_area:T006": "conduct in government is faulted over foreign policy and defence",
+  "target_issue|target:T004|issue_area:T007": "conduct in government is faulted over guns and gun control",
+  "target_issue|target:T004|issue_area:T008": "conduct in government is faulted over environment and climate change",
+  "target_issue|target:T004|issue_area:T009": "conduct in government is faulted over pandemic and public health",
+  "target_issue|target:T004|issue_area:T011": "conduct in government is faulted over crime, drugs and criminal justice",
+  "target_issue|target:T004|issue_area:T012": "conduct in government is faulted over courts and the judiciary"
+ },
+ "contrasts": [
+  {
+   "id": "conduct_fault:T003",
+   "label": "subservient to a leader or faction",
+   "kind": "value",
+   "republican": 0.1899,
+   "democratic": 0.0159,
+   "p": 7.505609064609792e-43,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T001|conduct_fault:T003",
+   "label": "party leaders or candidates is criticized as subservient to a leader or faction",
+   "kind": "edge",
+   "republican": 0.0955,
+   "democratic": 0.0,
+   "p": 1.4684943558908688e-30,
+   "bh_reject": true
+  },
+  {
+   "id": "stance_fault:T004",
+   "label": "too extreme",
+   "kind": "value",
+   "republican": 0.0653,
+   "democratic": 0.2358,
+   "p": 1.3783924709025394e-27,
+   "bh_reject": true
+  },
+  {
+   "id": "group_served_or_harmed:T001",
+   "label": "the wealthy, corporations or donors",
+   "kind": "value",
+   "republican": 0.1678,
+   "democratic": 0.0308,
+   "p": 2.3676160354709356e-26,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T003",
+   "label": "party as an organisation or image is criticized as subservient to a leader or faction",
+   "kind": "edge",
+   "republican": 0.0864,
+   "democratic": 0.0139,
+   "p": 9.63998532044588e-15,
+   "bh_reject": true
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T001|conduct_fault:T001",
+   "label": "the wealthy, corporations or donors is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.1055,
+   "democratic": 0.0269,
+   "p": 4.651582235764304e-13,
+   "bh_reject": true
+  },
+  {
+   "id": "target:T001",
+   "label": "party leaders or candidates",
+   "kind": "value",
+   "republican": 0.2101,
+   "democratic": 0.1065,
+   "p": 2.0179047247896068e-10,
+   "bh_reject": true
+  },
+  {
+   "id": "conduct_fault:T010",
+   "label": "indifferent or uncaring toward people",
+   "kind": "value",
+   "republican": 0.1156,
+   "democratic": 0.0428,
+   "p": 1.2990972008708327e-09,
+   "bh_reject": true
+  },
+  {
+   "id": "group_served_or_harmed:T004",
+   "label": "minorities, women or immigrants",
+   "kind": "value",
+   "republican": 0.1015,
+   "democratic": 0.0348,
+   "p": 2.3280182502575396e-09,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T010",
+   "label": "party as an organisation or image is criticized as indifferent or uncaring toward people",
+   "kind": "edge",
+   "republican": 0.0965,
+   "democratic": 0.0348,
+   "p": 2.0522325752799534e-08,
+   "bh_reject": true
+  },
+  {
+   "id": "group_served_or_harmed:T007",
+   "label": "evangelical or religious Christians",
+   "kind": "value",
+   "republican": 0.0251,
+   "democratic": 0.001,
+   "p": 3.238772188673553e-07,
+   "bh_reject": true
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T004|conduct_fault:T002",
+   "label": "minorities, women or immigrants is criticized as divisive, hostile or arrogant",
+   "kind": "edge",
+   "republican": 0.0543,
+   "democratic": 0.0149,
+   "p": 9.982370357261383e-07,
+   "bh_reject": true
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T011",
+   "label": "party as an organisation or image is faulted over crime, drugs and criminal justice",
+   "kind": "edge",
+   "republican": 0.006,
+   "democratic": 0.0348,
+   "p": 3.993623981609217e-06,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T001|conduct_fault:T005",
+   "label": "party leaders or candidates is criticized as tolerates or excuses wrongdoing or bigotry",
+   "kind": "edge",
+   "republican": 0.0291,
+   "democratic": 0.004,
+   "p": 4.789171710447564e-06,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_area:T008",
+   "label": "environment and climate change",
+   "kind": "value",
+   "republican": 0.0543,
+   "democratic": 0.0169,
+   "p": 5.173739070743642e-06,
+   "bh_reject": true
+  },
+  {
+   "id": "target:T003",
+   "label": "party as an organisation or image",
+   "kind": "value",
+   "republican": 0.7538,
+   "democratic": 0.8348,
+   "p": 7.208807360859329e-06,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_area:T011",
+   "label": "crime, drugs and criminal justice",
+   "kind": "value",
+   "republican": 0.008,
+   "democratic": 0.0368,
+   "p": 1.2583258644544782e-05,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_stance|issue_area:T008|stance_fault:T003",
+   "label": "environment and climate change is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.0402,
+   "democratic": 0.0119,
+   "p": 6.177553092432703e-05,
+   "bh_reject": true
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T001|conduct_fault:T010",
+   "label": "the wealthy, corporations or donors is criticized as indifferent or uncaring toward people",
+   "kind": "edge",
+   "republican": 0.0131,
+   "democratic": 0.0,
+   "p": 0.0001099244556181133,
+   "bh_reject": true
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T008",
+   "label": "party as an organisation or image is faulted over environment and climate change",
+   "kind": "edge",
+   "republican": 0.0452,
+   "democratic": 0.0159,
+   "p": 0.00013185029438807458,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_stance|issue_area:T007|stance_fault:T003",
+   "label": "guns and gun control is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.0181,
+   "democratic": 0.0488,
+   "p": 0.00015354729210880364,
+   "bh_reject": true
+  },
+  {
+   "id": "group_served_or_harmed:T006",
+   "label": "the party itself or its leaders",
+   "kind": "value",
+   "republican": 0.0965,
+   "democratic": 0.0557,
+   "p": 0.0006955585857450707,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_area:T007",
+   "label": "guns and gun control",
+   "kind": "value",
+   "republican": 0.0221,
+   "democratic": 0.0507,
+   "p": 0.0007422645303822102,
+   "bh_reject": true
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T007",
+   "label": "party as an organisation or image is faulted over guns and gun control",
+   "kind": "edge",
+   "republican": 0.0171,
+   "democratic": 0.0428,
+   "p": 0.0009032092638570555,
+   "bh_reject": true
+  },
+  {
+   "id": "conduct_fault:T013",
+   "label": "unfair internal nomination or selection process",
+   "kind": "value",
+   "republican": 0.001,
+   "democratic": 0.0139,
+   "p": 0.0009404639158330441,
+   "bh_reject": true
+  },
+  {
+   "id": "target:T002",
+   "label": "party supporters or voters",
+   "kind": "value",
+   "republican": 0.0643,
+   "democratic": 0.0328,
+   "p": 0.001169166996847046,
+   "bh_reject": true
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T003|conduct_fault:T010",
+   "label": "the poor or dependent on benefits is criticized as indifferent or uncaring toward people",
+   "kind": "edge",
+   "republican": 0.0181,
+   "democratic": 0.004,
+   "p": 0.0023612257291578055,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_stance|issue_area:T003|stance_fault:T005",
+   "label": "immigration is criticized as too weak or moderate",
+   "kind": "edge",
+   "republican": 0.0,
+   "democratic": 0.009,
+   "p": 0.0038397523715487615,
+   "bh_reject": true
+  },
+  {
+   "id": "conduct_fault:T011",
+   "label": "exclusive or not diverse",
+   "kind": "value",
+   "republican": 0.0181,
+   "democratic": 0.005,
+   "p": 0.006086962989944705,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T013",
+   "label": "party as an organisation or image is criticized as unfair internal nomination or selection process",
+   "kind": "edge",
+   "republican": 0.001,
+   "democratic": 0.0109,
+   "p": 0.006210636144649189,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T002|conduct_fault:T003",
+   "label": "party supporters or voters is criticized as subservient to a leader or faction",
+   "kind": "edge",
+   "republican": 0.0121,
+   "democratic": 0.002,
+   "p": 0.006941104608515035,
+   "bh_reject": true
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T005|conduct_fault:T002",
+   "label": "the country or the public as a whole is criticized as divisive, hostile or arrogant",
+   "kind": "edge",
+   "republican": 0.003,
+   "democratic": 0.0149,
+   "p": 0.007295840714223435,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_stance|issue_area:T004|stance_fault:T004",
+   "label": "race and civil rights is criticized as too extreme",
+   "kind": "edge",
+   "republican": 0.0,
+   "democratic": 0.008,
+   "p": 0.007708911628952505,
+   "bh_reject": true
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T002|conduct_fault:T010",
+   "label": "working people or the middle class is criticized as indifferent or uncaring toward people",
+   "kind": "edge",
+   "republican": 0.0181,
+   "democratic": 0.006,
+   "p": 0.013638855125400449,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T004|conduct_fault:T002",
+   "label": "conduct in government is criticized as divisive, hostile or arrogant",
+   "kind": "edge",
+   "republican": 0.0,
+   "democratic": 0.007,
+   "p": 0.015469432689950512,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T002",
+   "label": "party as an organisation or image is criticized as divisive, hostile or arrogant",
+   "kind": "edge",
+   "republican": 0.0884,
+   "democratic": 0.1224,
+   "p": 0.016140575529667883,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T004|conduct_fault:T005",
+   "label": "conduct in government is criticized as tolerates or excuses wrongdoing or bigotry",
+   "kind": "edge",
+   "republican": 0.008,
+   "democratic": 0.001,
+   "p": 0.020639373210502937,
+   "bh_reject": true
+  },
+  {
+   "id": "conduct_fault:T008",
+   "label": "poor messaging or communication",
+   "kind": "value",
+   "republican": 0.005,
+   "democratic": 0.0159,
+   "p": 0.02586958872422039,
+   "bh_reject": true
+  },
+  {
+   "id": "conduct_fault:T019",
+   "label": "disregards science or experts",
+   "kind": "value",
+   "republican": 0.005,
+   "democratic": 0.0,
+   "p": 0.03032265081594617,
+   "bh_reject": true
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T007|conduct_fault:T001",
+   "label": "evangelical or religious Christians is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.0,
+   "p": 0.03032265081594617,
+   "bh_reject": true
+  },
+  {
+   "id": "issue_area:T014",
+   "label": "gender equality and women's rights",
+   "kind": "value",
+   "republican": 0.005,
+   "democratic": 0.0,
+   "p": 0.03032265081594617,
+   "bh_reject": true
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T019",
+   "label": "party as an organisation or image is criticized as disregards science or experts",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.0,
+   "p": 0.03032265081594617,
+   "bh_reject": true
+  },
+  {
+   "id": "target_issue|target:T002|issue_area:T005",
+   "label": "party supporters or voters is faulted over social and moral issues",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.0,
+   "p": 0.03032265081594617,
+   "bh_reject": true
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T014",
+   "label": "party as an organisation or image is faulted over gender equality and women's rights",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.0,
+   "p": 0.03032265081594617,
+   "bh_reject": true
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T002",
+   "label": "party as an organisation or image is faulted over health care and social programs",
+   "kind": "edge",
+   "republican": 0.0653,
+   "democratic": 0.0915,
+   "p": 0.03072364704563494,
+   "bh_reject": true
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T001",
+   "label": "party as an organisation or image is faulted over economy and taxes",
+   "kind": "edge",
+   "republican": 0.0884,
+   "democratic": 0.1184,
+   "p": 0.033065734653698914,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T011|stance_fault:T003",
+   "label": "crime, drugs and criminal justice is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.006,
+   "democratic": 0.0169,
+   "p": 0.03372163725975141,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T002|stance_fault:T004",
+   "label": "health care and social programs is criticized as too extreme",
+   "kind": "edge",
+   "republican": 0.001,
+   "democratic": 0.008,
+   "p": 0.038662185688182464,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T009",
+   "label": "party as an organisation or image is faulted over pandemic and public health",
+   "kind": "edge",
+   "republican": 0.0141,
+   "democratic": 0.005,
+   "p": 0.03954650386072285,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T008",
+   "label": "party as an organisation or image is criticized as poor messaging or communication",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.0149,
+   "p": 0.04044380571687308,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T006|conduct_fault:T001",
+   "label": "the party itself or its leaders is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.0613,
+   "democratic": 0.0408,
+   "p": 0.041850771569657094,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T009",
+   "label": "pandemic and public health",
+   "kind": "value",
+   "republican": 0.0241,
+   "democratic": 0.0119,
+   "p": 0.04413884904628069,
+   "bh_reject": false
+  },
+  {
+   "id": "stance_fault:T003",
+   "label": "opposes its policy positions",
+   "kind": "value",
+   "republican": 0.2794,
+   "democratic": 0.3214,
+   "p": 0.04548853800187874,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T004|conduct_fault:T001",
+   "label": "conduct in government is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.0342,
+   "democratic": 0.0517,
+   "p": 0.060654762059531846,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T002|conduct_fault:T001",
+   "label": "party supporters or voters is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.0131,
+   "democratic": 0.005,
+   "p": 0.06120980156857049,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T017",
+   "label": "party as an organisation or image is criticized as partisan media influence",
+   "kind": "edge",
+   "republican": 0.0,
+   "democratic": 0.005,
+   "p": 0.062203188036369386,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T004|conduct_fault:T010",
+   "label": "minorities, women or immigrants is criticized as indifferent or uncaring toward people",
+   "kind": "edge",
+   "republican": 0.008,
+   "democratic": 0.002,
+   "p": 0.06355048387322844,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T002",
+   "label": "health care and social programs",
+   "kind": "value",
+   "republican": 0.0844,
+   "democratic": 0.1085,
+   "p": 0.06965822714510254,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T002|conduct_fault:T002",
+   "label": "party supporters or voters is criticized as divisive, hostile or arrogant",
+   "kind": "edge",
+   "republican": 0.0171,
+   "democratic": 0.008,
+   "p": 0.07241831069850008,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T011",
+   "label": "party as an organisation or image is criticized as exclusive or not diverse",
+   "kind": "edge",
+   "republican": 0.0111,
+   "democratic": 0.004,
+   "p": 0.0743875393342098,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T005",
+   "label": "party as an organisation or image is criticized as tolerates or excuses wrongdoing or bigotry",
+   "kind": "edge",
+   "republican": 0.0291,
+   "democratic": 0.0448,
+   "p": 0.07520236167929867,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T001|stance_fault:T004",
+   "label": "economy and taxes is criticized as too extreme",
+   "kind": "edge",
+   "republican": 0.004,
+   "democratic": 0.0119,
+   "p": 0.07570493045096045,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T001",
+   "label": "economy and taxes",
+   "kind": "value",
+   "republican": 0.1126,
+   "democratic": 0.1393,
+   "p": 0.07966991707394527,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T001",
+   "label": "party as an organisation or image is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.2513,
+   "democratic": 0.2189,
+   "p": 0.09160995535871733,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T006|conduct_fault:T010",
+   "label": "the party itself or its leaders is criticized as indifferent or uncaring toward people",
+   "kind": "edge",
+   "republican": 0.0121,
+   "democratic": 0.005,
+   "p": 0.09334371992025293,
+   "bh_reject": false
+  },
+  {
+   "id": "group_served_or_harmed:T002",
+   "label": "working people or the middle class",
+   "kind": "value",
+   "republican": 0.0342,
+   "democratic": 0.0498,
+   "p": 0.09431936203520463,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T004|conduct_fault:T006",
+   "label": "conduct in government is criticized as inflexible or unwilling to compromise",
+   "kind": "edge",
+   "republican": 0.0191,
+   "democratic": 0.01,
+   "p": 0.09482185208331023,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T007",
+   "label": "party as an organisation or image is criticized as internally divided or fractious",
+   "kind": "edge",
+   "republican": 0.0171,
+   "democratic": 0.0289,
+   "p": 0.10003081746391236,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T001|stance_fault:T003",
+   "label": "economy and taxes is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.0704,
+   "democratic": 0.0905,
+   "p": 0.10071212138252839,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T006",
+   "label": "foreign policy and defence",
+   "kind": "value",
+   "republican": 0.0392,
+   "democratic": 0.0259,
+   "p": 0.10169461647735908,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T002",
+   "label": "divisive, hostile or arrogant",
+   "kind": "value",
+   "republican": 0.1276,
+   "democratic": 0.1532,
+   "p": 0.10768368053866985,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T002|conduct_fault:T009",
+   "label": "working people or the middle class is criticized as out of touch with voters",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.008,
+   "p": 0.10853962401088152,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T014",
+   "label": "party as an organisation or image is criticized as unprofessional or immature conduct",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.008,
+   "p": 0.10853962401088152,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T004|conduct_fault:T004",
+   "label": "minorities, women or immigrants is criticized as undermines democracy or freedom",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.001,
+   "p": 0.12267947165331594,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T017",
+   "label": "partisan media influence",
+   "kind": "value",
+   "republican": 0.001,
+   "democratic": 0.006,
+   "p": 0.12437625132770017,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T001",
+   "label": "dishonest, corrupt or incompetent",
+   "kind": "value",
+   "republican": 0.3397,
+   "democratic": 0.3075,
+   "p": 0.12634314512942793,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T002|conduct_fault:T007",
+   "label": "party supporters or voters is criticized as internally divided or fractious",
+   "kind": "edge",
+   "republican": 0.008,
+   "democratic": 0.003,
+   "p": 0.14302123162261932,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T003",
+   "label": "party as an organisation or image is faulted over immigration",
+   "kind": "edge",
+   "republican": 0.0442,
+   "democratic": 0.0587,
+   "p": 0.15691405727014454,
+   "bh_reject": false
+  },
+  {
+   "id": "group_served_or_harmed:T005",
+   "label": "the country or the public as a whole",
+   "kind": "value",
+   "republican": 0.0462,
+   "democratic": 0.0597,
+   "p": 0.19486263728536912,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T005|conduct_fault:T001",
+   "label": "the country or the public as a whole is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.0109,
+   "p": 0.20836769019306023,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T004|conduct_fault:T011",
+   "label": "minorities, women or immigrants is criticized as exclusive or not diverse",
+   "kind": "edge",
+   "republican": 0.004,
+   "democratic": 0.001,
+   "p": 0.21595830443407826,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T005|conduct_fault:T009",
+   "label": "the country or the public as a whole is criticized as out of touch with voters",
+   "kind": "edge",
+   "republican": 0.004,
+   "democratic": 0.001,
+   "p": 0.21595830443407826,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T008|stance_fault:T005",
+   "label": "environment and climate change is criticized as too weak or moderate",
+   "kind": "edge",
+   "republican": 0.007,
+   "democratic": 0.003,
+   "p": 0.22320826298258972,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T003|conduct_fault:T001",
+   "label": "the poor or dependent on benefits is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.003,
+   "democratic": 0.008,
+   "p": 0.22533553274884788,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T005|conduct_fault:T010",
+   "label": "the country or the public as a whole is criticized as indifferent or uncaring toward people",
+   "kind": "edge",
+   "republican": 0.0211,
+   "democratic": 0.0139,
+   "p": 0.2367485639063594,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T006|stance_fault:T003",
+   "label": "foreign policy and defence is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.0221,
+   "democratic": 0.0149,
+   "p": 0.2493474971199252,
+   "bh_reject": false
+  },
+  {
+   "id": "stance_fault:T005",
+   "label": "too weak or moderate",
+   "kind": "value",
+   "republican": 0.0794,
+   "democratic": 0.0935,
+   "p": 0.2665132913672633,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T014",
+   "label": "unprofessional or immature conduct",
+   "kind": "value",
+   "republican": 0.005,
+   "democratic": 0.01,
+   "p": 0.3000107270626721,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T005",
+   "label": "tolerates or excuses wrongdoing or bigotry",
+   "kind": "value",
+   "republican": 0.0683,
+   "democratic": 0.0567,
+   "p": 0.3098378292675994,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T004",
+   "label": "party as an organisation or image is faulted over race and civil rights",
+   "kind": "edge",
+   "republican": 0.0472,
+   "democratic": 0.0577,
+   "p": 0.31674081617521765,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T004",
+   "label": "race and civil rights",
+   "kind": "value",
+   "republican": 0.0533,
+   "democratic": 0.0637,
+   "p": 0.3414790688125113,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T007",
+   "label": "internally divided or fractious",
+   "kind": "value",
+   "republican": 0.0281,
+   "democratic": 0.0358,
+   "p": 0.3743485359532277,
+   "bh_reject": false
+  },
+  {
+   "id": "group_served_or_harmed:T003",
+   "label": "the poor or dependent on benefits",
+   "kind": "value",
+   "republican": 0.0392,
+   "democratic": 0.0478,
+   "p": 0.38114530852227935,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T015",
+   "label": "treats people badly, unspecified",
+   "kind": "value",
+   "republican": 0.007,
+   "democratic": 0.004,
+   "p": 0.3841141431440951,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T015",
+   "label": "party as an organisation or image is criticized as treats people badly, unspecified",
+   "kind": "edge",
+   "republican": 0.007,
+   "democratic": 0.004,
+   "p": 0.3841141431440951,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T003",
+   "label": "immigration",
+   "kind": "value",
+   "republican": 0.0553,
+   "democratic": 0.0647,
+   "p": 0.3976119631032081,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T002|stance_fault:T003",
+   "label": "health care and social programs is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.0613,
+   "democratic": 0.0706,
+   "p": 0.41853552677634265,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T005|stance_fault:T004",
+   "label": "social and moral issues is criticized as too extreme",
+   "kind": "edge",
+   "republican": 0.0141,
+   "democratic": 0.01,
+   "p": 0.4194162675701625,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T012",
+   "label": "courts and the judiciary",
+   "kind": "value",
+   "republican": 0.004,
+   "democratic": 0.002,
+   "p": 0.45021692418255194,
+   "bh_reject": false
+  },
+  {
+   "id": "stance_fault:T001",
+   "label": "no complaint given",
+   "kind": "value",
+   "republican": 0.009,
+   "democratic": 0.006,
+   "p": 0.45065826522986874,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T004|conduct_fault:T001",
+   "label": "minorities, women or immigrants is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.005,
+   "p": 0.45234420177599854,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T001|conduct_fault:T004",
+   "label": "party leaders or candidates is criticized as undermines democracy or freedom",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.005,
+   "p": 0.45234420177599854,
+   "bh_reject": false
+  },
+  {
+   "id": "stance_fault:T002",
+   "label": "general dislike, no stated fault",
+   "kind": "value",
+   "republican": 0.0734,
+   "democratic": 0.0826,
+   "p": 0.45403828298685045,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T006",
+   "label": "inflexible or unwilling to compromise",
+   "kind": "value",
+   "republican": 0.0854,
+   "democratic": 0.0756,
+   "p": 0.4596249265643661,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T006",
+   "label": "party as an organisation or image is faulted over foreign policy and defence",
+   "kind": "edge",
+   "republican": 0.0271,
+   "democratic": 0.0219,
+   "p": 0.4725093597028718,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T005",
+   "label": "party as an organisation or image is faulted over social and moral issues",
+   "kind": "edge",
+   "republican": 0.1035,
+   "democratic": 0.1144,
+   "p": 0.47312511175879324,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T002|conduct_fault:T001",
+   "label": "working people or the middle class is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.007,
+   "democratic": 0.0109,
+   "p": 0.4787694128121186,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T006|stance_fault:T004",
+   "label": "foreign policy and defence is criticized as too extreme",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.003,
+   "p": 0.5048864658772596,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T004|conduct_fault:T004",
+   "label": "conduct in government is criticized as undermines democracy or freedom",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.003,
+   "p": 0.5048864658772596,
+   "bh_reject": false
+  },
+  {
+   "id": "stance_fault:T006",
+   "label": "inconsistent or unclear positions",
+   "kind": "value",
+   "republican": 0.0241,
+   "democratic": 0.0199,
+   "p": 0.5452800416132608,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T005|stance_fault:T003",
+   "label": "social and moral issues is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.1075,
+   "democratic": 0.1164,
+   "p": 0.5706452670413071,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T001|conduct_fault:T006",
+   "label": "party leaders or candidates is criticized as inflexible or unwilling to compromise",
+   "kind": "edge",
+   "republican": 0.007,
+   "democratic": 0.005,
+   "p": 0.5780929857998702,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T004|stance_fault:T003",
+   "label": "race and civil rights is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.0241,
+   "democratic": 0.0289,
+   "p": 0.5782833037380073,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T010|stance_fault:T003",
+   "label": "education is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.008,
+   "p": 0.5798558284775868,
+   "bh_reject": false
+  },
+  {
+   "id": "target:T004",
+   "label": "conduct in government",
+   "kind": "value",
+   "republican": 0.0643,
+   "democratic": 0.0706,
+   "p": 0.5936285342025769,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T005",
+   "label": "social and moral issues",
+   "kind": "value",
+   "republican": 0.1387,
+   "democratic": 0.1303,
+   "p": 0.6004589764548727,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T012",
+   "label": "unfair or manipulative campaigning",
+   "kind": "value",
+   "republican": 0.008,
+   "democratic": 0.006,
+   "p": 0.6042530624440163,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T012",
+   "label": "party as an organisation or image is criticized as unfair or manipulative campaigning",
+   "kind": "edge",
+   "republican": 0.008,
+   "democratic": 0.006,
+   "p": 0.6042530624440163,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T002|stance_fault:T005",
+   "label": "health care and social programs is criticized as too weak or moderate",
+   "kind": "edge",
+   "republican": 0.006,
+   "democratic": 0.009,
+   "p": 0.6059265794977171,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T009",
+   "label": "party as an organisation or image is criticized as out of touch with voters",
+   "kind": "edge",
+   "republican": 0.0191,
+   "democratic": 0.0159,
+   "p": 0.6130109182450292,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T010",
+   "label": "party as an organisation or image is faulted over education",
+   "kind": "edge",
+   "republican": 0.007,
+   "democratic": 0.01,
+   "p": 0.627641491762526,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T010",
+   "label": "education",
+   "kind": "value",
+   "republican": 0.008,
+   "democratic": 0.0109,
+   "p": 0.646090021856017,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T005|conduct_fault:T006",
+   "label": "the country or the public as a whole is criticized as inflexible or unwilling to compromise",
+   "kind": "edge",
+   "republican": 0.003,
+   "democratic": 0.002,
+   "p": 0.6856356445239871,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T009|stance_fault:T003",
+   "label": "pandemic and public health is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.003,
+   "democratic": 0.002,
+   "p": 0.6856356445239871,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_area:T013",
+   "label": "elections and government structure",
+   "kind": "value",
+   "republican": 0.002,
+   "democratic": 0.004,
+   "p": 0.6870538295862848,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T003|stance_fault:T004",
+   "label": "immigration is criticized as too extreme",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.004,
+   "p": 0.6870538295862848,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T009",
+   "label": "out of touch with voters",
+   "kind": "value",
+   "republican": 0.0241,
+   "democratic": 0.0219,
+   "p": 0.7672738773029175,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T004|issue_area:T009",
+   "label": "conduct in government is faulted over pandemic and public health",
+   "kind": "edge",
+   "republican": 0.007,
+   "democratic": 0.006,
+   "p": 0.7888712136061915,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T004|issue_area:T001",
+   "label": "conduct in government is faulted over economy and taxes",
+   "kind": "edge",
+   "republican": 0.006,
+   "democratic": 0.008,
+   "p": 0.7898275090654487,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T001|conduct_fault:T001",
+   "label": "party leaders or candidates is criticized as dishonest, corrupt or incompetent",
+   "kind": "edge",
+   "republican": 0.0442,
+   "democratic": 0.0418,
+   "p": 0.8259910375496924,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T003|stance_fault:T003",
+   "label": "immigration is criticized as opposes its policy positions",
+   "kind": "edge",
+   "republican": 0.0452,
+   "democratic": 0.0478,
+   "p": 0.8321384159505814,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T006",
+   "label": "party as an organisation or image is criticized as inflexible or unwilling to compromise",
+   "kind": "edge",
+   "republican": 0.0563,
+   "democratic": 0.0587,
+   "p": 0.8479836304527357,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T003|conduct_fault:T004",
+   "label": "party as an organisation or image is criticized as undermines democracy or freedom",
+   "kind": "edge",
+   "republican": 0.0482,
+   "democratic": 0.0498,
+   "p": 0.9176682707948212,
+   "bh_reject": false
+  },
+  {
+   "id": "conduct_fault:T004",
+   "label": "undermines democracy or freedom",
+   "kind": "value",
+   "republican": 0.0603,
+   "democratic": 0.0597,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "group_conduct|group_served_or_harmed:T006|conduct_fault:T004",
+   "label": "the party itself or its leaders is criticized as undermines democracy or freedom",
+   "kind": "edge",
+   "republican": 0.004,
+   "democratic": 0.005,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T004|stance_fault:T005",
+   "label": "race and civil rights is criticized as too weak or moderate",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.003,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "issue_stance|issue_area:T006|stance_fault:T005",
+   "label": "foreign policy and defence is criticized as too weak or moderate",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.003,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T001|conduct_fault:T002",
+   "label": "party leaders or candidates is criticized as divisive, hostile or arrogant",
+   "kind": "edge",
+   "republican": 0.0151,
+   "democratic": 0.0149,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "target_conduct|target:T002|conduct_fault:T005",
+   "label": "party supporters or voters is criticized as tolerates or excuses wrongdoing or bigotry",
+   "kind": "edge",
+   "republican": 0.004,
+   "democratic": 0.004,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T003|issue_area:T013",
+   "label": "party as an organisation or image is faulted over elections and government structure",
+   "kind": "edge",
+   "republican": 0.002,
+   "democratic": 0.003,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T004|issue_area:T002",
+   "label": "conduct in government is faulted over health care and social programs",
+   "kind": "edge",
+   "republican": 0.005,
+   "democratic": 0.005,
+   "p": 1.0,
+   "bh_reject": false
+  },
+  {
+   "id": "target_issue|target:T004|issue_area:T006",
+   "label": "conduct in government is faulted over foreign policy and defence",
+   "kind": "edge",
+   "republican": 0.003,
+   "democratic": 0.003,
+   "p": 1.0,
+   "bh_reject": false
+  }
+ ],
+ "contrasts_note": "exploratory: Fisher exact, Benjamini-Hochberg q = 0.1, features used by >= 5 answers"
+}

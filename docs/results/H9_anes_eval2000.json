@@ -1,0 +1,109 @@
+{
+ "gate3_2000": {
+  "stance_fault": {
+   "alpha": 0.832,
+   "ci": [
+    0.743,
+    0.911
+   ]
+  },
+  "conduct_fault": {
+   "alpha": 0.757,
+   "ci": [
+    0.673,
+    0.835
+   ]
+  },
+  "target": {
+   "alpha": 0.578,
+   "ci": [
+    0.397,
+    0.733
+   ]
+  },
+  "issue_area": {
+   "alpha": 0.866,
+   "ci": [
+    0.786,
+    0.933
+   ]
+  },
+  "group_served_or_harmed": {
+   "alpha": 0.787,
+   "ci": [
+    0.682,
+    0.875
+   ]
+  }
+ },
+ "gate3_1301": {
+  "stance_fault": {
+   "alpha": 0.812,
+   "ci": [
+    0.717,
+    0.896
+   ]
+  },
+  "conduct_fault": {
+   "alpha": 0.748,
+   "ci": [
+    0.655,
+    0.831
+   ]
+  },
+  "target": {
+   "alpha": 0.625,
+   "ci": [
+    0.457,
+    0.768
+   ]
+  },
+  "issue_area": {
+   "alpha": 0.887,
+   "ci": [
+    0.803,
+    0.954
+   ]
+  },
+  "group_served_or_harmed": {
+   "alpha": 0.82,
+   "ci": [
+    0.73,
+    0.907
+   ]
+  }
+ },
+ "exact_2000": {
+  "stance_fault": 0.86,
+  "conduct_fault": 0.75,
+  "target": 0.82,
+  "issue_area": 0.88,
+  "group_served_or_harmed": 0.83
+ },
+ "missing_late": {
+  "k": 22,
+  "n": 50,
+  "rate": 0.44,
+  "wilson": [
+   0.312,
+   0.577
+  ],
+  "recurring": [
+   "affective reaction with no stated content, such as disgust, fear or demonizing (M38, M50, M41)",
+   "equal-blame or comparative framing across both parties (M35, M39, M37)",
+   "complaint aimed at an out-party figure or opponent (M26, M15)",
+   "betrayal of professed principles, values or patriotism (M4, M11, M18, M38)",
+   "policy drift over time or claim that a policy has failed historically (M31, M32)",
+   "impeachment or procedural abuse of process (M15, M16, M43)"
+  ],
+  "step_e_revised": {
+   "k": 90,
+   "n": 200,
+   "rate": 0.45,
+   "wilson": [
+    0.38,
+    0.52
+   ]
+  }
+ }
+}
