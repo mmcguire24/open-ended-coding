@@ -35,6 +35,8 @@ ANES_PUBLIC = {
 
 
 def _possible_name(raw, anes_names=False):
+    if os.environ.get("INDUCE_DATASET") == "cfpb_sl":   # the CFPB redacts personal names before publishing (XXXX)
+        return False
     if os.environ.get("INDUCE_DATASET") not in ("anes", "anes_mip"):
         return possible_name(raw)
     if anes_names:          # user decision 2026-12-04: ANES examples keep names (public figures; ANES redacts PII)
@@ -69,7 +71,7 @@ def main():
         if enc == UNCODABLE or aid in bad:
             continue
         raw = str(text[aid]).strip()
-        if len(raw.split()) > MAX_WORDS or _possible_name(raw, anes_names=True) or SENSITIVE.search(raw):
+        if len(raw.split()) > (80 if os.environ.get("INDUCE_DATASET") == "cfpb_sl" else MAX_WORDS) or _possible_name(raw, anes_names=True) or SENSITIVE.search(raw):
             continue
         for f, t in enc[0].items():
             t = run.cbs[f].resolve(t)

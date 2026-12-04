@@ -1,0 +1,361 @@
+{
+ "run": 1,
+ "thresholds": {
+  "use_min": 0.05,
+  "nmi_max": 0.8,
+  "relation_min": 5,
+  "alpha_min": 0.667
+ },
+ "metrics": {
+  "answers": 200,
+  "statements": 349,
+  "use": {
+   "issue_type": 0.997,
+   "responsible_party": 0.923,
+   "consequence": 0.788,
+   "prior_contact": 0.722
+  },
+  "values_added_during_encoding": {
+   "issue_type": 12,
+   "responsible_party": 1
+  },
+  "values_per_facet": {
+   "issue_type": 18,
+   "responsible_party": 6,
+   "consequence": 5,
+   "prior_contact": 4
+  },
+  "uncodable": {
+   "n": 0,
+   "texts": []
+  },
+  "redundancy": {
+   "issue_type~responsible_party": {
+    "statements": 321,
+    "nmi": 0.217
+   },
+   "issue_type~consequence": {
+    "statements": 274,
+    "nmi": 0.253
+   },
+   "issue_type~prior_contact": {
+    "statements": 251,
+    "nmi": 0.108
+   },
+   "responsible_party~consequence": {
+    "statements": 255,
+    "nmi": 0.125
+   },
+   "responsible_party~prior_contact": {
+    "statements": 237,
+    "nmi": 0.1
+   },
+   "consequence~prior_contact": {
+    "statements": 207,
+    "nmi": 0.032
+   }
+  },
+  "relations": {
+   "issue_to_party": {
+    "name": "issue_type -is attributed to-> responsible_party",
+    "edges": 27,
+    "max_respondents": 55,
+    "top": [
+     {
+      "pair": [
+       "account_status_or_records",
+       "loan_servicer"
+      ],
+      "respondents": 55
+     },
+     {
+      "pair": [
+       "program_eligibility_or_application",
+       "loan_servicer"
+      ],
+      "respondents": 52
+     },
+     {
+      "pair": [
+       "balance_or_interest",
+       "loan_servicer"
+      ],
+      "respondents": 52
+     },
+     {
+      "pair": [
+       "payment_processing",
+       "loan_servicer"
+      ],
+      "respondents": 42
+     },
+     {
+      "pair": [
+       "servicer_unreachable_or_unresponsive",
+       "loan_servicer"
+      ],
+      "respondents": 35
+     }
+    ]
+   },
+   "issue_to_consequence": {
+    "name": "issue_type -leads to-> consequence",
+    "edges": 43,
+    "max_respondents": 47,
+    "top": [
+     {
+      "pair": [
+       "balance_or_interest",
+       "financial_cost"
+      ],
+      "respondents": 47
+     },
+     {
+      "pair": [
+       "payment_processing",
+       "financial_cost"
+      ],
+      "respondents": 24
+     },
+     {
+      "pair": [
+       "servicer_unreachable_or_unresponsive",
+       "time_and_distress"
+      ],
+      "respondents": 23
+     },
+     {
+      "pair": [
+       "account_status_or_records",
+       "time_and_distress"
+      ],
+      "respondents": 23
+     },
+     {
+      "pair": [
+       "program_eligibility_or_application",
+       "financial_cost"
+      ],
+      "respondents": 20
+     }
+    ]
+   },
+   "prior_contact_to_consequence": {
+    "name": "prior_contact -compounds-> consequence",
+    "edges": 15,
+    "max_respondents": 61,
+    "top": [
+     {
+      "pair": [
+       "contacted_company_unresolved",
+       "financial_cost"
+      ],
+      "respondents": 61
+     },
+     {
+      "pair": [
+       "contacted_company_unresolved",
+       "time_and_distress"
+      ],
+      "respondents": 48
+     },
+     {
+      "pair": [
+       "no_contact_stated",
+       "financial_cost"
+      ],
+      "respondents": 24
+     },
+     {
+      "pair": [
+       "contacted_company_unresolved",
+       "no_consequence_stated"
+      ],
+      "respondents": 16
+     },
+     {
+      "pair": [
+       "contacted_company_unresolved",
+       "credit_damage"
+      ],
+      "respondents": 11
+     }
+    ]
+   }
+  },
+  "flags": []
+ },
+ "reliability": {
+  "answers": 100,
+  "missing_or_invalid": 0,
+  "alpha": {
+   "issue_type": 0.621,
+   "responsible_party": 0.662,
+   "consequence": 0.643,
+   "prior_contact": 0.685
+  },
+  "exact_agreement": {
+   "issue_type": 0.56,
+   "responsible_party": 0.86,
+   "consequence": 0.68,
+   "prior_contact": 0.81
+  },
+  "flags": [
+   "facet issue_type: alpha 0.621 (< 0.667)",
+   "facet responsible_party: alpha 0.662 (< 0.667)",
+   "facet consequence: alpha 0.643 (< 0.667)"
+  ]
+ },
+ "missing": {
+  "answers": 50,
+  "answers_with_missed_point": 34,
+  "not_returned": 0,
+  "per_answer": {
+   "cfpb_10895382": [
+    "Rate-reduction plan terms unaffordable"
+   ],
+   "cfpb_11007519": [
+    "Suspected intentional stalling",
+    "Suspected fraud on existing account"
+   ],
+   "cfpb_10750186": [],
+   "cfpb_11320609": [
+    "Court-ordered SAVE forbearance context"
+   ],
+   "cfpb_11007832": [
+    "Contradictory servicer statements on interest"
+   ],
+   "cfpb_10905898": [
+    "Private lender responsibility unstated"
+   ],
+   "cfpb_10822009": [
+    "Alleged deliberate profit-maximizing intent",
+    "Website design complexity",
+    "Other servicers' fines and bans cited"
+   ],
+   "cfpb_11007198": [
+    "Non-servicer relief company as responsible party"
+   ],
+   "cfpb_11194345": [
+    "Plan auto-selected without request",
+    "Request for CFPB investigation"
+   ],
+   "cfpb_11221707": [],
+   "cfpb_10817078": [],
+   "cfpb_10890430": [],
+   "cfpb_11130616": [],
+   "cfpb_10762619": [],
+   "cfpb_11272686": [],
+   "cfpb_11221428": [],
+   "cfpb_11191814": [],
+   "cfpb_11026693": [
+    "Court-ordered interest-free forbearance"
+   ],
+   "cfpb_11210976": [
+    "Servicer contradicts federal guidance"
+   ],
+   "cfpb_11093102": [
+    "Loan ownership separate from servicing",
+    "Regulator lawsuit cited"
+   ],
+   "cfpb_10858439": [
+    "Remedy demand: fee waiver and reimbursement"
+   ],
+   "cfpb_10648142": [
+    "Forgiveness credit for payments denied"
+   ],
+   "cfpb_10673610": [],
+   "cfpb_11282201": [],
+   "cfpb_11279160": [],
+   "cfpb_11099699": [
+    "Bill lacks identifiable creditor"
+   ],
+   "cfpb_10938579": [
+    "Involuntary forced forbearance",
+    "Intent to sue"
+   ],
+   "cfpb_10824940": [
+    "Borrower health and income hardship context"
+   ],
+   "cfpb_11061980": [
+    "Attempted federal complaint portal failed",
+    "Court rulings pending risk"
+   ],
+   "cfpb_11091830": [],
+   "cfpb_11211856": [
+    "Payment history evidence attached"
+   ],
+   "cfpb_11174739": [],
+   "cfpb_11093901": [
+    "Joint-loan separation request"
+   ],
+   "cfpb_10870871": [
+    "Captive borrower base with no servicer choice"
+   ],
+   "cfpb_11152351": [
+    "Counselor's forgiveness advice",
+    "Promised refund of later payments"
+   ],
+   "cfpb_11201759": [
+    "Denial without stated reasons",
+    "Legal theory under FTC Holder Rule"
+   ],
+   "cfpb_11157549": [
+    "Peer discharge precedent from school closure"
+   ],
+   "cfpb_10809282": [
+    "Post-origination eligibility assurance by school"
+   ],
+   "cfpb_10741206": [
+    "Do Not Pay offset of federal payments",
+    "Belief loans discharged via settlement"
+   ],
+   "cfpb_11159582": [
+    "Police and FTC fraud reports submitted",
+    "FCRA violation asserted",
+    "Promissory note copy request"
+   ],
+   "cfpb_11024403": [
+    "Court injunction zero-interest basis",
+    "Screenshot evidence kept"
+   ],
+   "cfpb_10787456": [
+    "Staff hostility or rude treatment",
+    "Utah consumer law claim",
+    "Lawmakers and state lawsuit cited"
+   ],
+   "cfpb_10791740": [],
+   "cfpb_11205021": [
+    "Diploma withheld pending balance",
+    "Referral runaround between agencies"
+   ],
+   "cfpb_10837635": [
+    "Involuntary administrative forbearance",
+    "Forgiveness count at risk"
+   ],
+   "cfpb_10673568": [
+    "Borrower disability context",
+    "Relocation abroad affecting options"
+   ],
+   "cfpb_10830741": [
+    "Remedy demand: cancel loan"
+   ],
+   "cfpb_10842085": [],
+   "cfpb_10750225": [
+    "Time-barred zombie debt",
+    "Desire to contest loan agreement"
+   ],
+   "cfpb_10924983": [
+    "Loan originated with wrong borrower role"
+   ]
+  },
+  "recurring": [
+   "Court-order or injunction context (M4, M18, M29, M41, M45)",
+   "Requested remedy such as fee waiver, reimbursement, or cancellation (M9, M21, M47)",
+   "Loss of forgiveness or PSLF credit (M22, M31, M45, M48)",
+   "Asserted legal claim or statute (M36, M40, M42)",
+   "Class-wide settlement or regulator enforcement cited (M20, M36, M37, M39)",
+   "Contradictory or conflicting servicer statements (M5, M19, M22, M41)"
+  ]
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "dataset": "cfpb_sl",
+ "schema_version": "v2",
+ "question": "What happened? (The free-text box of a consumer complaint to the US Consumer Financial Protection Bureau. Every complaint here is about a student loan. The consumer describes the problem in their own words; the Bureau replaces names, dates and some amounts with XXXX before publishing.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine what problem the borrower experienced with their student loan, which party they hold responsible, what harm they say resulted, and whether they already tried to resolve it.",
+ "facets": [
+  {
+   "id": "issue_type",
+   "name": "Problem type",
+   "captures": "The kind of problem with the loan that the consumer says occurred, described as the failure itself, not its consequences or who caused it.",
+   "distinct_test": "If you can change the kind of failure without changing who is blamed or what harm followed, it is a different facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "payment_processing",
+     "definition": "Payments were not credited, misapplied, lost, or auto-debited incorrectly.",
+     "include": "Payment not posted, payment applied to the wrong balance or fee, duplicate or missing autopay withdrawals.",
+     "exclude": "Disputes about how much is owed because of interest or fees (balance_or_interest).",
+     "distinct_test": "(first starter in facet)"
+    },
+    {
+     "label": "balance_or_interest",
+     "definition": "The amount owed is wrong, or interest, capitalization, or fees were added incorrectly.",
+     "include": "Incorrect balance, unexpected capitalized interest, unexplained fees, miscalculated payoff amount.",
+     "exclude": "Disputes about whether a payment was received or applied (payment_processing).",
+     "nearest": [
+      "payment_processing"
+     ],
+     "distinct_test": "The dispute is about the amount owed rather than whether money paid was recorded."
+    },
+    {
+     "label": "program_eligibility_or_application",
+     "definition": "A request for an income-driven plan, forgiveness, discharge, consolidation, or similar program was denied, delayed, or mishandled.",
+     "include": "Rejected IDR or PSLF applications, lost forgiveness paperwork, wrong eligibility determinations.",
+     "exclude": "Problems with the balance or payments on an existing plan (balance_or_interest, payment_processing).",
+     "nearest": [
+      "balance_or_interest"
+     ],
+     "distinct_test": "The complaint concerns an application for a program rather than the amount owed or payments made."
+    },
+    {
+     "label": "account_status_or_records",
+     "definition": "The loan's status or records were wrong: transfers between servicers, lost files, or deferment, forbearance, or enrollment status misreported.",
+     "include": "Loan moved to a new servicer with errors, status recorded incorrectly, documents lost.",
+     "exclude": "Requests for a program that are denied or delayed (program_eligibility_or_application).",
+     "nearest": [
+      "program_eligibility_or_application"
+     ],
+     "distinct_test": "The problem is an error in the account's recorded status or history, not a decision on a request."
+    },
+    {
+     "label": "credit_reporting_or_collections",
+     "definition": "Negative credit reporting or collection or enforcement activity was taken against the borrower.",
+     "include": "Default reported to credit bureaus, collection calls, wage garnishment, tax offset.",
+     "exclude": "The underlying loan error that led to the default (the other starter values).",
+     "nearest": [
+      "account_status_or_records"
+     ],
+     "distinct_test": "The problem is third-party reporting or enforcement action taken against the borrower."
+    },
+    {
+     "label": "no_issue_stated",
+     "definition": "The text names no identifiable problem, such as 'don't know', 'none', or an unclear description.",
+     "include": "Empty or non-specific answers, or answers that only describe the consumer's general situation without a failure.",
+     "exclude": "Any answer naming a specific failure, however briefly.",
+     "nearest": [
+      "account_status_or_records"
+     ],
+     "distinct_test": "The text names no failure at all, as opposed to a failure of any kind."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Party held responsible",
+   "captures": "The organisation or entity the consumer says caused or is responsible for the problem.",
+   "distinct_test": "If you can change who is blamed without changing the kind of failure, it is a different facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "loan_servicer",
+     "definition": "The company that bills and manages the loan day to day.",
+     "include": "Named servicers such as Navient, Nelnet, Mohela, or Aidvantage, or 'my servicer' or 'the company'.",
+     "exclude": "The Department of Education acting itself (federal_department).",
+     "distinct_test": "(first starter in facet)"
+    },
+    {
+     "label": "federal_department",
+     "definition": "The US Department of Education, acting directly or as the federal loan owner.",
+     "include": "Explicit mention of the Department or federal government as the decision-maker.",
+     "exclude": "A servicer or contractor that acts on the Department's behalf (loan_servicer).",
+     "nearest": [
+      "loan_servicer"
+     ],
+     "distinct_test": "The blamed entity is the federal government itself, not the day-to-day manager of the loan."
+    },
+    {
+     "label": "collection_agency",
+     "definition": "A third-party debt collector pursuing the loan.",
+     "include": "Named collection agencies or unnamed 'collectors' contacting the borrower.",
+     "exclude": "The servicer's own collection department.",
+     "nearest": [
+      "loan_servicer",
+      "federal_department"
+     ],
+     "distinct_test": "The blamed party is an outside agency hired to collect, not the loan's own manager or the federal government."
+    },
+    {
+     "label": "credit_bureau",
+     "definition": "A consumer reporting agency that stored or reported the borrower's credit information.",
+     "include": "Equifax, Experian, TransUnion, or 'the credit bureaus'.",
+     "exclude": "The lender or collector that supplied the information.",
+     "nearest": [
+      "collection_agency"
+     ],
+     "distinct_test": "The blamed party stores or reports credit information rather than collecting the debt."
+    },
+    {
+     "label": "school",
+     "definition": "The college or university that enrolled the borrower.",
+     "include": "The school's financial aid office, registrar, or the institution itself.",
+     "exclude": "Federal or loan-company entities.",
+     "nearest": [
+      "federal_department"
+     ],
+     "distinct_test": "The blamed party is the educational institution rather than a federal or loan entity."
+    }
+   ]
+  },
+  {
+   "id": "consequence",
+   "name": "Consequence reported",
+   "captures": "The harm or effect on the borrower that the consumer says followed from the problem.",
+   "distinct_test": "If you can change the harm without changing the underlying failure, it is a different facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "financial_cost",
+     "definition": "The borrower lost money, paid extra interest or fees, or overpaid.",
+     "include": "Extra interest, fees, overpayments, higher total cost.",
+     "exclude": "Involuntary seizure of money or property (wage_or_asset_seizure).",
+     "distinct_test": "(first starter in facet)"
+    },
+    {
+     "label": "credit_damage",
+     "definition": "The borrower's credit record or score was harmed.",
+     "include": "Lowered credit score, negative marks, difficulty obtaining credit.",
+     "exclude": "Money lost or owed (financial_cost).",
+     "nearest": [
+      "financial_cost"
+     ],
+     "distinct_test": "The harm is to the credit record rather than to money paid or owed."
+    },
+    {
+     "label": "wage_or_asset_seizure",
+     "definition": "Money or property was taken from the borrower through enforcement.",
+     "include": "Wage garnishment, tax refund offset, bank levy.",
+     "exclude": "Voluntary payments or accrued interest (financial_cost).",
+     "nearest": [
+      "financial_cost"
+     ],
+     "distinct_test": "The harm is an involuntary taking by enforcement rather than a cost that accrued."
+    },
+    {
+     "label": "time_and_distress",
+     "definition": "The borrower lost time or suffered emotional or practical strain.",
+     "include": "Hours spent on calls, repeated contact, stress, anxiety, disrupted life plans.",
+     "exclude": "Any monetary or credit harm.",
+     "nearest": [
+      "financial_cost"
+     ],
+     "distinct_test": "The harm is non-monetary effort or emotional burden."
+    },
+    {
+     "label": "no_consequence_stated",
+     "definition": "The text describes no effect on the borrower.",
+     "include": "Problem described with no stated result, or only a question asked.",
+     "exclude": "Any stated effect, however small.",
+     "nearest": [
+      "financial_cost"
+     ],
+     "distinct_test": "The text states no consequence at all."
+    }
+   ]
+  },
+  {
+   "id": "prior_contact",
+   "name": "Prior attempts to resolve",
+   "captures": "Whether and how the consumer already tried to resolve the problem with someone before complaining.",
+   "distinct_test": "If you can change the attempt made without changing the problem or the harm, it is a different facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "contacted_company_unresolved",
+     "definition": "The consumer contacted a company about the problem and it remained unresolved or got a wrong answer.",
+     "include": "Calls or letters to servicer that produced no fix or a wrong answer.",
+     "exclude": "Contact that fixed the problem (resolved_after_contact).",
+     "distinct_test": "(first starter in facet)"
+    },
+    {
+     "label": "no_contact_stated",
+     "definition": "The text mentions no attempt to resolve the problem.",
+     "include": "No mention of contacting anyone.",
+     "exclude": "Any described attempt to contact an organisation.",
+     "nearest": [
+      "contacted_company_unresolved"
+     ],
+     "distinct_test": "The text describes no attempt at all to resolve the matter."
+    },
+    {
+     "label": "resolved_after_contact",
+     "definition": "The consumer contacted an organisation and the problem was corrected.",
+     "include": "Contact that led to a correction or refund.",
+     "exclude": "Contact that failed (contacted_company_unresolved).",
+     "nearest": [
+      "contacted_company_unresolved"
+     ],
+     "distinct_test": "The contact succeeded in correcting the problem."
+    },
+    {
+     "label": "escalated_to_oversight",
+     "definition": "The consumer took the matter to a government or oversight body.",
+     "include": "Complaints to a state attorney general, the Department of Education ombudsman, or a consumer agency.",
+     "exclude": "Contacts only with the company itself.",
+     "nearest": [
+      "contacted_company_unresolved"
+     ],
+     "distinct_test": "The attempt went to a government or oversight body rather than the company."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "issue_to_party",
+   "from": "issue_type",
+   "to": "responsible_party",
+   "name": "is attributed to",
+   "meaning": "Which party the consumer blames for a given kind of problem."
+  },
+  {
+   "id": "issue_to_consequence",
+   "from": "issue_type",
+   "to": "consequence",
+   "name": "leads to",
+   "meaning": "Which harm the consumer ties to a given kind of problem."
+  },
+  {
+   "id": "prior_contact_to_consequence",
+   "from": "prior_contact",
+   "to": "consequence",
+   "name": "compounds",
+   "meaning": "Whether unsuccessful earlier attempts to resolve the problem are linked to the harm the consumer reports."
+  }
+ ],
+ "statement_rule": "One statement is one distinct problem, blamed party, consequence, or resolution attempt the consumer reports, so an answer describing two separate problems or two harms yields two statements. An answer naming no failure, such as 'don't know' or 'none', yields one statement carrying the no_issue_stated value.",
+ "replicate": 1
+}

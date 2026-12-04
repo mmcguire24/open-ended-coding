@@ -1,0 +1,212 @@
+{
+ "dataset": "cfpb_sl",
+ "schema_version": "v2",
+ "question": "What happened? (The free-text box of a consumer complaint to the US Consumer Financial Protection Bureau. Every complaint here is about a student loan. The consumer describes the problem in their own words; the Bureau replaces names, dates and some amounts with XXXX before publishing.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify what specific problem the student loan borrower says occurred with their loan, who they say caused or handled it, and what effects it had on them.",
+ "facets": [
+  {
+   "id": "problem_type",
+   "name": "Type of problem",
+   "captures": "The kind of event or failure the borrower reports happened with the loan.",
+   "distinct_test": "If you can change the kind of failure without changing who is blamed or what harm resulted, it belongs to this facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "payment_processing_error",
+     "definition": "A payment the borrower made was not credited, was misapplied, reversed, or processed incorrectly.",
+     "include": "Payment not posted, payment applied to the wrong part of the balance, double charge, payment reversed.",
+     "exclude": "Disputes about the total amount owed rather than how a payment was handled."
+    },
+    {
+     "label": "balance_or_billing_error",
+     "definition": "The amount owed, interest, or fees are wrong or unexplained.",
+     "include": "Incorrect balance, unexplained capitalized interest, fees charged in error, wrong monthly bill.",
+     "exclude": "A payment that was recorded wrongly (payment_processing_error).",
+     "nearest": [
+      "payment_processing_error"
+     ],
+     "distinct_test": "Is the wrong thing the amount owed rather than how a payment was handled?"
+    },
+    {
+     "label": "plan_or_eligibility_problem",
+     "definition": "The borrower was denied, wrongly placed in, or moved out of a repayment plan, forbearance, or deferment.",
+     "include": "Income-driven plan application denied, plan changed without notice, forbearance refused or ended.",
+     "exclude": "A claim for loan cancellation or forgiveness (forgiveness_or_discharge_denial).",
+     "nearest": [
+      "balance_or_billing_error"
+     ],
+     "distinct_test": "Is the complaint about the terms of repayment rather than the amount owed?"
+    },
+    {
+     "label": "forgiveness_or_discharge_denial",
+     "definition": "A request to cancel all or part of the loan (forgiveness, PSLF, disability or school-closure discharge) was rejected, delayed, or not processed.",
+     "include": "PSLF count rejected, disability discharge denied, forgiveness application lost.",
+     "exclude": "Changes to monthly payment terms (plan_or_eligibility_problem).",
+     "nearest": [
+      "plan_or_eligibility_problem"
+     ],
+     "distinct_test": "Is the borrower seeking cancellation of debt rather than a change to payment terms?"
+    },
+    {
+     "label": "collections_or_default",
+     "definition": "Enforcement action was taken, or the loan was reported as defaulted, because of alleged nonpayment.",
+     "include": "Account sent to collections, wage garnishment, tax refund offset, default status reported.",
+     "exclude": "Default caused by the borrower's own unpaid balance with no complaint about enforcement is still included only if the complaint is about the enforcement.",
+     "nearest": [
+      "forgiveness_or_discharge_denial",
+      "balance_or_billing_error"
+     ],
+     "distinct_test": "Is the event enforcement action taken for nonpayment?"
+    },
+    {
+     "label": "no_problem_described",
+     "definition": "The text describes no problem, or says the borrower does not know or has nothing to report.",
+     "include": "Blank text, 'don't know', 'none', text that only gives account background with no event.",
+     "exclude": "Any text that describes an event, however vague.",
+     "nearest": [
+      "collections_or_default"
+     ],
+     "distinct_test": "Does the text describe no event at all?"
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Party blamed or involved",
+   "captures": "The organization or person the borrower says caused, handled, or failed to fix the problem.",
+   "distinct_test": "If you change the named organization while the described failure stays the same, the change is in this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "loan_servicer",
+     "definition": "The company contracted to manage billing and payments for the loan.",
+     "include": "Named servicer, 'my loan company', the company that sends bills.",
+     "exclude": "The federal Department of Education itself."
+    },
+    {
+     "label": "department_of_education",
+     "definition": "The federal agency that owns or oversees the loan, or its direct programs.",
+     "include": "ED, Federal Student Aid, the Department, the Treasury offset program run for ED.",
+     "exclude": "Private servicers acting on ED's behalf (loan_servicer).",
+     "nearest": [
+      "loan_servicer"
+     ],
+     "distinct_test": "Is the actor the federal agency rather than the contracted servicer?"
+    },
+    {
+     "label": "collection_agency",
+     "definition": "A third-party debt collector hired to recover the loan.",
+     "include": "Named collection firm, debt buyer.",
+     "exclude": "The servicer collecting its own account.",
+     "nearest": [
+      "loan_servicer"
+     ],
+     "distinct_test": "Is the actor a debt collector separate from the servicer?"
+    },
+    {
+     "label": "school",
+     "definition": "The college or training program that the loan financed.",
+     "include": "The school's financial aid office, school that closed or misreported enrollment.",
+     "exclude": "Federal or servicer actors.",
+     "nearest": [
+      "department_of_education"
+     ],
+     "distinct_test": "Is the actor the institution the borrower attended?"
+    }
+   ]
+  },
+  {
+   "id": "reported_harm",
+   "name": "Reported harm",
+   "captures": "The effect the borrower says the problem had on their finances, credit, or circumstances.",
+   "distinct_test": "If you change the effect while the failure and the party stay the same, the change is in this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "credit_damage",
+     "definition": "Credit score or report harmed, or a negative mark appeared.",
+     "include": "Late payment reported, credit score dropped, account listed as delinquent.",
+     "exclude": "Money taken or owed directly."
+    },
+    {
+     "label": "extra_money_owed",
+     "definition": "The borrower has to pay more than they believe they owe.",
+     "include": "Added interest, fees, inflated balance.",
+     "exclude": "Money already taken from the borrower (lost_money)."
+    },
+    {
+     "label": "lost_money",
+     "definition": "Money was taken or withheld from the borrower.",
+     "include": "Garnished wages, offset tax refund, payment lost.",
+     "exclude": "Future or added amounts owed (extra_money_owed)."
+    },
+    {
+     "label": "time_and_stress",
+     "definition": "The borrower reports lost time, repeated calls, or emotional strain without a stated financial loss.",
+     "include": "Hours on hold, repeated attempts, stress or anxiety.",
+     "exclude": "Any financial or credit effect."
+    }
+   ]
+  },
+  {
+   "id": "borrower_response",
+   "name": "Borrower's prior steps",
+   "captures": "What the borrower already did about the problem before writing the complaint.",
+   "distinct_test": "If you change what the borrower did in response while the failure itself stays the same, the change is in this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "phone_contact",
+     "definition": "The borrower called the company or agency about the problem.",
+     "include": "Called servicer, waited on hold, spoke to representative."
+    },
+    {
+     "label": "written_dispute",
+     "definition": "The borrower disputed the problem in writing.",
+     "include": "Sent a letter, emailed, submitted a written dispute.",
+     "exclude": "Phone calls only (phone_contact).",
+     "nearest": [
+      "phone_contact"
+     ],
+     "distinct_test": "Did the borrower dispute the issue in writing rather than by phone?"
+    },
+    {
+     "label": "prior_complaint_filed",
+     "definition": "The borrower already filed a complaint with another agency or body.",
+     "include": "Complaint to state regulator, ombudsman, or Bureau before this one.",
+     "exclude": "Direct contact with the company only.",
+     "nearest": [
+      "written_dispute"
+     ],
+     "distinct_test": "Was a formal complaint filed with a third-party body?"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "party_causes_problem",
+   "from": "responsible_party",
+   "to": "problem_type",
+   "name": "is named as cause of",
+   "meaning": "The borrower attributes the problem to this organization."
+  },
+  {
+   "id": "problem_causes_harm",
+   "from": "problem_type",
+   "to": "reported_harm",
+   "name": "leads to",
+   "meaning": "This kind of problem produces this reported harm."
+  },
+  {
+   "id": "problem_prompts_response",
+   "from": "problem_type",
+   "to": "borrower_response",
+   "name": "prompts",
+   "meaning": "This kind of problem leads the borrower to take this step."
+  }
+ ],
+ "statement_rule": "One statement is one distinct problem, event, or effect that the borrower reports. An answer describing two separate failures, or a failure plus its harm, yields separate statements per facet; repeated restatements of the same event count once.",
+ "replicate": 2
+}

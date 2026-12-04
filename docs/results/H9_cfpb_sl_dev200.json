@@ -1,0 +1,2494 @@
+{
+ "dataset": "cfpb_sl",
+ "run": 1,
+ "answers": 200,
+ "schema": {
+  "dataset": "cfpb_sl",
+  "schema_version": "v2",
+  "question": "What happened? (The free-text box of a consumer complaint to the US Consumer Financial Protection Bureau. Every complaint here is about a student loan. The consumer describes the problem in their own words; the Bureau replaces names, dates and some amounts with XXXX before publishing.)",
+  "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+  "intent": "Determine what problem the borrower experienced with their student loan, which party they hold responsible, what harm they say resulted, and whether they already tried to resolve it.",
+  "facets": [
+   {
+    "id": "issue_type",
+    "name": "Problem type",
+    "captures": "The kind of problem with the loan that the consumer says occurred, described as the failure itself, not its consequences or who caused it.",
+    "distinct_test": "If you can change the kind of failure without changing who is blamed or what harm followed, it is a different facet.",
+    "cardinality": "one",
+    "starter_values": [
+     {
+      "label": "payment_processing",
+      "definition": "Payments were not credited, misapplied, lost, or auto-debited incorrectly.",
+      "include": "Payment not posted, payment applied to the wrong balance or fee, duplicate or missing autopay withdrawals.",
+      "exclude": "Disputes about how much is owed because of interest or fees (balance_or_interest).",
+      "distinct_test": "(first starter in facet)"
+     },
+     {
+      "label": "balance_or_interest",
+      "definition": "The amount owed is wrong, or interest, capitalization, or fees were added incorrectly.",
+      "include": "Incorrect balance, unexpected capitalized interest, unexplained fees, miscalculated payoff amount.",
+      "exclude": "Disputes about whether a payment was received or applied (payment_processing).",
+      "nearest": [
+       "payment_processing"
+      ],
+      "distinct_test": "The dispute is about the amount owed rather than whether money paid was recorded."
+     },
+     {
+      "label": "program_eligibility_or_application",
+      "definition": "A request for an income-driven plan, forgiveness, discharge, consolidation, or similar program was denied, delayed, or mishandled.",
+      "include": "Rejected IDR or PSLF applications, lost forgiveness paperwork, wrong eligibility determinations.",
+      "exclude": "Problems with the balance or payments on an existing plan (balance_or_interest, payment_processing).",
+      "nearest": [
+       "balance_or_interest"
+      ],
+      "distinct_test": "The complaint concerns an application for a program rather than the amount owed or payments made."
+     },
+     {
+      "label": "account_status_or_records",
+      "definition": "The loan's status or records were wrong: transfers between servicers, lost files, or deferment, forbearance, or enrollment status misreported.",
+      "include": "Loan moved to a new servicer with errors, status recorded incorrectly, documents lost.",
+      "exclude": "Requests for a program that are denied or delayed (program_eligibility_or_application).",
+      "nearest": [
+       "program_eligibility_or_application"
+      ],
+      "distinct_test": "The problem is an error in the account's recorded status or history, not a decision on a request."
+     },
+     {
+      "label": "credit_reporting_or_collections",
+      "definition": "Negative credit reporting or collection or enforcement activity was taken against the borrower.",
+      "include": "Default reported to credit bureaus, collection calls, wage garnishment, tax offset.",
+      "exclude": "The underlying loan error that led to the default (the other starter values).",
+      "nearest": [
+       "account_status_or_records"
+      ],
+      "distinct_test": "The problem is third-party reporting or enforcement action taken against the borrower."
+     },
+     {
+      "label": "no_issue_stated",
+      "definition": "The text names no identifiable problem, such as 'don't know', 'none', or an unclear description.",
+      "include": "Empty or non-specific answers, or answers that only describe the consumer's general situation without a failure.",
+      "exclude": "Any answer naming a specific failure, however briefly.",
+      "nearest": [
+       "account_status_or_records"
+      ],
+      "distinct_test": "The text names no failure at all, as opposed to a failure of any kind."
+     }
+    ]
+   },
+   {
+    "id": "responsible_party",
+    "name": "Party held responsible",
+    "captures": "The organisation or entity the consumer says caused or is responsible for the problem.",
+    "distinct_test": "If you can change who is blamed without changing the kind of failure, it is a different facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "loan_servicer",
+      "definition": "The company that bills and manages the loan day to day.",
+      "include": "Named servicers such as Navient, Nelnet, Mohela, or Aidvantage, or 'my servicer' or 'the company'.",
+      "exclude": "The Department of Education acting itself (federal_department).",
+      "distinct_test": "(first starter in facet)"
+     },
+     {
+      "label": "federal_department",
+      "definition": "The US Department of Education, acting directly or as the federal loan owner.",
+      "include": "Explicit mention of the Department or federal government as the decision-maker.",
+      "exclude": "A servicer or contractor that acts on the Department's behalf (loan_servicer).",
+      "nearest": [
+       "loan_servicer"
+      ],
+      "distinct_test": "The blamed entity is the federal government itself, not the day-to-day manager of the loan."
+     },
+     {
+      "label": "collection_agency",
+      "definition": "A third-party debt collector pursuing the loan.",
+      "include": "Named collection agencies or unnamed 'collectors' contacting the borrower.",
+      "exclude": "The servicer's own collection department.",
+      "nearest": [
+       "loan_servicer",
+       "federal_department"
+      ],
+      "distinct_test": "The blamed party is an outside agency hired to collect, not the loan's own manager or the federal government."
+     },
+     {
+      "label": "credit_bureau",
+      "definition": "A consumer reporting agency that stored or reported the borrower's credit information.",
+      "include": "Equifax, Experian, TransUnion, or 'the credit bureaus'.",
+      "exclude": "The lender or collector that supplied the information.",
+      "nearest": [
+       "collection_agency"
+      ],
+      "distinct_test": "The blamed party stores or reports credit information rather than collecting the debt."
+     },
+     {
+      "label": "school",
+      "definition": "The college or university that enrolled the borrower.",
+      "include": "The school's financial aid office, registrar, or the institution itself.",
+      "exclude": "Federal or loan-company entities.",
+      "nearest": [
+       "federal_department"
+      ],
+      "distinct_test": "The blamed party is the educational institution rather than a federal or loan entity."
+     }
+    ]
+   },
+   {
+    "id": "consequence",
+    "name": "Consequence reported",
+    "captures": "The harm or effect on the borrower that the consumer says followed from the problem.",
+    "distinct_test": "If you can change the harm without changing the underlying failure, it is a different facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "financial_cost",
+      "definition": "The borrower lost money, paid extra interest or fees, or overpaid.",
+      "include": "Extra interest, fees, overpayments, higher total cost.",
+      "exclude": "Involuntary seizure of money or property (wage_or_asset_seizure).",
+      "distinct_test": "(first starter in facet)"
+     },
+     {
+      "label": "credit_damage",
+      "definition": "The borrower's credit record or score was harmed.",
+      "include": "Lowered credit score, negative marks, difficulty obtaining credit.",
+      "exclude": "Money lost or owed (financial_cost).",
+      "nearest": [
+       "financial_cost"
+      ],
+      "distinct_test": "The harm is to the credit record rather than to money paid or owed."
+     },
+     {
+      "label": "wage_or_asset_seizure",
+      "definition": "Money or property was taken from the borrower through enforcement.",
+      "include": "Wage garnishment, tax refund offset, bank levy.",
+      "exclude": "Voluntary payments or accrued interest (financial_cost).",
+      "nearest": [
+       "financial_cost"
+      ],
+      "distinct_test": "The harm is an involuntary taking by enforcement rather than a cost that accrued."
+     },
+     {
+      "label": "time_and_distress",
+      "definition": "The borrower lost time or suffered emotional or practical strain.",
+      "include": "Hours spent on calls, repeated contact, stress, anxiety, disrupted life plans.",
+      "exclude": "Any monetary or credit harm.",
+      "nearest": [
+       "financial_cost"
+      ],
+      "distinct_test": "The harm is non-monetary effort or emotional burden."
+     },
+     {
+      "label": "no_consequence_stated",
+      "definition": "The text describes no effect on the borrower.",
+      "include": "Problem described with no stated result, or only a question asked.",
+      "exclude": "Any stated effect, however small.",
+      "nearest": [
+       "financial_cost"
+      ],
+      "distinct_test": "The text states no consequence at all."
+     }
+    ]
+   },
+   {
+    "id": "prior_contact",
+    "name": "Prior attempts to resolve",
+    "captures": "Whether and how the consumer already tried to resolve the problem with someone before complaining.",
+    "distinct_test": "If you can change the attempt made without changing the problem or the harm, it is a different facet.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "contacted_company_unresolved",
+      "definition": "The consumer contacted a company about the problem and it remained unresolved or got a wrong answer.",
+      "include": "Calls or letters to servicer that produced no fix or a wrong answer.",
+      "exclude": "Contact that fixed the problem (resolved_after_contact).",
+      "distinct_test": "(first starter in facet)"
+     },
+     {
+      "label": "no_contact_stated",
+      "definition": "The text mentions no attempt to resolve the problem.",
+      "include": "No mention of contacting anyone.",
+      "exclude": "Any described attempt to contact an organisation.",
+      "nearest": [
+       "contacted_company_unresolved"
+      ],
+      "distinct_test": "The text describes no attempt at all to resolve the matter."
+     },
+     {
+      "label": "resolved_after_contact",
+      "definition": "The consumer contacted an organisation and the problem was corrected.",
+      "include": "Contact that led to a correction or refund.",
+      "exclude": "Contact that failed (contacted_company_unresolved).",
+      "nearest": [
+       "contacted_company_unresolved"
+      ],
+      "distinct_test": "The contact succeeded in correcting the problem."
+     },
+     {
+      "label": "escalated_to_oversight",
+      "definition": "The consumer took the matter to a government or oversight body.",
+      "include": "Complaints to a state attorney general, the Department of Education ombudsman, or a consumer agency.",
+      "exclude": "Contacts only with the company itself.",
+      "nearest": [
+       "contacted_company_unresolved"
+      ],
+      "distinct_test": "The attempt went to a government or oversight body rather than the company."
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "issue_to_party",
+    "from": "issue_type",
+    "to": "responsible_party",
+    "name": "is attributed to",
+    "meaning": "Which party the consumer blames for a given kind of problem."
+   },
+   {
+    "id": "issue_to_consequence",
+    "from": "issue_type",
+    "to": "consequence",
+    "name": "leads to",
+    "meaning": "Which harm the consumer ties to a given kind of problem."
+   },
+   {
+    "id": "prior_contact_to_consequence",
+    "from": "prior_contact",
+    "to": "consequence",
+    "name": "compounds",
+    "meaning": "Whether unsuccessful earlier attempts to resolve the problem are linked to the harm the consumer reports."
+   }
+  ],
+  "statement_rule": "One statement is one distinct problem, blamed party, consequence, or resolution attempt the consumer reports, so an answer describing two separate problems or two harms yields two statements. An answer naming no failure, such as 'don't know' or 'none', yields one statement carrying the no_issue_stated value.",
+  "replicate": 1
+ },
+ "vocab": {
+  "issue_type": [
+   {
+    "id": "issue_type:T001",
+    "label": "payment_processing",
+    "definition": "Payments were not credited, misapplied, lost, or auto-debited incorrectly.",
+    "include": "Payment not posted, payment applied to the wrong balance or fee, duplicate or missing autopay withdrawals.",
+    "exclude": "Disputes about how much is owed because of interest or fees (balance_or_interest).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "(first starter in facet)"
+   },
+   {
+    "id": "issue_type:T002",
+    "label": "balance_or_interest",
+    "definition": "The amount owed is wrong, or interest, capitalization, or fees were added incorrectly.",
+    "include": "Incorrect balance, unexpected capitalized interest, unexplained fees, miscalculated payoff amount.",
+    "exclude": "Disputes about whether a payment was received or applied (payment_processing).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The dispute is about the amount owed rather than whether money paid was recorded."
+   },
+   {
+    "id": "issue_type:T003",
+    "label": "program_eligibility_or_application",
+    "definition": "A request for an income-driven plan, forgiveness, discharge, consolidation, or similar program was denied, delayed, or mishandled.",
+    "include": "Rejected IDR or PSLF applications, lost forgiveness paperwork, wrong eligibility determinations.",
+    "exclude": "Problems with the balance or payments on an existing plan (balance_or_interest, payment_processing).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "The complaint concerns an application for a program rather than the amount owed or payments made."
+   },
+   {
+    "id": "issue_type:T004",
+    "label": "account_status_or_records",
+    "definition": "The loan's status or records were wrong: transfers between servicers, lost files, or deferment, forbearance, or enrollment status misreported.",
+    "include": "Loan moved to a new servicer with errors, status recorded incorrectly, documents lost.",
+    "exclude": "Requests for a program that are denied or delayed (program_eligibility_or_application).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "The problem is an error in the account's recorded status or history, not a decision on a request."
+   },
+   {
+    "id": "issue_type:T005",
+    "label": "credit_reporting_or_collections",
+    "definition": "Negative credit reporting or collection or enforcement activity was taken against the borrower.",
+    "include": "Default reported to credit bureaus, collection calls, wage garnishment, tax offset.",
+    "exclude": "The underlying loan error that led to the default (the other starter values).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T004"
+    ],
+    "distinct_test": "The problem is third-party reporting or enforcement action taken against the borrower."
+   },
+   {
+    "id": "issue_type:T006",
+    "label": "no_issue_stated",
+    "definition": "The text names no identifiable problem, such as 'don't know', 'none', or an unclear description.",
+    "include": "Empty or non-specific answers, or answers that only describe the consumer's general situation without a failure.",
+    "exclude": "Any answer naming a specific failure, however briefly.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T004"
+    ],
+    "distinct_test": "The text names no failure at all, as opposed to a failure of any kind."
+   },
+   {
+    "id": "issue_type:T007",
+    "label": "unauthorized_use_of_payment_or_personal_data",
+    "definition": "The servicer's handling of the borrower's personal or payment information during a payment led to unauthorized transactions or exposure of the borrower's data.",
+    "include": "Servicer representative requests SSN, card number, or bank details during a payment, followed by unauthorized charges or alleged data breach.",
+    "exclude": "Errors in how a loan payment was credited or applied (payment_processing); scam solicitations from non-servicer companies (NEW2).",
+    "status": "provisional",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T001",
+     "T004"
+    ],
+    "distinct_test": "Is the failure the unauthorized use or exposure of the borrower's money or data, rather than how a loan payment was credited or how account records were kept?"
+   },
+   {
+    "id": "issue_type:T008",
+    "label": "third_party_loan_relief_scam",
+    "definition": "A non-servicer company contacted the borrower and falsely presented itself as a provider of student loan forgiveness or assistance, deceiving the borrower.",
+    "include": "Unsolicited call from a company claiming to offer loan forgiveness or repayment help that the borrower later learns was a scam.",
+    "exclude": "A servicer's mishandling of the borrower's own program application (program_eligibility_or_application); a debt collector pursuing the loan (credit_reporting_or_collections).",
+    "status": "provisional",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Is the failure a deceptive third party posing as a loan assistance provider, rather than the servicer mishandling the borrower's own application?"
+   },
+   {
+    "id": "issue_type:T009",
+    "label": "school_misrepresentation_at_origination",
+    "definition": "The school or its representatives misled the borrower when enrolling or borrowing, such as about job outcomes or the value of the education, or pressured the borrower into taking the loan.",
+    "include": "Promised job placement that did not happen; pressure to borrow; misrepresented program quality or value at enrollment.",
+    "exclude": "A non-servicer company falsely offering forgiveness (T008); a servicer mishandling a program request (program_eligibility_or_application, T003).",
+    "status": "active",
+    "introduced_by": "004_encode",
+    "nearest": [
+     "T008",
+     "T003"
+    ],
+    "distinct_test": "Is the deception by the school at enrollment about the education or borrowing decision, rather than a later relief offer from an outside company or a servicer's handling of an application?"
+   },
+   {
+    "id": "issue_type:T010",
+    "label": "servicer_communication_conduct",
+    "definition": "The servicer repeatedly contacted the borrower through channels the borrower asked to avoid, or ignored the borrower's communication preferences or hardship requests, creating pressure without a balance error or enforcement action.",
+    "include": "Pressure to phone the servicer despite stated hardship or preference for email or mail; ignored written requests; repeated letters urging enrollment in plans.",
+    "exclude": "Collection calls or enforcement by a third-party collector (credit_reporting_or_collections, T005); disputes about the amount owed (balance_or_interest, T002).",
+    "status": "active",
+    "introduced_by": "004_encode",
+    "nearest": [
+     "T005",
+     "T004"
+    ],
+    "distinct_test": "Is the complaint about how the servicer communicates with and responds to the borrower's requests, rather than about a loan record, a collection or enforcement action, or the balance?"
+   },
+   {
+    "id": "issue_type:T011",
+    "label": "fraudulent_account_opened",
+    "definition": "A company opened credit or loan accounts in the borrower's name without authorization, so the borrower's report shows accounts they never opened.",
+    "include": "Accounts opened in the borrower's name without their request; new tradelines appearing on the borrower's credit report that they did not authorize.",
+    "exclude": "Misuse of payment data during a loan payment (unauthorized_use_of_payment_or_personal_data); wrong status or records on an existing loan (account_status_or_records).",
+    "status": "active",
+    "introduced_by": "006_encode",
+    "nearest": [
+     "T007",
+     "T004"
+    ],
+    "distinct_test": "If the failure creates new accounts the borrower never opened, it is NEW1; if it misuses payment data during a payment, it is T007; if it misstates an existing loan's status, it is T004."
+   },
+   {
+    "id": "issue_type:T012",
+    "label": "servicer_unreachable_or_unresponsive",
+    "definition": "The servicer fails to answer or act on the borrower's own inquiries: calls are dropped or held for long periods, callback requests are never returned, and emails or written requests go unanswered.",
+    "include": "Long hold times or dropped calls when the borrower phones the servicer; callback requests never answered; emails or written inquiries with no response.",
+    "exclude": "The servicer contacting the borrower through unwanted channels or ignoring stated communication preferences (issue_type:T010); errors in the program application or account record itself (issue_type:T003, issue_type:T004).",
+    "status": "active",
+    "introduced_by": "007_encode",
+    "nearest": [
+     "T010",
+     "T003"
+    ],
+    "distinct_test": "T010: the servicer initiates unwanted contact. NEW1: the borrower initiates contact and the servicer fails to respond."
+   },
+   {
+    "id": "issue_type:T013",
+    "label": "unsolicited_outreach_requesting_personal_data",
+    "definition": "An unsolicited email or message that claims to come from a student loan entity (a servicer or the Department of Education) and asks the borrower for private information such as a phone number or personal data, with no payment transaction and no forgiveness offer involved.",
+    "include": "Spam or spoofed messages purporting to be from the Department of Education or a servicer that request personal information or a phone number.",
+    "exclude": "A servicer request made during a payment, followed by unauthorized charges (issue_type:T007); a non-servicer company offering forgiveness or relief (issue_type:T008).",
+    "status": "provisional",
+    "introduced_by": "007_encode",
+    "nearest": [
+     "T007",
+     "T008"
+    ],
+    "distinct_test": "T007 requires a payment transaction followed by unauthorized charges; T008 requires a claimed forgiveness or repayment-help offer; NEW2 is an unsolicited data request with neither."
+   },
+   {
+    "id": "issue_type:T014",
+    "label": "no_advance_delinquency_notice",
+    "definition": "The servicer reported or treated the loan as delinquent without first sending the borrower the required advance notice, so the borrower learned of the past-due status only after harm such as a credit hit.",
+    "include": "Borrower says they received no calls, emails, or letters about a past-due amount before the servicer reported it or the credit score dropped; servicer's claimed earlier attempt to reach the borrower is disputed.",
+    "exclude": "Excessive contact or contact through unwanted channels (issue_type:T010); servicer failing to answer the borrower's own inquiries (issue_type:T012); credit reporting itself without a notice complaint (issue_type:T005).",
+    "status": "active",
+    "introduced_by": "010_encode",
+    "nearest": [
+     "T010",
+     "T012",
+     "T005"
+    ],
+    "distinct_test": "Is the complaint that the servicer failed to send a required notice before adverse action (NEW1), as opposed to contacting the borrower too often through unwanted channels (T010) or not answering the borrower's own inquiries (T012)?"
+   },
+   {
+    "id": "issue_type:T015",
+    "label": "lender_predatory_origination",
+    "definition": "The lender or loan company marketed, made, or arranged private loans to the borrower in a predatory or deceptive way at origination, such as through partnerships with for-profit schools.",
+    "include": "Private loans made through lender-school deal packages that the borrower says were predatory or deceptive; lender accused of scamming borrowers into taking loans.",
+    "exclude": "Misleading conduct by the school or its representatives (issue_type:T009); a servicer's mishandling of a program request (issue_type:T003).",
+    "status": "active",
+    "introduced_by": "013_encode",
+    "nearest": [
+     "T009",
+     "T008"
+    ],
+    "distinct_test": "Is the party that deceived the borrower at loan origination the lender or loan company (new value) rather than the school or its representatives (T009) or a non-servicer relief company (T008)?"
+   },
+   {
+    "id": "issue_type:T016",
+    "label": "communications_not_accessible",
+    "definition": "The servicer changed its written communications, statements, or web pages so that they cannot be read by a borrower with a visual impairment, for example because of low colour contrast, so the borrower cannot read amounts due, due dates, or button actions.",
+    "include": "Statements or notices with text too faint to read; colour-contrast or formatting changes that fail accessibility standards; borrower with a vision disability unable to read statements or buttons.",
+    "exclude": "Sending too many messages or using a channel the borrower asked to avoid (issue_type:T010); failing to answer the borrower's own inquiries (issue_type:T012); wrong status or records on the account (issue_type:T004).",
+    "status": "provisional",
+    "introduced_by": "014_encode",
+    "nearest": [
+     "T010",
+     "T012"
+    ],
+    "distinct_test": "Ask whether the failure is that the communication is unreadable as designed, not that it is too frequent or sent through the wrong channel (T010) or left unanswered (T012)."
+   },
+   {
+    "id": "issue_type:T017",
+    "label": "servicer_misadvice_into_forbearance",
+    "definition": "The servicer told the borrower that forbearance was the only available option and pressed them to enter it, and the borrower says this misadvice led to an extended forbearance period.",
+    "include": "Servicer staff say no alternatives exist and push a borrower into forbearance; the borrower later says the advice was misleading or manipulative.",
+    "exclude": "Forbearance status recorded wrongly (issue_type:T004); pressure through contact channels (issue_type:T010); a program request denied or mishandled (issue_type:T003).",
+    "status": "active",
+    "introduced_by": "016_encode",
+    "nearest": [
+     "T004",
+     "T010",
+     "T003"
+    ],
+    "distinct_test": "Ask whether the failure is the servicer's advice about options that led the borrower to accept forbearance. T004 is a record error, T010 concerns contact frequency or channel, and T003 is a failed application."
+   },
+   {
+    "id": "issue_type:T018",
+    "label": "hardship_payment_postponement_refused",
+    "definition": "The servicer refused the borrower's request to postpone a payment or spread a shortfall over later months, and required the full amount by the due date.",
+    "include": "Borrower asks for more time or a catch-up arrangement because of financial difficulty, and the servicer declines and insists on full payment with late fees.",
+    "exclude": "Ignoring hardship or contact-preference requests through channels the borrower asked to avoid (issue_type:T010); denying a formal income-driven, hardship, or forgiveness application (issue_type:T003); a payment not credited or auto-debited incorrectly (issue_type:T001).",
+    "status": "provisional",
+    "introduced_by": "019_encode",
+    "nearest": [
+     "T010",
+     "T003",
+     "T001"
+    ],
+    "distinct_test": "Did the servicer refuse a payment-timing or catch-up accommodation the borrower requested (NEW1), as opposed to ignoring contact preferences (T010), denying a formal program application (T003), or mishandling a payment already made (T001)?"
+   }
+  ],
+  "responsible_party": [
+   {
+    "id": "responsible_party:T001",
+    "label": "loan_servicer",
+    "definition": "The company that bills and manages the loan day to day.",
+    "include": "Named servicers such as Navient, Nelnet, Mohela, or Aidvantage, or 'my servicer' or 'the company'.",
+    "exclude": "The Department of Education acting itself (federal_department).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "(first starter in facet)"
+   },
+   {
+    "id": "responsible_party:T002",
+    "label": "federal_department",
+    "definition": "The US Department of Education, acting directly or as the federal loan owner.",
+    "include": "Explicit mention of the Department or federal government as the decision-maker.",
+    "exclude": "A servicer or contractor that acts on the Department's behalf (loan_servicer).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The blamed entity is the federal government itself, not the day-to-day manager of the loan."
+   },
+   {
+    "id": "responsible_party:T003",
+    "label": "collection_agency",
+    "definition": "A third-party debt collector pursuing the loan.",
+    "include": "Named collection agencies or unnamed 'collectors' contacting the borrower.",
+    "exclude": "The servicer's own collection department.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001",
+     "T002"
+    ],
+    "distinct_test": "The blamed party is an outside agency hired to collect, not the loan's own manager or the federal government."
+   },
+   {
+    "id": "responsible_party:T004",
+    "label": "credit_bureau",
+    "definition": "A consumer reporting agency that stored or reported the borrower's credit information.",
+    "include": "Equifax, Experian, TransUnion, or 'the credit bureaus'.",
+    "exclude": "The lender or collector that supplied the information.",
+    "status": "provisional",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "The blamed party stores or reports credit information rather than collecting the debt."
+   },
+   {
+    "id": "responsible_party:T005",
+    "label": "school",
+    "definition": "The college or university that enrolled the borrower.",
+    "include": "The school's financial aid office, registrar, or the institution itself.",
+    "exclude": "Federal or loan-company entities.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "The blamed party is the educational institution rather than a federal or loan entity."
+   },
+   {
+    "id": "responsible_party:T006",
+    "label": "private_lender",
+    "definition": "The bank or lender that originated or owns a private (non-federal) student loan, when the consumer blames the lender itself rather than a day-to-day servicer.",
+    "include": "Named private student-loan lenders or banks such as Sallie Mae or PNC, or the loan-holding entity that made the private loan.",
+    "exclude": "The company the consumer names as the day-to-day servicer or biller (loan_servicer); the school (school); federal entities (federal_department).",
+    "status": "provisional",
+    "introduced_by": "018_encode",
+    "nearest": [
+     "T001",
+     "T005"
+    ],
+    "distinct_test": "If the consumer blames the entity that made or holds a private loan as lender, code private_lender; if they blame the company that bills and manages the account day to day, code loan_servicer."
+   }
+  ],
+  "consequence": [
+   {
+    "id": "consequence:T001",
+    "label": "financial_cost",
+    "definition": "The borrower lost money, paid extra interest or fees, or overpaid.",
+    "include": "Extra interest, fees, overpayments, higher total cost.",
+    "exclude": "Involuntary seizure of money or property (wage_or_asset_seizure).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "(first starter in facet)"
+   },
+   {
+    "id": "consequence:T002",
+    "label": "credit_damage",
+    "definition": "The borrower's credit record or score was harmed.",
+    "include": "Lowered credit score, negative marks, difficulty obtaining credit.",
+    "exclude": "Money lost or owed (financial_cost).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The harm is to the credit record rather than to money paid or owed."
+   },
+   {
+    "id": "consequence:T003",
+    "label": "wage_or_asset_seizure",
+    "definition": "Money or property was taken from the borrower through enforcement.",
+    "include": "Wage garnishment, tax refund offset, bank levy.",
+    "exclude": "Voluntary payments or accrued interest (financial_cost).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The harm is an involuntary taking by enforcement rather than a cost that accrued."
+   },
+   {
+    "id": "consequence:T004",
+    "label": "time_and_distress",
+    "definition": "The borrower lost time or suffered emotional or practical strain.",
+    "include": "Hours spent on calls, repeated contact, stress, anxiety, disrupted life plans.",
+    "exclude": "Any monetary or credit harm.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The harm is non-monetary effort or emotional burden."
+   },
+   {
+    "id": "consequence:T005",
+    "label": "no_consequence_stated",
+    "definition": "The text describes no effect on the borrower.",
+    "include": "Problem described with no stated result, or only a question asked.",
+    "exclude": "Any stated effect, however small.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The text states no consequence at all."
+   }
+  ],
+  "prior_contact": [
+   {
+    "id": "prior_contact:T001",
+    "label": "contacted_company_unresolved",
+    "definition": "The consumer contacted a company about the problem and it remained unresolved or got a wrong answer.",
+    "include": "Calls or letters to servicer that produced no fix or a wrong answer.",
+    "exclude": "Contact that fixed the problem (resolved_after_contact).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "(first starter in facet)"
+   },
+   {
+    "id": "prior_contact:T002",
+    "label": "no_contact_stated",
+    "definition": "The text mentions no attempt to resolve the problem.",
+    "include": "No mention of contacting anyone.",
+    "exclude": "Any described attempt to contact an organisation.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The text describes no attempt at all to resolve the matter."
+   },
+   {
+    "id": "prior_contact:T003",
+    "label": "resolved_after_contact",
+    "definition": "The consumer contacted an organisation and the problem was corrected.",
+    "include": "Contact that led to a correction or refund.",
+    "exclude": "Contact that failed (contacted_company_unresolved).",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The contact succeeded in correcting the problem."
+   },
+   {
+    "id": "prior_contact:T004",
+    "label": "escalated_to_oversight",
+    "definition": "The consumer took the matter to a government or oversight body.",
+    "include": "Complaints to a state attorney general, the Department of Education ombudsman, or a consumer agency.",
+    "exclude": "Contacts only with the company itself.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "The attempt went to a government or oversight body rather than the company."
+   }
+  ]
+ },
+ "graph": {
+  "answers": 200,
+  "uncodable": 0,
+  "groups": null,
+  "statements": 349,
+  "nodes": [
+   {
+    "facet": "consequence",
+    "term": "T001",
+    "label": "financial_cost",
+    "status": "active",
+    "respondents": 103
+   },
+   {
+    "facet": "consequence",
+    "term": "T004",
+    "label": "time_and_distress",
+    "status": "active",
+    "respondents": 72
+   },
+   {
+    "facet": "consequence",
+    "term": "T005",
+    "label": "no_consequence_stated",
+    "status": "active",
+    "respondents": 32
+   },
+   {
+    "facet": "consequence",
+    "term": "T002",
+    "label": "credit_damage",
+    "status": "active",
+    "respondents": 21
+   },
+   {
+    "facet": "consequence",
+    "term": "T003",
+    "label": "wage_or_asset_seizure",
+    "status": "active",
+    "respondents": 3
+   },
+   {
+    "facet": "issue_type",
+    "term": "T003",
+    "label": "program_eligibility_or_application",
+    "status": "active",
+    "respondents": 65
+   },
+   {
+    "facet": "issue_type",
+    "term": "T004",
+    "label": "account_status_or_records",
+    "status": "active",
+    "respondents": 64
+   },
+   {
+    "facet": "issue_type",
+    "term": "T002",
+    "label": "balance_or_interest",
+    "status": "active",
+    "respondents": 57
+   },
+   {
+    "facet": "issue_type",
+    "term": "T001",
+    "label": "payment_processing",
+    "status": "active",
+    "respondents": 43
+   },
+   {
+    "facet": "issue_type",
+    "term": "T012",
+    "label": "servicer_unreachable_or_unresponsive",
+    "status": "active",
+    "respondents": 36
+   },
+   {
+    "facet": "issue_type",
+    "term": "T005",
+    "label": "credit_reporting_or_collections",
+    "status": "active",
+    "respondents": 18
+   },
+   {
+    "facet": "issue_type",
+    "term": "T009",
+    "label": "school_misrepresentation_at_origination",
+    "status": "active",
+    "respondents": 16
+   },
+   {
+    "facet": "issue_type",
+    "term": "T010",
+    "label": "servicer_communication_conduct",
+    "status": "active",
+    "respondents": 7
+   },
+   {
+    "facet": "issue_type",
+    "term": "T011",
+    "label": "fraudulent_account_opened",
+    "status": "active",
+    "respondents": 5
+   },
+   {
+    "facet": "issue_type",
+    "term": "T006",
+    "label": "no_issue_stated",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "issue_type",
+    "term": "T017",
+    "label": "servicer_misadvice_into_forbearance",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "issue_type",
+    "term": "T014",
+    "label": "no_advance_delinquency_notice",
+    "status": "active",
+    "respondents": 3
+   },
+   {
+    "facet": "issue_type",
+    "term": "T015",
+    "label": "lender_predatory_origination",
+    "status": "active",
+    "respondents": 3
+   },
+   {
+    "facet": "issue_type",
+    "term": "T013",
+    "label": "unsolicited_outreach_requesting_personal_data",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "issue_type",
+    "term": "T007",
+    "label": "unauthorized_use_of_payment_or_personal_data",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "issue_type",
+    "term": "T008",
+    "label": "third_party_loan_relief_scam",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "issue_type",
+    "term": "T016",
+    "label": "communications_not_accessible",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "issue_type",
+    "term": "T018",
+    "label": "hardship_payment_postponement_refused",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "prior_contact",
+    "term": "T001",
+    "label": "contacted_company_unresolved",
+    "status": "active",
+    "respondents": 132
+   },
+   {
+    "facet": "prior_contact",
+    "term": "T002",
+    "label": "no_contact_stated",
+    "status": "active",
+    "respondents": 42
+   },
+   {
+    "facet": "prior_contact",
+    "term": "T004",
+    "label": "escalated_to_oversight",
+    "status": "active",
+    "respondents": 11
+   },
+   {
+    "facet": "prior_contact",
+    "term": "T003",
+    "label": "resolved_after_contact",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T001",
+    "label": "loan_servicer",
+    "status": "active",
+    "respondents": 168
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T005",
+    "label": "school",
+    "status": "active",
+    "respondents": 17
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T002",
+    "label": "federal_department",
+    "status": "active",
+    "respondents": 10
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T003",
+    "label": "collection_agency",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T006",
+    "label": "private_lender",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "responsible_party",
+    "term": "T004",
+    "label": "credit_bureau",
+    "status": "provisional",
+    "respondents": 1
+   }
+  ],
+  "edges": [
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T001",
+    "target": "consequence:T001",
+    "source_label": "contacted_company_unresolved",
+    "target_label": "financial_cost",
+    "respondents": 61
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T004",
+    "target": "responsible_party:T001",
+    "source_label": "account_status_or_records",
+    "target_label": "loan_servicer",
+    "respondents": 55
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T002",
+    "target": "responsible_party:T001",
+    "source_label": "balance_or_interest",
+    "target_label": "loan_servicer",
+    "respondents": 52
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T003",
+    "target": "responsible_party:T001",
+    "source_label": "program_eligibility_or_application",
+    "target_label": "loan_servicer",
+    "respondents": 52
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T001",
+    "target": "consequence:T004",
+    "source_label": "contacted_company_unresolved",
+    "target_label": "time_and_distress",
+    "respondents": 48
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T002",
+    "target": "consequence:T001",
+    "source_label": "balance_or_interest",
+    "target_label": "financial_cost",
+    "respondents": 47
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T001",
+    "target": "responsible_party:T001",
+    "source_label": "payment_processing",
+    "target_label": "loan_servicer",
+    "respondents": 42
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T012",
+    "target": "responsible_party:T001",
+    "source_label": "servicer_unreachable_or_unresponsive",
+    "target_label": "loan_servicer",
+    "respondents": 35
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T002",
+    "target": "consequence:T001",
+    "source_label": "no_contact_stated",
+    "target_label": "financial_cost",
+    "respondents": 24
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T001",
+    "target": "consequence:T001",
+    "source_label": "payment_processing",
+    "target_label": "financial_cost",
+    "respondents": 24
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T004",
+    "target": "consequence:T004",
+    "source_label": "account_status_or_records",
+    "target_label": "time_and_distress",
+    "respondents": 23
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T012",
+    "target": "consequence:T004",
+    "source_label": "servicer_unreachable_or_unresponsive",
+    "target_label": "time_and_distress",
+    "respondents": 23
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T003",
+    "target": "consequence:T001",
+    "source_label": "program_eligibility_or_application",
+    "target_label": "financial_cost",
+    "respondents": 20
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T001",
+    "target": "consequence:T005",
+    "source_label": "contacted_company_unresolved",
+    "target_label": "no_consequence_stated",
+    "respondents": 16
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T009",
+    "target": "responsible_party:T005",
+    "source_label": "school_misrepresentation_at_origination",
+    "target_label": "school",
+    "respondents": 16
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T003",
+    "target": "consequence:T004",
+    "source_label": "program_eligibility_or_application",
+    "target_label": "time_and_distress",
+    "respondents": 15
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T004",
+    "target": "consequence:T001",
+    "source_label": "account_status_or_records",
+    "target_label": "financial_cost",
+    "respondents": 14
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T003",
+    "target": "consequence:T005",
+    "source_label": "program_eligibility_or_application",
+    "target_label": "no_consequence_stated",
+    "respondents": 12
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T005",
+    "target": "consequence:T002",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "credit_damage",
+    "respondents": 12
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T004",
+    "target": "consequence:T005",
+    "source_label": "account_status_or_records",
+    "target_label": "no_consequence_stated",
+    "respondents": 11
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T001",
+    "target": "consequence:T002",
+    "source_label": "contacted_company_unresolved",
+    "target_label": "credit_damage",
+    "respondents": 11
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T002",
+    "target": "consequence:T004",
+    "source_label": "no_contact_stated",
+    "target_label": "time_and_distress",
+    "respondents": 9
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T001",
+    "target": "consequence:T004",
+    "source_label": "payment_processing",
+    "target_label": "time_and_distress",
+    "respondents": 8
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T009",
+    "target": "consequence:T001",
+    "source_label": "school_misrepresentation_at_origination",
+    "target_label": "financial_cost",
+    "respondents": 8
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T005",
+    "target": "responsible_party:T001",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "loan_servicer",
+    "respondents": 7
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T003",
+    "target": "responsible_party:T002",
+    "source_label": "program_eligibility_or_application",
+    "target_label": "federal_department",
+    "respondents": 7
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T010",
+    "target": "responsible_party:T001",
+    "source_label": "servicer_communication_conduct",
+    "target_label": "loan_servicer",
+    "respondents": 7
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T002",
+    "target": "consequence:T005",
+    "source_label": "no_contact_stated",
+    "target_label": "no_consequence_stated",
+    "respondents": 5
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T010",
+    "target": "consequence:T004",
+    "source_label": "servicer_communication_conduct",
+    "target_label": "time_and_distress",
+    "respondents": 5
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T002",
+    "target": "consequence:T005",
+    "source_label": "balance_or_interest",
+    "target_label": "no_consequence_stated",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T005",
+    "target": "responsible_party:T003",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "collection_agency",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T001",
+    "target": "consequence:T005",
+    "source_label": "payment_processing",
+    "target_label": "no_consequence_stated",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T004",
+    "target": "responsible_party:T002",
+    "source_label": "account_status_or_records",
+    "target_label": "federal_department",
+    "respondents": 4
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T004",
+    "target": "consequence:T004",
+    "source_label": "escalated_to_oversight",
+    "target_label": "time_and_distress",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T017",
+    "target": "responsible_party:T001",
+    "source_label": "servicer_misadvice_into_forbearance",
+    "target_label": "loan_servicer",
+    "respondents": 4
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T004",
+    "target": "consequence:T001",
+    "source_label": "escalated_to_oversight",
+    "target_label": "financial_cost",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T005",
+    "target": "consequence:T004",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "time_and_distress",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T011",
+    "target": "responsible_party:T001",
+    "source_label": "fraudulent_account_opened",
+    "target_label": "loan_servicer",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T011",
+    "target": "consequence:T002",
+    "source_label": "fraudulent_account_opened",
+    "target_label": "credit_damage",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T012",
+    "target": "consequence:T005",
+    "source_label": "servicer_unreachable_or_unresponsive",
+    "target_label": "no_consequence_stated",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T005",
+    "target": "consequence:T003",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "wage_or_asset_seizure",
+    "respondents": 3
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T002",
+    "target": "consequence:T002",
+    "source_label": "no_contact_stated",
+    "target_label": "credit_damage",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T006",
+    "target": "responsible_party:T001",
+    "source_label": "no_issue_stated",
+    "target_label": "loan_servicer",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T002",
+    "target": "consequence:T002",
+    "source_label": "balance_or_interest",
+    "target_label": "credit_damage",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T013",
+    "target": "consequence:T004",
+    "source_label": "unsolicited_outreach_requesting_personal_data",
+    "target_label": "time_and_distress",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T014",
+    "target": "responsible_party:T001",
+    "source_label": "no_advance_delinquency_notice",
+    "target_label": "loan_servicer",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T014",
+    "target": "consequence:T002",
+    "source_label": "no_advance_delinquency_notice",
+    "target_label": "credit_damage",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T004",
+    "target": "consequence:T002",
+    "source_label": "account_status_or_records",
+    "target_label": "credit_damage",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T015",
+    "target": "responsible_party:T001",
+    "source_label": "lender_predatory_origination",
+    "target_label": "loan_servicer",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T017",
+    "target": "consequence:T001",
+    "source_label": "servicer_misadvice_into_forbearance",
+    "target_label": "financial_cost",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T015",
+    "target": "consequence:T001",
+    "source_label": "lender_predatory_origination",
+    "target_label": "financial_cost",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T005",
+    "target": "responsible_party:T002",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "federal_department",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T006",
+    "target": "consequence:T004",
+    "source_label": "no_issue_stated",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T007",
+    "target": "responsible_party:T001",
+    "source_label": "unauthorized_use_of_payment_or_personal_data",
+    "target_label": "loan_servicer",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T007",
+    "target": "consequence:T001",
+    "source_label": "unauthorized_use_of_payment_or_personal_data",
+    "target_label": "financial_cost",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T007",
+    "target": "consequence:T004",
+    "source_label": "unauthorized_use_of_payment_or_personal_data",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T008",
+    "target": "consequence:T005",
+    "source_label": "third_party_loan_relief_scam",
+    "target_label": "no_consequence_stated",
+    "respondents": 1
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T003",
+    "target": "consequence:T004",
+    "source_label": "resolved_after_contact",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T003",
+    "target": "consequence:T001",
+    "source_label": "resolved_after_contact",
+    "target_label": "financial_cost",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T001",
+    "target": "consequence:T002",
+    "source_label": "payment_processing",
+    "target_label": "credit_damage",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T009",
+    "target": "consequence:T004",
+    "source_label": "school_misrepresentation_at_origination",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T001",
+    "target": "consequence:T003",
+    "source_label": "payment_processing",
+    "target_label": "wage_or_asset_seizure",
+    "respondents": 1
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T002",
+    "target": "consequence:T003",
+    "source_label": "no_contact_stated",
+    "target_label": "wage_or_asset_seizure",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T004",
+    "target": "consequence:T003",
+    "source_label": "account_status_or_records",
+    "target_label": "wage_or_asset_seizure",
+    "respondents": 1
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T001",
+    "target": "consequence:T003",
+    "source_label": "contacted_company_unresolved",
+    "target_label": "wage_or_asset_seizure",
+    "respondents": 1
+   },
+   {
+    "relation": "prior_contact_to_consequence",
+    "name": "compounds",
+    "source": "prior_contact:T003",
+    "target": "consequence:T002",
+    "source_label": "resolved_after_contact",
+    "target_label": "credit_damage",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T006",
+    "target": "consequence:T005",
+    "source_label": "no_issue_stated",
+    "target_label": "no_consequence_stated",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T003",
+    "target": "consequence:T002",
+    "source_label": "program_eligibility_or_application",
+    "target_label": "credit_damage",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T003",
+    "target": "responsible_party:T005",
+    "source_label": "program_eligibility_or_application",
+    "target_label": "school",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T005",
+    "target": "responsible_party:T004",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "credit_bureau",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T002",
+    "target": "consequence:T004",
+    "source_label": "balance_or_interest",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T006",
+    "target": "consequence:T001",
+    "source_label": "no_issue_stated",
+    "target_label": "financial_cost",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T011",
+    "target": "consequence:T004",
+    "source_label": "fraudulent_account_opened",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T016",
+    "target": "responsible_party:T001",
+    "source_label": "communications_not_accessible",
+    "target_label": "loan_servicer",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T016",
+    "target": "consequence:T004",
+    "source_label": "communications_not_accessible",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T004",
+    "target": "responsible_party:T005",
+    "source_label": "account_status_or_records",
+    "target_label": "school",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T017",
+    "target": "consequence:T004",
+    "source_label": "servicer_misadvice_into_forbearance",
+    "target_label": "time_and_distress",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T010",
+    "target": "consequence:T001",
+    "source_label": "servicer_communication_conduct",
+    "target_label": "financial_cost",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T005",
+    "target": "responsible_party:T006",
+    "source_label": "credit_reporting_or_collections",
+    "target_label": "private_lender",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T015",
+    "target": "responsible_party:T006",
+    "source_label": "lender_predatory_origination",
+    "target_label": "private_lender",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T014",
+    "target": "responsible_party:T003",
+    "source_label": "no_advance_delinquency_notice",
+    "target_label": "collection_agency",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T018",
+    "target": "responsible_party:T001",
+    "source_label": "hardship_payment_postponement_refused",
+    "target_label": "loan_servicer",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T018",
+    "target": "consequence:T001",
+    "source_label": "hardship_payment_postponement_refused",
+    "target_label": "financial_cost",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_consequence",
+    "name": "leads to",
+    "source": "issue_type:T014",
+    "target": "consequence:T001",
+    "source_label": "no_advance_delinquency_notice",
+    "target_label": "financial_cost",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_to_party",
+    "name": "is attributed to",
+    "source": "issue_type:T002",
+    "target": "responsible_party:T005",
+    "source_label": "balance_or_interest",
+    "target_label": "school",
+    "respondents": 1
+   }
+  ]
+ },
+ "examples": {
+  "issue_type:T002": [
+   "Being charged interest during administrative forbearance while waiting for SAVE litigation to end",
+   "Im in forbearance on the SAVE plan and Im not supposed to be accruing interest and I am being charged interest.",
+   "On XX/XX/year> I received an email stating that interest was supposed to be still accruing even though it's in federal forbearance with XXXX interest"
+  ],
+  "responsible_party:T001": [
+   "Im in forbearance on the SAVE plan and Im not supposed to be accruing interest and I am being charged interest.",
+   "I applied for the forgiveness loan and was approved for it but each month Im still getting emails on a late payments.",
+   "According to info I were told Aidadvantage processing our payment incorrectly and misleading students. Currently in a lawsuit now. XXXX"
+  ],
+  "consequence:T005": [
+   "No information or update given, need to appeal loan agreement. Zombie debt ruining my credit file.",
+   "According to info I were told Aidadvantage processing our payment incorrectly and misleading students. Currently in a lawsuit now. XXXX",
+   "XXXX XXXX XXXXXXXX XXXX XXXX XXXX closed on me and FEDERAL STUDENT LOANS agreed over 4 years ago that my loans would be canceled and they have yet to be. I attended XXXX."
+  ],
+  "issue_type:T008": [
+   "I applied to get assistance paying back my student loans. The XXXX XXXX. A company called me, XXXX XXXX, after I applied for the student loan forgiveness program. I just found out that that is not true from the student loan carrier, Mohela. She said that I have been scammed and gave me this information."
+  ],
+  "issue_type:T003": [
+   "XXXX XXXX XXXXXXXX XXXX XXXX XXXX closed on me and FEDERAL STUDENT LOANS agreed over 4 years ago that my loans would be canceled and they have yet to be. I attended XXXX.",
+   "I have been qualified XXXX since 2009 and at this moment, have over XXXX on time qualifying payments. I've talked to Mohela and now Federal Education department and they won't grant discharge. I'm still making on time qualified XXXX payments still today.",
+   "The remaining balance left on my Student Aid account/dashboard/Mohela is {$5400.00} which was consolidated with my original loans that were forgiven in XXXX. Attached is the consolidation application as proof. Per XXXX XXXX ( XXXXXXXX XXXX XXXX ), my remaining balance should be forgiven and I should have a XXXX balance with a refund of {$1300.00}."
+  ],
+  "responsible_party:T002": [
+   "XXXX XXXX XXXXXXXX XXXX XXXX XXXX closed on me and FEDERAL STUDENT LOANS agreed over 4 years ago that my loans would be canceled and they have yet to be. I attended XXXX.",
+   "I have been qualified XXXX since 2009 and at this moment, have over XXXX on time qualifying payments. I've talked to Mohela and now Federal Education department and they won't grant discharge. I'm still making on time qualified XXXX payments still today."
+  ],
+  "prior_contact:T002": [
+   "XXXX deferment ended up costing alot more to repay the total amount",
+   "Being charged interest during administrative forbearance while waiting for SAVE litigation to end",
+   "Just seen through XXXX credit report that Edfinancial Loans has it now and I don't know who to pay"
+  ],
+  "issue_type:T001": [
+   "According to info I were told Aidadvantage processing our payment incorrectly and misleading students. Currently in a lawsuit now. XXXX",
+   "My daughter and I had a Federal Loan for her college through Fed Loan Servicing. I paid over several years but the balance never really went down. It was like we weren't getting credit for any payments.",
+   "I was behind on my student loan and I was on XXXX XXXX XXXX I noticed money was taken out of my account without any notice. And they said because I did not pay my student loan back they garnish my Social Security check."
+  ],
+  "consequence:T004": [
+   "Just seen through XXXX credit report that Edfinancial Loans has it now and I don't know who to pay",
+   "Today I was sleeping and someone from FSA called me to verify my email address, when I looked at my phone it was to recover my password. I don't know what a fair resolution would be. I have to go to the doctors today and this is taking too much time.",
+   "I can not get ahold of Mohela to speak about my account. Their phone tree routes to dead ends and hold times are intentionally long. Any messages I send receive general auto responses or go unanswered. I believe there is fraudulent activity on my account by Mohela and they are intentionally unanswering my correspondence."
+  ],
+  "prior_contact:T001": [
+   "I paid off my school loan with a loan company years ago, they filed late charges recently on my account and will not remove the incorrect late charges even though I've already paid them off.",
+   "I have been qualified XXXX since 2009 and at this moment, have over XXXX on time qualifying payments. I've talked to Mohela and now Federal Education department and they won't grant discharge. I'm still making on time qualified XXXX payments still today.",
+   "Mohela continues to reverse my payments. XX/XX/scrub>XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX and i expect payment on XXXX XXXX XXXX XXXX XXXX to be reversed. interest and late fees applied. 45 days past due. I waited a 1.5 hours on hold to be told nothing."
+  ],
+  "issue_type:T005": [
+   "XXXXPNC is reporting on my credit report the amount of {$2600.00} and late payments. I was not late on this account. And when I tried to contact there was nothing they would do to assist me on this. Please have this account and late payments removed from my XXXX credit report.",
+   "XXXX XXXX Bankruptcy was discharged on XX/XX/year> and the lender still reported as 120 days past due after loan being discharged. I provided a copy of the discharge. This has caused my credit score to drop by XXXX points having the increase. The lender has sending letters to my family and myself.",
+   "This account has been sold XXXX times. I contacted the the Student loan website and they stated XXXX is the new provider. Since XXXX has taken over they have consistently reported incorrect amounts across all three bureaus. Due to the inaccurate reporting which is negatively affecting my credit I want these accounts removed."
+  ],
+  "consequence:T002": [
+   "XXXXPNC is reporting on my credit report the amount of {$2600.00} and late payments. I was not late on this account. And when I tried to contact there was nothing they would do to assist me on this. Please have this account and late payments removed from my XXXX credit report.",
+   "XXXX XXXX Bankruptcy was discharged on XX/XX/year> and the lender still reported as 120 days past due after loan being discharged. I provided a copy of the discharge. This has caused my credit score to drop by XXXX points having the increase. The lender has sending letters to my family and myself.",
+   "On XX/XX/year>, I received communication the balance on the federal student loan had been discharged and no more payments needed to be made on the account. XXXX XXXX which is the federal loan servicer is still pursuing payments. This action is causing a negative impact on my credit score and report."
+  ],
+  "issue_type:T006": [
+   "XXXX deferment ended up costing alot more to repay the total amount",
+   "Navient encouraged me to consolidate my loans into one but not interested is high."
+  ],
+  "issue_type:T004": [
+   "Just seen through XXXX credit report that Edfinancial Loans has it now and I don't know who to pay",
+   "No information or update given, need to appeal loan agreement. Zombie debt ruining my credit file.",
+   "I applied for the forgiveness loan and was approved for it but each month Im still getting emails on a late payments."
+  ],
+  "issue_type:T009": [
+   "I requested for the School Misconduct Form/Borrower 's Defense Form . I have private student loans from when I attended XXXX XXXX XXXX XXXX XXXX. The school did defraud me with both my federal and private student loans.",
+   "I applied and was granted a discharge of remaining balance of these loans due to the proof I submitted that I was defrauded by my school. Ive been paying for years and have suffered unbelievable financial hardship. I want a refund of all monies paid to help me pay off my credit cards and maybe some semblance of savings and life back."
+  ],
+  "responsible_party:T005": [
+   "I requested for the School Misconduct Form/Borrower 's Defense Form . I have private student loans from when I attended XXXX XXXX XXXX XXXX XXXX. The school did defraud me with both my federal and private student loans.",
+   "I applied and was granted a discharge of remaining balance of these loans due to the proof I submitted that I was defrauded by my school. Ive been paying for years and have suffered unbelievable financial hardship. I want a refund of all monies paid to help me pay off my credit cards and maybe some semblance of savings and life back."
+  ],
+  "consequence:T001": [
+   "XXXX deferment ended up costing alot more to repay the total amount",
+   "Being charged interest during administrative forbearance while waiting for SAVE litigation to end",
+   "Im in forbearance on the SAVE plan and Im not supposed to be accruing interest and I am being charged interest."
+  ],
+  "prior_contact:T003": [
+   "I applied and was granted a discharge of remaining balance of these loans due to the proof I submitted that I was defrauded by my school. Ive been paying for years and have suffered unbelievable financial hardship. I want a refund of all monies paid to help me pay off my credit cards and maybe some semblance of savings and life back."
+  ],
+  "issue_type:T011": [
+   "EdFinancial services of XXXX TN has opened two accounts in my name falsely. All of my credit reports have been frozen for years. I just got a report that this company has opened two accounts in my name without checking any information out. This company needs to be addressed and they need to remove all information they have put on my report."
+  ],
+  "consequence:T003": [
+   "I was behind on my student loan and I was on XXXX XXXX XXXX I noticed money was taken out of my account without any notice. And they said because I did not pay my student loan back they garnish my Social Security check."
+  ],
+  "issue_type:T013": [
+   "Today I was sleeping and someone from FSA called me to verify my email address, when I looked at my phone it was to recover my password. I don't know what a fair resolution would be. I have to go to the doctors today and this is taking too much time.",
+   "XXXX I was constantly getting emails from a company called Nelnet and now, Im seeing today after speaking to them about me looking for a job, I just graduated, a United States Department of Education email about missing payments. Below my US email report spam, so this is what Im doing because, I can not believe Im getting these spam emails that scare me and ask for my private information and phone numberetc."
+  ],
+  "issue_type:T012": [
+   "I can not get ahold of Mohela to speak about my account. Their phone tree routes to dead ends and hold times are intentionally long. Any messages I send receive general auto responses or go unanswered. I believe there is fraudulent activity on my account by Mohela and they are intentionally unanswering my correspondence.",
+   "Nelnet 's automated phone service system doesn't function properly and needlessly wastes consumer 's time. First, the phone service system automatically hangs up while it is in the middle giving the information to consumers. Second, the phone service system requires borrows to provide account, birthday, and zip code information before telling the borrow that Nelnet 's customer service is unavailable for the day."
+  ],
+  "responsible_party:T004": [
+   "I was looking at my credit report and for some reason it keeps dropping. The Dept of Education has no way to locate how or where the money that is declared is, and I have reached out to XXXXXXXX XXXX in XX/XX/year> and successfully have been \" one time exception '' all which I have provided to the credit buraus on the forgiveness of payment based on their program cancelling."
+  ],
+  "responsible_party:T006": [
+   "XXXXPNC is reporting on my credit report the amount of {$2600.00} and late payments. I was not late on this account. And when I tried to contact there was nothing they would do to assist me on this. Please have this account and late payments removed from my XXXX credit report."
+  ]
+ },
+ "uncodable_top": [],
+ "statements_per_answer": {
+  "1": 89,
+  "2": 87,
+  "3": 16,
+  "4": 5,
+  "5": 2,
+  "8": 1
+ },
+ "governance_log": [
+  {
+   "facet": "issue_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T001",
+   "label": "payment_processing",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T002",
+   "label": "balance_or_interest",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T003",
+   "label": "program_eligibility_or_application",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T004",
+   "label": "account_status_or_records",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T005",
+   "label": "credit_reporting_or_collections",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T006",
+   "label": "no_issue_stated",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T07:23:19",
+   "note": "schema"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:24:14",
+   "term": "T007",
+   "label": "unauthorized_use_of_payment_or_personal_data",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:24:14",
+   "term": "T008",
+   "label": "third_party_loan_relief_scam",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T002",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T004",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T003",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:48",
+   "term": "T005",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:48",
+   "term": "T001",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "refused",
+   "at": "2026-12-04T07:25:32",
+   "label": "settlement_or_redress_not_received",
+   "why": "name 1-3 nearest existing terms",
+   "mapped_to": null,
+   "introduced_by": "003_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:26:19",
+   "term": "T009",
+   "label": "school_misrepresentation_at_origination",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:26:19",
+   "term": "T010",
+   "label": "servicer_communication_conduct",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:26:54",
+   "term": "T009",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:27:28",
+   "term": "T011",
+   "label": "fraudulent_account_opened",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "006_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:28:20",
+   "term": "T012",
+   "label": "servicer_unreachable_or_unresponsive",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "007_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:28:20",
+   "term": "T013",
+   "label": "unsolicited_outreach_requesting_personal_data",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "007_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:28:20",
+   "term": "T010",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:28:20",
+   "term": "T012",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:29:32",
+   "term": "T006",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:30:26",
+   "term": "T014",
+   "label": "no_advance_delinquency_notice",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "010_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:31:30",
+   "term": "T011",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:32:06",
+   "term": "T015",
+   "label": "lender_predatory_origination",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "013_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:32:53",
+   "term": "T016",
+   "label": "communications_not_accessible",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "014_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:34:07",
+   "term": "T017",
+   "label": "servicer_misadvice_into_forbearance",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "016_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:35:36",
+   "term": "T015",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:36:26",
+   "term": "T018",
+   "label": "hardship_payment_postponement_refused",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "019_encode"
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:36:26",
+   "term": "T014",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:37:12",
+   "term": "T017",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T001",
+   "label": "loan_servicer",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T002",
+   "label": "federal_department",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T003",
+   "label": "collection_agency",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T004",
+   "label": "credit_bureau",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T005",
+   "label": "school",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T07:23:19",
+   "note": "schema"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T001",
+   "evidence": {
+    "respondents": 9
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:26:54",
+   "term": "T002",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:26:54",
+   "term": "T005",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T07:35:36",
+   "term": "T006",
+   "label": "private_lender",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "018_encode"
+  },
+  {
+   "facet": "responsible_party",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:35:36",
+   "term": "T003",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "consequence",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T001",
+   "label": "financial_cost",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "consequence",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T002",
+   "label": "credit_damage",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "consequence",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T003",
+   "label": "wage_or_asset_seizure",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "consequence",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T004",
+   "label": "time_and_distress",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "consequence",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T005",
+   "label": "no_consequence_stated",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "consequence",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T07:23:19",
+   "note": "schema"
+  },
+  {
+   "facet": "consequence",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T001",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "consequence",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T005",
+   "evidence": {
+    "respondents": 6
+   }
+  },
+  {
+   "facet": "consequence",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T004",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "consequence",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:25:32",
+   "term": "T002",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "consequence",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:36:26",
+   "term": "T003",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "prior_contact",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T001",
+   "label": "contacted_company_unresolved",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "prior_contact",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T002",
+   "label": "no_contact_stated",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "prior_contact",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T003",
+   "label": "resolved_after_contact",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "prior_contact",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T07:23:19",
+   "term": "T004",
+   "label": "escalated_to_oversight",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "prior_contact",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T07:23:19",
+   "note": "schema"
+  },
+  {
+   "facet": "prior_contact",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:15",
+   "term": "T001",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "prior_contact",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:24:48",
+   "term": "T002",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "prior_contact",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:28:55",
+   "term": "T004",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "prior_contact",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T07:29:32",
+   "term": "T003",
+   "evidence": {
+    "respondents": 3
+   }
+  }
+ ],
+ "steps": 20
+}

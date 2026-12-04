@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
+    ("h9cfpb", "docs/results/H9_cfpb_sl_review.md", "H9 question graph", "CFPB student-loan complaints: schema stability, facet review"),
     ("h9mipE", "docs/results/H9_anes_mip_heldout200.md", "H9 question graph", "ANES most important problem: held-out comparison"),
     ("h9mip", "docs/results/H9_anes_mip_review.md", "H9 question graph", "ANES most important problem: schema stability, facet review, revision"),
     ("h9anes2000", "docs/results/H9_anes_scale2000.md", "H9 question graph", "ANES 2,000 answers: party graphs with intervals"),
@@ -131,6 +132,7 @@ def main():
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     qgraph = []   # H9 runs (docs/plan_question_graph.md)
     for qid, name, note, stem, doc in [
+        ("cfpb_dev", "CFPB student-loan complaints · question-only schema · 200 dev", "Consumer complaints to the CFPB about student loans, Nov-Dec 2024, \"What happened?\" · median 158 words. The model saw only the narrative, never the consumer's own issue choices (plan section 12).", "H9_cfpb_sl_dev200", "h9cfpb"),
         ("mip_rev", "ANES most important problem · revised schema · 200 held-out", "ANES 2020 \"most important problems facing the country\": one question asked of everyone. Schema revised once after the dev facet review; 200 test answers (plan section 11).", "H9_anes_mip_test200_revised", "h9mipE"),
         ("mip_q", "ANES most important problem · question-only schema · 200 held-out", "The same 200 test answers under the schema derived from the question alone (medoid of 5).", "H9_anes_mip_test200_qonly", "h9mipE"),
         ("mip_dev", "ANES most important problem · question-only schema · 300 dev", "The 300 dev answers the facet review was based on (plan section 11, step B). The schema was revised after this run.", "H9_anes_mip_dev300", "h9mip"),

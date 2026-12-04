@@ -1,0 +1,492 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "embed_hashes": {
+  "onnx/model.onnx": "828e1496d7fabb79",
+  "tokenizer.json": "d241a60d5e8f04cc"
+ },
+ "reps": 5,
+ "facets_per_schema": [
+  4,
+  4,
+  4,
+  3,
+  4
+ ],
+ "relations_per_schema": [
+  3,
+  3,
+  2,
+  2,
+  3
+ ],
+ "mean_matched_similarity": [
+  [
+   1.0,
+   0.857,
+   0.92,
+   0.866,
+   0.86
+  ],
+  [
+   0.857,
+   1.0,
+   0.843,
+   0.895,
+   0.804
+  ],
+  [
+   0.92,
+   0.843,
+   1.0,
+   0.833,
+   0.862
+  ],
+  [
+   0.866,
+   0.895,
+   0.833,
+   1.0,
+   0.828
+  ],
+  [
+   0.86,
+   0.804,
+   0.862,
+   0.828,
+   1.0
+  ]
+ ],
+ "medoid_score": [
+  0.876,
+  0.849,
+  0.865,
+  0.856,
+  0.838
+ ],
+ "medoid": "r1",
+ "medoid_facets": [
+  {
+   "facet": "issue_type",
+   "name": "Problem type",
+   "others": {
+    "r2": {
+     "best": "problem_type",
+     "best_sim": 0.868,
+     "matched": "problem_type",
+     "matched_sim": 0.868
+    },
+    "r3": {
+     "best": "problem_type",
+     "best_sim": 0.918,
+     "matched": "problem_type",
+     "matched_sim": 0.918
+    },
+    "r4": {
+     "best": "problem_type",
+     "best_sim": 0.858,
+     "matched": "problem_type",
+     "matched_sim": 0.858
+    },
+    "r5": {
+     "best": "problem_type",
+     "best_sim": 0.88,
+     "matched": "problem_type",
+     "matched_sim": 0.88
+    }
+   }
+  },
+  {
+   "facet": "responsible_party",
+   "name": "Party held responsible",
+   "others": {
+    "r2": {
+     "best": "responsible_party",
+     "best_sim": 0.845,
+     "matched": "responsible_party",
+     "matched_sim": 0.845
+    },
+    "r3": {
+     "best": "responsible_party",
+     "best_sim": 0.894,
+     "matched": "responsible_party",
+     "matched_sim": 0.894
+    },
+    "r4": {
+     "best": "responsible_party",
+     "best_sim": 0.863,
+     "matched": "responsible_party",
+     "matched_sim": 0.863
+    },
+    "r5": {
+     "best": "responsible_party",
+     "best_sim": 0.896,
+     "matched": "responsible_party",
+     "matched_sim": 0.896
+    }
+   }
+  },
+  {
+   "facet": "consequence",
+   "name": "Consequence reported",
+   "others": {
+    "r2": {
+     "best": "reported_harm",
+     "best_sim": 0.903,
+     "matched": "reported_harm",
+     "matched_sim": 0.903
+    },
+    "r3": {
+     "best": "consequence",
+     "best_sim": 0.88,
+     "matched": "consequence",
+     "matched_sim": 0.88
+    },
+    "r4": {
+     "best": "consequence",
+     "best_sim": 0.877,
+     "matched": "consequence",
+     "matched_sim": 0.877
+    },
+    "r5": {
+     "best": "consequence",
+     "best_sim": 0.844,
+     "matched": "consequence",
+     "matched_sim": 0.844
+    }
+   }
+  },
+  {
+   "facet": "prior_contact",
+   "name": "Prior attempts to resolve",
+   "others": {
+    "r2": {
+     "best": "borrower_response",
+     "best_sim": 0.81,
+     "matched": "borrower_response",
+     "matched_sim": 0.81
+    },
+    "r3": {
+     "best": "prior_contact",
+     "best_sim": 0.989,
+     "matched": "prior_contact",
+     "matched_sim": 0.989
+    },
+    "r4": {
+     "best": "consequence",
+     "best_sim": 0.776,
+     "matched": null,
+     "matched_sim": null
+    },
+    "r5": {
+     "best": "consumer_action",
+     "best_sim": 0.82,
+     "matched": "consumer_action",
+     "matched_sim": 0.82
+    }
+   }
+  }
+ ],
+ "schemas": [
+  {
+   "rep": 1,
+   "intent": "Determine what problem the borrower experienced with their student loan, which party they hold responsible, what harm they say resulted, and whether they already tried to resolve it.",
+   "facets": [
+    {
+     "id": "issue_type",
+     "name": "Problem type",
+     "captures": "The kind of problem with the loan that the consumer says occurred, described as the failure itself, not its consequences or who caused it.",
+     "cardinality": "one",
+     "starters": [
+      "payment_processing",
+      "balance_or_interest",
+      "program_eligibility_or_application",
+      "account_status_or_records",
+      "credit_reporting_or_collections",
+      "no_issue_stated"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Party held responsible",
+     "captures": "The organisation or entity the consumer says caused or is responsible for the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "loan_servicer",
+      "federal_department",
+      "collection_agency",
+      "credit_bureau",
+      "school"
+     ]
+    },
+    {
+     "id": "consequence",
+     "name": "Consequence reported",
+     "captures": "The harm or effect on the borrower that the consumer says followed from the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "financial_cost",
+      "credit_damage",
+      "wage_or_asset_seizure",
+      "time_and_distress",
+      "no_consequence_stated"
+     ]
+    },
+    {
+     "id": "prior_contact",
+     "name": "Prior attempts to resolve",
+     "captures": "Whether and how the consumer already tried to resolve the problem with someone before complaining.",
+     "cardinality": "optional",
+     "starters": [
+      "contacted_company_unresolved",
+      "no_contact_stated",
+      "resolved_after_contact",
+      "escalated_to_oversight"
+     ]
+    }
+   ],
+   "relations": [
+    "issue_type -is attributed to-> responsible_party",
+    "issue_type -leads to-> consequence",
+    "prior_contact -compounds-> consequence"
+   ]
+  },
+  {
+   "rep": 2,
+   "intent": "Identify what specific problem the student loan borrower says occurred with their loan, who they say caused or handled it, and what effects it had on them.",
+   "facets": [
+    {
+     "id": "problem_type",
+     "name": "Type of problem",
+     "captures": "The kind of event or failure the borrower reports happened with the loan.",
+     "cardinality": "one",
+     "starters": [
+      "payment_processing_error",
+      "balance_or_billing_error",
+      "plan_or_eligibility_problem",
+      "forgiveness_or_discharge_denial",
+      "collections_or_default",
+      "no_problem_described"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Party blamed or involved",
+     "captures": "The organization or person the borrower says caused, handled, or failed to fix the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "loan_servicer",
+      "department_of_education",
+      "collection_agency",
+      "school"
+     ]
+    },
+    {
+     "id": "reported_harm",
+     "name": "Reported harm",
+     "captures": "The effect the borrower says the problem had on their finances, credit, or circumstances.",
+     "cardinality": "optional",
+     "starters": [
+      "credit_damage",
+      "extra_money_owed",
+      "lost_money",
+      "time_and_stress"
+     ]
+    },
+    {
+     "id": "borrower_response",
+     "name": "Borrower's prior steps",
+     "captures": "What the borrower already did about the problem before writing the complaint.",
+     "cardinality": "optional",
+     "starters": [
+      "phone_contact",
+      "written_dispute",
+      "prior_complaint_filed"
+     ]
+    }
+   ],
+   "relations": [
+    "responsible_party -is named as cause of-> problem_type",
+    "problem_type -leads to-> reported_harm",
+    "problem_type -prompts-> borrower_response"
+   ]
+  },
+  {
+   "rep": 3,
+   "intent": "Identify what went wrong with the student loan according to the consumer: the kind of problem, who the consumer says caused or mishandled it, what it cost or affected, and whether they already tried to resolve it.",
+   "facets": [
+    {
+     "id": "problem_type",
+     "name": "Problem type",
+     "captures": "The kind of loan problem or event the consumer describes.",
+     "cardinality": "one",
+     "starters": [
+      "payment not credited or misapplied",
+      "balance or charges wrong",
+      "repayment plan or forbearance problem",
+      "forgiveness or discharge denied or delayed",
+      "default, collections, or credit reporting problem",
+      "no specific problem stated"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Party blamed or involved",
+     "captures": "Who the consumer says caused, handled, or mishandled the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "loan servicer",
+      "federal government",
+      "school",
+      "collection agency",
+      "credit bureau",
+      "consumer"
+     ]
+    },
+    {
+     "id": "consequence",
+     "name": "Consequence to consumer",
+     "captures": "The harm or effect the consumer reports resulting from the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "extra money owed or paid",
+      "credit score damage",
+      "enforcement action taken",
+      "benefit delayed or lost",
+      "time or emotional burden",
+      "no consequence stated"
+     ]
+    },
+    {
+     "id": "prior_contact",
+     "name": "Prior attempts to resolve",
+     "captures": "Whether and how the consumer tried to resolve the problem before complaining.",
+     "cardinality": "optional",
+     "starters": [
+      "contacted company, no resolution",
+      "contacted company, resolved",
+      "went to another agency or lawyer",
+      "no prior contact stated"
+     ]
+    }
+   ],
+   "relations": [
+    "problem_type -is attributed to-> responsible_party",
+    "problem_type -causes-> consequence"
+   ]
+  },
+  {
+   "rep": 4,
+   "intent": "Determine what went wrong with the student loan, as the borrower experienced it, so the Bureau can see which kinds of loan-servicing problems occur, who is involved, and what harm followed.",
+   "facets": [
+    {
+     "id": "problem_type",
+     "name": "Problem type",
+     "captures": "The kind of problem or failure the borrower reports (the error, omission, or breakdown itself, without the consequence or the party at fault).",
+     "cardinality": "one",
+     "starters": [
+      "nothing to report",
+      "payment processing",
+      "billing amount",
+      "repayment plan or enrollment",
+      "forgiveness or discharge",
+      "default or collections"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Party the borrower holds responsible",
+     "captures": "Who the borrower names or clearly implies caused or handled the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "loan servicer",
+      "Department of Education",
+      "school or college",
+      "debt collector"
+     ]
+    },
+    {
+     "id": "consequence",
+     "name": "Stated consequence or harm",
+     "captures": "What the borrower says the problem cost them or did to them.",
+     "cardinality": "optional",
+     "starters": [
+      "extra cost",
+      "credit damage",
+      "money seized",
+      "lost relief or delay",
+      "no harm stated"
+     ]
+    }
+   ],
+   "relations": [
+    "problem_type -leads to-> consequence",
+    "responsible_party -is blamed for-> problem_type"
+   ]
+  },
+  {
+   "rep": 5,
+   "intent": "Determine what went wrong with the consumer's student loan, who the consumer says was responsible, what it cost them, and what they did about it.",
+   "facets": [
+    {
+     "id": "problem_type",
+     "name": "Kind of problem",
+     "captures": "The type of failure or dispute the consumer describes with the student loan.",
+     "cardinality": "one",
+     "starters": [
+      "payment_processing",
+      "repayment_plan_eligibility",
+      "account_servicing_error",
+      "default_or_collections",
+      "credit_reporting",
+      "no_problem_stated"
+     ]
+    },
+    {
+     "id": "responsible_party",
+     "name": "Party named as responsible",
+     "captures": "Which organization or person the consumer says acted or failed to act.",
+     "cardinality": "optional",
+     "starters": [
+      "loan_servicer",
+      "federal_department",
+      "school",
+      "collection_agency",
+      "credit_bureau",
+      "party_not_named"
+     ]
+    },
+    {
+     "id": "consequence",
+     "name": "Consequence to consumer",
+     "captures": "What the consumer says the problem has cost or done to them.",
+     "cardinality": "optional",
+     "starters": [
+      "extra_money_owed",
+      "credit_damage",
+      "wages_or_benefits_taken",
+      "time_and_distress",
+      "no_harm_stated"
+     ]
+    },
+    {
+     "id": "consumer_action",
+     "name": "Consumer's response so far",
+     "captures": "What the consumer says they already did about the problem.",
+     "cardinality": "optional",
+     "starters": [
+      "contacted_company",
+      "no_response_received",
+      "filed_formal_dispute",
+      "sought_outside_help",
+      "no_action_stated"
+     ]
+    }
+   ],
+   "relations": [
+    "responsible_party -is blamed for-> problem_type",
+    "problem_type -leads to-> consequence",
+    "problem_type -prompts-> consumer_action"
+   ]
+  }
+ ]
+}
