@@ -30,6 +30,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Rebuild site data from the committed results
         run: python3 site/export.py
+      - name: Stamp script and stylesheet links with the commit (no stale cached code)
+        run: sed -i "s/app\.js\"/app.js?v=${GITHUB_SHA::7}\"/; s/site\.css\"/site.css?v=${GITHUB_SHA::7}\"/" site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact

@@ -15,7 +15,7 @@ const FINDINGS = [
 ];
 
 async function init() {
-  D = await (await fetch('data/site.json')).json();
+  D = await (await fetch('data/site.json', { cache: 'no-cache' })).json();   // always revalidate: results change often
   setRun(D.runs[0].id);
   $('#snapshot').textContent = 'Snapshot ' + (D.commit || '');
   $('#commit').textContent = D.commit ? 'Commit ' + D.commit : '';
