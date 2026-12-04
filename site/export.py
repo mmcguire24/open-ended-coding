@@ -141,7 +141,7 @@ def main():
                                graph=r["graph"], examples=r["examples"], log=r["governance_log"],
                                per_answer=r["statements_per_answer"]))
             sc = ROOT / "docs/results" / f"{stem.replace('test', 'scale')}.json"   # intervals and reliability (plan 10.5)
-            if sc.exists():
+            if "_test" in stem and sc.exists():
                 z = json.loads(sc.read_text())
                 qgraph[-1].update(shares={k: v for k, v in z["shares"].items() if "|" not in k},
                                   reliability=z.get("reliability"))
