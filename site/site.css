@@ -129,3 +129,4 @@ td.cnt b{padding-left:6px}
 .qg-edge-item.open .ex-caret{transform:rotate(90deg)}
 .edge-ex{margin:2px 0 10px;padding:8px 11px;border-left:2px solid var(--teal);background:rgba(57,115,110,.05);font-size:12px;line-height:1.55;color:#4a5a61}
 .qg-edge-item .qg-edge-row>b{white-space:nowrap}
+.qg-facet.prov{border-style:dashed}.prov-tag{color:#8a6d1f;font-weight:600}

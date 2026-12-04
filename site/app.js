@@ -209,7 +209,7 @@ function renderGraph() {
   $('#qg-answers').textContent = QB.answers;
   $('#qg-question').textContent = s.question;
   $('#qg-intent').textContent = 'Intent: ' + s.intent;
-  $('#qg-facets').innerHTML = s.facets.map(f => `<div class="qg-facet"><b>${esc(f.name)}</b><span class="card-id">${esc(f.id)} · ${f.cardinality === 'one' ? 'every statement' : 'optional'}</span><p>${esc(f.captures)}</p><p><i>Distinct because:</i> ${esc(f.distinct_test)}</p></div>`).join('')
+  $('#qg-facets').innerHTML = s.facets.map(f => `<div class="qg-facet${f.provisional ? ' prov' : ''}"><b>${esc(f.name)}</b><span class="card-id">${esc(f.id)} · ${f.cardinality === 'one' ? 'every statement' : 'optional'}${f.provisional ? ' · <span class="prov-tag">added by extension review</span>' : ''}</span><p>${esc(f.captures)}</p><p><i>Distinct because:</i> ${esc(f.distinct_test)}</p></div>`).join('')
     + `<div class="qg-rel"><strong>Relations:</strong> ${s.relations.map(r => `${esc(r.from)} <em>${esc(r.name)}</em> ${esc(r.to)}`).join(' · ')}<br><strong>One statement:</strong> ${esc(s.statement_rule)}<br><strong>This run:</strong> ${QB.graph.statements} statements from ${QB.answers - QB.graph.uncodable} coded answers; ${QB.graph.uncodable} answers uncodable.</div>`;
   const G = QG.graph.groups;
   $('#qg-color').style.display = G ? '' : 'none';
