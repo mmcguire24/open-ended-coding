@@ -187,3 +187,5 @@ Written before any LLM call of this run and before any look at `map` or `test` c
 - The medoid is r4. Its facets: `issue_topic` (required), `problem_aspect`, `attribution` and `stance`.
 - **The H9 primary tag is `issue_topic`.**
 - The earlier pilot schema is kept as `H9_schema_bes_v2_pilot.json`.
+
+**Deviation during the run (2026-12-04): interval method.** A smoke test of the scorer on B1 and B2 showed percentile bootstrap intervals for AMI lying almost entirely above the point estimate. Resampling respondents with replacement duplicates answers, and that inflates AMI. All intervals (recovery share, AMI, paired differences) are therefore point ± 1.96 × the bootstrap SD over the same 1,000 resamples (200 for AMI). The change was made after seeing B1 and B2 scores but before any H8 or H9 score existed. It changes interval widths only, not point estimates or decisions.

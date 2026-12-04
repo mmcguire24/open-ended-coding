@@ -160,5 +160,151 @@ def main():
     print(json.dumps(dict(summary=S, null=nullS, ami=A), indent=1, default=lambda o: o.item()))
 
 
+# ------------------------------------------------------------------ confirmatory BES run (plan section 12)
+B_BOOT, B_SEED = 1000, 20261204
+
+
+def _se_ci(point, boot):
+    """Bootstrap-SE interval, point +/- 1.96 SD of the resamples. Percentile intervals are not used: resampling with
+    replacement duplicates answers, which biases AMI (and to a lesser degree F1-threshold counts) upward."""
+    sd = float(np.std(boot, ddof=1))
+    return [round(point - 1.96 * sd, 3), round(point + 1.96 * sd, 3)]
+
+
+def _method_sets(name, aids):
+    """Primary tag per answer and the predictors of one method: every value, and for hierarchical codebooks every
+    subtree. Returns (primary list, {predictor: set of primary tags})."""
+    d = json.load(open(os.path.join(CACHE, "apply", f"{name}.json")))
+    prim = [d["tags"][a][0] for a in aids]
+    preds = {}
+    if d.get("codebook"):
+        terms = {k: t for k, t in json.load(open(d["codebook"]))["terms"].items()
+                 if t["status"] in ("active", "provisional") and k != "ROOT"}
+
+        def desc(t):
+            return [t] + [x for k, v in terms.items() if v["parent"] == t for x in desc(k)]
+        for k in terms:
+            preds[f"{k} {terms[k]['label']}"] = {k}
+            dd = desc(k)
+            if len(dd) > 1:
+                preds[f"{k}+ {terms[k]['label']} (subtree)"] = set(dd)
+    lab = d.get("labels", {})
+    for v in sorted(set(prim)):
+        if not any(v in ps and len(ps) == 1 for ps in preds.values()):
+            preds[f"{v} {lab.get(v, '')}".strip()] = {v}
+    return prim, preds
+
+
+def confirm(methods, out):
+    from sklearn.metrics import adjusted_mutual_info_score as ami, adjusted_rand_score as ari
+    from .data import load_builder
+    ref = load_reference()
+    b = load_builder()[["aid", "respondent"]]
+    sp = splits()
+    ref = ref.merge(b, on="aid")
+    ref["split"] = ref.aid.map(sp)
+    M, T = ref[ref.split == "map"].reset_index(drop=True), ref[ref.split == "test"].reset_index(drop=True)
+    resp = T.respondent.to_numpy()
+    ur, inv = np.unique(resp, return_inverse=True)
+    rng = np.random.default_rng(B_SEED)
+    W = np.stack([np.bincount(rng.integers(0, len(ur), len(ur)), minlength=len(ur))[inv] for _ in range(B_BOOT)])  # B x n weights
+    res, boot = {}, {}
+    for level in ("label", "label_small"):
+        cats_t = T[level].value_counts()
+        for name in methods:
+            pm, preds = _method_sets(name, M.aid.tolist())
+            pt, _ = _method_sets(name, T.aid.tolist())
+            pn = list(preds)
+            PM = np.array([[x in preds[p] for p in pn] for x in pm])
+            PT = np.array([[x in preds[p] for p in pn] for x in pt])
+            rows, F = [], []
+            for c, n in cats_t.items():
+                ym, yt = (M[level] == c).to_numpy(), (T[level] == c).to_numpy()
+                if ym.sum():
+                    i = int(np.argmax([f1(PM[:, j], ym)[0] for j in range(len(pn))]))
+                    pred = PT[:, i]
+                    best = pn[i]
+                else:
+                    pred, best = np.zeros(len(T), bool), None
+                f, pr, rc = f1(pred, yt)
+                rows.append(dict(category=c, n_test=int(n), n_map=int(ym.sum()), mapped_to=best, f1=round(f, 3),
+                                 precision=round(pr, 3), recall=round(rc, 3), prevalence=round(n / len(T), 4),
+                                 pred_prevalence=round(pred.mean(), 4)))
+                F.append((pred, yt))
+            rare = np.array([r["prevalence"] < 0.01 for r in rows])
+            tp = np.stack([W @ (p & y) for p, y in F], 1).astype(float)      # B x C
+            pp = np.stack([W @ p for p, y in F], 1).astype(float)
+            yy = np.stack([W @ y for p, y in F], 1).astype(float)
+            fb = np.where(tp > 0, 2 * tp / np.maximum(pp + yy, 1e-9), 0.0)
+            valid = yy > 0
+            rec_b = ((fb >= F1_RECOVERED) & valid).sum(1) / valid.sum(1)
+            ami_pt = ami(T[level].tolist(), pt)
+            ami_b = []
+            for w in W[:200]:                                   # AMI is slower; 200 resamples
+                idx = np.repeat(np.arange(len(T)), w)
+                ami_b.append(ami(T[level].to_numpy()[idx].tolist(), [pt[i] for i in idx]))
+            rec = np.mean([r["f1"] >= F1_RECOVERED for r in rows])
+            key = f"{name}|{level}"
+            res[key] = dict(method=name, level=level, categories=len(rows),
+                            recovered=int(sum(r["f1"] >= F1_RECOVERED for r in rows)), recovered_share=round(float(rec), 3),
+                            recovered_share_ci=_se_ci(float(rec), rec_b),
+                            rare_categories=int(rare.sum()),
+                            rare_recovered=int(sum(r["f1"] >= F1_RECOVERED for r, k in zip(rows, rare) if k)),
+                            mean_f1=round(float(np.mean([r["f1"] for r in rows])), 3),
+                            ami=round(float(ami_pt), 3), ami_ci=_se_ci(float(ami_pt), ami_b),
+                            uncodable_share=round(float(np.mean([x == "UNCODABLE" for x in pt])), 4),
+                            prevalence_tvd=round(0.5 * sum(abs(r["pred_prevalence"] - r["prevalence"]) for r in rows), 3),
+                            n_predictors=len(pn), per_category=sorted(rows, key=lambda r: -r["n_test"]))
+            boot[key] = dict(rec=rec_b, ami=np.array(ami_b))
+    # paired differences against each comparator, same resamples
+    diffs = {}
+    for level in ("label", "label_small"):
+        for a in methods:
+            for c in methods:
+                if a == c:
+                    continue
+                ka, kc = f"{a}|{level}", f"{c}|{level}"
+                dr = boot[ka]["rec"] - boot[kc]["rec"]
+                da = boot[ka]["ami"] - boot[kc]["ami"]
+                diffs[f"{a} - {c} | {level}"] = dict(
+                    recovered=round(res[ka]["recovered_share"] - res[kc]["recovered_share"], 3),
+                    recovered_ci=_se_ci(res[ka]["recovered_share"] - res[kc]["recovered_share"], dr),
+                    ami=round(res[ka]["ami"] - res[kc]["ami"], 3),
+                    ami_ci=_se_ci(res[ka]["ami"] - res[kc]["ami"], da))
+    # stability ARI on test primary tags
+    stab = {}
+    for x, y in (("h8_run1", "h8_run2"), ("b2_k50_s1", "b2_k50_s2"), ("b2_k12_s1", "b2_k12_s2")):
+        if x in methods or os.path.exists(os.path.join(CACHE, "apply", f"{x}.json")):
+            try:
+                stab[f"{x} vs {y}"] = round(ari(_method_sets(x, T.aid.tolist())[0], _method_sets(y, T.aid.tolist())[0]), 3)
+            except FileNotFoundError:
+                pass
+    # human ceiling on double-coded test answers
+    D = T[T.human2.notna()]
+    ceil = dict(answers=len(D), ami=round(float(ami(D.label.tolist(), D.human2.tolist())), 3))
+    rows = []
+    for c, n in D.label.value_counts().items():
+        f, pr, rc = f1((D.human2 == c).to_numpy(), (D.label == c).to_numpy())
+        rows.append(dict(category=c, n=int(n), f1=round(f, 3)))
+    ceil.update(categories=len(rows), recovered=int(sum(r["f1"] >= F1_RECOVERED for r in rows)),
+                recovered_share=round(float(np.mean([r["f1"] >= F1_RECOVERED for r in rows])), 3), per_category=rows)
+    outd = dict(note="Confirmatory BES run, plan_inductive_codebook section 12. Mapping fixed on map; scored on test.",
+                answers=dict(map=len(M), test=len(T), test_respondents=len(ur)), bootstrap=dict(resamples=B_BOOT, ami_resamples=200, seed=B_SEED, unit="respondent"),
+                results=res, paired_differences=diffs, stability_ari=stab, human_ceiling=ceil)
+    json.dump(outd, open(out + ".json", "w"), indent=1, ensure_ascii=False, default=lambda o: o.item())
+    for k, r in res.items():
+        print(f"{k:28} rec {r['recovered']}/{r['categories']} {r['recovered_share']} {r['recovered_share_ci']}  AMI {r['ami']} {r['ami_ci']}  uncod {r['uncodable_share']}")
+    print("stability", stab, "| ceiling", {k: v for k, v in ceil.items() if k != "per_category"})
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "confirm":
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd")
+        ap.add_argument("--methods", nargs="+", required=True)
+        ap.add_argument("--out", required=True)
+        a = ap.parse_args()
+        confirm(a.methods, a.out)
+    else:
+        main()
