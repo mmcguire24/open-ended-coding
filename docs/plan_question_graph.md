@@ -232,6 +232,12 @@ Written 2026-12-04, after step E was reported and before any of these answers wa
 
 **Stop and resume (2026-12-04).** Run 4 was paused at 301 answers when work moved to the MIP question. At the user's request it resumes for 1,000 more answers, stopping at 1,301; the remaining answers up to 2,000 are left for later. The order, schema and encoder are unchanged. The outputs above, and gate 3 (re-encoding 100 answers drawn from 201 onward), are reported at 1,301.
 
+**Completion to 2,000 (2026-12-04, written before answer 1,302 was encoded).** At the user's request run 4 resumes from 1,302 and runs to the 2,000 set in the command above, with the order, schema, codebook state and encoder unchanged. The evaluation at 2,000:
+- **Gate 3 as written:** the lean agent re-encodes a random 100 of answers 201–2,000 (seed 20261204), vocabulary frozen; α (MASI) per facet with 95 % bootstrap intervals next to run 3's and the 1,301 check. Flag below 0.667.
+- **Missed points (added here, the review's measure from step C):** a fresh call reads 50 answers drawn at random from 1,302–2,000 (seed 20261204) next to their encodings and lists what the schema could not express. Reported: the share of answers with at least one missed point, with a Wilson 95 % interval, next to run 3's held-out rate from step E. Descriptive only: the step E outcome is not recomputed.
+- **Drift:** per-party value shares in answers 1–1,301 against 1,302–2,000, to show whether the later answers change the picture. Descriptive.
+- The outputs above (shares, contrasts, cost) are recomputed at 2,000 and replace the 1,301 versions on the site; the 1,301 files stay in the repo.
+
 ## 11. ANES 2020 "most important problem": the same procedure on a single question (addendum)
 
 Written 2026-12-04, before any model call on these answers, at the user's request.
