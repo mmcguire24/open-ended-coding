@@ -10,6 +10,7 @@ import numpy as np
 from scipy.stats import binomtest, fisher_exact
 
 from .build import Run, UNCODABLE, _dev
+from induce.data import DATASET
 from .review import _review_dir, _sets, kalpha, masi
 
 Z = 1.959963984540054
@@ -134,13 +135,13 @@ def main(argv=None):
                    paired_table=dict(both=a_, question_only_only=b_, revised_only=c_, neither=d_),
                    difference_revised_minus_question_only=dict(estimate=round(-dd, 3), ci=[round(-hi, 3), round(-lo, 3)]),
                    mcnemar_exact_p=mcnemar_exact(b_, c_))
-    out = dict(plan="docs/plan_question_graph.md section 10.4", split=A.state["split"], runs=dict(question_only=x.a, revised=x.b),
+    out = dict(plan="docs/plan_question_graph.md section " + ("11" if DATASET == "anes_mip" else "10.4"), split=A.state["split"], runs=dict(question_only=x.a, revised=x.b),
                primary=primary,
                secondary=dict(question_only=dict(**_stats(A), alpha=_alpha_boot(A)),
                               revised=dict(**_stats(B), alpha=_alpha_boot(B))),
                recurring_missing=dict(question_only=json.load(open(os.path.join(_review_dir(A), "missing.json")))["recurring"],
                                       revised=json.load(open(os.path.join(_review_dir(B), "missing.json")))["recurring"]),
-               party_contrasts_revised=contrasts(B))
+               party_contrasts_revised=contrasts(B) if DATASET == "anes" else None)   # only ANES dislikes name a party
     json.dump(out, open(x.out + ".json", "w"), indent=1, ensure_ascii=False)
     print(json.dumps(dict(primary=primary, secondary=out["secondary"]), indent=1))
 

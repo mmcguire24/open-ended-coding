@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
+    ("h9mipE", "docs/results/H9_anes_mip_heldout200.md", "H9 question graph", "ANES most important problem: held-out comparison"),
+    ("h9mip", "docs/results/H9_anes_mip_review.md", "H9 question graph", "ANES most important problem: schema stability, facet review, revision"),
     ("h9anes2000", "docs/results/H9_anes_scale2000.md", "H9 question graph", "ANES 2,000 answers: party graphs with intervals"),
     ("h9anesE", "docs/results/H9_anes_heldout200.md", "H9 question graph", "ANES held-out: question-only vs revised schema"),
     ("h9anes", "docs/results/H9_anes_review.md", "H9 question graph", "ANES 2020: schema stability, facet review, revision"),
@@ -129,6 +131,8 @@ def main():
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     qgraph = []   # H9 runs (docs/plan_question_graph.md)
     for qid, name, note, stem, doc in [
+        ("mip_rev", "ANES most important problem · revised schema · 200 held-out", "ANES 2020 \"most important problems facing the country\": one question asked of everyone. Schema revised once after the dev facet review; 200 test answers (plan section 11).", "H9_anes_mip_test200_revised", "h9mipE"),
+        ("mip_q", "ANES most important problem · question-only schema · 200 held-out", "The same 200 test answers under the schema derived from the question alone (medoid of 5).", "H9_anes_mip_test200_qonly", "h9mipE"),
         ("anes_2000", "ANES · revised schema · 2,000 answers", "ANES 2020 \"dislike about the party\": run 3 continued to 2,000 test answers with a cheaper encoder (plan 10.5). Per-party shares carry 95 % respondent-bootstrap intervals.", "H9_anes_test2000", "h9anes2000"),
         ("anes_rev", "ANES · revised schema · 200 held-out", "ANES 2020 \"dislike about the party\", both parties. Schema revised once after the dev facet review; 200 test answers.", "H9_anes_test200_revised", "h9anesE"),
         ("anes_q", "ANES · question-only schema · 200 held-out", "The same 200 test answers under the schema derived from the question alone (medoid of 5).", "H9_anes_test200_qonly", "h9anesE"),
