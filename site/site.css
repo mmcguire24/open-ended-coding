@@ -120,3 +120,12 @@ td.cnt b{padding-left:6px}
 .proc-guard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 22px}
 .proc-guard p{font-size:13.5px;line-height:1.65;color:#3f525c;margin:12px 0}
 @media(max-width:700px){.proc-step{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:16px}.proc-no{width:24px;height:24px;font-size:12px}.proc-checks{grid-template-columns:1fr}.proc-guard{padding:4px 16px}}
+
+/* relation rows that expand to an example answer */
+.qg-edge-item.has-ex>.qg-edge-row{cursor:pointer;border-radius:5px}
+.qg-edge-item.has-ex>.qg-edge-row:hover{background:rgba(57,115,110,.07)}
+.qg-edge-item.has-ex>.qg-edge-row:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.ex-caret{display:inline-block;margin-left:6px;font-style:normal;color:var(--teal);transition:transform .15s}
+.qg-edge-item.open .ex-caret{transform:rotate(90deg)}
+.edge-ex{margin:2px 0 10px;padding:8px 11px;border-left:2px solid var(--teal);background:rgba(57,115,110,.05);font-size:12px;line-height:1.55;color:#4a5a61}
+.qg-edge-item .qg-edge-row>b{white-space:nowrap}

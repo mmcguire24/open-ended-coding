@@ -155,7 +155,7 @@ def main():
         if f.exists():
             r = json.loads(f.read_text())
             qgraph.append(dict(id=qid, name=name, note=note, doc=doc, answers=r["answers"], schema=r["schema"], vocab=r["vocab"],
-                               graph=r["graph"], examples=r["examples"], log=r["governance_log"],
+                               graph=r["graph"], examples=r["examples"], edge_examples=r.get("edge_examples", {}), log=r["governance_log"],
                                per_answer=r["statements_per_answer"]))
             sc = ROOT / "docs/results" / f"{stem.replace('test', 'scale')}.json"   # intervals and reliability (plan 10.5)
             if "_test" in stem and sc.exists():
