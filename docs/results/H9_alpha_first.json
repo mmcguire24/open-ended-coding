@@ -1,0 +1,366 @@
+{
+ "anes run_4_scale": {
+  "stance_fault": {
+   "answers": 100,
+   "reported": 0.832,
+   "all": 0.832,
+   "first": 0.847,
+   "first_ci": [
+    0.758,
+    0.928
+   ],
+   "both_filled": 61,
+   "filled_first": 0.894,
+   "filled_first_ci": [
+    0.776,
+    0.975
+   ],
+   "multi_value_answers": 14
+  },
+  "conduct_fault": {
+   "answers": 100,
+   "reported": 0.757,
+   "all": 0.757,
+   "first": 0.802,
+   "first_ci": [
+    0.706,
+    0.891
+   ],
+   "both_filled": 62,
+   "filled_first": 0.805,
+   "filled_first_ci": [
+    0.688,
+    0.903
+   ],
+   "multi_value_answers": 28
+  },
+  "target": {
+   "answers": 100,
+   "reported": 0.578,
+   "all": 0.578,
+   "first": 0.529,
+   "first_ci": [
+    0.281,
+    0.726
+   ],
+   "both_filled": 93,
+   "filled_first": 0.704,
+   "filled_first_ci": [
+    0.472,
+    0.881
+   ],
+   "multi_value_answers": 16
+  },
+  "issue_area": {
+   "answers": 100,
+   "reported": 0.866,
+   "all": 0.866,
+   "first": 0.893,
+   "first_ci": [
+    0.808,
+    0.968
+   ],
+   "both_filled": 42,
+   "filled_first": 0.941,
+   "filled_first_ci": [
+    0.851,
+    1.0
+   ],
+   "multi_value_answers": 20
+  },
+  "group_served_or_harmed": {
+   "answers": 100,
+   "reported": 0.787,
+   "all": 0.787,
+   "first": 0.814,
+   "first_ci": [
+    0.712,
+    0.9
+   ],
+   "both_filled": 39,
+   "filled_first": 0.877,
+   "filled_first_ci": [
+    0.741,
+    0.969
+   ],
+   "multi_value_answers": 12
+  }
+ },
+ "anes run_4_scale1301": {
+  "stance_fault": {
+   "answers": 100,
+   "reported": 0.812,
+   "all": 0.812,
+   "first": 0.819,
+   "first_ci": [
+    0.716,
+    0.903
+   ],
+   "both_filled": 56,
+   "filled_first": 0.787,
+   "filled_first_ci": [
+    0.625,
+    0.918
+   ],
+   "multi_value_answers": 7
+  },
+  "conduct_fault": {
+   "answers": 100,
+   "reported": 0.748,
+   "all": 0.748,
+   "first": 0.801,
+   "first_ci": [
+    0.71,
+    0.88
+   ],
+   "both_filled": 62,
+   "filled_first": 0.803,
+   "filled_first_ci": [
+    0.682,
+    0.905
+   ],
+   "multi_value_answers": 24
+  },
+  "target": {
+   "answers": 100,
+   "reported": 0.625,
+   "all": 0.625,
+   "first": 0.639,
+   "first_ci": [
+    0.451,
+    0.794
+   ],
+   "both_filled": 90,
+   "filled_first": 0.832,
+   "filled_first_ci": [
+    0.666,
+    0.961
+   ],
+   "multi_value_answers": 11
+  },
+  "issue_area": {
+   "answers": 100,
+   "reported": 0.887,
+   "all": 0.887,
+   "first": 0.883,
+   "first_ci": [
+    0.789,
+    0.962
+   ],
+   "both_filled": 36,
+   "filled_first": 0.933,
+   "filled_first_ci": [
+    0.822,
+    1.0
+   ],
+   "multi_value_answers": 19
+  },
+  "group_served_or_harmed": {
+   "answers": 100,
+   "reported": 0.82,
+   "all": 0.82,
+   "first": 0.867,
+   "first_ci": [
+    0.763,
+    0.948
+   ],
+   "both_filled": 35,
+   "filled_first": 0.966,
+   "filled_first_ci": [
+    0.892,
+    1.0
+   ],
+   "multi_value_answers": 10
+  }
+ },
+ "anes_mip run_1": {
+  "problem_domain": {
+   "answers": 100,
+   "reported": 0.861,
+   "all": 0.861,
+   "first": 0.948,
+   "first_ci": [
+    0.895,
+    0.987
+   ],
+   "both_filled": 98,
+   "filled_first": 0.947,
+   "filled_first_ci": [
+    0.893,
+    0.987
+   ],
+   "multi_value_answers": 80
+  },
+  "problem_direction": {
+   "answers": 100,
+   "reported": 0.491,
+   "all": 0.491,
+   "first": 0.433,
+   "first_ci": [
+    0.236,
+    0.606
+   ],
+   "both_filled": 79,
+   "filled_first": 0.734,
+   "filled_first_ci": [
+    0.535,
+    0.887
+   ],
+   "multi_value_answers": 51
+  },
+  "stated_cause": {
+   "answers": 100,
+   "reported": 0.823,
+   "all": 0.823,
+   "first": 0.802,
+   "first_ci": [
+    0.675,
+    0.905
+   ],
+   "both_filled": 29,
+   "filled_first": 0.793,
+   "filled_first_ci": [
+    0.58,
+    0.949
+   ],
+   "multi_value_answers": 9
+  },
+  "stated_remedy": {
+   "answers": 100,
+   "reported": 0.865,
+   "all": 0.865,
+   "first": 0.865,
+   "first_ci": [
+    0.705,
+    0.969
+   ],
+   "both_filled": 15,
+   "filled_first": 0.904,
+   "filled_first_ci": [
+    0.667,
+    1.0
+   ],
+   "multi_value_answers": 1
+  },
+  "nothing_to_report": {
+   "answers": 100,
+   "reported": 1.0,
+   "all": 1.0,
+   "first": 1.0,
+   "first_ci": [
+    1.0,
+    1.0
+   ],
+   "both_filled": 1,
+   "filled_first": null,
+   "filled_first_ci": null,
+   "multi_value_answers": 0
+  }
+ },
+ "cfpb_sl run_1": {
+  "issue_type": {
+   "answers": 100,
+   "reported": 0.621,
+   "all": 0.621,
+   "first": 0.725,
+   "first_ci": [
+    0.62,
+    0.817
+   ],
+   "both_filled": 100,
+   "filled_first": 0.725,
+   "filled_first_ci": [
+    0.615,
+    0.819
+   ],
+   "multi_value_answers": 56
+  },
+  "responsible_party": {
+   "answers": 100,
+   "reported": 0.662,
+   "all": 0.662,
+   "first": 0.679,
+   "first_ci": [
+    0.485,
+    0.833
+   ],
+   "both_filled": 91,
+   "filled_first": 0.694,
+   "filled_first_ci": [
+    0.477,
+    0.873
+   ],
+   "multi_value_answers": 7
+  },
+  "consequence": {
+   "answers": 100,
+   "reported": 0.643,
+   "all": 0.643,
+   "first": 0.692,
+   "first_ci": [
+    0.572,
+    0.792
+   ],
+   "both_filled": 85,
+   "filled_first": 0.832,
+   "filled_first_ci": [
+    0.727,
+    0.918
+   ],
+   "multi_value_answers": 24
+  },
+  "prior_contact": {
+   "answers": 100,
+   "reported": 0.685,
+   "all": 0.685,
+   "first": 0.69,
+   "first_ci": [
+    0.56,
+    0.811
+   ],
+   "both_filled": 83,
+   "filled_first": 0.884,
+   "filled_first_ci": [
+    0.761,
+    0.973
+   ],
+   "multi_value_answers": 8
+  }
+ },
+ "narr run_1": {
+  "causal_factor": {
+   "answers": 100,
+   "reported": 0.803,
+   "all": 0.803,
+   "first": 0.908,
+   "first_ci": [
+    0.837,
+    0.965
+   ],
+   "both_filled": 100,
+   "filled_first": 0.908,
+   "filled_first_ci": [
+    0.838,
+    0.965
+   ],
+   "multi_value_answers": 68
+  },
+  "responsible_party": {
+   "answers": 100,
+   "reported": 0.937,
+   "all": 0.937,
+   "first": 0.958,
+   "first_ci": [
+    0.911,
+    1.0
+   ],
+   "both_filled": 64,
+   "filled_first": 0.974,
+   "filled_first_ci": [
+    0.904,
+    1.0
+   ],
+   "multi_value_answers": 14
+  }
+ }
+}
