@@ -230,6 +230,8 @@ Written 2026-12-04, after step E was reported and before any of these answers wa
 
 **Not claimed.** No graph-vs-flat result is claimed from this run; the H8 baseline comparison is still open.
 
+**Stop and resume (2026-12-04).** Run 4 was paused at 301 answers when work moved to the MIP question. At the user's request it resumes for 1,000 more answers, stopping at 1,301; the remaining answers up to 2,000 are left for later. The order, schema and encoder are unchanged. The outputs above, and gate 3 (re-encoding 100 answers drawn from 201 onward), are reported at 1,301.
+
 ## 11. ANES 2020 "most important problem": the same procedure on a single question (addendum)
 
 Written 2026-12-04, before any model call on these answers, at the user's request.
