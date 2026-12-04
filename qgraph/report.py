@@ -37,9 +37,9 @@ ANES_PUBLIC = {
 def _possible_name(raw, anes_names=False):
     if os.environ.get("INDUCE_DATASET") == "cfpb_sl":   # the CFPB redacts personal names before publishing (XXXX)
         return False
-    if os.environ.get("INDUCE_DATASET") not in ("anes", "anes_mip"):
+    if os.environ.get("INDUCE_DATASET") not in ("anes", "anes_mip", "narr"):
         return possible_name(raw)
-    if anes_names:          # user decision 2026-12-04: ANES examples keep names (public figures; ANES redacts PII)
+    if anes_names and os.environ.get("INDUCE_DATASET") != "narr":   # narr: public figures pass, other names drop          # user decision 2026-12-04: ANES examples keep names (public figures; ANES redacts PII)
         return False
     for sent in re.split(r"(?<=[.!?])\s+|\n", ANES_PREFIX.sub("", raw)):
         for w in re.findall(r"[A-Za-z][A-Za-z'&-]*", sent)[1:]:

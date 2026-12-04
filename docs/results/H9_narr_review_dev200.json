@@ -1,0 +1,197 @@
+{
+ "run": 1,
+ "thresholds": {
+  "use_min": 0.05,
+  "nmi_max": 0.8,
+  "relation_min": 5,
+  "alpha_min": 0.667
+ },
+ "metrics": {
+  "answers": 200,
+  "statements": 441,
+  "use": {
+   "causal_factor": 1.0,
+   "responsible_party": 0.447
+  },
+  "values_added_during_encoding": {
+   "causal_factor": 13
+  },
+  "values_per_facet": {
+   "causal_factor": 18,
+   "responsible_party": 5
+  },
+  "uncodable": {
+   "n": 0,
+   "texts": []
+  },
+  "redundancy": {
+   "causal_factor~responsible_party": {
+    "statements": 197,
+    "nmi": 0.453
+   }
+  },
+  "relations": {
+   "factor_attributed_to_party": {
+    "name": "causal_factor -is attributed to-> responsible_party",
+    "edges": 22,
+    "max_respondents": 45,
+    "top": [
+     {
+      "pair": [
+       "government_policy_unspecified",
+       "federal_government"
+      ],
+      "respondents": 45
+     },
+     {
+      "pair": [
+       "demand_stimulus_spending",
+       "federal_government"
+      ],
+      "respondents": 34
+     },
+     {
+      "pair": [
+       "energy_commodity_prices",
+       "federal_government"
+      ],
+      "respondents": 19
+     },
+     {
+      "pair": [
+       "geopolitical_market_uncertainty",
+       "foreign_global"
+      ],
+      "respondents": 18
+     },
+     {
+      "pair": [
+       "corporate_greed_markups",
+       "businesses_corporations"
+      ],
+      "respondents": 14
+     }
+    ]
+   }
+  },
+  "flags": []
+ },
+ "reliability": {
+  "answers": 100,
+  "missing_or_invalid": 0,
+  "alpha": {
+   "causal_factor": 0.803,
+   "responsible_party": 0.937
+  },
+  "exact_agreement": {
+   "causal_factor": 0.74,
+   "responsible_party": 0.94
+  },
+  "flags": []
+ },
+ "missing": {
+  "answers": 50,
+  "answers_with_missed_point": 19,
+  "not_returned": 0,
+  "per_answer": {
+   "narr_R_2ONeImiQC3rr0gp": [],
+   "narr_R_2f371xoVDVUiTKU": [],
+   "narr_R_1ONpgdsX5KoSyiM": [],
+   "narr_R_tG4IWuIJS1azxap": [],
+   "narr_R_2fCX9oi6QOL6YJj": [],
+   "narr_R_2OW0OVtI7qRiBsr": [],
+   "narr_R_1rc3otVWVqm1Ml9": [],
+   "narr_R_2duVbc4jRw3JWWq": [],
+   "narr_R_3qKFCtQMlU4RUVk": [
+    "primary versus secondary ranking"
+   ],
+   "narr_R_OPbGynPZcQrWcCJ": [
+    "falling consumer demand"
+   ],
+   "narr_R_1nNj3pCtjcqZFi5": [],
+   "narr_R_2CwtPnpNWQtlW8T": [
+    "population growth from births"
+   ],
+   "narr_R_3aYx24Use5VGMU1": [],
+   "narr_R_1dcBBTF7TTfatWP": [
+    "inflation inertia or persistence"
+   ],
+   "narr_R_XvoZ6zm1vnMWWwV": [],
+   "narr_R_NXBf11qcczLiFQR": [
+    "inflation as a hidden tax",
+    "government intent or negligence"
+   ],
+   "narr_R_3oXhTHR4s4t6gfR": [],
+   "narr_R_30dcBVwQ9Dc5y69": [],
+   "narr_R_BFc9kF3apg3Z83f": [],
+   "narr_R_3MPRtn78SIkP3NW": [
+    "special-interest lobbies as responsible party"
+   ],
+   "narr_R_25XhNBLvEH6GiOQ": [],
+   "narr_R_0OmBdCW2gZykTQt": [],
+   "narr_R_1DohAyahhQvzD2b": [],
+   "narr_R_cVneNGhwhc1VocN": [],
+   "narr_R_ZsiaioTlEWb7qGB": [
+    "primary cause ranking"
+   ],
+   "narr_R_3Pk1MphxS0ArvXX": [
+    "policy motive behind energy decisions"
+   ],
+   "narr_R_2QYCXy9VsPeU4SG": [
+    "trade wars and tariffs"
+   ],
+   "narr_R_1rrlGaPgqDlXgJX": [],
+   "narr_R_3G2hTxlGvy1BfJF": [],
+   "narr_R_3M5m0It5a9gOEok": [],
+   "narr_R_BzFmSL6UFulgEHn": [
+    "personal bill-payment mismanagement"
+   ],
+   "narr_R_3nAuo1Xf24KlVqt": [
+    "initial versus sustaining cause"
+   ],
+   "narr_R_3NNV67wviqCdtCK": [
+    "slow reopening or recovery pace"
+   ],
+   "narr_R_26a8EicEHMahdzW": [],
+   "narr_R_3iEexScYqrbc8Hs": [],
+   "narr_R_6QIIaaCiTG9EZzP": [],
+   "narr_R_3lE90lHep45JxfY": [],
+   "narr_R_1jOgElwnrGGJLsw": [
+    "first versus other factor ordering"
+   ],
+   "narr_R_1M0qlaMgay7QpHY": [
+    "major versus minor factor weighting"
+   ],
+   "narr_R_3lM3CZVW1Ce6JxY": [],
+   "narr_R_2wMMHKckRbc1yCc": [],
+   "narr_R_1et0EvCEDXefp3f": [],
+   "narr_R_1fgaxe0hh3ElFjA": [],
+   "narr_R_AuIvd5RL8Lys2at": [
+    "inflation as inherent recurring phenomenon"
+   ],
+   "narr_R_22mZDpqvtWkcPii": [],
+   "narr_R_1CELD9fUs6CQjBH": [],
+   "narr_R_21uIHYkbWceRE9Z": [
+    "trade sanctions"
+   ],
+   "narr_R_23TZzvYfvFETWff": [
+    "systemic design of the economy"
+   ],
+   "narr_R_1P2dCY2fAVvBgsb": [
+    "trade restrictions and reshoring"
+   ],
+   "narr_R_2QKFNoLXgR8YCjd": [
+    "initial versus sustaining cause",
+    "cascading snowball feedback"
+   ]
+  },
+  "recurring": [
+   "relative importance or ordering of causes (M9, M25, M32, M38, M39, M50)",
+   "trade policy, tariffs, and sanctions (M27, M47, M49)",
+   "systemic or structural design of the economy (M14, M44, M48)",
+   "policymaker intent or motive (M16, M26)",
+   "population growth or household finance factors (M12, M31)",
+   "demand-side dynamics: falling demand, slow recovery, cascading feedback (M10, M33, M50)"
+  ]
+ }
+}
