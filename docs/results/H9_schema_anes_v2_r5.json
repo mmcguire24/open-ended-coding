@@ -1,0 +1,225 @@
+{
+ "dataset": "anes",
+ "schema_version": "v2",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine what the respondent finds wrong with the named party: what the complaint is aimed at, what kind of fault is alleged, and which concrete issue, if any, the complaint involves.",
+ "facets": [
+  {
+   "id": "target",
+   "name": "Complaint target",
+   "captures": "The part of the party the respondent's complaint is aimed at: its policies, its overall ideology, its leaders or candidates, its conduct and tactics, or its supporters. Also covers answers that name no complaint.",
+   "distinct_test": "If you can change the object of the complaint (a policy, a leader, the base) without changing the kind of fault alleged, the two are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "policy_positions",
+     "definition": "The party's stated or actual policy stances or programmes, as things it wants to do or has done.",
+     "include": "They want higher taxes; they support open borders; they are for more spending on programmes.",
+     "exclude": "A general label for the party's whole philosophy (use ideology_values); complaints about how the party goes about politics (use conduct_tactics).",
+     "distinct_test": "Not applicable: first starter in this facet."
+    },
+    {
+     "label": "ideology_values",
+     "definition": "The party's overall philosophy, core values or political label taken as a whole.",
+     "include": "They are too liberal; they are too conservative; they are socialist; they are too extreme; they are against religion.",
+     "exclude": "A complaint about one named policy (use policy_positions); a complaint about a named person (use leaders_candidates).",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "Is the complaint about one particular position (policy_positions) or about the party's overall philosophy or label (ideology_values)?"
+    },
+    {
+     "label": "leaders_candidates",
+     "definition": "A named or described politician, candidate or leader of the party.",
+     "include": "Their presidential candidate; a named senator; the party's leaders in Congress.",
+     "exclude": "The party's voters or activists (use supporters_members); the party as a whole with no individual named.",
+     "nearest": [
+      "ideology_values"
+     ],
+     "distinct_test": "Is the object an individual leader or candidate, rather than the party's rank-and-file supporters?"
+    },
+    {
+     "label": "conduct_tactics",
+     "definition": "How the party behaves in politics: its methods, manners, tactics and treatment of opponents.",
+     "include": "They lie; they obstruct everything; they play dirty; they fight too much; they call names.",
+     "exclude": "What the party wants to do as policy (use policy_positions); a judgement of its character such as dishonest or corrupt (that is a kind of fault, see objection_type).",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "Is the complaint about what the party wants to do (policy_positions) or about how it goes about politics (conduct_tactics)?"
+    },
+    {
+     "label": "supporters_members",
+     "definition": "The party's voters, base, activists or the groups it is seen as representing.",
+     "include": "Its voters are ignorant; the party is run by blacks, the rich, or union members; its followers are angry.",
+     "exclude": "Named leaders or candidates (use leaders_candidates); the party's policies (use policy_positions).",
+     "nearest": [
+      "leaders_candidates"
+     ],
+     "distinct_test": "Is the object the people who vote for or belong to the party, rather than its leaders?"
+    },
+    {
+     "label": "nothing_to_report",
+     "definition": "No complaint is given: nothing, don't know, none, can't think of anything, or a refusal to name one.",
+     "include": "Nothing; don't know; no; none really; can't think of anything.",
+     "exclude": "Any answer that names a complaint, however vague.",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "The only starter that names no complaint at all; every other starter names a complaint."
+    }
+   ]
+  },
+  {
+   "id": "objection",
+   "name": "Kind of fault",
+   "captures": "The kind of fault the respondent alleges: the party is too extreme, too weak, dishonest or corrupt, incompetent, divisive or hostile, or simply disagreed with.",
+   "distinct_test": "If you can change the kind of fault (for example from dishonest to incompetent) without changing the object of the complaint, the two are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "too_extreme",
+     "definition": "The party is too far left or right, radical or unreasonable in its views or methods.",
+     "include": "Too radical; too far left; too far right; unreasonable; goes too far.",
+     "exclude": "A complaint that the party is not far enough or not decisive (use too_moderate_weak); a complaint of hostility toward people (use divisive_hostile).",
+     "distinct_test": "Not applicable: first starter in this facet."
+    },
+    {
+     "label": "too_moderate_weak",
+     "definition": "The party is not far enough from the respondent's view, stands for nothing, or is too ready to compromise or too weak.",
+     "include": "Too soft; no backbone; does not stand for anything; gives in to the other side.",
+     "exclude": "A complaint of excessive radicalism (use too_extreme).",
+     "nearest": [
+      "too_extreme"
+     ],
+     "distinct_test": "Does the respondent say the party is too far from their own view or not far enough toward it, rather than too far away from the centre?"
+    },
+    {
+     "label": "dishonest_corrupt",
+     "definition": "The party or its people are dishonest, lying, corrupt, self-serving or untrustworthy.",
+     "include": "They lie; they are crooked; only out for themselves; untrustworthy.",
+     "exclude": "Failure to achieve things through ability or management (use incompetent); unspecified bad conduct without a claim of dishonesty (use the target's conduct, with a fault kind of disagreement or divisive_hostile).",
+     "nearest": [
+      "too_extreme"
+     ],
+     "distinct_test": "Is the fault a moral or honesty failing (dishonest_corrupt) rather than a failure of skill or effectiveness (incompetent)?"
+    },
+    {
+     "label": "incompetent",
+     "definition": "The party or its people are ineffective, badly run, or fail to get things done.",
+     "include": "They do nothing; they are disorganised; they cannot govern; they accomplish nothing.",
+     "exclude": "A claim of lying or corruption (use dishonest_corrupt); a claim that its aims are wrong (use disagreement).",
+     "nearest": [
+      "dishonest_corrupt"
+     ],
+     "distinct_test": "Is the failing a lack of skill or effect on outcomes (incompetent), rather than a moral or honesty fault (dishonest_corrupt)?"
+    },
+    {
+     "label": "divisive_hostile",
+     "definition": "The party is divisive, hateful, mean-spirited, intolerant or hostile toward people or groups.",
+     "include": "They are divisive; they hate immigrants; they are racist; they are mean to people; they stir up hatred.",
+     "exclude": "Extreme ideas without hostility toward people (use too_extreme).",
+     "nearest": [
+      "too_extreme"
+     ],
+     "distinct_test": "Is the fault hostility or division toward people (divisive_hostile), rather than the ideas being too far out (too_extreme)?"
+    },
+    {
+     "label": "disagreement_only",
+     "definition": "The respondent disagrees with the party's direction or positions and attaches no judgement of its character or competence.",
+     "include": "I just disagree with them; they are wrong on the issues; I do not like what they stand for.",
+     "exclude": "Any claim that the party is extreme, dishonest, incompetent, divisive or weak.",
+     "nearest": [
+      "too_extreme"
+     ],
+     "distinct_test": "Is there no quality judgement at all, only disagreement with what the party stands for?"
+    }
+   ]
+  },
+  {
+   "id": "subject",
+   "name": "Concrete issue",
+   "captures": "The specific policy area, issue or group the complaint concerns, when the respondent names one.",
+   "distinct_test": "If you can change the named issue (for example from economy to immigration) without changing whether the complaint is about the party's leaders or its positions, the two are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "economy_taxes_jobs",
+     "definition": "Economic policy: taxes, spending on the economy, jobs, wages, trade and the budget deficit.",
+     "include": "Taxes too high; bad for jobs; runs up debt; bad for business.",
+     "exclude": "Health costs specifically (use health_care); general complaints about government spending with no economic reference (use no issue).",
+     "distinct_test": "Not applicable: first starter in this facet."
+    },
+    {
+     "label": "health_care",
+     "definition": "Health care and health insurance policy, including Medicare, Medicaid and the Affordable Care Act.",
+     "include": "Wants to take away health insurance; bad on health care; Obamacare.",
+     "exclude": "Economic complaints about taxes in general (use economy_taxes_jobs).",
+     "nearest": [
+      "economy_taxes_jobs"
+     ],
+     "distinct_test": "Is the named area health care and insurance, rather than the wider economy?"
+    },
+    {
+     "label": "immigration",
+     "definition": "Immigration and border policy, including illegal immigrants and asylum.",
+     "include": "Too soft on immigration; open borders; wants amnesty.",
+     "exclude": "Complaints about race in general with no immigration reference (use race_civil_rights).",
+     "nearest": [
+      "race_civil_rights"
+     ],
+     "distinct_test": "Is the named area the border, immigration or asylum?"
+    },
+    {
+     "label": "race_civil_rights",
+     "definition": "Race relations, civil rights, minority rights and policing or racial justice.",
+     "include": "They favour black people; they are racist; they support racial preferences.",
+     "exclude": "Complaints about immigrants as such (use immigration).",
+     "nearest": [
+      "immigration"
+     ],
+     "distinct_test": "Is the named area race, minorities or civil rights rather than immigration?"
+    },
+    {
+     "label": "social_moral_issues",
+     "definition": "Social and moral questions: abortion, guns, gay and transgender rights, religion, drugs, school and family values.",
+     "include": "They are against religion; they want to take away guns; pro-abortion; anti-family.",
+     "exclude": "Race-based or civil-rights complaints (use race_civil_rights).",
+     "nearest": [
+      "race_civil_rights"
+     ],
+     "distinct_test": "Is the named area a social or moral question such as abortion, guns or religion?"
+    },
+    {
+     "label": "foreign_military",
+     "definition": "Foreign policy, defence, military action, wars and relations with other countries.",
+     "include": "Too weak on China; starts too many wars; soft on Russia.",
+     "exclude": "Trade complaints framed as economic (use economy_taxes_jobs).",
+     "nearest": [
+      "economy_taxes_jobs"
+     ],
+     "distinct_test": "Is the named area foreign or military policy rather than domestic economy?"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "issue_behind_target",
+   "from": "subject",
+   "to": "target",
+   "name": "is the issue behind",
+   "meaning": "A concrete issue (for example health_care) is the substance of a policy_positions complaint; the two are linked when a respondent names both."
+  },
+  {
+   "id": "fault_of_target",
+   "from": "objection",
+   "to": "target",
+   "name": "is a kind of fault found in",
+   "meaning": "A fault kind (for example dishonest_corrupt) is the judgement applied to a complaint target (for example leaders_candidates); a researcher counts how each target draws each kind of fault."
+  }
+ ],
+ "statement_rule": "One statement is one complaint about one party: an answer naming two faults or two objects becomes two statements, and restatements of the same complaint in other words count once. A bare 'nothing', 'don't know' or 'none' is one statement with target nothing_to_report and no other values.",
+ "replicate": 5
+}

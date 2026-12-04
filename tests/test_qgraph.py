@@ -25,3 +25,15 @@ def test_schema_checks():
 
 def test_parse_reply_strips_fences():
     assert parse_reply('```json\n{"a": 1}\n```') == {"a": 1}
+
+
+def test_review_maths():
+    from qgraph.review import kalpha, masi, nmi
+    from qgraph.stability import medoid
+    nom = lambda x, y: float(x != y)
+    assert abs(kalpha([["a", "a"], ["b", "b"], ["a", "b"]], nom) - 4 / 9) < 1e-12      # hand calculation
+    assert kalpha([["a", "a"], ["b", "b"]], nom) == 1.0
+    assert masi({1}, {1}) == 0 and masi(set(), set()) == 0 and masi({1}, {2}) == 1
+    assert abs(masi({1}, {1, 2}) - 2 / 3) < 1e-12 and abs(masi({1, 2}, {2, 3}) - 8 / 9) < 1e-12
+    assert abs(nmi(list("aabb"), list("xxyy")) - 1) < 1e-12 and abs(nmi(list("abab"), list("xxyy"))) < 1e-12
+    assert medoid([[1, .5, .5], [.5, 1, .7], [.5, .7, 1]])[0] == 1                       # tie -> lower index

@@ -159,3 +159,76 @@ Reply with ONE JSON object and nothing else:
                   "exclude": "...", "nearest": ["id"], "distinct_test": "..."}}],
  "answers": {{"A1": [{{"facet_id": "value id or NEWn", "other_facet_id": "..."}}], "A2": "UNCODABLE"}}}}
 """
+
+# ---- facet review and one revision (docs/plan_question_graph.md section 10.3 C-D)
+def _frozen(t):
+    a, b = t.index("3. Only if no existing value fits"), t.index("4. If an answer says")
+    return (t[:a] + "3. The vocabulary is FROZEN: do not propose new values, and leave \"new_values\" as []. If no existing value\n"
+            "   of a facet fits a statement, leave that facet out of the statement.\n" + t[b:]).replace(
+        "Instructions:\n", "Instructions (this is a second, independent encoding used to measure agreement):\n")
+
+
+REENCODE = _frozen(ENCODE)
+
+MISSING = """You are checking whether a coding scheme can express what survey respondents said.
+
+QUESTION:
+{q}
+
+WHAT THE QUESTION IS TRYING TO DETERMINE: {intent}
+
+FACETS OF THE SCHEME:
+{facets}
+
+VALUES CURRENTLY IN EACH FACET:
+{vocab}
+
+Below, each answer is followed by how it was encoded (statements separated by ||, each statement giving facet=value).
+
+{items}
+
+Task: for each answer, list the points the respondent made that the encoding does NOT express, either because
+no facet captures that kind of point or because no value fits. Do not list points that a different choice of an
+existing value would express; only points the scheme cannot express. Use [] if nothing is missing. Be brief
+(a few words per point). Then list up to 6 RECURRING kinds of missing point across answers, each with the
+answer ids that show it, phrased as a dimension a researcher might want (for example "which group the party
+is said to serve").
+
+Reply with ONE JSON object and nothing else:
+{{"answers": {{"M1": ["missing point", ...], "M2": []}},
+ "recurring": ["kind of missing point (M3, M7, M12)"]}}
+"""
+
+REVISE = """You are revising, once, the coding scheme for ONE open-ended survey question. The scheme was first
+designed from the question alone; it has now been used to encode answers, and a review measured how it works.
+
+QUESTION:
+{q}
+
+CURRENT SCHEME (JSON):
+{schema}
+
+REVIEW OF THE CURRENT SCHEME:
+{report}
+
+SAMPLE OF ANSWERS WITH THEIR ENCODINGS:
+{items}
+
+Task: produce a revised scheme in the same format. Change only what the review gives a reason to change: add a
+facet for a recurring kind of point the scheme cannot express, drop or merge a facet that is rarely used or
+redundant, sharpen a facet coders disagree on, adjust relations. Keep what works. All the rules of the original
+design still hold:
+- 2 to 6 facets, each answering a different sub-question, each with a one-line distinctness test against every
+  other facet; cardinality "one" only for a facet every statement speaks to, otherwise "optional".
+- answers that say there is nothing to report must have a place.
+- up to 6 starter values per facet, each with label, definition, include, exclude, and (after the first) "nearest"
+  (1-3 earlier starter labels in the same facet) and "distinct_test". You may now draw starter values from the
+  answers shown.
+- 0 to 6 relations, each joining two different facets.
+- a statement_rule.
+Add "changes": a list of {{"change": "...", "reason": "..."}}, one per change, citing the review.
+
+Reply with ONE JSON object and nothing else:
+{{"intent": "...", "facets": [...], "relations": [...], "statement_rule": "...",
+ "changes": [{{"change": "...", "reason": "..."}}]}}
+"""

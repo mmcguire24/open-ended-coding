@@ -1,0 +1,316 @@
+{
+ "run": 1,
+ "thresholds": {
+  "use_min": 0.05,
+  "nmi_max": 0.8,
+  "relation_min": 5,
+  "alpha_min": 0.667
+ },
+ "metrics": {
+  "answers": 300,
+  "statements": 610,
+  "use": {
+   "fault_type": 1.0,
+   "target": 0.793,
+   "issue_area": 0.393
+  },
+  "values_added_during_encoding": {
+   "fault_type": 6,
+   "issue_area": 3
+  },
+  "values_per_facet": {
+   "fault_type": 12,
+   "target": 4,
+   "issue_area": 9
+  },
+  "uncodable": {
+   "n": 1,
+   "texts": [
+    [
+     "[Republican Party] same as previous",
+     1
+    ]
+   ]
+  },
+  "redundancy": {
+   "fault_type~target": {
+    "statements": 484,
+    "nmi": 0.103
+   },
+   "fault_type~issue_area": {
+    "statements": 240,
+    "nmi": 0.181
+   },
+   "target~issue_area": {
+    "statements": 140,
+    "nmi": 0.099
+   }
+  },
+  "relations": {
+   "issue_fault": {
+    "name": "issue_area -is criticized as-> fault_type",
+    "edges": 41,
+    "max_respondents": 31,
+    "top": [
+     {
+      "pair": [
+       "social and moral issues",
+       "opposes its policy positions"
+      ],
+      "respondents": 31
+     },
+     {
+      "pair": [
+       "economy and taxes",
+       "opposes its policy positions"
+      ],
+      "respondents": 24
+     },
+     {
+      "pair": [
+       "health care and social programs",
+       "opposes its policy positions"
+      ],
+      "respondents": 20
+     },
+     {
+      "pair": [
+       "economy and taxes",
+       "self-interested or indifferent to the public"
+      ],
+      "respondents": 18
+     },
+     {
+      "pair": [
+       "guns and gun policy",
+       "opposes its policy positions"
+      ],
+      "respondents": 12
+     }
+    ]
+   },
+   "target_fault": {
+    "name": "target -is criticized as-> fault_type",
+    "edges": 33,
+    "max_respondents": 68,
+    "top": [
+     {
+      "pair": [
+       "party as an organisation or image",
+       "self-interested or indifferent to the public"
+      ],
+      "respondents": 68
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "too extreme"
+      ],
+      "respondents": 49
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "opposes its policy positions"
+      ],
+      "respondents": 46
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "dishonest, corrupt or incompetent"
+      ],
+      "respondents": 43
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "divisive or hostile"
+      ],
+      "respondents": 38
+     }
+    ]
+   },
+   "target_issue": {
+    "name": "target -is faulted over-> issue_area",
+    "edges": 18,
+    "max_respondents": 27,
+    "top": [
+     {
+      "pair": [
+       "party as an organisation or image",
+       "economy and taxes"
+      ],
+      "respondents": 27
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "social and moral issues"
+      ],
+      "respondents": 24
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "health care and social programs"
+      ],
+      "respondents": 16
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "race and civil rights"
+      ],
+      "respondents": 12
+     },
+     {
+      "pair": [
+       "party as an organisation or image",
+       "environment and climate"
+      ],
+      "respondents": 9
+     }
+    ]
+   }
+  },
+  "flags": []
+ },
+ "reliability": {
+  "answers": 100,
+  "missing_or_invalid": 0,
+  "alpha": {
+   "fault_type": 0.687,
+   "target": 0.593,
+   "issue_area": 0.88
+  },
+  "exact_agreement": {
+   "fault_type": 0.66,
+   "target": 0.69,
+   "issue_area": 0.92
+  },
+  "flags": [
+   "facet target: alpha 0.593 (< 0.667)"
+  ]
+ },
+ "missing": {
+  "answers": 50,
+  "answers_with_missed_point": 25,
+  "per_answer": {
+   "M1": [
+    "disregards the constitution (rule-of-law violation)"
+   ],
+   "M2": [],
+   "M3": [],
+   "M4": [
+    "fiscal irresponsibility ('money grows on trees')"
+   ],
+   "M5": [
+    "fiscal irresponsibility (huge deficits)"
+   ],
+   "M6": [
+    "coercion: forces its views on others",
+    "inflexible, refuses to work with those who disagree"
+   ],
+   "M7": [
+    "wasteful spending (on campaign commercials)"
+   ],
+   "M8": [
+    "group harmed: low-income people"
+   ],
+   "M9": [
+    "group served: upper-class individuals (tax cuts)",
+    "tolerates bigoted ideas instead of challenging them (complicity)"
+   ],
+   "M10": [
+    "respondent's own moderate self-placement (not a complaint)"
+   ],
+   "M11": [
+    "anti-democratic: suppresses voting by opponents",
+    "group served: the rich (tax cuts favour the rich)"
+   ],
+   "M12": [],
+   "M13": [],
+   "M14": [
+    "fiscal irresponsibility (deficit spending)"
+   ],
+   "M15": [
+    "tolerates corruption among its politicians (complicity)"
+   ],
+   "M16": [
+    "disregards the constitution (rule of law)"
+   ],
+   "M17": [],
+   "M18": [
+    "group served: Wall Street and large corporations",
+    "group neglected: small businesses"
+   ],
+   "M19": [],
+   "M20": [],
+   "M21": [],
+   "M22": [],
+   "M23": [],
+   "M24": [
+    "beneficiary group: people who 'won't work'"
+   ],
+   "M25": [
+    "inflexible or headstrong, unwilling to compromise"
+   ],
+   "M26": [],
+   "M27": [],
+   "M28": [],
+   "M29": [
+    "predicted harm to a group: the middle class"
+   ],
+   "M30": [],
+   "M31": [
+    "authoritarian or paternalistic control over people's thoughts and lives"
+   ],
+   "M32": [],
+   "M33": [],
+   "M34": [],
+   "M35": [],
+   "M36": [],
+   "M37": [
+    "outside ally: media covering for the party"
+   ],
+   "M38": [],
+   "M39": [
+    "group harmed: women and minorities"
+   ],
+   "M40": [
+    "group harmed: people living paycheck to paycheck"
+   ],
+   "M41": [
+    "breaks the law and escapes accountability (impunity)"
+   ],
+   "M42": [],
+   "M43": [
+    "abandoned its principles (lost their way)",
+    "harm to the country (group harmed: the nation)"
+   ],
+   "M44": [],
+   "M45": [],
+   "M46": [],
+   "M47": [
+    "manipulates dependent recipients for votes (group exploited)"
+   ],
+   "M48": [],
+   "M49": [
+    "group served: teachers' unions"
+   ],
+   "M50": [
+    "group exploited: the less fortunate",
+    "manipulates voters ('twist them to fit their will')"
+   ]
+  },
+  "recurring": [
+   "which group the party is said to serve, harm or exploit (M8, M9, M11, M18, M24, M29, M39, M40, M43, M47, M49, M50)",
+   "respect for the constitution, law and democratic process: rule of law, voting, impunity (M1, M11, M16, M41)",
+   "authoritarian or coercive control over people's views and lives (M6, M31)",
+   "fiscal irresponsibility or wasteful spending (M4, M5, M7, M14)",
+   "tolerance of or complicity with wrongdoing or bigotry within the party (M9, M15)",
+   "inflexibility or unwillingness to compromise (M6, M25)"
+  ]
+ }
+}

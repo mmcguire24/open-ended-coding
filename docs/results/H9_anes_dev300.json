@@ -1,0 +1,2112 @@
+{
+ "dataset": "anes",
+ "run": 1,
+ "answers": 300,
+ "schema": {
+  "dataset": "anes",
+  "schema_version": "v2",
+  "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+  "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+  "intent": "Find out what respondents dislike about each major party, so that the reasons for negative views of each party can be counted and compared.",
+  "facets": [
+   {
+    "id": "fault_type",
+    "name": "Kind of fault",
+    "captures": "The kind of shortcoming the respondent attributes to the party (or that there is none, or only a general dislike).",
+    "distinct_test": "if you can change the kind of fault (e.g. from 'too extreme' to 'dishonest') without changing whom or what the complaint is about, they are different facets.",
+    "cardinality": "one",
+    "starter_values": [
+     {
+      "label": "no complaint given",
+      "definition": "The respondent names nothing they dislike about the party.",
+      "include": "'nothing', 'don't know', 'none', 'can't think of anything', or a refusal to elaborate.",
+      "exclude": "Any statement that names a dislike, even a vague one.",
+      "distinct_test": "Gives no statement of dislike at all."
+     },
+     {
+      "label": "general dislike, no stated fault",
+      "definition": "The respondent says they dislike the party or its people but gives no particular kind of fault.",
+      "include": "'I just don't like them', 'they're bad', 'I don't trust them' with no further content.",
+      "exclude": "Any answer that says what kind of fault is meant.",
+      "nearest": [
+       "no complaint given"
+      ],
+      "distinct_test": "Expresses a dislike but no fault, unlike 'no complaint given', which expresses no dislike."
+     },
+     {
+      "label": "too extreme",
+      "definition": "The respondent faults the party for being too far to one side (too liberal or too conservative) or too radical.",
+      "include": "'too far left', 'too radical', 'too conservative', 'socialist', 'too extreme'.",
+      "exclude": "Complaints that the party is not going far enough or is too soft.",
+      "nearest": [
+       "general dislike, no stated fault"
+      ],
+      "distinct_test": "Faults the party for how far its positions go, not for failing to go far enough."
+     },
+     {
+      "label": "too weak or moderate",
+      "definition": "The respondent faults the party for lacking resolve, not going far enough, or being too centrist.",
+      "include": "'weak', 'spineless', 'no backbone', 'too moderate', 'doesn't stand for anything', 'gives in'.",
+      "exclude": "Complaints that the party is too far to one side.",
+      "nearest": [
+       "too extreme"
+      ],
+      "distinct_test": "Faults the party for not going far enough, the opposite direction from 'too extreme'."
+     },
+     {
+      "label": "dishonest, corrupt or incompetent",
+      "definition": "The respondent faults the party's honesty, integrity or competence.",
+      "include": "'liars', 'corrupt', 'hypocritical', 'two-faced', 'incompetent', 'can't get anything done', 'bad at governing'.",
+      "exclude": "Complaints about the stances the party takes, even if the respondent calls them bad.",
+      "nearest": [
+       "too extreme",
+       "too weak or moderate"
+      ],
+      "distinct_test": "Faults the party's character or competence rather than the position it takes."
+     },
+     {
+      "label": "divisive or hostile",
+      "definition": "The respondent faults the party for stirring conflict, division or hostility toward other groups or the other party.",
+      "include": "'divisive', 'hateful', 'they attack people', 'stir up hate', 'fight too much', 'racist' when about how it treats others.",
+      "exclude": "Complaints about the content of its policies or about its honesty.",
+      "nearest": [
+       "dishonest, corrupt or incompetent",
+       "too extreme"
+      ],
+      "distinct_test": "Faults the party for how it treats or divides people, not for its honesty or how far its positions go."
+     }
+    ]
+   },
+   {
+    "id": "target",
+    "name": "What the complaint is about",
+    "captures": "The object of the complaint: a person, a group of supporters, the party as an organisation or brand, or its conduct in office.",
+    "distinct_test": "if you can change the object (a leader versus the voters) without changing the subject matter or the kind of fault, they are different facets.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "party leaders or candidates",
+      "definition": "The complaint is about the party's leaders, nominees, or named or generic politicians who represent it.",
+      "include": "Complaints about a president, a nominee, senators, 'their politicians', 'their candidates'.",
+      "exclude": "Complaints about ordinary voters or members."
+     },
+     {
+      "label": "party supporters or voters",
+      "definition": "The complaint is about the people who vote for or belong to the party.",
+      "include": "'their voters', 'the people who support them', 'Democrats are', 'Republicans are' as a description of followers.",
+      "exclude": "Complaints about named leaders or about the party's stances as such.",
+      "nearest": [
+       "party leaders or candidates"
+      ],
+      "distinct_test": "Points at followers and voters, not at figureheads."
+     },
+     {
+      "label": "party as an organisation or image",
+      "definition": "The complaint is about the party as a whole: its brand, its ideology, its general reputation.",
+      "include": "'the party itself', 'what they stand for', 'the party has changed', 'their image'.",
+      "exclude": "Complaints about a specific leader, a specific group of voters, or what the party did in office.",
+      "nearest": [
+       "party leaders or candidates",
+       "party supporters or voters"
+      ],
+      "distinct_test": "Points at the party as a whole, not at people within it."
+     },
+     {
+      "label": "conduct in government",
+      "definition": "The complaint is about what the party did or failed to do while holding power.",
+      "include": "'what they did in Congress', 'they didn't deliver', 'when they were in office', 'their record'.",
+      "exclude": "Complaints about general ideology or about who the leaders are.",
+      "nearest": [
+       "party as an organisation or image"
+      ],
+      "distinct_test": "Points at actions or record in office, not at the party's ideology or image."
+     }
+    ]
+   },
+   {
+    "id": "issue_area",
+    "name": "Policy area",
+    "captures": "The subject matter of the complaint, where the respondent names one.",
+    "distinct_test": "if you can change the policy subject without changing whom the complaint is aimed at or the kind of fault, they are different facets.",
+    "cardinality": "optional",
+    "starter_values": [
+     {
+      "label": "economy and taxes",
+      "definition": "The complaint concerns taxes, jobs, spending, trade, or how the economy is run.",
+      "include": "'taxes', 'the economy', 'jobs', 'trade', 'spend too much', 'big business'.",
+      "exclude": "Complaints about health care or welfare programs specifically."
+     },
+     {
+      "label": "health care and social programs",
+      "definition": "The complaint concerns health insurance, welfare, Social Security, or social services.",
+      "include": "'health care', 'Obamacare', 'welfare', 'Social Security', 'Medicare', 'the poor'.",
+      "exclude": "Complaints about general government spending or taxes with no social-service subject.",
+      "nearest": [
+       "economy and taxes"
+      ],
+      "distinct_test": "Concerns social services and health, not the economy in general."
+     },
+     {
+      "label": "immigration",
+      "definition": "The complaint concerns the border, immigrants, or refugees.",
+      "include": "'immigration', 'the border', 'illegals', 'refugees', 'amnesty'.",
+      "exclude": "Complaints about race or minority rights unless about immigrants.",
+      "nearest": [
+       "health care and social programs"
+      ],
+      "distinct_test": "Concerns people entering the country or the border."
+     },
+     {
+      "label": "race and civil rights",
+      "definition": "The complaint concerns racial equality, policing of minorities, or civil rights for protected groups.",
+      "include": "'racism', 'civil rights', 'blacks', 'police', 'minorities', 'equality'.",
+      "exclude": "Complaints about immigration or about abortion or religion.",
+      "nearest": [
+       "immigration"
+      ],
+      "distinct_test": "Concerns race and civil rights within the country, not immigration."
+     },
+     {
+      "label": "social and moral issues",
+      "definition": "The complaint concerns abortion, religion, gay rights, or moral values.",
+      "include": "'abortion', 'pro-life', 'gay marriage', 'religion', 'morals', 'God'.",
+      "exclude": "Complaints about race or civil rights for racial groups.",
+      "nearest": [
+       "race and civil rights"
+      ],
+      "distinct_test": "Concerns abortion, religion, or morality rather than race."
+     },
+     {
+      "label": "foreign policy and defence",
+      "definition": "The complaint concerns wars, the military, foreign countries, or treaties.",
+      "include": "'war', 'military', 'foreign policy', 'China', 'NATO', 'defence spending'.",
+      "exclude": "Complaints about trade or taxes even when they involve other countries.",
+      "nearest": [
+       "economy and taxes",
+       "immigration"
+      ],
+      "distinct_test": "Concerns military and foreign relations, not trade or borders."
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "issue_fault",
+    "from": "issue_area",
+    "to": "fault_type",
+    "name": "is criticized as",
+    "meaning": "A complaint about a policy area takes a particular kind of fault, e.g. 'immigration' is criticized as 'too weak or moderate'."
+   },
+   {
+    "id": "target_fault",
+    "from": "target",
+    "to": "fault_type",
+    "name": "is criticized as",
+    "meaning": "A complaint aimed at a particular object takes a particular kind of fault, e.g. 'party leaders or candidates' is criticized as 'dishonest, corrupt or incompetent'."
+   },
+   {
+    "id": "target_issue",
+    "from": "target",
+    "to": "issue_area",
+    "name": "is faulted over",
+    "meaning": "A complaint aimed at a particular object concerns a particular policy area, e.g. 'conduct in government' is faulted over 'economy and taxes'."
+   }
+  ],
+  "statement_rule": "One statement is one distinct complaint about one object (a leader, voters, the party, or its conduct in office) with one kind of fault. An answer that makes two separate complaints, or complains about two different objects or kinds of fault, becomes two statements; a reason clause that elaborates the same complaint stays in the same statement. An answer of 'nothing', 'don't know' or similar is one statement with the value 'no complaint given' on the fault type facet.",
+  "replicate": 3,
+  "chosen_as": "medoid of 5 replicates (plan section 10.3 A)"
+ },
+ "vocab": {
+  "fault_type": [
+   {
+    "id": "fault_type:T001",
+    "label": "no complaint given",
+    "definition": "The respondent names nothing they dislike about the party.",
+    "include": "'nothing', 'don't know', 'none', 'can't think of anything', or a refusal to elaborate.",
+    "exclude": "Any statement that names a dislike, even a vague one.",
+    "status": "provisional",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "Gives no statement of dislike at all."
+   },
+   {
+    "id": "fault_type:T002",
+    "label": "general dislike, no stated fault",
+    "definition": "The respondent says they dislike the party or its people but gives no particular kind of fault.",
+    "include": "'I just don't like them', 'they're bad', 'I don't trust them' with no further content.",
+    "exclude": "Any answer that says what kind of fault is meant.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Expresses a dislike but no fault, unlike 'no complaint given', which expresses no dislike."
+   },
+   {
+    "id": "fault_type:T003",
+    "label": "too extreme",
+    "definition": "The respondent faults the party for being too far to one side (too liberal or too conservative) or too radical.",
+    "include": "'too far left', 'too radical', 'too conservative', 'socialist', 'too extreme'.",
+    "exclude": "Complaints that the party is not going far enough or is too soft.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "Faults the party for how far its positions go, not for failing to go far enough."
+   },
+   {
+    "id": "fault_type:T004",
+    "label": "too weak or moderate",
+    "definition": "The respondent faults the party for lacking resolve, not going far enough, or being too centrist.",
+    "include": "'weak', 'spineless', 'no backbone', 'too moderate', 'doesn't stand for anything', 'gives in'.",
+    "exclude": "Complaints that the party is too far to one side.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Faults the party for not going far enough, the opposite direction from 'too extreme'."
+   },
+   {
+    "id": "fault_type:T005",
+    "label": "dishonest, corrupt or incompetent",
+    "definition": "The respondent faults the party's honesty, integrity or competence.",
+    "include": "'liars', 'corrupt', 'hypocritical', 'two-faced', 'incompetent', 'can't get anything done', 'bad at governing'.",
+    "exclude": "Complaints about the stances the party takes, even if the respondent calls them bad.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003",
+     "T004"
+    ],
+    "distinct_test": "Faults the party's character or competence rather than the position it takes."
+   },
+   {
+    "id": "fault_type:T006",
+    "label": "divisive or hostile",
+    "definition": "The respondent faults the party for stirring conflict, division or hostility toward other groups or the other party.",
+    "include": "'divisive', 'hateful', 'they attack people', 'stir up hate', 'fight too much', 'racist' when about how it treats others.",
+    "exclude": "Complaints about the content of its policies or about its honesty.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T005",
+     "T003"
+    ],
+    "distinct_test": "Faults the party for how it treats or divides people, not for its honesty or how far its positions go."
+   },
+   {
+    "id": "fault_type:T007",
+    "label": "self-interested or indifferent to the public",
+    "definition": "The respondent says the party puts its own power, money, agenda or political gain ahead of the public, or does not care about people or a group of people.",
+    "include": "'all about money and self', 'no concern for the people', 'only their agenda', 'political gains', 'seek only to increase their own power and wealth', 'don't care about the poor', 'don't take care of the individual'.",
+    "exclude": "Accusations of lying, corruption or incompetence in doing the job (fault_type:T005) unless framed as a motive of self-interest; a general dislike with no stated reason (fault_type:T002).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T005",
+     "T002"
+    ],
+    "distinct_test": "T005 is about honesty or competence in what the party does; NEW1 is about whose interests the party serves and whether it cares about people, even where it is honest and competent."
+   },
+   {
+    "id": "fault_type:T008",
+    "label": "subservient to a leader or faction",
+    "definition": "The respondent says the party is controlled by, obedient to, or captured by a leader, faction or outside figure rather than acting on its own judgment.",
+    "include": "'puppet', 'captured by trump', 'sycophantic relationship with trump', 'kowtowing to megalomaniacs', 'cult of personality'.",
+    "exclude": "Complaints that the party puts its own power or money first (fault_type:T007) or that it is dishonest or incompetent (fault_type:T005) with no sense that someone else directs it.",
+    "status": "active",
+    "introduced_by": "002_encode",
+    "nearest": [
+     "T007",
+     "T005"
+    ],
+    "distinct_test": "T007 says the party puts its own power or money first; this value says it lacks independent judgment and is directed by someone else."
+   },
+   {
+    "id": "fault_type:T009",
+    "label": "opposes its policy positions",
+    "definition": "The respondent faults the party for the substance of its policy stances: it holds positions the respondent thinks are wrong, harmful or unacceptable, without saying the party is too extreme, too soft, dishonest or self-serving.",
+    "include": "'against gun restrictions', 'not in favor of abortion', 'do not support the science of climate change', 'isolationists', 'anti-life', 'too many handouts', 'taxing people to spend on things they find morally objectionable'.",
+    "exclude": "Complaints that the stance is too far to one side or too radical (fault_type:T003); that the party is too soft or gives in (fault_type:T004); that it is dishonest or incompetent (fault_type:T005); or that it puts its own gain first (fault_type:T007).",
+    "status": "active",
+    "introduced_by": "003_encode",
+    "nearest": [
+     "T003",
+     "T002",
+     "T004"
+    ],
+    "distinct_test": "Is the complaint that the party's position is wrong or harmful as policy, rather than that it is too extreme, too soft or self-serving?"
+   },
+   {
+    "id": "fault_type:T010",
+    "label": "arrogant or condescending",
+    "definition": "The respondent faults the party for an attitude of superiority, contempt or condescension toward voters, members or opponents, with no stated dishonesty or hostility.",
+    "include": "arrogant, condescending, elitist, looks down on people, smug",
+    "exclude": "Hostility that stirs conflict or division (fault_type:T006); dishonesty or incompetence (fault_type:T005); general dislike with no stated fault (fault_type:T002).",
+    "status": "active",
+    "introduced_by": "004_encode",
+    "nearest": [
+     "T006",
+     "T002"
+    ],
+    "distinct_test": "T006 is about stirring division or conflict with others; this value is about the party's attitude of superiority, with no conflict or fault in conduct named."
+   },
+   {
+    "id": "fault_type:T011",
+    "label": "immature or childish",
+    "definition": "The respondent faults the party for childish, immature or silly conduct, acting like children, with no stated dishonesty or hostility.",
+    "include": "'acts like a child', 'childish', 'immature', 'silly', 'acts like elementary kids'",
+    "exclude": "Arrogance or contempt toward others (fault_type:T010); stirring conflict (fault_type:T006); incompetence or dishonesty (fault_type:T005).",
+    "status": "provisional",
+    "introduced_by": "012_encode",
+    "nearest": [
+     "T010",
+     "T006",
+     "T005"
+    ],
+    "distinct_test": "T010 is looking down on others from a claim of superiority; this is the party itself behaving immaturely, with no claim of superiority."
+   },
+   {
+    "id": "fault_type:T012",
+    "label": "unrepresentative or exclusive",
+    "definition": "The respondent faults the party for lacking variety in its membership or for being closed to some kinds of people, without saying it actively attacks or insults them.",
+    "include": "'lack of diversity in the party', 'not inclusive', 'all one kind of people', 'no variety in the party'",
+    "exclude": "Active hostility, hateful or racist treatment of groups (fault_type:T006); general dislike with no stated fault (fault_type:T002).",
+    "status": "provisional",
+    "introduced_by": "012_encode",
+    "nearest": [
+     "T006",
+     "T010"
+    ],
+    "distinct_test": "T006 is active hostility toward or hateful treatment of groups; this is the party's own makeup lacking variety, with no stated hostility."
+   }
+  ],
+  "target": [
+   {
+    "id": "target:T001",
+    "label": "party leaders or candidates",
+    "definition": "The complaint is about the party's leaders, nominees, or named or generic politicians who represent it.",
+    "include": "Complaints about a president, a nominee, senators, 'their politicians', 'their candidates'.",
+    "exclude": "Complaints about ordinary voters or members.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "first value"
+   },
+   {
+    "id": "target:T002",
+    "label": "party supporters or voters",
+    "definition": "The complaint is about the people who vote for or belong to the party.",
+    "include": "'their voters', 'the people who support them', 'Democrats are', 'Republicans are' as a description of followers.",
+    "exclude": "Complaints about named leaders or about the party's stances as such.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Points at followers and voters, not at figureheads."
+   },
+   {
+    "id": "target:T003",
+    "label": "party as an organisation or image",
+    "definition": "The complaint is about the party as a whole: its brand, its ideology, its general reputation.",
+    "include": "'the party itself', 'what they stand for', 'the party has changed', 'their image'.",
+    "exclude": "Complaints about a specific leader, a specific group of voters, or what the party did in office.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001",
+     "T002"
+    ],
+    "distinct_test": "Points at the party as a whole, not at people within it."
+   },
+   {
+    "id": "target:T004",
+    "label": "conduct in government",
+    "definition": "The complaint is about what the party did or failed to do while holding power.",
+    "include": "'what they did in Congress', 'they didn't deliver', 'when they were in office', 'their record'.",
+    "exclude": "Complaints about general ideology or about who the leaders are.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Points at actions or record in office, not at the party's ideology or image."
+   }
+  ],
+  "issue_area": [
+   {
+    "id": "issue_area:T001",
+    "label": "economy and taxes",
+    "definition": "The complaint concerns taxes, jobs, spending, trade, or how the economy is run.",
+    "include": "'taxes', 'the economy', 'jobs', 'trade', 'spend too much', 'big business'.",
+    "exclude": "Complaints about health care or welfare programs specifically.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [],
+    "distinct_test": "first value"
+   },
+   {
+    "id": "issue_area:T002",
+    "label": "health care and social programs",
+    "definition": "The complaint concerns health insurance, welfare, Social Security, or social services.",
+    "include": "'health care', 'Obamacare', 'welfare', 'Social Security', 'Medicare', 'the poor'.",
+    "exclude": "Complaints about general government spending or taxes with no social-service subject.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "Concerns social services and health, not the economy in general."
+   },
+   {
+    "id": "issue_area:T003",
+    "label": "immigration",
+    "definition": "The complaint concerns the border, immigrants, or refugees.",
+    "include": "'immigration', 'the border', 'illegals', 'refugees', 'amnesty'.",
+    "exclude": "Complaints about race or minority rights unless about immigrants.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T002"
+    ],
+    "distinct_test": "Concerns people entering the country or the border."
+   },
+   {
+    "id": "issue_area:T004",
+    "label": "race and civil rights",
+    "definition": "The complaint concerns racial equality, policing of minorities, or civil rights for protected groups.",
+    "include": "'racism', 'civil rights', 'blacks', 'police', 'minorities', 'equality'.",
+    "exclude": "Complaints about immigration or about abortion or religion.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T003"
+    ],
+    "distinct_test": "Concerns race and civil rights within the country, not immigration."
+   },
+   {
+    "id": "issue_area:T005",
+    "label": "social and moral issues",
+    "definition": "The complaint concerns abortion, religion, gay rights, or moral values.",
+    "include": "'abortion', 'pro-life', 'gay marriage', 'religion', 'morals', 'God'.",
+    "exclude": "Complaints about race or civil rights for racial groups.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T004"
+    ],
+    "distinct_test": "Concerns abortion, religion, or morality rather than race."
+   },
+   {
+    "id": "issue_area:T006",
+    "label": "foreign policy and defence",
+    "definition": "The complaint concerns wars, the military, foreign countries, or treaties.",
+    "include": "'war', 'military', 'foreign policy', 'China', 'NATO', 'defence spending'.",
+    "exclude": "Complaints about trade or taxes even when they involve other countries.",
+    "status": "active",
+    "introduced_by": "schema",
+    "nearest": [
+     "T001",
+     "T003"
+    ],
+    "distinct_test": "Concerns military and foreign relations, not trade or borders."
+   },
+   {
+    "id": "issue_area:T007",
+    "label": "environment and climate",
+    "definition": "The complaint concerns climate change, the environment, or energy and pollution policy.",
+    "include": "'climate change', 'global warming', 'the environment', 'green energy', 'carbon'.",
+    "exclude": "Complaints about regulation or spending as economic matters (issue_area:T001).",
+    "status": "active",
+    "introduced_by": "001_encode",
+    "nearest": [
+     "T001"
+    ],
+    "distinct_test": "T001 covers jobs, taxes, trade and how the economy is run; NEW2 covers environmental and climate policy, even where that policy involves regulation."
+   },
+   {
+    "id": "issue_area:T008",
+    "label": "guns and gun policy",
+    "definition": "The complaint concerns gun ownership, gun rights or gun control.",
+    "include": "'take away gun rights', 'gun control', 'the second amendment', 'assault weapons'.",
+    "exclude": "Complaints about police or about civil rights for racial groups (issue_area:T004), or about the economy (issue_area:T001).",
+    "status": "active",
+    "introduced_by": "002_encode",
+    "nearest": [
+     "T004",
+     "T001"
+    ],
+    "distinct_test": "Gun rights are a question of firearm regulation, separate from race and civil rights (T004) and from economic regulation (T001)."
+   },
+   {
+    "id": "issue_area:T009",
+    "label": "education",
+    "definition": "The complaint concerns schools, colleges, student loans or education policy.",
+    "include": "'education policies', 'schools', 'student loans', 'colleges'",
+    "exclude": "Complaints about general social welfare or health (issue_area:T002); complaints about taxes or spending as economic matters (issue_area:T001).",
+    "status": "active",
+    "introduced_by": "005_encode",
+    "nearest": [
+     "T002",
+     "T001"
+    ],
+    "distinct_test": "Education is a named subject that is neither health or welfare (issue_area:T002) nor taxes, spending or the economy (issue_area:T001)."
+   }
+  ]
+ },
+ "graph": {
+  "answers": 300,
+  "uncodable": 1,
+  "statements": 610,
+  "nodes": [
+   {
+    "facet": "fault_type",
+    "term": "T005",
+    "label": "dishonest, corrupt or incompetent",
+    "status": "active",
+    "respondents": 83
+   },
+   {
+    "facet": "fault_type",
+    "term": "T007",
+    "label": "self-interested or indifferent to the public",
+    "status": "active",
+    "respondents": 82
+   },
+   {
+    "facet": "fault_type",
+    "term": "T009",
+    "label": "opposes its policy positions",
+    "status": "active",
+    "respondents": 80
+   },
+   {
+    "facet": "fault_type",
+    "term": "T006",
+    "label": "divisive or hostile",
+    "status": "active",
+    "respondents": 58
+   },
+   {
+    "facet": "fault_type",
+    "term": "T003",
+    "label": "too extreme",
+    "status": "active",
+    "respondents": 57
+   },
+   {
+    "facet": "fault_type",
+    "term": "T004",
+    "label": "too weak or moderate",
+    "status": "active",
+    "respondents": 50
+   },
+   {
+    "facet": "fault_type",
+    "term": "T002",
+    "label": "general dislike, no stated fault",
+    "status": "active",
+    "respondents": 41
+   },
+   {
+    "facet": "fault_type",
+    "term": "T008",
+    "label": "subservient to a leader or faction",
+    "status": "active",
+    "respondents": 26
+   },
+   {
+    "facet": "fault_type",
+    "term": "T010",
+    "label": "arrogant or condescending",
+    "status": "active",
+    "respondents": 4
+   },
+   {
+    "facet": "fault_type",
+    "term": "T001",
+    "label": "no complaint given",
+    "status": "provisional",
+    "respondents": 2
+   },
+   {
+    "facet": "fault_type",
+    "term": "T011",
+    "label": "immature or childish",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "fault_type",
+    "term": "T012",
+    "label": "unrepresentative or exclusive",
+    "status": "provisional",
+    "respondents": 1
+   },
+   {
+    "facet": "issue_area",
+    "term": "T001",
+    "label": "economy and taxes",
+    "status": "active",
+    "respondents": 52
+   },
+   {
+    "facet": "issue_area",
+    "term": "T005",
+    "label": "social and moral issues",
+    "status": "active",
+    "respondents": 42
+   },
+   {
+    "facet": "issue_area",
+    "term": "T002",
+    "label": "health care and social programs",
+    "status": "active",
+    "respondents": 34
+   },
+   {
+    "facet": "issue_area",
+    "term": "T004",
+    "label": "race and civil rights",
+    "status": "active",
+    "respondents": 23
+   },
+   {
+    "facet": "issue_area",
+    "term": "T003",
+    "label": "immigration",
+    "status": "active",
+    "respondents": 18
+   },
+   {
+    "facet": "issue_area",
+    "term": "T007",
+    "label": "environment and climate",
+    "status": "active",
+    "respondents": 15
+   },
+   {
+    "facet": "issue_area",
+    "term": "T008",
+    "label": "guns and gun policy",
+    "status": "active",
+    "respondents": 14
+   },
+   {
+    "facet": "issue_area",
+    "term": "T006",
+    "label": "foreign policy and defence",
+    "status": "active",
+    "respondents": 13
+   },
+   {
+    "facet": "issue_area",
+    "term": "T009",
+    "label": "education",
+    "status": "active",
+    "respondents": 5
+   },
+   {
+    "facet": "target",
+    "term": "T003",
+    "label": "party as an organisation or image",
+    "status": "active",
+    "respondents": 184
+   },
+   {
+    "facet": "target",
+    "term": "T001",
+    "label": "party leaders or candidates",
+    "status": "active",
+    "respondents": 51
+   },
+   {
+    "facet": "target",
+    "term": "T004",
+    "label": "conduct in government",
+    "status": "active",
+    "respondents": 50
+   },
+   {
+    "facet": "target",
+    "term": "T002",
+    "label": "party supporters or voters",
+    "status": "active",
+    "respondents": 15
+   }
+  ],
+  "edges": [
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T007",
+    "source_label": "party as an organisation or image",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 68
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T003",
+    "source_label": "party as an organisation or image",
+    "target_label": "too extreme",
+    "respondents": 49
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T009",
+    "source_label": "party as an organisation or image",
+    "target_label": "opposes its policy positions",
+    "respondents": 46
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T005",
+    "source_label": "party as an organisation or image",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 43
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T006",
+    "source_label": "party as an organisation or image",
+    "target_label": "divisive or hostile",
+    "respondents": 38
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T005",
+    "target": "fault_type:T009",
+    "source_label": "social and moral issues",
+    "target_label": "opposes its policy positions",
+    "respondents": 31
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T004",
+    "target": "fault_type:T005",
+    "source_label": "conduct in government",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 28
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T001",
+    "source_label": "party as an organisation or image",
+    "target_label": "economy and taxes",
+    "respondents": 27
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T004",
+    "source_label": "party as an organisation or image",
+    "target_label": "too weak or moderate",
+    "respondents": 24
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T005",
+    "source_label": "party as an organisation or image",
+    "target_label": "social and moral issues",
+    "respondents": 24
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T001",
+    "target": "fault_type:T009",
+    "source_label": "economy and taxes",
+    "target_label": "opposes its policy positions",
+    "respondents": 24
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T002",
+    "target": "fault_type:T009",
+    "source_label": "health care and social programs",
+    "target_label": "opposes its policy positions",
+    "respondents": 20
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T001",
+    "target": "fault_type:T007",
+    "source_label": "economy and taxes",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 18
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T002",
+    "source_label": "party as an organisation or image",
+    "target_label": "health care and social programs",
+    "respondents": 16
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T008",
+    "source_label": "party as an organisation or image",
+    "target_label": "subservient to a leader or faction",
+    "respondents": 16
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T001",
+    "target": "fault_type:T005",
+    "source_label": "party leaders or candidates",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 14
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T001",
+    "target": "fault_type:T002",
+    "source_label": "party leaders or candidates",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 13
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T004",
+    "source_label": "party as an organisation or image",
+    "target_label": "race and civil rights",
+    "respondents": 12
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T008",
+    "target": "fault_type:T009",
+    "source_label": "guns and gun policy",
+    "target_label": "opposes its policy positions",
+    "respondents": 12
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T002",
+    "source_label": "party as an organisation or image",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 11
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T001",
+    "target": "fault_type:T004",
+    "source_label": "party leaders or candidates",
+    "target_label": "too weak or moderate",
+    "respondents": 11
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T002",
+    "target": "fault_type:T007",
+    "source_label": "health care and social programs",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 10
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T005",
+    "target": "fault_type:T003",
+    "source_label": "social and moral issues",
+    "target_label": "too extreme",
+    "respondents": 10
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T007",
+    "target": "fault_type:T009",
+    "source_label": "environment and climate",
+    "target_label": "opposes its policy positions",
+    "respondents": 10
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T007",
+    "source_label": "party as an organisation or image",
+    "target_label": "environment and climate",
+    "respondents": 9
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T001",
+    "target": "fault_type:T005",
+    "source_label": "economy and taxes",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 8
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T004",
+    "target": "fault_type:T006",
+    "source_label": "race and civil rights",
+    "target_label": "divisive or hostile",
+    "respondents": 8
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T004",
+    "target": "fault_type:T006",
+    "source_label": "conduct in government",
+    "target_label": "divisive or hostile",
+    "respondents": 8
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T003",
+    "target": "fault_type:T009",
+    "source_label": "immigration",
+    "target_label": "opposes its policy positions",
+    "respondents": 8
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T003",
+    "source_label": "party as an organisation or image",
+    "target_label": "immigration",
+    "respondents": 7
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T001",
+    "target": "fault_type:T008",
+    "source_label": "party leaders or candidates",
+    "target_label": "subservient to a leader or faction",
+    "respondents": 7
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T006",
+    "target": "fault_type:T009",
+    "source_label": "foreign policy and defence",
+    "target_label": "opposes its policy positions",
+    "respondents": 7
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T004",
+    "target": "fault_type:T009",
+    "source_label": "conduct in government",
+    "target_label": "opposes its policy positions",
+    "respondents": 7
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T004",
+    "target": "issue_area:T001",
+    "source_label": "conduct in government",
+    "target_label": "economy and taxes",
+    "respondents": 7
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T004",
+    "target": "fault_type:T009",
+    "source_label": "race and civil rights",
+    "target_label": "opposes its policy positions",
+    "respondents": 7
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T008",
+    "source_label": "party as an organisation or image",
+    "target_label": "guns and gun policy",
+    "respondents": 7
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T004",
+    "target": "fault_type:T007",
+    "source_label": "conduct in government",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 6
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T004",
+    "target": "fault_type:T004",
+    "source_label": "conduct in government",
+    "target_label": "too weak or moderate",
+    "respondents": 6
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T002",
+    "target": "fault_type:T005",
+    "source_label": "health care and social programs",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 6
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T001",
+    "target": "fault_type:T007",
+    "source_label": "party leaders or candidates",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 5
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T001",
+    "target": "fault_type:T003",
+    "source_label": "economy and taxes",
+    "target_label": "too extreme",
+    "respondents": 5
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T004",
+    "target": "issue_area:T002",
+    "source_label": "conduct in government",
+    "target_label": "health care and social programs",
+    "respondents": 5
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T003",
+    "target": "fault_type:T003",
+    "source_label": "immigration",
+    "target_label": "too extreme",
+    "respondents": 4
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T002",
+    "source_label": "party supporters or voters",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T007",
+    "target": "fault_type:T004",
+    "source_label": "environment and climate",
+    "target_label": "too weak or moderate",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T004",
+    "target": "fault_type:T007",
+    "source_label": "race and civil rights",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 4
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T005",
+    "source_label": "party supporters or voters",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T009",
+    "target": "fault_type:T009",
+    "source_label": "education",
+    "target_label": "opposes its policy positions",
+    "respondents": 4
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T009",
+    "source_label": "party as an organisation or image",
+    "target_label": "education",
+    "respondents": 4
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T001",
+    "target": "fault_type:T006",
+    "source_label": "party leaders or candidates",
+    "target_label": "divisive or hostile",
+    "respondents": 4
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T003",
+    "target": "fault_type:T002",
+    "source_label": "immigration",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 3
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T003",
+    "target": "issue_area:T006",
+    "source_label": "party as an organisation or image",
+    "target_label": "foreign policy and defence",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T004",
+    "target": "fault_type:T003",
+    "source_label": "race and civil rights",
+    "target_label": "too extreme",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T006",
+    "target": "fault_type:T002",
+    "source_label": "foreign policy and defence",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T004",
+    "target": "fault_type:T004",
+    "source_label": "race and civil rights",
+    "target_label": "too weak or moderate",
+    "respondents": 3
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T004",
+    "target": "issue_area:T006",
+    "source_label": "conduct in government",
+    "target_label": "foreign policy and defence",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T006",
+    "target": "fault_type:T005",
+    "source_label": "foreign policy and defence",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T005",
+    "target": "fault_type:T006",
+    "source_label": "social and moral issues",
+    "target_label": "divisive or hostile",
+    "respondents": 3
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T005",
+    "target": "fault_type:T002",
+    "source_label": "social and moral issues",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T001",
+    "target": "fault_type:T002",
+    "source_label": "economy and taxes",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 2
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T001",
+    "target": "fault_type:T003",
+    "source_label": "party leaders or candidates",
+    "target_label": "too extreme",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T002",
+    "target": "fault_type:T004",
+    "source_label": "health care and social programs",
+    "target_label": "too weak or moderate",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T007",
+    "target": "fault_type:T007",
+    "source_label": "environment and climate",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 2
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T009",
+    "source_label": "party supporters or voters",
+    "target_label": "opposes its policy positions",
+    "respondents": 2
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T010",
+    "source_label": "party supporters or voters",
+    "target_label": "arrogant or condescending",
+    "respondents": 2
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T004",
+    "target": "issue_area:T004",
+    "source_label": "conduct in government",
+    "target_label": "race and civil rights",
+    "respondents": 2
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T004",
+    "source_label": "party supporters or voters",
+    "target_label": "too weak or moderate",
+    "respondents": 2
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T006",
+    "source_label": "party supporters or voters",
+    "target_label": "divisive or hostile",
+    "respondents": 2
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T008",
+    "source_label": "party supporters or voters",
+    "target_label": "subservient to a leader or faction",
+    "respondents": 2
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T004",
+    "target": "issue_area:T003",
+    "source_label": "conduct in government",
+    "target_label": "immigration",
+    "respondents": 2
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T001",
+    "target": "issue_area:T002",
+    "source_label": "party leaders or candidates",
+    "target_label": "health care and social programs",
+    "respondents": 2
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T004",
+    "target": "fault_type:T002",
+    "source_label": "conduct in government",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 2
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T001",
+    "target": "issue_area:T004",
+    "source_label": "party leaders or candidates",
+    "target_label": "race and civil rights",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T001",
+    "target": "fault_type:T004",
+    "source_label": "economy and taxes",
+    "target_label": "too weak or moderate",
+    "respondents": 2
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T006",
+    "target": "fault_type:T003",
+    "source_label": "foreign policy and defence",
+    "target_label": "too extreme",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T007",
+    "target": "fault_type:T003",
+    "source_label": "environment and climate",
+    "target_label": "too extreme",
+    "respondents": 1
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T002",
+    "target": "fault_type:T007",
+    "source_label": "party supporters or voters",
+    "target_label": "self-interested or indifferent to the public",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T008",
+    "target": "fault_type:T003",
+    "source_label": "guns and gun policy",
+    "target_label": "too extreme",
+    "respondents": 1
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T002",
+    "target": "issue_area:T008",
+    "source_label": "party supporters or voters",
+    "target_label": "guns and gun policy",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T003",
+    "target": "fault_type:T004",
+    "source_label": "immigration",
+    "target_label": "too weak or moderate",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T002",
+    "target": "fault_type:T002",
+    "source_label": "health care and social programs",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T009",
+    "target": "fault_type:T002",
+    "source_label": "education",
+    "target_label": "general dislike, no stated fault",
+    "respondents": 1
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T010",
+    "source_label": "party as an organisation or image",
+    "target_label": "arrogant or condescending",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T003",
+    "target": "fault_type:T005",
+    "source_label": "immigration",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T003",
+    "target": "fault_type:T006",
+    "source_label": "immigration",
+    "target_label": "divisive or hostile",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T001",
+    "target": "fault_type:T008",
+    "source_label": "economy and taxes",
+    "target_label": "subservient to a leader or faction",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T004",
+    "target": "fault_type:T005",
+    "source_label": "race and civil rights",
+    "target_label": "dishonest, corrupt or incompetent",
+    "respondents": 1
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T011",
+    "source_label": "party as an organisation or image",
+    "target_label": "immature or childish",
+    "respondents": 1
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T004",
+    "target": "fault_type:T008",
+    "source_label": "conduct in government",
+    "target_label": "subservient to a leader or faction",
+    "respondents": 1
+   },
+   {
+    "relation": "target_fault",
+    "name": "is criticized as",
+    "source": "target:T003",
+    "target": "fault_type:T012",
+    "source_label": "party as an organisation or image",
+    "target_label": "unrepresentative or exclusive",
+    "respondents": 1
+   },
+   {
+    "relation": "target_issue",
+    "name": "is faulted over",
+    "source": "target:T002",
+    "target": "issue_area:T005",
+    "source_label": "party supporters or voters",
+    "target_label": "social and moral issues",
+    "respondents": 1
+   },
+   {
+    "relation": "issue_fault",
+    "name": "is criticized as",
+    "source": "issue_area:T008",
+    "target": "fault_type:T008",
+    "source_label": "guns and gun policy",
+    "target_label": "subservient to a leader or faction",
+    "respondents": 1
+   }
+  ]
+ },
+ "examples": {},
+ "uncodable_top": [
+  {
+   "text": "[republican party] same as previous",
+   "n": 1
+  }
+ ],
+ "statements_per_answer": {
+  "1": 164,
+  "2": 62,
+  "3": 30,
+  "4": 17,
+  "5": 14,
+  "6": 4,
+  "7": 3,
+  "8": 1,
+  "9": 1,
+  "10": 1,
+  "11": 2
+ },
+ "governance_log": [
+  {
+   "facet": "fault_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T001",
+   "label": "no complaint given",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "fault_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T002",
+   "label": "general dislike, no stated fault",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "fault_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T003",
+   "label": "too extreme",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "fault_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T004",
+   "label": "too weak or moderate",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "fault_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T005",
+   "label": "dishonest, corrupt or incompetent",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "fault_type",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T006",
+   "label": "divisive or hostile",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:51:18",
+   "note": "schema"
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:52:36",
+   "term": "T007",
+   "label": "self-interested or indifferent to the public",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T002",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T005",
+   "evidence": {
+    "respondents": 8
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T003",
+   "evidence": {
+    "respondents": 8
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T004",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T006",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T007",
+   "evidence": {
+    "respondents": 7
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:54:05",
+   "term": "T008",
+   "label": "subservient to a leader or faction",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_encode"
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:54:06",
+   "term": "T008",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:55:09",
+   "term": "T009",
+   "label": "opposes its policy positions",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "003_encode"
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:55:10",
+   "term": "T009",
+   "evidence": {
+    "respondents": 6
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:56:10",
+   "term": "T010",
+   "label": "arrogant or condescending",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "004_encode"
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T02:00:26",
+   "term": "T010",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T02:04:32",
+   "term": "T011",
+   "label": "immature or childish",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "012_encode"
+  },
+  {
+   "facet": "fault_type",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T02:04:32",
+   "term": "T012",
+   "label": "unrepresentative or exclusive",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "012_encode"
+  },
+  {
+   "facet": "target",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T001",
+   "label": "party leaders or candidates",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "target",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T002",
+   "label": "party supporters or voters",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "target",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T003",
+   "label": "party as an organisation or image",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "target",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T004",
+   "label": "conduct in government",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "target",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:51:18",
+   "note": "schema"
+  },
+  {
+   "facet": "target",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T004",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "target",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T003",
+   "evidence": {
+    "respondents": 15
+   }
+  },
+  {
+   "facet": "target",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T001",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "target",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:54:06",
+   "term": "T002",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T001",
+   "label": "economy and taxes",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T002",
+   "label": "health care and social programs",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T003",
+   "label": "immigration",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T004",
+   "label": "race and civil rights",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T005",
+   "label": "social and moral issues",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_area",
+   "version": 0,
+   "action": "add",
+   "at": "2026-12-04T01:51:18",
+   "term": "T006",
+   "label": "foreign policy and defence",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "schema"
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "version",
+   "at": "2026-12-04T01:51:18",
+   "note": "schema"
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:52:36",
+   "term": "T007",
+   "label": "environment and climate",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "001_encode"
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T003",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T005",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:52:36",
+   "term": "T001",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:54:05",
+   "term": "T008",
+   "label": "guns and gun policy",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "002_encode"
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:54:06",
+   "term": "T002",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:54:06",
+   "term": "T004",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:55:10",
+   "term": "T006",
+   "evidence": {
+    "respondents": 4
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:55:10",
+   "term": "T007",
+   "evidence": {
+    "respondents": 3
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:56:10",
+   "term": "T008",
+   "evidence": {
+    "respondents": 5
+   }
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "add",
+   "at": "2026-12-04T01:57:13",
+   "term": "T009",
+   "label": "education",
+   "parent": "ROOT",
+   "status": "provisional",
+   "introduced_by": "005_encode"
+  },
+  {
+   "facet": "issue_area",
+   "version": 1,
+   "action": "promote",
+   "at": "2026-12-04T01:59:29",
+   "term": "T009",
+   "evidence": {
+    "respondents": 5
+   }
+  }
+ ],
+ "steps": 12
+}

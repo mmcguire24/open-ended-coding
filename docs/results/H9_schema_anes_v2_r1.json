@@ -1,0 +1,213 @@
+{
+ "dataset": "anes",
+ "schema_version": "v2",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Find what, specifically, respondents dislike about the named major party: which part of the party the complaint is aimed at, which policy area (if any) it concerns, and what kind of judgement the respondent makes.",
+ "facets": [
+  {
+   "id": "party_aspect",
+   "name": "Aspect of the party criticised",
+   "captures": "Which part of the party the dislike is directed at: its policy positions, its named leaders or candidates, its conduct or character, its supporters, or no specific aspect at all.",
+   "distinct_test": "if you can change the aspect without changing the kind of judgement or the policy area, they are different facets; a complaint about what the party stands for is a different aspect from a complaint about a named person.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "policy_positions",
+     "definition": "The party's stated positions or actions on public policy, as a body of policy.",
+     "include": "The party wants or supports a policy the respondent dislikes; the party's platform or agenda; what the party stands for on public issues.",
+     "exclude": "Criticism of how the party behaves or of a named person; a bare complaint with no policy content."
+    },
+    {
+     "label": "leaders_candidates",
+     "definition": "The party's named politicians, candidates or officeholders.",
+     "include": "A named president, senator, candidate or other official; 'their candidate'; 'the president' when meaning the party's leader.",
+     "exclude": "A complaint about the party's policies or voters with no person singled out.",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "a complaint about a particular person rather than what the party stands for."
+    },
+    {
+     "label": "conduct_character",
+     "definition": "How the party or its members behave: honesty, corruption, competence, tone, and the way they conduct politics.",
+     "include": "The party lies, cheats, is corrupt, is arrogant, is divisive in its own rhetoric, or runs things badly.",
+     "exclude": "Disagreement with the policies the party wants; a complaint about who votes for it.",
+     "nearest": [
+      "leaders_candidates",
+      "policy_positions"
+     ],
+     "distinct_test": "a complaint about how the party acts, as opposed to what it wants or who it is."
+    },
+    {
+     "label": "supporters_base",
+     "definition": "The party's voters, activists or the groups it appeals to.",
+     "include": "Its followers, its voters, its base, or the groups it caters to are described negatively.",
+     "exclude": "The party's officials, its policies or its conduct.",
+     "nearest": [
+      "conduct_character"
+     ],
+     "distinct_test": "a complaint about the people who back the party rather than about the party's own conduct."
+    },
+    {
+     "label": "nothing_in_particular",
+     "definition": "No specific aspect is named: 'nothing', 'don't know', 'I just don't like them', or a vague general dislike.",
+     "include": "Any answer that names no aspect of the party at all, including refusals to say and dont-know.",
+     "exclude": "Any answer that names a policy, a person, a conduct or a group.",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "names no aspect of the party whatever, so it can be counted as a no-complaint answer."
+    }
+   ]
+  },
+  {
+   "id": "issue_domain",
+   "name": "Policy or social issue referred to",
+   "captures": "The public issue or area of policy the complaint concerns, if the respondent names one.",
+   "distinct_test": "if you can change the issue named without changing whether the respondent is criticising the party's position or its conduct, they are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "economy_taxes_spending",
+     "definition": "Jobs, wages, taxes, government spending, deficits, trade and the economy in general.",
+     "include": "Taxes too high, spending too much, the economy, jobs, inflation, trade policy.",
+     "exclude": "Welfare or health programmes as such; immigration-driven labour complaints."
+    },
+    {
+     "label": "immigration_border",
+     "definition": "Immigration, border security, refugees and the treatment of migrants.",
+     "include": "Open borders, too few or too many immigrants, the wall, deportation, asylum.",
+     "exclude": "Race or civil rights complaints that do not concern migrants.",
+     "nearest": [
+      "economy_taxes_spending"
+     ],
+     "distinct_test": "the complaint is about borders or migrants rather than money or jobs."
+    },
+    {
+     "label": "social_moral_issues",
+     "definition": "Abortion, gender and sexuality, religion, drugs and other values-based social questions.",
+     "include": "Abortion, gay rights, transgender issues, religion in public life, drug policy.",
+     "exclude": "Race-specific complaints; general moral complaints about the party's conduct.",
+     "nearest": [
+      "immigration_border"
+     ],
+     "distinct_test": "the complaint is about values-based social questions rather than borders."
+    },
+    {
+     "label": "healthcare_social_programmes",
+     "definition": "Health care, insurance, social security, welfare, education and other benefit programmes.",
+     "include": "Medicare, Obamacare, welfare, schools, benefits, social security.",
+     "exclude": "General tax or spending complaints not tied to a programme.",
+     "nearest": [
+      "economy_taxes_spending"
+     ],
+     "distinct_test": "the complaint is about a named service or benefit programme rather than the economy as a whole."
+    },
+    {
+     "label": "race_civil_rights",
+     "definition": "Race relations, civil rights, policing and discrimination.",
+     "include": "Racism, police, affirmative action, voting rights for minorities, equal treatment.",
+     "exclude": "Immigration complaints that do not concern race; social values complaints not about race.",
+     "nearest": [
+      "social_moral_issues"
+     ],
+     "distinct_test": "the complaint is about race, policing or discrimination rather than values or sexuality."
+    },
+    {
+     "label": "democracy_elections_courts",
+     "definition": "Elections, voting, the courts, the constitution and the integrity of government institutions.",
+     "include": "Voter suppression, packing the courts, election fraud, undermining democracy.",
+     "exclude": "Complaints about the party's personal conduct that do not concern institutions.",
+     "nearest": [
+      "race_civil_rights"
+     ],
+     "distinct_test": "the complaint is about how institutions and elections work rather than a policy area."
+    }
+   ]
+  },
+  {
+   "id": "complaint_direction",
+   "name": "Kind of judgement made",
+   "captures": "The evaluative judgement the respondent makes about the party: too extreme, too weak, dishonest, incompetent, hostile, or self-serving.",
+   "distinct_test": "if you can change the judgement without changing the aspect or the issue, they are different facets; saying a party is too extreme is a different judgement from saying it is too weak.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "too_extreme",
+     "definition": "The party goes too far, is too radical, socialist, or too far to one side.",
+     "include": "Too liberal, too conservative, socialist, communist, radical, extremist.",
+     "exclude": "Saying the party is too moderate, too weak or does too little."
+    },
+    {
+     "label": "too_weak_moderate",
+     "definition": "The party does too little, is too centrist or too willing to compromise.",
+     "include": "Spineless, not standing up, too moderate, does not fight for its voters.",
+     "exclude": "Saying the party goes too far in any direction.",
+     "nearest": [
+      "too_extreme"
+     ],
+     "distinct_test": "the party is judged to do too little, the opposite of judging it too extreme."
+    },
+    {
+     "label": "dishonest_untrustworthy",
+     "definition": "The party is judged to lie, mislead or be untrustworthy.",
+     "include": "They lie, are hypocrites, say one thing and do another, cannot be trusted.",
+     "exclude": "Saying the party cannot get things done; saying it serves donors.",
+     "nearest": [
+      "too_weak_moderate"
+     ],
+     "distinct_test": "a judgement about truthfulness or trust rather than about how far the party goes or how much it does."
+    },
+    {
+     "label": "incompetent_ineffective",
+     "definition": "The party is judged to be badly run or unable to get things done.",
+     "include": "Incompetent, does nothing, cannot govern, badly managed, failed.",
+     "exclude": "Saying the party lies; saying it is corrupt or serves special interests.",
+     "nearest": [
+      "dishonest_untrustworthy"
+     ],
+     "distinct_test": "a judgement about ability to deliver results, not about honesty."
+    },
+    {
+     "label": "hostile_divisive",
+     "definition": "The party is judged to show contempt or hostility toward people or groups, or to divide the country.",
+     "include": "Divisive, racist, mean to people, name-calling, attacks groups, stirs hatred.",
+     "exclude": "Ideological extremity without any mention of how it treats others.",
+     "nearest": [
+      "too_extreme"
+     ],
+     "distinct_test": "a judgement about how the party treats people or groups rather than about its ideology."
+    },
+    {
+     "label": "corrupt_self_interested",
+     "definition": "The party is judged to serve donors, itself or special interests rather than the public.",
+     "include": "Bought by big money, corrupt, cares only about power, serves the rich or the lobbies.",
+     "exclude": "General untrustworthiness with no link to interests or money.",
+     "nearest": [
+      "dishonest_untrustworthy"
+     ],
+     "distinct_test": "a judgement that the party serves private interests, as opposed to being dishonest in general."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "direction_on_issue",
+   "from": "complaint_direction",
+   "to": "issue_domain",
+   "name": "is raised about",
+   "meaning": "A judgement (too extreme, corrupt, hostile) is tied to a named policy or social issue; counts which judgements attach to which issues."
+  },
+  {
+   "id": "direction_on_aspect",
+   "from": "complaint_direction",
+   "to": "party_aspect",
+   "name": "is aimed at",
+   "meaning": "A judgement is directed at the party's positions, its leaders, its conduct or its supporters; counts how each kind of judgement splits across aspects."
+  }
+ ],
+ "statement_rule": "One statement is one complaint about the party: an answer that names two separate things it dislikes (for example a policy and a leader) gives two statements, each with its own aspect, issue and judgement. A restated or repeated reason counts as one statement, and a bare 'nothing' or 'don't know' counts as one statement with no complaint content.",
+ "replicate": 1
+}

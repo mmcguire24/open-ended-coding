@@ -1,0 +1,188 @@
+{
+ "dataset": "anes",
+ "schema_version": "v2",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Find which parts of a major US party, and which kinds of fault in them, respondents object to, and whether they object to it at all, in 2020 when asked about each party.",
+ "facets": [
+  {
+   "id": "party_aspect",
+   "name": "Object of complaint",
+   "captures": "The part of the party, its leaders, its supporters or its conduct that the respondent objects to.",
+   "distinct_test": "If you can change the part named without changing the kind of fault alleged, the two are different facets.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Policy positions",
+     "definition": "A specific issue or policy the party supports or opposes.",
+     "include": "Named issues or policy stances, such as health care, taxes, immigration, guns, abortion, climate, or the economy.",
+     "exclude": "General labels for the party's overall direction (use Ideology or values); remarks about a politician's character.",
+     "distinct_test": "Names a particular policy, not the party's general orientation or its people."
+    },
+    {
+     "label": "Ideology or values",
+     "definition": "The party's broad political orientation or the values it stands for.",
+     "include": "Labels such as liberal, conservative, socialist, or the claim that the party does not share the respondent's values.",
+     "exclude": "A named policy; a complaint about how the party behaves.",
+     "nearest": [
+      "Policy positions"
+     ],
+     "distinct_test": "Describes the party's general orientation rather than a named policy."
+    },
+    {
+     "label": "Leaders or candidates",
+     "definition": "Named or described politicians who lead or represent the party, including presidential candidates.",
+     "include": "Criticism of a specific politician, president, candidate or party leader.",
+     "exclude": "Rank-and-file voters or activists (use Supporters or base); a policy named without a person.",
+     "nearest": [
+      "Policy positions",
+      "Ideology or values"
+     ],
+     "distinct_test": "Points at a person who leads or represents the party, not at a position or at voters."
+    },
+    {
+     "label": "Supporters or base",
+     "definition": "The voters, activists or groups the party attracts.",
+     "include": "Complaints about the party's voters, members, activists, or the groups it appeals to.",
+     "exclude": "Party leaders or candidates; the party's policies.",
+     "nearest": [
+      "Leaders or candidates"
+     ],
+     "distinct_test": "Points at ordinary members or the groups that back the party, not at its leaders."
+    },
+    {
+     "label": "Conduct in government or politics",
+     "definition": "How the party behaves in office or in the political process.",
+     "include": "Obstruction, partisanship, refusing to compromise, gridlock, unfair tactics, or broken promises in governing.",
+     "exclude": "A position on a specific policy; a character judgement about a named person.",
+     "nearest": [
+      "Policy positions",
+      "Leaders or candidates"
+     ],
+     "distinct_test": "Describes what the party does as an organisation, not what it believes or who leads it."
+    },
+    {
+     "label": "The party as a whole",
+     "definition": "A general objection to the party with no specific part named.",
+     "include": "Responses such as 'I just don't like them' or 'the whole party' that name no particular part.",
+     "exclude": "Any answer that names a policy, person, group or conduct.",
+     "nearest": [
+      "Ideology or values",
+      "Conduct in government or politics"
+     ],
+     "distinct_test": "Names no particular part of the party; the objection is to the party as a whole."
+    }
+   ]
+  },
+  {
+   "id": "fault_type",
+   "name": "Kind of fault",
+   "captures": "The evaluative judgement the respondent makes about the part named, and also whether there is no complaint at all.",
+   "distinct_test": "If you can change the judgement made (for example from dishonest to extreme) without changing the part named, the two are different facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "No specific complaint",
+     "definition": "The respondent names no fault, or says there is nothing, or does not know.",
+     "include": "'Nothing', 'none', 'don't know', 'can't think of anything', or a refusal to name a complaint.",
+     "exclude": "Any stated fault, however vague, such as 'I just don't like them'."
+    },
+    {
+     "label": "Too extreme or radical",
+     "definition": "The party is judged to go too far in some direction.",
+     "include": "'Too far left', 'too far right', 'radical', 'extremist', 'too socialist', 'too conservative' used as a judgement of excess.",
+     "exclude": "A bare statement of orientation without a judgement of excess (use Ideology or values as the part).",
+     "nearest": [
+      "No specific complaint"
+     ],
+     "distinct_test": "Judges the party as going too far; it is not the absence of a complaint."
+    },
+    {
+     "label": "Dishonest or corrupt",
+     "definition": "The party or its people are judged to lie, be hypocritical, or act for personal gain.",
+     "include": "Lying, hypocrisy, corruption, untrustworthiness, self-interest, 'crooked'.",
+     "exclude": "Incompetence or failure to deliver; disagreement with a policy.",
+     "nearest": [
+      "Too extreme or radical"
+     ],
+     "distinct_test": "Concerns the trustworthiness of motives, not the position held or the results achieved."
+    },
+    {
+     "label": "Ineffective or incompetent",
+     "definition": "The party is judged to fail to get things done or to be poorly run.",
+     "include": "Accomplishes nothing, weak, disorganised, cannot govern, bad at running things.",
+     "exclude": "Motives being bad (use Dishonest or corrupt); going too far (use Too extreme or radical).",
+     "nearest": [
+      "Dishonest or corrupt"
+     ],
+     "distinct_test": "Judges results or competence, not honesty or extremity."
+    },
+    {
+     "label": "Divisive or hostile",
+     "definition": "The party is judged to stir up conflict, attack opponents, or insult people.",
+     "include": "Divides the country, name-calling, race-baiting, hostility toward other groups or the other party.",
+     "exclude": "Going too far in policy terms; lying about facts.",
+     "nearest": [
+      "Too extreme or radical",
+      "Dishonest or corrupt"
+     ],
+     "distinct_test": "Judges the tone and effect on social relations, not the content of the position."
+    },
+    {
+     "label": "Ignores ordinary people",
+     "definition": "The party is judged not to represent or care about voters' everyday needs.",
+     "include": "Out of touch, does not care about working people, serves the rich or special interests, does not listen.",
+     "exclude": "Dishonesty without reference to voters; failure to deliver results without reference to voters.",
+     "nearest": [
+      "Ineffective or incompetent",
+      "Dishonest or corrupt"
+     ],
+     "distinct_test": "Judges lack of concern for or responsiveness to voters, not competence or honesty in general."
+    }
+   ]
+  },
+  {
+   "id": "comparison",
+   "name": "Comparison to the other party",
+   "captures": "Whether the respondent frames the complaint relative to the other major party.",
+   "distinct_test": "If you can add or remove a reference to the other party without changing the part named or the kind of fault, it is a separate facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Both parties alike",
+     "definition": "The respondent says the two parties are the same, or that the other is no better.",
+     "include": "'They're all the same', 'no better than the other side', 'both are bad'.",
+     "exclude": "A ranking that puts this party below the other."
+    },
+    {
+     "label": "Worse than the other party",
+     "definition": "The respondent ranks this party as more at fault than the other.",
+     "include": "'Worse than the Republicans', 'more dishonest than the Democrats', and similar ranking claims.",
+     "exclude": "Saying both are equally bad.",
+     "nearest": [
+      "Both parties alike"
+     ],
+     "distinct_test": "Asserts a ranking against the other party, not equivalence."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "aspect_fault",
+   "from": "party_aspect",
+   "to": "fault_type",
+   "name": "is faulted as",
+   "meaning": "Links the part of the party named to the kind of fault the respondent alleges about it."
+  },
+  {
+   "id": "comparison_aspect",
+   "from": "comparison",
+   "to": "party_aspect",
+   "name": "is compared on",
+   "meaning": "A comparison with the other party is made on the part of the party named."
+  }
+ ],
+ "statement_rule": "One statement is one distinct complaint about one part of the party, with one kind of fault; an answer making two separate complaints or naming two separate parts becomes two statements. A 'nothing', 'don't know' or refusal answer is one statement with no object of complaint and the No specific complaint value.",
+ "replicate": 2
+}

@@ -1,0 +1,202 @@
+{
+ "dataset": "anes",
+ "schema_version": "v2",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine whether a respondent has any complaint about the marked major party, and if so what aspect of the party is criticised, on what basis it is judged, and whether the complaint is framed against the other party, so that the breadth and nature of party criticism can be compared across parties and respondents.",
+ "facets": [
+  {
+   "id": "complaint_present",
+   "name": "Complaint given or not",
+   "captures": "Whether the respondent names any dislike of this party at all, including answers that say there is nothing, that they do not know, or that they have no particular reason.",
+   "distinct_test": "If you can change what the respondent complains about without changing whether they complain at all, the facet is this one and not the aspect or basis facets.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "no_complaint",
+     "definition": "The respondent names no dislike of this party, or says they do not know or cannot think of anything.",
+     "include": "\"nothing\", \"none\", \"don't know\", \"can't think of anything\", \"no particular reason\", \"not sure\".",
+     "exclude": "Any actual criticism, even a mild or vague one."
+    },
+    {
+     "label": "has_complaint",
+     "definition": "The respondent names at least one thing they dislike about this party.",
+     "include": "Any specific or general criticism of the party, its positions, leaders, conduct or supporters.",
+     "exclude": "Answers that deny having any complaint or say they do not know.",
+     "nearest": [
+      "no_complaint"
+     ],
+     "distinct_test": "has_complaint says there is something to dislike; no_complaint says there is nothing, and one statement cannot be both."
+    }
+   ]
+  },
+  {
+   "id": "complaint_target",
+   "name": "Aspect of the party criticised",
+   "captures": "Which part of the party or its record the complaint is about: its policy positions, its overall ideology, its leaders, its conduct, its supporters, or the interests it serves.",
+   "distinct_test": "If you can keep the same criticism and change only the thing it is about (for example from a policy to a leader), the values differ on this facet; if you can change how the party is judged without changing what it is about, the facet is not this one.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "policy_positions",
+     "definition": "A specific policy stance, or what the party proposes or does on a named issue such as the economy, health care, guns, immigration, climate or taxes.",
+     "include": "Disagreement with a named issue position or a particular policy.",
+     "exclude": "Broad ideology labels, and criticism aimed at a named person."
+    },
+    {
+     "label": "ideology_values",
+     "definition": "The party's overall orientation, philosophy or values, described broadly.",
+     "include": "\"too liberal\", \"too conservative\", \"too socialist\", \"too extreme\", \"against religion\", \"no values\".",
+     "exclude": "A specific policy or a named person.",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "ideology_values names the party's whole orientation; policy_positions names one particular position."
+    },
+    {
+     "label": "leaders_candidates",
+     "definition": "The party's politicians, presidents, nominees or other named figures.",
+     "include": "A named person, or a role such as \"the nominee\" or \"their president\".",
+     "exclude": "Criticism of the party as a whole or of its positions without a person.",
+     "nearest": [
+      "policy_positions",
+      "ideology_values"
+     ],
+     "distinct_test": "leaders_candidates is about named people; the other values are about positions or philosophy."
+    },
+    {
+     "label": "conduct_governance",
+     "definition": "How the party behaves or performs in office or in politics: dishonesty, corruption, gridlock, incompetence, bickering, or failing to get things done.",
+     "include": "Complaints about how the party acts, governs or campaigns.",
+     "exclude": "What the party stands for, and who leads it.",
+     "nearest": [
+      "policy_positions",
+      "leaders_candidates"
+     ],
+     "distinct_test": "conduct_governance is about how the party acts or performs, not what it stands for or who leads it."
+    },
+    {
+     "label": "supporters_base",
+     "definition": "The party's voters, activists or followers, or the groups it appeals to.",
+     "include": "\"its supporters are\", \"the base\", \"the far-left or far-right people\", \"its voters\".",
+     "exclude": "Officials or leaders of the party, and its stated positions.",
+     "nearest": [
+      "leaders_candidates"
+     ],
+     "distinct_test": "supporters_base is about the people who back the party, not its officials or its stances."
+    },
+    {
+     "label": "interests_served",
+     "definition": "Whose interests the party serves or ignores, such as the rich, big business, unions, minorities, the elite or ordinary people.",
+     "include": "\"only for the rich\", \"ignores working people\", \"serves big business\".",
+     "exclude": "Criticism framed as a policy position without reference to who benefits.",
+     "nearest": [
+      "policy_positions",
+      "supporters_base"
+     ],
+     "distinct_test": "interests_served says who gains or loses; policy_positions says what the party does; supporters_base says who backs it."
+    }
+   ]
+  },
+  {
+   "id": "complaint_basis",
+   "name": "Basis for the judgement",
+   "captures": "How the respondent judges the party in the complaint: by what its actions achieve, by its honesty or motives, by disagreement with what it wants, or by its distance from the middle.",
+   "distinct_test": "If you can keep the same aspect criticised and change only whether the judgement rests on outcomes, motives, content or extremity, the facet is this one; the aspect facet is unchanged by that switch.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "results_failure",
+     "definition": "The party fails to deliver, or its actions cause harm or bad outcomes.",
+     "include": "\"they don't get anything done\", \"hurt the economy\", \"bad results\", \"wasted money\".",
+     "exclude": "Judgements about intentions or honesty, and objections to the goal itself."
+    },
+    {
+     "label": "motives_character",
+     "definition": "The party or its people are judged as dishonest, self-serving, hateful or untrustworthy.",
+     "include": "\"liars\", \"corrupt\", \"only care about power\", \"they hate\".",
+     "exclude": "Claims about what actually happens as a result.",
+     "nearest": [
+      "results_failure"
+     ],
+     "distinct_test": "motives_character judges intentions or honesty; results_failure judges what happens."
+    },
+    {
+     "label": "disagrees_with_substance",
+     "definition": "The respondent objects to what the party wants, on principle or preference, without saying it fails or is dishonest.",
+     "include": "\"I disagree with their position on X\", \"they are wrong about Y\".",
+     "exclude": "Claims about bad outcomes, motives, or the party being too extreme.",
+     "nearest": [
+      "results_failure",
+      "motives_character"
+     ],
+     "distinct_test": "disagrees_with_substance judges the goal itself as wrong; results_failure judges the effect actually achieved."
+    },
+    {
+     "label": "too_extreme",
+     "definition": "The party is judged as too far from the centre, or from the respondent's own view, or as radical.",
+     "include": "\"too far left\", \"too far right\", \"too extreme\", \"radical\".",
+     "exclude": "Objections to the content of a specific position, and claims about results or motives.",
+     "nearest": [
+      "disagrees_with_substance"
+     ],
+     "distinct_test": "too_extreme is about distance from the middle; disagrees_with_substance is about the content of a position."
+    }
+   ]
+  },
+  {
+   "id": "comparison_frame",
+   "name": "Comparison with the other party",
+   "captures": "Whether the complaint is framed against the other major party: as equally bad or no different, as the lesser evil, or with no reference to the other party.",
+   "distinct_test": "If you can add or remove a mention of the other party without changing what the complaint is about or how it is judged, the facet is this one.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "both_alike",
+     "definition": "The respondent says both parties are the same, equally bad, or no different.",
+     "include": "\"they're all the same\", \"both are bad\", \"no difference between them\".",
+     "exclude": "Comparisons where one party is clearly judged better or worse."
+    },
+    {
+     "label": "other_party_worse",
+     "definition": "The respondent says the other party is worse, so this party is the lesser evil.",
+     "include": "\"the other one is worse\", \"at least they're better than\", \"only vote for them because the other is worse\".",
+     "exclude": "Statements that the two parties are equal.",
+     "nearest": [
+      "both_alike"
+     ],
+     "distinct_test": "other_party_worse ranks this party above the other; both_alike ranks them as equal."
+    },
+    {
+     "label": "no_comparison",
+     "definition": "The complaint is made with no reference to the other party.",
+     "include": "Any criticism that mentions only the marked party.",
+     "exclude": "Any reference to the other party, whether comparing it or not.",
+     "nearest": [
+      "both_alike",
+      "other_party_worse"
+     ],
+     "distinct_test": "no_comparison is the absence of any reference to the other party; the other two are presences of one."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "target_judged_as_basis",
+   "from": "complaint_target",
+   "to": "complaint_basis",
+   "name": "is judged as",
+   "meaning": "Counts which basis of judgement goes with each aspect criticised, for example whether complaints about leaders rest on motives or on results."
+  },
+  {
+   "id": "target_raised_alongside_comparison",
+   "from": "complaint_target",
+   "to": "comparison_frame",
+   "name": "is raised alongside",
+   "meaning": "Counts whether a complaint about a given aspect is paired with a comparison to the other party, for example whether policy complaints often come with both-alike claims."
+  }
+ ],
+ "statement_rule": "One statement is one distinct complaint or remark about the party marked on it, or a single answer saying there is nothing to report. An answer that names two different things it dislikes (for example a policy and a leader) becomes two statements; a remark that both parties are equal is a statement tagged to the party asked about.",
+ "replicate": 4
+}
