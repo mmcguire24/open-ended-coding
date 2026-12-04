@@ -1,0 +1,148 @@
+{
+ "dataset": "narr",
+ "schema_version": "v2",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which factors respondents believe caused the recent rise in US inflation, and who or what they hold responsible for it.",
+ "facets": [
+  {
+   "id": "causal_factor",
+   "name": "Cause of the increase",
+   "captures": "The mechanism or condition the respondent says drove prices up, or that they say they do not know.",
+   "distinct_test": "If you can change the named mechanism without changing who is credited or blamed for it, this facet is different from responsible_actor.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "Government spending",
+     "definition": "Increases in public spending, stimulus payments, or relief programs said to put more money into the economy.",
+     "include": "Stimulus checks, relief packages, deficit spending, government spending generally.",
+     "exclude": "Central bank interest rate or money supply actions (use Monetary policy).",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "Monetary policy",
+     "definition": "Central bank decisions on interest rates, money supply, or bond purchases said to make money cheap or plentiful.",
+     "include": "Low interest rates, quantitative easing, money printing, Federal Reserve policy.",
+     "exclude": "Government spending or stimulus payments, even if the spending was financed by money creation (use Government spending).",
+     "nearest": [
+      "Government spending"
+     ],
+     "distinct_test": "Monetary policy is set by the central bank; Government spending is set by the legislature or executive."
+    },
+    {
+     "label": "Supply shortages",
+     "definition": "Disruption to production or distribution of goods, including factory shutdowns, shipping delays, and materials shortages.",
+     "include": "Supply chain problems, shipping backlogs, shortages of chips or raw materials, factory closures.",
+     "exclude": "Rising fuel or food prices as such (use Energy and commodity prices).",
+     "nearest": [
+      "Government spending",
+      "Monetary policy"
+     ],
+     "distinct_test": "Supply shortages concern the quantity of goods available; Energy and commodity prices concern the price of specific inputs."
+    },
+    {
+     "label": "Energy and commodity prices",
+     "definition": "Rising costs of oil, gas, food, or other raw commodities that feed into consumer prices.",
+     "include": "Gas prices, oil prices, food prices, commodity cost increases.",
+     "exclude": "Shortages of goods without a price explanation (use Supply shortages).",
+     "nearest": [
+      "Supply shortages"
+     ],
+     "distinct_test": "Energy and commodity prices are about input costs; Supply shortages are about availability."
+    },
+    {
+     "label": "Business profit-taking",
+     "definition": "Businesses raising prices to increase profit margins or because they can, rather than because costs rose.",
+     "include": "Greed, corporate profits, companies charging more than necessary.",
+     "exclude": "Price rises explained by higher costs (use Supply shortages or Energy and commodity prices).",
+     "nearest": [
+      "Energy and commodity prices",
+      "Supply shortages"
+     ],
+     "distinct_test": "Business profit-taking says prices rose beyond costs; the other causes say prices rose because costs or supply changed."
+    },
+    {
+     "label": "No cause given",
+     "definition": "The respondent gives no cause, says they do not know, or says there is nothing to report.",
+     "include": "Don't know, no idea, none, not sure, no answer to the cause part.",
+     "exclude": "Any answer that names a cause, even vaguely.",
+     "nearest": [
+      "Business profit-taking"
+     ],
+     "distinct_test": "No cause given contains no causal claim at all; every other value names a cause."
+    }
+   ]
+  },
+  {
+   "id": "responsible_actor",
+   "name": "Party held responsible",
+   "captures": "The person, group, or institution the respondent credits or blames for the increase, if any is named.",
+   "distinct_test": "If you can name who is responsible without naming the mechanism, this facet is different from causal_factor.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Government and elected officials",
+     "definition": "The US federal government, Congress, or the President and administration.",
+     "include": "Biden administration, Congress, politicians, lawmakers, the government in general.",
+     "exclude": "The Federal Reserve, which is an independent central bank.",
+     "nearest": [],
+     "distinct_test": ""
+    },
+    {
+     "label": "Federal Reserve",
+     "definition": "The US central bank and its officials.",
+     "include": "The Fed, Federal Reserve, Jerome Powell, central bankers.",
+     "exclude": "Government or elected officials in general.",
+     "nearest": [
+      "Government and elected officials"
+     ],
+     "distinct_test": "The Federal Reserve is a central bank; Government and elected officials are political bodies."
+    },
+    {
+     "label": "Businesses and corporations",
+     "definition": "Companies, manufacturers, retailers, or industries.",
+     "include": "Companies, corporations, manufacturers, retailers, oil companies, landlords as businesses.",
+     "exclude": "Consumers as buyers (use Consumers).",
+     "nearest": [
+      "Government and elected officials",
+      "Federal Reserve"
+     ],
+     "distinct_test": "Businesses are sellers acting on pricing or production; Consumers are buyers acting on demand."
+    },
+    {
+     "label": "Consumers",
+     "definition": "Ordinary buyers or the public, whose spending or demand is said to drive prices up.",
+     "include": "People spending too much, consumer demand, the public buying more.",
+     "exclude": "Businesses raising prices (use Businesses and corporations).",
+     "nearest": [
+      "Businesses and corporations"
+     ],
+     "distinct_test": "Consumers are the buyers whose demand is cited; Businesses are the sellers who set prices."
+    },
+    {
+     "label": "Outside events",
+     "definition": "Events outside the US economic system, such as the pandemic, a war, or foreign countries, said to cause the rise.",
+     "include": "COVID-19 pandemic, war in Ukraine, global events, other countries, the world economy.",
+     "exclude": "US government decisions about the pandemic or war response (use Government and elected officials).",
+     "nearest": [
+      "Consumers",
+      "Businesses and corporations"
+     ],
+     "distinct_test": "Outside events are external shocks not attributed to a US actor; the other values name domestic actors."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "rel_cause_attributed_to_actor",
+   "from": "causal_factor",
+   "to": "responsible_actor",
+   "name": "is traced to",
+   "meaning": "A named cause is linked to the party the respondent holds responsible for it, such as Government spending traced to Government and elected officials."
+  }
+ ],
+ "statement_rule": "One statement is one causal claim: a single named factor, optionally with the party held responsible for it. An answer naming several causes or several responsible parties is split into one statement per cause, and a 'don't know' or 'none' response is a single statement with the No cause given value.",
+ "replicate": 1
+}

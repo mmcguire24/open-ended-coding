@@ -1,0 +1,148 @@
+{
+ "dataset": "narr",
+ "schema_version": "v2",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Which factors the respondent believes caused the recent rise in US inflation, and who or what they hold responsible for it.",
+ "facets": [
+  {
+   "id": "causal_factor",
+   "name": "Causal factor",
+   "captures": "The economic force, event, or policy the respondent names as a cause of the rise in inflation.",
+   "distinct_test": "If you can change the named cause (e.g., from shortages to spending) without changing who is blamed, it is this facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "supply_chain_shortages",
+     "definition": "Goods are scarce because production, shipping, or inventories are disrupted, including pandemic-driven shortages.",
+     "include": "Supply chain problems, factory shutdowns, shipping delays, chip or semiconductor shortages, pandemic-related shortages.",
+     "exclude": "Shortages attributed to a demand surge or to government spending rather than to supply disruption; energy-specific price rises.",
+     "distinct_test": "Scarcity comes from disrupted supply, not from money or demand being too high."
+    },
+    {
+     "label": "demand_stimulus_spending",
+     "definition": "Too much money is chasing goods because of government spending, stimulus payments, or strong consumer demand.",
+     "include": "Stimulus checks, pandemic relief, government deficit spending, strong consumer demand, people having too much money to spend.",
+     "exclude": "Central bank money creation or interest rate policy; shortages described as caused by factory or shipping problems.",
+     "nearest": [
+      "supply_chain_shortages"
+     ],
+     "distinct_test": "Prices rise because demand outruns supply through fiscal spending or household spending, not because supply was disrupted."
+    },
+    {
+     "label": "money_printing_low_rates",
+     "definition": "The Federal Reserve or central bank increases the money supply or keeps interest rates too low.",
+     "include": "Money printing, quantitative easing, the Fed keeping rates near zero, too much money in circulation.",
+     "exclude": "Government spending or stimulus checks (that is demand_stimulus_spending); monetary tightening or rate hikes.",
+     "nearest": [
+      "demand_stimulus_spending"
+     ],
+     "distinct_test": "The cause is central bank monetary policy, not government budget spending."
+    },
+    {
+     "label": "energy_commodity_prices",
+     "definition": "Rising prices of oil, gas, food, or other commodities push up inflation.",
+     "include": "Gas prices, oil prices, energy costs, food or grain prices, the war in Ukraine affecting commodity prices.",
+     "exclude": "General shortages of manufactured goods; firms raising prices on their own without a commodity trigger.",
+     "nearest": [
+      "supply_chain_shortages"
+     ],
+     "distinct_test": "The named driver is the price of a specific commodity such as energy or food."
+    },
+    {
+     "label": "corporate_greed_markups",
+     "definition": "Companies raise prices above costs to increase profit, or are accused of price gouging.",
+     "include": "Greedy corporations, price gouging, companies raising prices for profit, profiteering, excessive markups.",
+     "exclude": "Prices rising because of higher input costs or shortages that firms pass on; commodity price moves.",
+     "nearest": [
+      "energy_commodity_prices"
+     ],
+     "distinct_test": "The cause is businesses choosing to raise prices beyond costs, not external cost or supply changes."
+    },
+    {
+     "label": "no_cause_given",
+     "definition": "The respondent names no cause, or says they don't know.",
+     "include": "Don't know, no idea, none, not sure, nothing comes to mind, unable to say.",
+     "exclude": "Any answer that names a cause, even vaguely (e.g., 'the economy' still names a factor to classify elsewhere).",
+     "nearest": [
+      "supply_chain_shortages",
+      "demand_stimulus_spending",
+      "money_printing_low_rates",
+      "energy_commodity_prices",
+      "corporate_greed_markups"
+     ],
+     "distinct_test": "No causal factor is named at all, unlike every substantive factor above."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Responsible party",
+   "captures": "The actor or institution the respondent holds responsible for the cause they name.",
+   "distinct_test": "If you can change the named actor (e.g., from government to businesses) while keeping the same cause, it is this facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "federal_government",
+     "definition": "The US government, the Biden administration, Congress, or politicians are blamed.",
+     "include": "Government, the administration, Biden, Congress, politicians, lawmakers, government policy as an actor.",
+     "exclude": "The Federal Reserve or central bank; businesses; foreign countries.",
+     "distinct_test": "The blamed actor is elected or federal government institutions other than the central bank."
+    },
+    {
+     "label": "federal_reserve",
+     "definition": "The Federal Reserve or central bank is blamed.",
+     "include": "The Fed, the Federal Reserve, the central bank, Powell.",
+     "exclude": "Federal government, Congress, or the administration.",
+     "nearest": [
+      "federal_government"
+     ],
+     "distinct_test": "The blamed actor is the independent central bank specifically."
+    },
+    {
+     "label": "businesses_corporations",
+     "definition": "Companies, corporations, or sellers are blamed.",
+     "include": "Businesses, corporations, companies, retailers, manufacturers, sellers, employers.",
+     "exclude": "Consumers or the public; government or the Fed; foreign suppliers named as countries.",
+     "nearest": [
+      "federal_government",
+      "federal_reserve"
+     ],
+     "distinct_test": "The blamed actor is private sector firms, not public institutions."
+    },
+    {
+     "label": "foreign_global",
+     "definition": "Foreign countries, global markets, or world events are blamed.",
+     "include": "China, Russia, Ukraine war, other countries, global markets, world events, international supply.",
+     "exclude": "US companies or US government actors, even when the problem originates abroad.",
+     "nearest": [
+      "businesses_corporations"
+     ],
+     "distinct_test": "The blamed actor is outside the US or is an external global force."
+    },
+    {
+     "label": "consumers_public",
+     "definition": "Ordinary people or consumers are blamed, for example for spending too much.",
+     "include": "People, consumers, Americans spending too much, the public's demand.",
+     "exclude": "Businesses or government; general 'everyone' blame for pandemic effects that names no behaviour.",
+     "nearest": [
+      "businesses_corporations",
+      "foreign_global"
+     ],
+     "distinct_test": "The blamed actor is ordinary households or individual buyers."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "factor_attributed_to_party",
+   "from": "causal_factor",
+   "to": "responsible_party",
+   "name": "is attributed to",
+   "meaning": "A named cause is pinned on a named actor, e.g. 'stimulus spending is attributed to the federal government'."
+  }
+ ],
+ "statement_rule": "One statement is one causal claim, meaning one cause or one cause-actor pairing. An answer that names two separate causes or blames two separate actors becomes two statements. A 'don't know' or 'none' answer is one statement with no cause.",
+ "replicate": 2
+}

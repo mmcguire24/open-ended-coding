@@ -1,0 +1,154 @@
+{
+ "dataset": "narr",
+ "schema_version": "v2",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which causes respondents attribute to the recent rise in US inflation, including who or what they hold responsible and whether they name no cause at all.",
+ "facets": [
+  {
+   "id": "responsible_party",
+   "name": "Responsible party",
+   "captures": "The person, institution, or event the respondent blames for the rise in inflation.",
+   "distinct_test": "If you can change the named actor (for example, from the government to businesses) while the economic channel stays the same, the facet is responsible_party and not cause_mechanism.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "Federal government and administration",
+     "definition": "Blame placed on the US federal government, the presidential administration, or political parties in government.",
+     "include": "Mentions of the government, Biden, the administration, Democrats or Republicans in office, or Congress as a whole.",
+     "exclude": "Blame placed specifically on the Federal Reserve; the pandemic as an event; foreign governments.",
+     "distinct_test": "Blame is placed on elected or appointed government officials rather than on the central bank or on an event."
+    },
+    {
+     "label": "Federal Reserve",
+     "definition": "Blame placed on the central bank or its monetary policy decisions.",
+     "include": "Mentions of the Fed, interest rate decisions, Jerome Powell, or the central bank's policy.",
+     "exclude": "Generic blame on 'the government' or 'the economy' with no reference to the central bank.",
+     "nearest": [
+      "Federal government and administration"
+     ],
+     "distinct_test": "The blamed body is the central bank rather than the elected government."
+    },
+    {
+     "label": "Pandemic",
+     "definition": "Blame placed on COVID-19 or the pandemic as a health event and its direct aftermath.",
+     "include": "Mentions of COVID, the pandemic, lockdowns, or reopening as the origin of the problem.",
+     "exclude": "Blame placed on a government's specific pandemic spending or stimulus, which goes under Federal government and administration.",
+     "nearest": [
+      "Federal government and administration"
+     ],
+     "distinct_test": "The blamed thing is a health event rather than a person or institution making a choice."
+    },
+    {
+     "label": "Foreign countries and wars",
+     "definition": "Blame placed on other nations, foreign conflicts, or international events.",
+     "include": "Mentions of Russia, Ukraine, the war, China, or other countries as causes.",
+     "exclude": "Blame placed on US companies for importing goods or on the pandemic in general.",
+     "nearest": [
+      "Pandemic"
+     ],
+     "distinct_test": "The blamed actor is located outside the US and is not a health event."
+    },
+    {
+     "label": "Businesses and corporations",
+     "definition": "Blame placed on companies, producers, retailers, or other private firms.",
+     "include": "Mentions of greedy companies, corporations, sellers, producers, or price gouging.",
+     "exclude": "Blame placed on the pandemic or government causing a supply problem that firms merely reported.",
+     "nearest": [
+      "Federal government and administration"
+     ],
+     "distinct_test": "The blamed actor is private firms rather than elected or appointed officials."
+    },
+    {
+     "label": "Don't know / no one named",
+     "definition": "The respondent says they do not know, names no actor, or says nothing could be identified.",
+     "include": "'Don't know', 'no idea', 'nothing', 'none', or an explanation that names only a mechanism with no actor.",
+     "exclude": "Any statement that names an actor, even vaguely such as 'the economy'.",
+     "nearest": [
+      "Federal government and administration",
+      "Businesses and corporations"
+     ],
+     "distinct_test": "Is there no causal actor at all in the answer?"
+    }
+   ]
+  },
+  {
+   "id": "cause_mechanism",
+   "name": "Economic mechanism",
+   "captures": "The economic channel the respondent says produced the price increases, such as demand, supply, or costs.",
+   "distinct_test": "If you can change the economic channel (for example, from demand to supply) while the blamed actor stays the same, the facet is cause_mechanism and not responsible_party.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Demand outpacing supply",
+     "definition": "The claim that buying or spending by consumers or businesses rose faster than goods and services could be produced.",
+     "include": "Strong demand, pent-up demand, a spending boom, or too much money chasing too few goods.",
+     "exclude": "Claims that production or shipping fell short, which go under Supply chain and shortages.",
+     "distinct_test": "The explanation is about buyers' demand being too high rather than supply being too low."
+    },
+    {
+     "label": "Supply chain and shortages",
+     "definition": "The claim that production, shipping, or labor limited the supply of goods.",
+     "include": "Shipping delays, factory shutdowns, port backlogs, chip shortages, or labor shortages that limited output.",
+     "exclude": "Shortages specifically of oil, gas, or food commodities, which go under Energy and commodity prices.",
+     "nearest": [
+      "Demand outpacing supply"
+     ],
+     "distinct_test": "The bottleneck is on the production or transport side rather than the buying side."
+    },
+    {
+     "label": "Energy and commodity prices",
+     "definition": "The claim that rising costs of oil, gas, food, or raw materials drove up prices.",
+     "include": "Gasoline, oil, natural gas, electricity, food, or metals prices as the stated cause.",
+     "exclude": "General statements that prices rose without naming a commodity.",
+     "nearest": [
+      "Supply chain and shortages"
+     ],
+     "distinct_test": "A specific commodity's price is named as the channel."
+    },
+    {
+     "label": "Government spending and money creation",
+     "definition": "The claim that government spending, deficits, stimulus, or printing money caused price increases.",
+     "include": "Stimulus checks, deficit spending, printing money, or the money supply growing.",
+     "exclude": "Blame placed on the government with no money or spending mechanism, which goes under the responsible party facet.",
+     "nearest": [
+      "Demand outpacing supply"
+     ],
+     "distinct_test": "The stated channel is money or fiscal policy rather than a general demand or supply condition."
+    },
+    {
+     "label": "Wages and labor costs",
+     "definition": "The claim that rising wages or labor costs pushed prices up.",
+     "include": "Minimum wage increases, higher pay, or businesses passing labor costs to customers.",
+     "exclude": "Labor shortages that limited output, which go under Supply chain and shortages.",
+     "nearest": [
+      "Energy and commodity prices",
+      "Supply chain and shortages"
+     ],
+     "distinct_test": "The cost being passed on is wages or labor expense rather than goods, energy, or supply limits."
+    },
+    {
+     "label": "Corporate pricing and profit",
+     "definition": "The claim that firms raised prices to increase profit margins rather than in response to a cost they paid.",
+     "include": "Price gouging, greed, profit margins, or companies raising prices beyond their costs.",
+     "exclude": "Claims that companies raised prices because their costs rose, which go under the cost mechanisms.",
+     "nearest": [
+      "Wages and labor costs"
+     ],
+     "distinct_test": "The cause is the firms' choice to charge more for profit rather than a rise in an input cost."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "actor_works_through_mechanism",
+   "from": "responsible_party",
+   "to": "cause_mechanism",
+   "name": "works through",
+   "meaning": "The respondent says the named actor caused the rise by way of the named economic channel, such as the Fed acting through monetary policy."
+  }
+ ],
+ "statement_rule": "One statement is one distinct causal claim, meaning one actor, one mechanism, or one actor-mechanism pairing. An answer that names two separate causes becomes two statements, and an answer that says it does not know becomes one statement with the 'Don't know / no one named' value and no mechanism.",
+ "replicate": 5
+}

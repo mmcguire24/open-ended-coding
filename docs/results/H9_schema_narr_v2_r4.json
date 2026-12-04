@@ -1,0 +1,143 @@
+{
+ "dataset": "narr",
+ "schema_version": "v2",
+ "question": "Why has the inflation rate increased? In previous years, the US inflation rate has mostly varied between 1.5% and 2.5%. Recently, however, the inflation rate has increased. It is now at [the current rate]. Which factors do you think caused the increase in the inflation rate? Please respond in full sentences. (Asked of samples of US adults in an online survey, November 2021 to May 2022; each respondent was shown the current inflation rate.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine which factors US adults believe caused the recent rise in inflation, and who they hold responsible for it.",
+ "facets": [
+  {
+   "id": "cause_type",
+   "name": "Causal factor named",
+   "captures": "The mechanism or factor the respondent says drove the rise in inflation, such as a supply shortage, government spending, or interest rates. Factors not listed below are coded as new values during analysis.",
+   "distinct_test": "If you change the named mechanism (for example shortages to government spending) while the blamed actor stays the same, the facet is cause_type.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "supply_chain_disruption",
+     "definition": "Shortages, shipping delays, or production problems limiting how much goods and materials are available.",
+     "include": "Mentions of supply chains, shortages of goods or materials, port or shipping backlogs, or the pandemic disrupting production.",
+     "exclude": "Mentions of oil or gas prices specifically (energy_prices), or of demand rising faster than supply without a supply problem being named.",
+     "distinct_test": "The mechanism is a shortage of goods or materials, not a rise in demand or in a particular energy price."
+    },
+    {
+     "label": "government_spending_stimulus",
+     "definition": "Government spending, stimulus payments, or fiscal programmes adding money to the economy.",
+     "include": "Stimulus checks, relief packages, pandemic aid, federal deficit spending, or government spending in general.",
+     "exclude": "Central bank money creation or interest rate policy (monetary_policy).",
+     "nearest": [
+      "supply_chain_disruption"
+     ],
+     "distinct_test": "The mechanism is government money spent into the economy, not shortages of goods."
+    },
+    {
+     "label": "monetary_policy",
+     "definition": "Central bank actions on interest rates or the money supply.",
+     "include": "The Federal Reserve printing money, keeping interest rates low, or quantitative easing.",
+     "exclude": "Government spending or taxation (government_spending_stimulus).",
+     "nearest": [
+      "government_spending_stimulus"
+     ],
+     "distinct_test": "The mechanism is central bank interest rates or money creation, not fiscal spending by government."
+    },
+    {
+     "label": "energy_prices",
+     "definition": "Rising costs of oil, gas, or other energy inputs.",
+     "include": "Petrol or gas prices, oil prices, or energy costs feeding into other prices.",
+     "exclude": "General shortages of goods with no energy named (supply_chain_disruption).",
+     "nearest": [
+      "supply_chain_disruption"
+     ],
+     "distinct_test": "The named input is oil, gas or energy costs rather than goods in general."
+    },
+    {
+     "label": "corporate_greed_profits",
+     "definition": "Businesses raising prices to increase profit margins or exploiting the situation.",
+     "include": "Price gouging, corporate greed, profit margins, or companies passing on costs with excess markups.",
+     "exclude": "Rising input costs such as energy with no mention of firms' choices (energy_prices).",
+     "nearest": [
+      "energy_prices"
+     ],
+     "distinct_test": "The blame lies in firms' pricing choices or profit-seeking, not in an input cost."
+    },
+    {
+     "label": "no_factor_named",
+     "definition": "The respondent names no cause, or says they do not know.",
+     "include": "Don't know, none, nothing, or replies that give no cause.",
+     "exclude": "Any reply naming at least one cause, even vaguely.",
+     "nearest": [
+      "corporate_greed_profits"
+     ],
+     "distinct_test": "The statement names no cause at all."
+    }
+   ]
+  },
+  {
+   "id": "responsible_party",
+   "name": "Party blamed",
+   "captures": "The actor the respondent holds responsible for the factor they named, such as the government, the Federal Reserve, or businesses. Not every statement names an actor.",
+   "distinct_test": "If you change the named actor while the mechanism stays the same, the facet is responsible_party.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "federal_government",
+     "definition": "The US federal government, including the President, Congress, or the administration.",
+     "include": "Biden, the administration, Congress, or the federal government as a whole.",
+     "exclude": "The Federal Reserve, which is an independent central bank (federal_reserve).",
+     "distinct_test": "The actor is the elected federal government."
+    },
+    {
+     "label": "federal_reserve",
+     "definition": "The US central bank.",
+     "include": "The Fed, the Federal Reserve, or the central bank.",
+     "exclude": "The government or Congress (federal_government).",
+     "nearest": [
+      "federal_government"
+     ],
+     "distinct_test": "The actor is the central bank, not elected government officials."
+    },
+    {
+     "label": "businesses_corporations",
+     "definition": "Companies, producers, or retailers.",
+     "include": "Companies, corporations, manufacturers, sellers, or big business.",
+     "exclude": "Foreign governments or foreign countries (foreign_countries).",
+     "nearest": [
+      "federal_government",
+      "federal_reserve"
+     ],
+     "distinct_test": "The actor is private firms, not any government or central bank."
+    },
+    {
+     "label": "foreign_countries",
+     "definition": "Other countries or foreign governments, such as China or Russia.",
+     "include": "China, Russia, Ukraine's war, foreign trade partners, or other countries.",
+     "exclude": "US firms importing goods, which are businesses_corporations.",
+     "nearest": [
+      "businesses_corporations"
+     ],
+     "distinct_test": "The actor is a foreign country or government, not a domestic firm."
+    },
+    {
+     "label": "consumers_public",
+     "definition": "Ordinary people spending or demanding goods.",
+     "include": "People spending too much, consumer demand, or the public buying more.",
+     "exclude": "Companies or the government.",
+     "nearest": [
+      "businesses_corporations"
+     ],
+     "distinct_test": "The actor is ordinary people as buyers, not firms or officials."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "cause_blamed_on_party",
+   "from": "cause_type",
+   "to": "responsible_party",
+   "name": "is blamed on",
+   "meaning": "The respondent attributes this causal factor to this actor, for example government spending is blamed on the federal government."
+  }
+ ],
+ "statement_rule": "One statement is one causal factor the respondent names as contributing to the rise, each with the actor blamed for it if one is named. An answer naming two factors becomes two statements, and an answer naming no cause is one statement with the value no_factor_named.",
+ "replicate": 4
+}
