@@ -134,10 +134,15 @@ def metrics(run):
 
 
 # ------------------------------------------------------------------ C: reliability (re-encode, frozen vocabulary)
-def reencode_requests(run, out_dir, n=N_REENCODE, seed=1, tag=""):
+def reencode_requests(run, out_dir, n=N_REENCODE, seed=1, tag="", skip=0):
     """Re-encode a sample with the vocabulary frozen. `tag` keeps a second check's files apart (plan 10.5)."""
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    aids = _sample(run, n, seed=seed)
+    if skip:      # sample only answers after the first `skip` of the run's order (plan 10.5, gate 3: new answers only)
+        old = set(run.state["order"][:skip])
+        pool = sorted(a for a in run.state["enc"] if a not in old)
+        aids = [pool[i] for i in np.random.default_rng(seed).permutation(len(pool))[:n]]
+    else:
+        aids = _sample(run, n, seed=seed)
     keys = list(dict.fromkeys(norm_text(text[a]) for a in aids))
     first = {}
     for a in aids:
@@ -299,6 +304,7 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--n", type=int, default=N_REENCODE, help="reencode-requests: sample size")
     ap.add_argument("--seed", type=int, default=1, help="reencode-requests: sample seed")
+    ap.add_argument("--skip", type=int, default=0, help="reencode-requests: sample only after the first SKIP answers of the order")
     ap.add_argument("--tag", default="", help="reencode-*: suffix that keeps a second check's files apart")
     ap.add_argument("--all", action="store_true", help="missing-request: audit every encoded answer")
     a = ap.parse_args(argv)
@@ -309,7 +315,7 @@ def main(argv=None):
     if a.cmd == "metrics":
         print(json.dumps(metrics(run), indent=1, ensure_ascii=False))
     elif a.cmd == "reencode-requests":
-        print("\n".join(reencode_requests(run, a.out, a.n, a.seed, a.tag)))
+        print("\n".join(reencode_requests(run, a.out, a.n, a.seed, a.tag, a.skip)))
     elif a.cmd == "reencode-apply":
         print(json.dumps(reencode_apply(run, a.args[1:], a.tag), indent=1))
     elif a.cmd == "missing-request":

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "site.json"
 
 DOCS = [  # (id, path, group, title)
+    ("h9anes2000", "docs/results/H9_anes_scale2000.md", "H9 question graph", "ANES 2,000 answers: party graphs with intervals"),
     ("h9anesE", "docs/results/H9_anes_heldout200.md", "H9 question graph", "ANES held-out: question-only vs revised schema"),
     ("h9anes", "docs/results/H9_anes_review.md", "H9 question graph", "ANES 2020: schema stability, facet review, revision"),
     ("h9v2", "docs/results/H9_nhs_v2_run100.md", "H9 question graph", "H9 run 2: schema v2 on the same 100 answers"),
@@ -128,6 +129,7 @@ def main():
                              counts=json.loads((ROOT / "docs/results" / f"{stem}_counts.json").read_text())))
     qgraph = []   # H9 runs (docs/plan_question_graph.md)
     for qid, name, note, stem, doc in [
+        ("anes_2000", "ANES · revised schema · 2,000 answers", "ANES 2020 \"dislike about the party\": run 3 continued to 2,000 test answers with a cheaper encoder (plan 10.5). Per-party shares carry 95 % respondent-bootstrap intervals.", "H9_anes_test2000", "h9anes2000"),
         ("anes_rev", "ANES · revised schema · 200 held-out", "ANES 2020 \"dislike about the party\", both parties. Schema revised once after the dev facet review; 200 test answers.", "H9_anes_test200_revised", "h9anesE"),
         ("anes_q", "ANES · question-only schema · 200 held-out", "The same 200 test answers under the schema derived from the question alone (medoid of 5).", "H9_anes_test200_qonly", "h9anesE"),
         ("v2", "NHS · schema v2 · 100 answers", "Revised schema prompt (plan deviation 1): a place for 'nothing to change' and a facet for what should change. Same first 100 answers as v1.", "H9_nhs_v2_run100", "h9v2"),
@@ -138,6 +140,11 @@ def main():
             qgraph.append(dict(id=qid, name=name, note=note, doc=doc, answers=r["answers"], schema=r["schema"], vocab=r["vocab"],
                                graph=r["graph"], examples=r["examples"], log=r["governance_log"],
                                per_answer=r["statements_per_answer"]))
+            sc = ROOT / "docs/results" / f"{stem.replace('test', 'scale')}.json"   # intervals and reliability (plan 10.5)
+            if sc.exists():
+                z = json.loads(sc.read_text())
+                qgraph[-1].update(shares={k: v for k, v in z["shares"].items() if "|" not in k},
+                                  reliability=z.get("reliability"))
     papers = json.loads((ROOT / "lit/papers.json").read_text())
     try:
         commit = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%h %cs"], text=True).strip()

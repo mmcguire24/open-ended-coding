@@ -47,3 +47,18 @@ def test_heldout_stats():
     assert dd == 0 and lo <= 0 <= hi
     assert mcnemar_exact(0, 0) == 1.0 and mcnemar_exact(10, 0) < 0.01
     assert bh([0.01, 0.02, 0.03, 0.5], 0.1) == [True, True, True, False]
+
+
+def test_scale_shares():
+    """Party shares and a respondent bootstrap: a respondent's two answers move together."""
+    from qgraph.scale import shares, PARTIES
+    R, D = PARTIES
+    rows = [dict(resp="r1", party=R, feats={"x"}), dict(resp="r1", party=D, feats={"x"}),
+            dict(resp="r2", party=R, feats=set()), dict(resp="r3", party=D, feats=set()),
+            dict(resp="r4", party=R, feats={"x"})]
+    sh, meta = shares(rows, B=500, seed=1)
+    assert meta == dict(respondents=4, answers={R: 3, D: 2})
+    assert sh["x"][R]["k"] == 2 and abs(sh["x"][R]["share"] - 2 / 3) < 1e-3
+    assert sh["x"][D]["k"] == 1 and sh["x"][D]["share"] == 0.5
+    lo, hi = sh["x"][R]["ci"]
+    assert 0 <= lo <= 2 / 3 <= hi <= 1
