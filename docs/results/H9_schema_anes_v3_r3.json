@@ -1,0 +1,202 @@
+{
+ "dataset": "anes",
+ "schema_version": "v3",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify the specific grievances respondents hold against each major party, including what kind of objection they raise, what issue or trait it concerns, and whom they blame, or whether they have no specific complaint.",
+ "facets": [
+  {
+   "id": "topic",
+   "name": "Issue or subject of the complaint",
+   "captures": "The policy area, issue, or domain the respondent's objection concerns, such as economy, immigration, or abortion.",
+   "distinct_test": "If the respondent's objection stays the same but is redirected to a different policy area, the topic changed; if only the reason for disliking changes within the same area, the topic did not change.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "economy and taxes",
+     "definition": "Complaints about the party's handling of the economy, taxes, spending, jobs, inflation, or trade.",
+     "include": "Taxes too high or too low, government spending, deficits, jobs, wages, trade policy, unions, business regulation.",
+     "exclude": "Complaints about healthcare costs specifically (healthcare), or general dishonesty without a economic subject.",
+     "distinct_test": "Concerns money, taxes, and economic management rather than any other domain."
+    },
+    {
+     "label": "immigration and border",
+     "definition": "Complaints about how the party treats immigration, asylum, or border security.",
+     "include": "Open borders, too strict or too lax on immigrants, deportation, asylum, border wall.",
+     "exclude": "Complaints about the treatment of racial minorities generally (race and civil rights).",
+     "nearest": [
+      "economy and taxes"
+     ],
+     "distinct_test": "Concerns the admission and treatment of non-citizens, not money or the economy."
+    },
+    {
+     "label": "abortion and reproductive rights",
+     "definition": "Complaints about the party's position on abortion, contraception, or reproductive policy.",
+     "include": "Pro-life or pro-choice positions taken as objectionable, restrictions on abortion, Planned Parenthood.",
+     "exclude": "General social or moral issues not about reproduction (social issues).",
+     "nearest": [
+      "immigration and border"
+     ],
+     "distinct_test": "Concerns pregnancy and reproductive decisions specifically."
+    },
+    {
+     "label": "guns",
+     "definition": "Complaints about the party's position on firearms and gun control.",
+     "include": "Gun control, Second Amendment rights, assault weapons bans, gun violence policy.",
+     "exclude": "Crime or policing in general without a firearm focus.",
+     "nearest": [
+      "abortion and reproductive rights"
+     ],
+     "distinct_test": "Concerns firearm ownership and regulation."
+    },
+    {
+     "label": "race and civil rights",
+     "definition": "Complaints about the party's stance on racial equality, discrimination, or civil rights for minority groups.",
+     "include": "Racism or racial equity policy, voting rights, affirmative action, policing of minority communities as a rights issue.",
+     "exclude": "Immigration complaints framed as border control rather than rights.",
+     "nearest": [
+      "immigration and border",
+      "guns"
+     ],
+     "distinct_test": "Concerns equal treatment and rights of racial or ethnic groups in the country."
+    },
+    {
+     "label": "climate and energy",
+     "definition": "Complaints about environmental policy, climate change, or energy production.",
+     "include": "Climate change policy, fossil fuels, renewable energy, environmental regulation.",
+     "exclude": "Complaints about the economic cost of energy policy framed mainly as taxes (economy and taxes).",
+     "nearest": [
+      "economy and taxes"
+     ],
+     "distinct_test": "Concerns the environment and energy sources."
+    }
+   ]
+  },
+  {
+   "id": "complaint_type",
+   "name": "Kind of objection",
+   "captures": "The sort of objection the respondent raises: no specific complaint, disagreement with a stated position, a judgment that the party goes too far, a charge of dishonesty or corruption, a charge of incompetence, or hostility toward groups.",
+   "distinct_test": "If a respondent's objection can be restated as a different kind of judgment about the same issue (for example from 'disagree' to 'too extreme'), the kind changed.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "nothing in particular",
+     "definition": "The respondent names no specific complaint, says there is nothing, or says they do not know.",
+     "include": "Don't know, none, nothing in particular, can't think of anything, general dislike with no reason given.",
+     "exclude": "Any answer that names a concrete reason, even a vague one.",
+     "distinct_test": "Makes no objection at all."
+    },
+    {
+     "label": "policy disagreement",
+     "definition": "The respondent objects to a position or policy the party holds or pursues.",
+     "include": "Opposes the party's stance on a named issue, dislikes a specific policy or plan.",
+     "exclude": "Judging the position to be extreme or beyond the acceptable range (too extreme).",
+     "nearest": [
+      "nothing in particular"
+     ],
+     "distinct_test": "Names a position or policy the respondent rejects, without judging it as excessive."
+    },
+    {
+     "label": "too extreme",
+     "definition": "The respondent judges the party or its positions as radical, extreme, or outside the mainstream.",
+     "include": "Too far left or right, radical, socialist, fascist, extremist, out of touch with ordinary people.",
+     "exclude": "Simple disagreement with a position without calling it extreme (policy disagreement).",
+     "nearest": [
+      "policy disagreement"
+     ],
+     "distinct_test": "Characterises the party's stance as beyond what is reasonable rather than just opposing it."
+    },
+    {
+     "label": "dishonesty or corruption",
+     "definition": "The respondent accuses the party or its members of lying, deceit, self-interest, or corruption.",
+     "include": "Liars, corrupt, only in it for money or power, hypocritical, untrustworthy.",
+     "exclude": "Complaints about competence without an accusation of dishonesty (incompetence).",
+     "nearest": [
+      "too extreme",
+      "policy disagreement"
+     ],
+     "distinct_test": "Accuses the party of deliberate deception or self-interested wrongdoing."
+    },
+    {
+     "label": "incompetence",
+     "definition": "The respondent says the party is ineffective, weak, or unable to get things done.",
+     "include": "Does nothing, can't govern, disorganised, weak leadership, accomplishes nothing.",
+     "exclude": "Accusations of lying or corruption (dishonesty or corruption).",
+     "nearest": [
+      "dishonesty or corruption"
+     ],
+     "distinct_test": "Says the party fails to achieve results, without alleging deliberate wrongdoing."
+    },
+    {
+     "label": "hostility to groups",
+     "definition": "The respondent says the party is hostile toward, contemptuous of, or unfairly treats a group of people.",
+     "include": "Party hates a religion, race, class, region, or type of voter; looks down on its own or opposing voters.",
+     "exclude": "Disagreeing with a group's policy preferences without attributing hostility (policy disagreement).",
+     "nearest": [
+      "policy disagreement",
+      "too extreme"
+     ],
+     "distinct_test": "Attributes contempt or mistreatment toward a people, not disagreement about policies."
+    }
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Whom the complaint is aimed at",
+   "captures": "The person or body the objection is pinned on: party leaders, elected officials or members, the party organisation, its voters, or the party as a whole.",
+   "distinct_test": "If the same objection is re-attributed to a different actor (for example from the president to the party's voters), the target changed.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "party leaders",
+     "definition": "The complaint is aimed at the party's top figures, such as the president, presidential nominee, or national leaders.",
+     "include": "Blames the president, the party's presidential candidate, or its national leadership.",
+     "exclude": "Rank-and-file members of Congress or state officials (elected officials or members).",
+     "distinct_test": "Names the party's top national figures."
+    },
+    {
+     "label": "elected officials or members",
+     "definition": "The complaint is aimed at the party's members of Congress, governors, legislators, or ordinary members.",
+     "include": "Congress members, state legislators, party members in general.",
+     "exclude": "The top national leader specifically (party leaders).",
+     "nearest": [
+      "party leaders"
+     ],
+     "distinct_test": "Names the party's officeholders or members below the top national level."
+    },
+    {
+     "label": "party organisation",
+     "definition": "The complaint is aimed at the party as an institution: its platform, committees, or structure.",
+     "include": "The party's platform, national committee, primaries, party machinery.",
+     "exclude": "Individuals within the party (party leaders or elected officials or members).",
+     "nearest": [
+      "party leaders",
+      "elected officials or members"
+     ],
+     "distinct_test": "Targets the institution and its platform, not any person."
+    },
+    {
+     "label": "party supporters or voters",
+     "definition": "The complaint is aimed at the people who vote for or support the party.",
+     "include": "The party's base, its voters, its supporters.",
+     "exclude": "Groups described as targets of the party's hostility (hostility to groups is a complaint type, not a target).",
+     "nearest": [
+      "party organisation"
+     ],
+     "distinct_test": "Targets the party's voters and backers rather than its officials or institutions."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "topic_blamed_on_target",
+   "from": "topic",
+   "to": "target",
+   "name": "is blamed on",
+   "meaning": "A grievance about a particular issue is pinned on a particular actor, such as the party's leaders or its officeholders."
+  }
+ ],
+ "statement_rule": "One statement is one distinct objection the respondent makes about the party. Two separate objections become two statements; a single objection that names two actors or issues stays one statement. A 'nothing', 'don't know', or 'none' answer is one statement with the nothing in particular value.",
+ "replicate": 3
+}

@@ -1,0 +1,155 @@
+{
+ "dataset": "anes",
+ "schema_version": "v3",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify what specific features, actions, or positions of a party respondents dislike, and why, so that the reasons for negative partisan views can be compared across the two parties.",
+ "facets": [
+  {
+   "id": "target_of_dislike",
+   "name": "What about the party is disliked",
+   "captures": "The object of the complaint: the policy, person, conduct, ideology, or group relationship the respondent criticizes, or the absence of any specific complaint.",
+   "distinct_test": "If you can change the object criticized (for example from a tax policy to a named candidate) without changing the reason given for disliking it, the two are different target values.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "no specific complaint",
+     "definition": "The respondent names no concrete object of dislike.",
+     "include": "\"nothing in particular\", \"don't know\", \"none\", \"can't think of anything\", refusals, and bare statements such as \"they're just bad\" with nothing further.",
+     "exclude": "Any named issue, person, behavior, group, or ideology, even if described vaguely as a complaint about a named thing."
+    },
+    {
+     "label": "policies and positions",
+     "definition": "The complaint concerns a specific policy, law, or stated stance of the party.",
+     "include": "Named issues or stances such as taxes, healthcare, abortion, immigration, guns, climate, or spending.",
+     "exclude": "Criticism of whether the party keeps its promises or acts honestly on the policy (conduct) and criticism of a named leader who champions it (leaders and candidates).",
+     "nearest": [
+      "no specific complaint"
+     ],
+     "distinct_test": "Here the object is a substantive policy position; under no specific complaint there is no object at all."
+    },
+    {
+     "label": "leaders and candidates",
+     "definition": "The complaint concerns named politicians, nominees, or the party's leaders as people.",
+     "include": "Criticism of a president, candidate, senator, or party figure by name or clear role, including their competence, age, or personal traits.",
+     "exclude": "Criticism of the policies those people support, which goes under policies and positions.",
+     "nearest": [
+      "policies and positions"
+     ],
+     "distinct_test": "The object is a person; under policies and positions the object is what the party proposes."
+    },
+    {
+     "label": "conduct and governance",
+     "definition": "The complaint concerns how the party behaves as an institution.",
+     "include": "Obstruction, gridlock, corruption, lying, broken promises, divisive or unfair tactics, election manipulation, or poor management of government.",
+     "exclude": "The substance of any policy, and personal traits of individuals.",
+     "nearest": [
+      "leaders and candidates",
+      "policies and positions"
+     ],
+     "distinct_test": "The object is the party's way of acting, not what it wants or who it is."
+    },
+    {
+     "label": "ideology and values",
+     "definition": "The complaint concerns the party's overall philosophy or core values as a whole.",
+     "include": "Calling the party too liberal, too conservative, socialist, radical, extreme, or out of touch with mainstream values, as a general orientation.",
+     "exclude": "Any single named policy or issue, which goes under policies and positions.",
+     "nearest": [
+      "policies and positions",
+      "conduct and governance"
+     ],
+     "distinct_test": "The object is the party's overall orientation, not a particular stance or a way of acting."
+    },
+    {
+     "label": "groups and constituencies",
+     "definition": "The complaint concerns whom the party serves, favors, represents, or is hostile to.",
+     "include": "Claims that the party favors the rich, elites, unions, corporations, minorities, religious groups, or that it is hostile to some group.",
+     "exclude": "Policies that happen to affect a group but are criticized on their substance.",
+     "nearest": [
+      "ideology and values",
+      "policies and positions"
+     ],
+     "distinct_test": "The object is a relationship between the party and a social group, not the group's policies or the party's philosophy."
+    }
+   ]
+  },
+  {
+   "id": "basis_of_dislike",
+   "name": "Why the respondent dislikes it",
+   "captures": "The reason or justification given for the dislike: its consequences, the motives or character attributed to the party, a clash with the respondent's values, or a comparison with the other party.",
+   "distinct_test": "If you can change the reason (for example from bad consequences to bad motives) while keeping the same object criticized, the reasons are different basis values.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "no reason given",
+     "definition": "The respondent states a complaint without any justification.",
+     "include": "A bare object of dislike with no because-clause or implied reason.",
+     "exclude": "Any consequence, motive, value conflict, or comparison, even if brief.",
+     "nearest": [],
+     "distinct_test": "Here nothing justifies the complaint; the other values each supply a justification."
+    },
+    {
+     "label": "bad results",
+     "definition": "The complaint rests on harmful effects of the party's actions or positions.",
+     "include": "Claims that something got worse, cost too much, hurt the economy, raised crime, or failed to deliver.",
+     "exclude": "Claims about what the party intends or what kind of people it has.",
+     "nearest": [
+      "no reason given"
+     ],
+     "distinct_test": "The justification is effects in the world, not intent or character."
+    },
+    {
+     "label": "bad intent or character",
+     "definition": "The complaint rests on attributed motives or character of the party or its people.",
+     "include": "Claims that the party wants to harm, is dishonest, self-serving, hateful, power-hungry, or corrupt.",
+     "exclude": "Claims about the effects of their actions, which go under bad results.",
+     "nearest": [
+      "bad results",
+      "no reason given"
+     ],
+     "distinct_test": "The justification is what the party is or wants, not what happens as a result."
+    },
+    {
+     "label": "clash with own values",
+     "definition": "The complaint rests on the party conflicting with the respondent's own values or sense of fairness, without claiming specific effects or motives.",
+     "include": "\"I just don't agree with them\", \"goes against what I believe\", \"not fair to people like me\".",
+     "exclude": "Claims that the party's position is harmful to others, which go under bad results.",
+     "nearest": [
+      "bad results",
+      "bad intent or character"
+     ],
+     "distinct_test": "The justification is the respondent's own values, not outcomes or the party's motives."
+    },
+    {
+     "label": "comparison with other party",
+     "definition": "The complaint is framed relative to the other major party.",
+     "include": "\"the other party is worse\", \"they're no better than the Democrats/Republicans\", \"I dislike them more than the alternative\".",
+     "exclude": "Complaints framed only in terms of the party itself.",
+     "nearest": [
+      "clash with own values",
+      "no reason given"
+     ],
+     "distinct_test": "The justification is a contrast with the other party, not a standalone problem with this party."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "reason_attaches_to_target",
+   "from": "basis_of_dislike",
+   "to": "target_of_dislike",
+   "name": "attaches to",
+   "meaning": "The reason given for a complaint concerns this kind of object, for example a bad-results reason attaching to a policy or a bad-intent reason attaching to conduct."
+  },
+  {
+   "id": "target_cited_as_evidence",
+   "from": "target_of_dislike",
+   "to": "target_of_dislike",
+   "name": "is cited as evidence of",
+   "meaning": "Within one answer, a specific complaint about one object is offered as proof of a broader complaint about another, for example a named leader cited as evidence of the party's ideology."
+  }
+ ],
+ "statement_rule": "One statement is one complaint about one object, with its reason if given. An answer that criticizes two objects, or gives two separate reasons for different objects, becomes two statements; a complaint with no object or reason still counts as one statement.",
+ "replicate": 1
+}

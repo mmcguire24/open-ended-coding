@@ -1,0 +1,157 @@
+{
+ "dataset": "anes",
+ "schema_version": "v3",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Determine what aspects of each major party respondents dislike and the kind of criticism they level at it, so that the reasons behind negative party feelings can be compared across parties and respondents.",
+ "facets": [
+  {
+   "id": "focus",
+   "name": "What the complaint is about",
+   "captures": "The aspect of the party the respondent objects to: its policies, its broad ideology, its leaders or candidates, its supporters or the groups it is tied to, or how it conducts itself.",
+   "distinct_test": "If you can change the target (a named issue versus a named person versus a group of followers) without changing the kind of criticism, they are different focus values.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "policies_positions",
+     "definition": "Specific stances, bills, or actions on concrete issues.",
+     "include": "Named issues (taxes, healthcare, immigration, guns, abortion), particular laws or proposals, the party platform on an issue.",
+     "exclude": "Broad philosophy with no issue attached; a named person as the object.",
+     "distinct_test": "Starter values are judged by the object named, not by the evaluation expressed."
+    },
+    {
+     "label": "ideology_values",
+     "definition": "The party's general principles, philosophy, or worldview.",
+     "include": "References to its overall outlook such as 'socialist', 'too much government', 'against traditional values', 'pro-business'.",
+     "exclude": "A specific policy or issue, even if it is part of a broad theme.",
+     "nearest": [
+      "policies_positions"
+     ],
+     "distinct_test": "Is the complaint about a named concrete issue (policies_positions) or about the overall outlook or principles behind positions (ideology_values)?"
+    },
+    {
+     "label": "leaders_candidates",
+     "definition": "The party's leaders, nominees, or officeholders, named or described.",
+     "include": "Presidential candidates, congressional leaders, named politicians, 'their leader', 'the candidate'.",
+     "exclude": "The party as an institution; ordinary voters or activists.",
+     "nearest": [
+      "policies_positions",
+      "ideology_values"
+     ],
+     "distinct_test": "Is the target a specific person (leaders_candidates) rather than a set of positions or principles?"
+    },
+    {
+     "label": "supporters_members",
+     "definition": "The party's voters, activists, or the social groups associated with it.",
+     "include": "'Its base', 'the people who vote for them', racial, religious, or economic groups described as the party's constituency, activists or protesters.",
+     "exclude": "Individual office holders or candidates.",
+     "nearest": [
+      "leaders_candidates"
+     ],
+     "distinct_test": "Is the target a group of ordinary followers (supporters_members) rather than an individual leader (leaders_candidates)?"
+    },
+    {
+     "label": "conduct_process",
+     "definition": "How the party operates or behaves: its tactics, obstruction, campaigning, governing process, or internal fighting.",
+     "include": "Obstructing legislation, unfair election tactics, name-calling, infighting, refusing to compromise, dealing with Congress.",
+     "exclude": "The content of its positions (policies_positions) or the bare claim that it is dishonest, which belongs to the judgment facet unless a conduct is named.",
+     "nearest": [
+      "leaders_candidates",
+      "policies_positions"
+     ],
+     "distinct_test": "Is the complaint about how the party acts or operates rather than what it stands for or who leads it?"
+    },
+    {
+     "label": "unspecified",
+     "definition": "The party as a whole, with no particular aspect named.",
+     "include": "'The party', 'all of them', 'everything about them', 'just don't like them'.",
+     "exclude": "Any answer that names a policy, ideology, person, group, or conduct.",
+     "nearest": [
+      "ideology_values"
+     ],
+     "distinct_test": "No particular aspect is named; the complaint is about the party in general."
+    }
+   ]
+  },
+  {
+   "id": "judgment",
+   "name": "Kind of criticism",
+   "captures": "The way the respondent evaluates the party: whether it is harmful, dishonest, incompetent, extreme, out of touch, or whether no reason is given.",
+   "distinct_test": "If you can change the criticism (for example from 'dishonest' to 'incompetent') while keeping the same target, they are different judgment values.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "harms_country_or_people",
+     "definition": "Says the party's positions or actions hurt the nation, the economy, or particular people.",
+     "include": "'Ruining the economy', 'hurts working families', 'dangerous for the country', 'takes away rights'.",
+     "exclude": "Claims that the party is untruthful or simply bad at its job without a stated harm.",
+     "distinct_test": "Starter values are separated by the mode of criticism, not by the target."
+    },
+    {
+     "label": "dishonest_hypocritical",
+     "definition": "Says the party lies, deceives, is hypocritical, or is corrupt.",
+     "include": "'Liars', 'says one thing and does another', 'corrupt', 'only cares about money'.",
+     "exclude": "Complaints about the outcome of policies (harms_country_or_people) or about ability (incompetent_ineffective).",
+     "nearest": [
+      "harms_country_or_people"
+     ],
+     "distinct_test": "Is the complaint that the party is untruthful, deceptive, or corrupt rather than that its effects are bad?"
+    },
+    {
+     "label": "incompetent_ineffective",
+     "definition": "Says the party cannot get things done, is weak, disorganized, or bad at governing.",
+     "include": "'Can't accomplish anything', 'disorganized', 'weak leadership', 'doesn't know what it's doing'.",
+     "exclude": "Claims about lying or intent (dishonest_hypocritical) or about harm to people (harms_country_or_people).",
+     "nearest": [
+      "dishonest_hypocritical"
+     ],
+     "distinct_test": "Is the failing about ability or results rather than truthfulness or intent?"
+    },
+    {
+     "label": "extreme_radical",
+     "definition": "Says the party is too far to one side, extremist, divisive, or too partisan.",
+     "include": "'Too far left', 'radicals', 'extremist', 'too partisan', 'divisive', 'socialist'.",
+     "exclude": "Complaints that the party ignores voters (out_of_touch) or causes specific harm.",
+     "nearest": [
+      "harms_country_or_people",
+      "incompetent_ineffective"
+     ],
+     "distinct_test": "Is the criticism that the party sits outside the mainstream or is divisive (extreme_radical) rather than that it causes specific harm?"
+    },
+    {
+     "label": "out_of_touch",
+     "definition": "Says the party does not understand, represent, or listen to ordinary people.",
+     "include": "'Doesn't care about people like me', 'elitist', 'doesn't represent average Americans', 'ignores voters'.",
+     "exclude": "Claims of radicalism or of specific harm.",
+     "nearest": [
+      "extreme_radical",
+      "harms_country_or_people"
+     ],
+     "distinct_test": "Does the complaint say the party ignores or fails to represent voters, rather than that it is radical or harmful?"
+    },
+    {
+     "label": "no_specific_reason",
+     "definition": "No reason for the dislike is given, or the respondent says they do not know.",
+     "include": "'Don't know', 'just don't like them', 'nothing in particular', 'can't explain'.",
+     "exclude": "Any answer that states a reason or criticism, however brief.",
+     "nearest": [
+      "harms_country_or_people"
+     ],
+     "distinct_test": "No reason or criticism is stated at all."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "focus_drives_judgment",
+   "from": "focus",
+   "to": "judgment",
+   "name": "is criticised as",
+   "meaning": "A complaint about a given aspect of the party tends to be framed in a particular kind of criticism; comparing these pairings shows whether, for example, policy objections are framed as harm while personal objections are framed as dishonesty."
+  }
+ ],
+ "statement_rule": "One statement is one distinct complaint: a single target paired with a single judgment of it. An answer that criticises two different aspects, or the same aspect in two different ways, becomes two statements; a reason that only restates the same point (for example 'they lie, they're liars') stays one statement.",
+ "replicate": 2,
+ "chosen_as": "medoid of 5 replicates (plan section 10.3 A)"
+}

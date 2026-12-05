@@ -355,12 +355,17 @@ def fresh_answers(lo=200, hi=400):
     return t.set_index("aid").loc[order[lo:hi]].text
 
 
-def dev_answers(lo=0, hi=300):
-    """dev answers lo..hi-1 in run 4's order (seed 1), for frozen site graphs (plan 16)."""
-    from induce.data import load_builder
-    order = Run(4).load().state["order"][lo:hi]
-    df = load_builder().set_index("aid")
-    return df.loc[order].text
+def dev_answers(lo=0, hi=300, base=4):
+    """Answers lo..hi-1 continuing run `base`'s own order (its split and seed), for frozen encodings beyond the run
+    (plan 16: inflation dev; plan 18: ANES test 2,001-2,200). The prefix must match the run's order."""
+    from induce.data import load_builder, splits
+    st = Run(base).load().state
+    df = load_builder()
+    sp = splits(df)
+    d = df[(sp.loc[df.aid] == st.get("split", "dev")).to_numpy()].reset_index(drop=True)
+    order = d.aid.to_numpy()[np.random.default_rng(st["order_seed"]).permutation(len(d))].tolist()
+    assert order[:len(st["order"])] == st["order"], "order differs from the base run"
+    return d.set_index("aid").loc[order[lo:hi]].text
 
 
 def _frozen_meta(run, tag=""):

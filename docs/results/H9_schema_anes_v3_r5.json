@@ -1,0 +1,125 @@
+{
+ "dataset": "anes",
+ "schema_version": "v3",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Identify what specific things respondents dislike about the party named (its policies, leaders' conduct, ideology, the groups it serves or threatens, or how it governs), and how concrete those complaints are, or whether they report no particular dislike.",
+ "facets": [
+  {
+   "id": "grievance_domain",
+   "name": "Grievance domain",
+   "captures": "The area of the party that the dislike concerns: its policy positions, its leaders' or members' conduct and competence, its ideology or values, the groups it is seen as serving or harming, or its governing and electoral behaviour.",
+   "distinct_test": "If you can change the kind of thing criticised (a policy stance versus a person's honesty versus a worldview) without changing the topic, they are different facets; this facet is about the area of the party criticised, not how concrete the criticism is.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "policy_positions",
+     "definition": "The party's stance or action on a named or identifiable issue (economy, taxes, immigration, healthcare, guns, abortion, climate, foreign policy, etc.).",
+     "include": "Dislike of a particular policy, position, or proposal, even if stated briefly.",
+     "exclude": "General judgments about the party's character or values with no issue named; complaints about how leaders behave.",
+     "nearest": [],
+     "distinct_test": "Starter values are about what the party proposes or does on issues, not about whether it is honest or what kind of worldview it holds."
+    },
+    {
+     "label": "leaders_conduct",
+     "definition": "The honesty, competence, character, behaviour, or scandals of the party's leaders, candidates, officeholders, or members.",
+     "include": "Calling leaders liars, incompetent, corrupt, or unpresidential; criticising a specific politician's behaviour or statements.",
+     "exclude": "Criticism of a policy the leaders support (policy_positions); criticism of the party as a whole for being extreme (ideology_values).",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "Concerns the people in the party and their personal conduct or ability, not the content of what the party wants to do."
+    },
+    {
+     "label": "ideology_values",
+     "definition": "The party's overall ideology or worldview, described as too extreme, radical, socialist, far-right, out of touch, or as holding bad values.",
+     "include": "Labels for the party's whole outlook: 'too radical', 'too liberal', 'too conservative', 'they want to destroy the country'.",
+     "exclude": "Dislike of a specific policy (policy_positions); dislike of a specific politician (leaders_conduct); claims about which group is helped or hurt (groups_served).",
+     "nearest": [
+      "policy_positions",
+      "leaders_conduct"
+     ],
+     "distinct_test": "Describes the party's general outlook or philosophy as a whole, rather than a single issue stance or a particular person's behaviour."
+    },
+    {
+     "label": "groups_served",
+     "definition": "Claims that the party favours, neglects, or threatens particular groups (the rich, the poor, minorities, unions, religious groups, immigrants, rural or urban voters, etc.).",
+     "include": "'Only cares about the wealthy', 'hostile to Christians', 'pandering to minorities', 'against working people'.",
+     "exclude": "Complaints about a policy's general effects not tied to a group; broad values talk with no group named (ideology_values).",
+     "nearest": [
+      "ideology_values"
+     ],
+     "distinct_test": "Names a specific constituency or social group as the beneficiary or victim, whereas ideology_values describes the party's outlook without naming who it serves."
+    },
+    {
+     "label": "process_governance",
+     "definition": "How the party behaves in governing or in elections and institutions: obstruction, gridlock, dishonesty about elections, undermining democracy, partisanship in Congress, party rules.",
+     "include": "'They obstruct everything', 'they don't work with the other side', 'they cheat in elections', 'they ignore the constitution'.",
+     "exclude": "Complaints about a specific person's personal conduct (leaders_conduct); complaints about the substance of a policy (policy_positions).",
+     "nearest": [
+      "leaders_conduct"
+     ],
+     "distinct_test": "Concerns how the party operates within the political system and its procedures, not the personal character of individuals or the content of its positions."
+    },
+    {
+     "label": "nothing_particular",
+     "definition": "The respondent names no particular dislike, or says they don't know, or gives a non-answer.",
+     "include": "'Nothing', 'don't know', 'can't think of anything', 'no particular reason', 'I just don't like them' with no reason given.",
+     "exclude": "Any answer naming a concrete complaint, even a vague one; the respondent's general dislike when a reason is given.",
+     "nearest": [
+      "policy_positions"
+     ],
+     "distinct_test": "Contains no grievance at all, so it is the only value that fits when the answer names nothing a party does, is, or stands for."
+    }
+   ]
+  },
+  {
+   "id": "grievance_specificity",
+   "name": "Grievance specificity",
+   "captures": "How concretely the respondent states the complaint: a named instance (a specific act, event, bill, quote), a general judgment with no detail, or a complaint framed by comparison with the other party.",
+   "distinct_test": "If you can make a complaint more or less concrete without changing its topic, they are different facets; this facet is about level of detail, not the area criticised.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "specific_instance",
+     "definition": "The complaint cites a concrete event, action, vote, bill, quote, or example.",
+     "include": "'They passed the tax cut that helps only the rich', 'Trump's comments about the election', 'they shut down the government in 2013'.",
+     "exclude": "Vague labels with no example; complaints that only compare the two parties.",
+     "nearest": [],
+     "distinct_test": "Points to a particular, identifiable event or example rather than a general quality."
+    },
+    {
+     "label": "general_judgment",
+     "definition": "A broad, undetailed label or judgment about the party with no example or reason given.",
+     "include": "'They're corrupt', 'they don't care about people', 'they're all crooks', 'I don't trust them'.",
+     "exclude": "Any judgment accompanied by a specific example or named issue.",
+     "nearest": [
+      "specific_instance"
+     ],
+     "distinct_test": "Stated as a conclusion with no supporting detail, whereas specific_instance supplies a concrete example."
+    },
+    {
+     "label": "comparison_to_other_party",
+     "definition": "The complaint is framed mainly as the party being worse than, or as bad as, the opposing party.",
+     "include": "'They're just as bad as the Democrats', 'Republicans are worse on this', 'the other side is more extreme'.",
+     "exclude": "A complaint about the party's own conduct with the other party merely mentioned in passing.",
+     "nearest": [
+      "general_judgment"
+     ],
+     "distinct_test": "The grievance is defined by its relation to the other party rather than by the party's own actions or traits."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "domain_stated_as_specificity",
+   "from": "grievance_domain",
+   "to": "grievance_specificity",
+   "name": "is stated as",
+   "meaning": "Shows how each kind of grievance is typically phrased, for example whether policy complaints cite specific instances while ideology complaints tend to be general judgments."
+  }
+ ],
+ "statement_rule": "One statement is one distinct complaint about one party: an answer naming two separate grievances (even on the same party) yields two statements, while elaborating one complaint counts as one. A 'nothing' or 'don't know' answer is a single statement with grievance_domain set to nothing_particular, and each statement is tagged with the party it concerns.",
+ "replicate": 5
+}

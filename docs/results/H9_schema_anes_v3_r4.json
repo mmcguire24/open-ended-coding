@@ -1,0 +1,196 @@
+{
+ "dataset": "anes",
+ "schema_version": "v3",
+ "question": "Is there anything in particular that you don't like about the [Democratic / Republican] Party? What is that? (Asked in the 2020 American National Election Study, a survey of US adults. Each respondent was asked this about both major parties, and the open answer was asked only of those who said there was something. Each answer is marked with the party it is about.)",
+ "derived_from": "question text only (docs/plan_question_graph.md section 3)",
+ "intent": "Find out what specific faults respondents see in the Democratic or Republican Party, including the subject of each fault, the kind of fault it is, and who is blamed, so that the reasons for negative party evaluations can be compared across parties and respondents.",
+ "facets": [
+  {
+   "id": "complaint_subject",
+   "name": "Subject of the complaint",
+   "captures": "What the criticism is about: a policy area, the party's values or ideology, how it governs or behaves, or how it treats social groups.",
+   "distinct_test": "If you can change the subject a criticism names without changing how it judges the party or who it blames, the subject is a different facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "Specific policy",
+     "definition": "A named or clearly identified policy area or stance, such as taxes, immigration, health care, guns, abortion, or climate.",
+     "include": "Criticism of a particular policy position or policy area.",
+     "exclude": "Broad philosophy or values with no policy named; criticism of how the party operates.",
+     "distinct_test": "Names a concrete policy area, not a general outlook."
+    },
+    {
+     "label": "Ideology or values",
+     "definition": "The party's overall philosophy, worldview, or moral outlook, such as being socialist, too liberal or conservative, or religious or secular.",
+     "include": "Broad labels or outlooks about what the party stands for.",
+     "exclude": "A named policy; a complaint about how the party acts in office.",
+     "nearest": [
+      "Specific policy"
+     ],
+     "distinct_test": "Concerns general philosophy rather than a named policy."
+    },
+    {
+     "label": "Party conduct and governance",
+     "definition": "How the party operates as an organization or in office: infighting, gridlock, failing to deliver, corruption, or broken promises.",
+     "include": "Complaints about process, performance, or how the party behaves.",
+     "exclude": "Complaints about what the party believes or proposes.",
+     "nearest": [
+      "Specific policy",
+      "Ideology or values"
+     ],
+     "distinct_test": "Concerns how the party acts or performs, not what it believes or proposes."
+    },
+    {
+     "label": "Treatment of social groups",
+     "definition": "The party's perceived treatment of or attitude toward a group, such as racial or ethnic groups, religious groups, women, workers, or the rich.",
+     "include": "Claims that the party favors, harms, or disrespects a particular group.",
+     "exclude": "A group named only as a voter base or constituency without any claim about how the party treats it.",
+     "nearest": [
+      "Ideology or values"
+     ],
+     "distinct_test": "Centers on a specific social group as the object of the party's treatment."
+    },
+    {
+     "label": "No specific subject",
+     "definition": "A criticism that names no subject at all.",
+     "include": "Vague negative judgments such as 'they are just bad' with nothing to tie them to.",
+     "exclude": "Any answer that names a policy, value, conduct, or group.",
+     "nearest": [
+      "Specific policy"
+     ],
+     "distinct_test": "Names no subject; every other value names one."
+    }
+   ]
+  },
+  {
+   "id": "complaint_framing",
+   "name": "Kind of fault",
+   "captures": "The type of fault the respondent attributes to the party: extremism, dishonesty, incompetence, hostility, being out of touch, or no complaint at all.",
+   "distinct_test": "If you can change the fault type without changing the subject matter, the fault type is a different facet.",
+   "cardinality": "one",
+   "starter_values": [
+    {
+     "label": "Too extreme",
+     "definition": "The party is too far to the left or right, radical, or on the fringe.",
+     "include": "Words like extreme, radical, too far left or right, socialist, fascist, or ultra.",
+     "exclude": "Saying the party is wrong on a point without calling it extreme.",
+     "distinct_test": "Judges the party as going too far from the middle."
+    },
+    {
+     "label": "Dishonest or hypocritical",
+     "definition": "The party lies, deceives, or does not practice what it preaches.",
+     "include": "Liars, hypocrites, untrustworthy, says one thing and does another.",
+     "exclude": "Incompetence or failure without a claim of deception.",
+     "nearest": [
+      "Too extreme"
+     ],
+     "distinct_test": "Judges the party's honesty or consistency."
+    },
+    {
+     "label": "Ineffective or incompetent",
+     "definition": "The party fails to get things done or lacks the ability to govern well.",
+     "include": "Weak, useless, accomplishes nothing, cannot lead, mismanages.",
+     "exclude": "Claims that the party's goals are bad; claims of deliberate deception.",
+     "nearest": [
+      "Dishonest or hypocritical"
+     ],
+     "distinct_test": "Judges the party's ability to achieve things."
+    },
+    {
+     "label": "Divisive or hostile",
+     "definition": "The party polarizes, attacks opponents, or shows contempt for people who disagree.",
+     "include": "Divisive, mean, hateful toward others, bitter, obstructionist in a hostile way.",
+     "exclude": "Saying the party is extreme in its positions without a claim about hostility toward others.",
+     "nearest": [
+      "Too extreme"
+     ],
+     "distinct_test": "Judges how the party treats its opponents or the public."
+    },
+    {
+     "label": "Out of touch",
+     "definition": "The party does not understand or represent people like the respondent.",
+     "include": "Does not care about people like me, elitist, out of touch with ordinary Americans.",
+     "exclude": "A complaint about the party's positions that does not mention lack of representation.",
+     "nearest": [
+      "Ineffective or incompetent"
+     ],
+     "distinct_test": "Judges the party's understanding of or responsiveness to the respondent's group."
+    },
+    {
+     "label": "No complaint given",
+     "definition": "The respondent gives no criticism: 'nothing in particular', 'don't know', 'none'.",
+     "include": "Non-answers and refusals to name any fault.",
+     "exclude": "Any answer that criticizes the party in any way.",
+     "nearest": [
+      "Too extreme"
+     ],
+     "distinct_test": "Contains no criticism at all."
+    }
+   ]
+  },
+  {
+   "id": "blamed_actor",
+   "name": "Party actor blamed",
+   "captures": "Who the fault is attributed to: the party as an organization, its elected officials or leaders, its rank-and-file supporters, or no one specified.",
+   "distinct_test": "If you can change the person or body blamed without changing the subject or the fault type, the blamed actor is a different facet.",
+   "cardinality": "optional",
+   "starter_values": [
+    {
+     "label": "The party as an organization",
+     "definition": "The party itself, its platform, its institutions, or its official stance.",
+     "include": "Blame aimed at the party, its platform, or its organization.",
+     "exclude": "Blame aimed at a named leader or at voters.",
+     "distinct_test": "Blames the party as an institution."
+    },
+    {
+     "label": "Elected officials and leaders",
+     "definition": "Politicians, candidates, or leaders associated with the party.",
+     "include": "Blame aimed at named or unnamed politicians, presidents, congress members, or leaders.",
+     "exclude": "Blame aimed at the party as a whole or at ordinary supporters.",
+     "nearest": [
+      "The party as an organization"
+     ],
+     "distinct_test": "Blames individual office-holders or leaders."
+    },
+    {
+     "label": "Rank-and-file supporters",
+     "definition": "Ordinary members or voters of the party, or its activists.",
+     "include": "Blame aimed at party members, followers, voters, or activists.",
+     "exclude": "Blame aimed at leaders or the party's official positions.",
+     "nearest": [
+      "Elected officials and leaders"
+     ],
+     "distinct_test": "Blames ordinary members or voters rather than leaders or the party."
+    },
+    {
+     "label": "Unspecified",
+     "definition": "The criticism does not indicate who is to blame.",
+     "include": "Criticism that names a subject or fault but no actor.",
+     "exclude": "Any criticism that names a party body, leader, or supporters.",
+     "nearest": [
+      "The party as an organization"
+     ],
+     "distinct_test": "No actor is named."
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "framing_applies_to_subject",
+   "from": "complaint_framing",
+   "to": "complaint_subject",
+   "name": "is applied to",
+   "meaning": "A kind of fault characterizes the subject the criticism is about, such as dishonesty applied to a policy area."
+  },
+  {
+   "id": "actor_blamed_for_subject",
+   "from": "blamed_actor",
+   "to": "complaint_subject",
+   "name": "is blamed for",
+   "meaning": "The party actor named is held responsible for the criticized subject."
+  }
+ ],
+ "statement_rule": "One statement is one criticism of the party, identified by a single combination of subject, kind of fault, and blamed actor. An answer that makes two separate criticisms becomes two statements; a non-answer such as 'nothing', 'don't know', or 'none' is one statement with the value 'No complaint given'.",
+ "replicate": 4
+}

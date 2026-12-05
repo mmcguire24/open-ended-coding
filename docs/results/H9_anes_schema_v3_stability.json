@@ -1,0 +1,337 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "embed_hashes": {
+  "onnx/model.onnx": "828e1496d7fabb79",
+  "tokenizer.json": "d241a60d5e8f04cc"
+ },
+ "reps": 5,
+ "facets_per_schema": [
+  2,
+  2,
+  3,
+  3,
+  2
+ ],
+ "relations_per_schema": [
+  2,
+  1,
+  1,
+  2,
+  1
+ ],
+ "mean_matched_similarity": [
+  [
+   1.0,
+   0.813,
+   0.749,
+   0.761,
+   0.732
+  ],
+  [
+   0.813,
+   1.0,
+   0.81,
+   0.827,
+   0.733
+  ],
+  [
+   0.749,
+   0.81,
+   1.0,
+   0.78,
+   0.761
+  ],
+  [
+   0.761,
+   0.827,
+   0.78,
+   1.0,
+   0.733
+  ],
+  [
+   0.732,
+   0.733,
+   0.761,
+   0.733,
+   1.0
+  ]
+ ],
+ "medoid_score": [
+  0.764,
+  0.796,
+  0.775,
+  0.775,
+  0.74
+ ],
+ "medoid": "r2",
+ "medoid_facets": [
+  {
+   "facet": "focus",
+   "name": "What the complaint is about",
+   "others": {
+    "r1": {
+     "best": "target_of_dislike",
+     "best_sim": 0.856,
+     "matched": "target_of_dislike",
+     "matched_sim": 0.856
+    },
+    "r3": {
+     "best": "target",
+     "best_sim": 0.82,
+     "matched": "target",
+     "matched_sim": 0.82
+    },
+    "r4": {
+     "best": "complaint_subject",
+     "best_sim": 0.857,
+     "matched": "complaint_subject",
+     "matched_sim": 0.857
+    },
+    "r5": {
+     "best": "grievance_specificity",
+     "best_sim": 0.768,
+     "matched": "grievance_specificity",
+     "matched_sim": 0.768
+    }
+   }
+  },
+  {
+   "facet": "judgment",
+   "name": "Kind of criticism",
+   "others": {
+    "r1": {
+     "best": "target_of_dislike",
+     "best_sim": 0.784,
+     "matched": "basis_of_dislike",
+     "matched_sim": 0.77
+    },
+    "r3": {
+     "best": "complaint_type",
+     "best_sim": 0.799,
+     "matched": "complaint_type",
+     "matched_sim": 0.799
+    },
+    "r4": {
+     "best": "complaint_subject",
+     "best_sim": 0.811,
+     "matched": "complaint_framing",
+     "matched_sim": 0.797
+    },
+    "r5": {
+     "best": "grievance_specificity",
+     "best_sim": 0.717,
+     "matched": "grievance_domain",
+     "matched_sim": 0.697
+    }
+   }
+  }
+ ],
+ "schemas": [
+  {
+   "rep": 1,
+   "intent": "Identify what specific features, actions, or positions of a party respondents dislike, and why, so that the reasons for negative partisan views can be compared across the two parties.",
+   "facets": [
+    {
+     "id": "target_of_dislike",
+     "name": "What about the party is disliked",
+     "captures": "The object of the complaint: the policy, person, conduct, ideology, or group relationship the respondent criticizes, or the absence of any specific complaint.",
+     "cardinality": "one",
+     "starters": [
+      "no specific complaint",
+      "policies and positions",
+      "leaders and candidates",
+      "conduct and governance",
+      "ideology and values",
+      "groups and constituencies"
+     ]
+    },
+    {
+     "id": "basis_of_dislike",
+     "name": "Why the respondent dislikes it",
+     "captures": "The reason or justification given for the dislike: its consequences, the motives or character attributed to the party, a clash with the respondent's values, or a comparison with the other party.",
+     "cardinality": "optional",
+     "starters": [
+      "no reason given",
+      "bad results",
+      "bad intent or character",
+      "clash with own values",
+      "comparison with other party"
+     ]
+    }
+   ],
+   "relations": [
+    "basis_of_dislike -attaches to-> target_of_dislike",
+    "target_of_dislike -is cited as evidence of-> target_of_dislike"
+   ]
+  },
+  {
+   "rep": 2,
+   "intent": "Determine what aspects of each major party respondents dislike and the kind of criticism they level at it, so that the reasons behind negative party feelings can be compared across parties and respondents.",
+   "facets": [
+    {
+     "id": "focus",
+     "name": "What the complaint is about",
+     "captures": "The aspect of the party the respondent objects to: its policies, its broad ideology, its leaders or candidates, its supporters or the groups it is tied to, or how it conducts itself.",
+     "cardinality": "optional",
+     "starters": [
+      "policies_positions",
+      "ideology_values",
+      "leaders_candidates",
+      "supporters_members",
+      "conduct_process",
+      "unspecified"
+     ]
+    },
+    {
+     "id": "judgment",
+     "name": "Kind of criticism",
+     "captures": "The way the respondent evaluates the party: whether it is harmful, dishonest, incompetent, extreme, out of touch, or whether no reason is given.",
+     "cardinality": "optional",
+     "starters": [
+      "harms_country_or_people",
+      "dishonest_hypocritical",
+      "incompetent_ineffective",
+      "extreme_radical",
+      "out_of_touch",
+      "no_specific_reason"
+     ]
+    }
+   ],
+   "relations": [
+    "focus -is criticised as-> judgment"
+   ]
+  },
+  {
+   "rep": 3,
+   "intent": "Identify the specific grievances respondents hold against each major party, including what kind of objection they raise, what issue or trait it concerns, and whom they blame, or whether they have no specific complaint.",
+   "facets": [
+    {
+     "id": "topic",
+     "name": "Issue or subject of the complaint",
+     "captures": "The policy area, issue, or domain the respondent's objection concerns, such as economy, immigration, or abortion.",
+     "cardinality": "optional",
+     "starters": [
+      "economy and taxes",
+      "immigration and border",
+      "abortion and reproductive rights",
+      "guns",
+      "race and civil rights",
+      "climate and energy"
+     ]
+    },
+    {
+     "id": "complaint_type",
+     "name": "Kind of objection",
+     "captures": "The sort of objection the respondent raises: no specific complaint, disagreement with a stated position, a judgment that the party goes too far, a charge of dishonesty or corruption, a charge of incompetence, or hostility toward groups.",
+     "cardinality": "one",
+     "starters": [
+      "nothing in particular",
+      "policy disagreement",
+      "too extreme",
+      "dishonesty or corruption",
+      "incompetence",
+      "hostility to groups"
+     ]
+    },
+    {
+     "id": "target",
+     "name": "Whom the complaint is aimed at",
+     "captures": "The person or body the objection is pinned on: party leaders, elected officials or members, the party organisation, its voters, or the party as a whole.",
+     "cardinality": "optional",
+     "starters": [
+      "party leaders",
+      "elected officials or members",
+      "party organisation",
+      "party supporters or voters"
+     ]
+    }
+   ],
+   "relations": [
+    "topic -is blamed on-> target"
+   ]
+  },
+  {
+   "rep": 4,
+   "intent": "Find out what specific faults respondents see in the Democratic or Republican Party, including the subject of each fault, the kind of fault it is, and who is blamed, so that the reasons for negative party evaluations can be compared across parties and respondents.",
+   "facets": [
+    {
+     "id": "complaint_subject",
+     "name": "Subject of the complaint",
+     "captures": "What the criticism is about: a policy area, the party's values or ideology, how it governs or behaves, or how it treats social groups.",
+     "cardinality": "optional",
+     "starters": [
+      "Specific policy",
+      "Ideology or values",
+      "Party conduct and governance",
+      "Treatment of social groups",
+      "No specific subject"
+     ]
+    },
+    {
+     "id": "complaint_framing",
+     "name": "Kind of fault",
+     "captures": "The type of fault the respondent attributes to the party: extremism, dishonesty, incompetence, hostility, being out of touch, or no complaint at all.",
+     "cardinality": "one",
+     "starters": [
+      "Too extreme",
+      "Dishonest or hypocritical",
+      "Ineffective or incompetent",
+      "Divisive or hostile",
+      "Out of touch",
+      "No complaint given"
+     ]
+    },
+    {
+     "id": "blamed_actor",
+     "name": "Party actor blamed",
+     "captures": "Who the fault is attributed to: the party as an organization, its elected officials or leaders, its rank-and-file supporters, or no one specified.",
+     "cardinality": "optional",
+     "starters": [
+      "The party as an organization",
+      "Elected officials and leaders",
+      "Rank-and-file supporters",
+      "Unspecified"
+     ]
+    }
+   ],
+   "relations": [
+    "complaint_framing -is applied to-> complaint_subject",
+    "blamed_actor -is blamed for-> complaint_subject"
+   ]
+  },
+  {
+   "rep": 5,
+   "intent": "Identify what specific things respondents dislike about the party named (its policies, leaders' conduct, ideology, the groups it serves or threatens, or how it governs), and how concrete those complaints are, or whether they report no particular dislike.",
+   "facets": [
+    {
+     "id": "grievance_domain",
+     "name": "Grievance domain",
+     "captures": "The area of the party that the dislike concerns: its policy positions, its leaders' or members' conduct and competence, its ideology or values, the groups it is seen as serving or harming, or its governing and electoral behaviour.",
+     "cardinality": "optional",
+     "starters": [
+      "policy_positions",
+      "leaders_conduct",
+      "ideology_values",
+      "groups_served",
+      "process_governance",
+      "nothing_particular"
+     ]
+    },
+    {
+     "id": "grievance_specificity",
+     "name": "Grievance specificity",
+     "captures": "How concretely the respondent states the complaint: a named instance (a specific act, event, bill, quote), a general judgment with no detail, or a complaint framed by comparison with the other party.",
+     "cardinality": "optional",
+     "starters": [
+      "specific_instance",
+      "general_judgment",
+      "comparison_to_other_party"
+     ]
+    }
+   ],
+   "relations": [
+    "grievance_domain -is stated as-> grievance_specificity"
+   ]
+  }
+ ]
+}

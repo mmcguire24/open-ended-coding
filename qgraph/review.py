@@ -137,7 +137,10 @@ def metrics(run):
 def reencode_requests(run, out_dir, n=N_REENCODE, seed=1, tag="", skip=0):
     """Re-encode a sample with the vocabulary frozen. `tag` keeps a second check's files apart (plan 10.5)."""
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    if skip:      # sample only answers after the first `skip` of the run's order (plan 10.5, gate 3: new answers only)
+    enc = run.state["enc"] if encs is None else encs      # plan 18: audit frozen encodings of fresh answers
+    if encs is not None:
+        aids = list(encs)
+    elif skip:      # sample only answers after the first `skip` of the run's order (plan 10.5, gate 3: new answers only)
         old = set(run.state["order"][:skip])
         pool = sorted(a for a in run.state["enc"] if a not in old)
         aids = [pool[i] for i in np.random.default_rng(seed).permutation(len(pool))[:n]]
@@ -239,12 +242,15 @@ def reencode_apply(run, replies, tag=""):
 
 
 # ------------------------------------------------------------------ C: missing points
-def missing_request(run, out_dir, n=N_MISSING, chunk=50, seed=2, skip=0, tag=""):
+def missing_request(run, out_dir, n=N_MISSING, chunk=50, seed=2, skip=0, tag="", encs=None):
     """Missed-point audit. Dev review: 50 answers (seed 2). Held-out outcome (plan 10.4): n=None audits every
     encoded answer, in chunks of `chunk`, one fresh agent per chunk. `skip` samples only after the first `skip`
     answers of the run's order, and `tag` keeps a second audit's files apart (plan 10.5, completion to 2,000)."""
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    if skip:
+    enc = run.state["enc"] if encs is None else encs      # plan 18: audit frozen encodings of fresh answers
+    if encs is not None:
+        aids = list(encs)
+    elif skip:
         old = set(run.state["order"][:skip])
         pool = sorted(a for a in run.state["enc"] if a not in old)
         aids = [pool[i] for i in np.random.default_rng(seed).permutation(len(pool))[:n]]
@@ -254,12 +260,12 @@ def missing_request(run, out_dir, n=N_MISSING, chunk=50, seed=2, skip=0, tag="")
     fac = "\n".join(f"- {f['id']}: {f['name']}. {f['captures']}" for f in s["facets"])
     chunks, paths = [aids[i:i + chunk] for i in range(0, len(aids), chunk)], []
     for c, part in enumerate(chunks):
-        items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, run.state['enc'][a])}"
+        items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, enc[a])}"
                           for i, a in enumerate(part))
         p = os.path.join(out_dir, f"missing{tag}_{c + 1:03d}.txt")
         open(p, "w").write(MISSING.format(q=Q, intent=s["intent"], facets=fac, vocab=_vocab_text(run), items=items))
         paths.append(p)
-    json.dump(dict(aids=aids, chunks=chunks, seed=seed, skip=skip), open(os.path.join(_review_dir(run), f"missing_meta{tag}.json"), "w"))
+    json.dump(dict(aids=aids, chunks=chunks, seed=seed, skip=skip, frozen=encs is not None), open(os.path.join(_review_dir(run), f"missing_meta{tag}.json"), "w"))
     return paths
 
 
@@ -313,7 +319,7 @@ def revise_request(run, out_dir):
              missing=json.load(open(os.path.join(rd, "missing.json"))))
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
     aids = json.load(open(os.path.join(rd, "missing_meta.json")))["aids"][:N_MISSING]
-    items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, run.state['enc'][a])}"
+    items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, enc[a])}"
                       for i, a in enumerate(aids))
     sch = {k: run.schema[k] for k in ("intent", "facets", "relations", "statement_rule")}
     p = os.path.join(out_dir, "revise_001.txt")
