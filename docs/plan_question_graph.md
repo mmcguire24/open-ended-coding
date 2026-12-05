@@ -506,6 +506,47 @@ Written before any code or model call for it, at the user's request ("run a comb
 - **Exploratory, with run 6's map for both:** run 8 − run 6 = +0.006 (−0.016 to +0.026).
 - **Section 14's pass survives agreement alignment:** run 6 − star = +0.034 (+0.013 to +0.057). Run 6 has the highest graph F1 so far (0.665).
 
+## 17. Combined run, second round: a shared value map and more answers (addendum, 2026-12-05)
+
+Written before any model call for it, at the user's request ("keep doing some more of this combined one").
+
+**Why.** Section 16 had two flaws.
+- Arms that share a vocabulary each got their own alignment calls, and a single value aligned differently decided the comparison.
+- Few answers carry links (about 15 %). So both the score difference and link α rested on very few cases: 6–8 answers in the α check.
+
+### 17.1 Method
+
+- **Arms (unchanged from 16):** run 6 (extended, v2 prompt, no links) and run 8 (extended + factor → factor links, v3 prompt). Both use run 6's vocabulary, frozen.
+- **Shared value map.**
+  - Two fresh alignment calls on the shared vocabulary, listing run 8's relations, which include all of run 6's.
+  - The agreement of the two calls gives one map and one set of directions, applied to **both** arms.
+  - No existing alignment reply is reused.
+- **Fresh answers:** `test` answers 601–1000 in the step F order (400 answers, not used before), frozen-encoded by both arms.
+- **Site graph:** run 8 extended to the first 700 `dev` answers (answers 301–700 frozen-encoded the same way). Descriptive only.
+- **Reliability:** 100 of run 8's 700 `dev` answers re-encoded (frozen), giving facet and link α. Link α also gets a 95 % bootstrap interval over answers, and the number of answers with a link in each encoding is reported.
+
+### 17.2 Outcomes (pre-stated)
+
+- **Primary:** run 8 graph − run 6 graph on the 400 answers, edge F1 pooled, paired percentile bootstrap (2,000 resamples), shared map.
+  - **Rule:** links count as a result only if the 95 % interval lies above 0 **and** link α ≥ 0.667.
+  - **Power note** [reader note]: section 16's same-map difference was +0.006 with an interval about ±0.02 on 200 answers. On 400 the interval should be about ±0.015, so a difference of that size would probably still include 0.
+- **Secondary:**
+  - the links ablation: run 8's graph with vs without its link edges, same encodings and map;
+  - each arm's graph − star;
+  - chain recall and link precision;
+  - the share of answers with links.
+- **Exploratory:** the same comparisons pooled over answers 401–1000. The 401–600 set was scored in 15 and 16.
+
+## Potential follow-ups
+
+- **Hierarchical values (2026-12-05, user discussion; not started).** The codebook supports a tree (a `parent` field, governed merge and split), but H9 values are all flat under their facet. So named actors collapse into coarse values, and the name is not recorded. In the 700 inflation `dev` answers, Biden is named in 101, "president / administration" in 90, companies in 75, Democrats in 29, Trump in 26, and the Fed / Powell in 11. Most of these become *federal government* or *businesses*. Proposed design:
+  1. Frozen parallel re-encode with an ungoverned **mention** field per statement (the named entity, verbatim).
+  2. One governance call groups recurring mentions into **child values** under the existing parents (for example *Biden administration* under federal government), gated by use (≥ 3 % of the parent's respondents).
+  3. α at both levels; counts and relations roll up to the parent, so scoring stays at the parent level.
+  4. The site expands a value into its children.
+
+  Alternatives considered: children proposed during a sequential build (slower; the encoder may waver between levels), and grouping existing values upward (cheap, but cannot recover named actors). Descriptive unless a test is pre-stated; the inflation reference codes do not name people.
+
 ## Deviation log
 
 1. **Schema v2 and run 2** (2026-12-04, decided after the 300-answer pilot `docs/results/H9_nhs_pilot300.md`, before any `map`/`test` use, at the user's request).
