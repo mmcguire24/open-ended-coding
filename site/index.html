@@ -59,7 +59,7 @@
     </section>
 
     <section id="process" class="view">
-      <div class="page-heading"><div><div class="eyebrow">H9 / HOW A QUESTION GRAPH IS BUILT</div><h1>Process</h1><p>From one open-ended survey question to a weighted graph of what respondents said, in four steps, with the checks run on each.</p></div></div>
+      <div class="page-heading"><div><div class="eyebrow">H9 / HOW A QUESTION GRAPH IS BUILT</div><h1>Process</h1><p>From one open-ended survey question to a weighted graph of what respondents said, in four steps, an optional extension from missed points, and the checks run on each.</p></div></div>
 
       <div class="proc-flow" role="img" aria-label="Pipeline: the question goes to a schema step, then encoding, then the graph; checks run on the encoding; the reference codes never enter any step">
         <svg viewBox="0 0 1040 200" width="100%">
@@ -86,7 +86,7 @@
           <p>A fresh model call reads the question and states what it is trying to find out. It then proposes a schema:</p>
           <ul>
             <li><b>Facets</b> (2–6): the separate things an answer can say. Each facet has a definition, a test for why it is distinct from the others, whether every statement must fill it, and up to six starter values.</li>
-            <li><b>Relations</b> (up to 6), each joining two different facets, for example <i>cause</i> → <i>is attributed to</i> → <i>responsible party</i>.</li>
+            <li><b>Relations</b> (up to 6). Most join two different facets, for example <i>cause</i> → <i>is attributed to</i> → <i>responsible party</i>. Since schema prompt v3, a relation may also join a facet to itself, a <b>link</b> such as <i>cause</i> → <i>leads to</i> → <i>cause</i>, when the question invites chains. All five inflation replicates declared one.</li>
             <li><b>A statement rule</b>: how to split one answer into separate claims.</li>
           </ul>
           <p>The schema must also give a place to "nothing to report" answers. Code checks refuse a schema that breaks these limits, and a fresh call then tries again.</p>
@@ -100,8 +100,10 @@
             <li><b>splits</b> the answer into statements by the schema's rule;</li>
             <li><b>fills each statement's facets</b> with existing values, by id;</li>
             <li><b>proposes a new value</b> (label, definition, nearest existing value) only when none fits, or marks the answer <i>uncodable</i>.</li>
+            <li><b>links two of its statements</b>, for a within-facet relation, only where the answer states the connection in words ("because", "led to", "due to"). Values that are only listed together are never linked, and most answers have no link.</li>
           </ul>
           <p><b>Open vocabulary, governed.</b> A proposed value whose label duplicates an existing one is refused and mapped to that value. Accepted values start <i>provisional</i>, and become <i>active</i> once at least 3 respondents use them. Every add, refusal and promotion is logged with its reason. The vocabulary seen by each batch includes every value added before it.</p>
+          <p><b>Frozen vocabulary, in parallel.</b> Once a vocabulary is settled, more answers can be encoded with it fixed: no new values may be proposed, so batches are independent and run side by side. 700 answers take about 5 minutes instead of 35. This is used for reliability checks, fresh test sets and the combined runs.</p>
           <div class="proc-ex">
             <div class="eyebrow">WORKED EXAMPLE · INFLATION, A REAL ANSWER</div>
             <p class="proc-quote">"i think what caused the inflation rate was people using money too much. the government is also printing a lot of money and that can contribute to inflation."</p>
@@ -110,6 +112,14 @@
               <div><span class="proc-k">Statement 2</span><span class="chip c1">cause: money printing / low rates</span><span class="proc-r">is attributed to</span><span class="chip c2">party: federal government</span></div>
             </div>
             <p class="proc-small">This respondent adds 1 to each of the four values and to the two relation edges. An answer that names a cause and no one to blame fills only the cause facet and adds no edge.</p>
+            <div class="eyebrow mt-s">WORKED EXAMPLE · A LINK BETWEEN STATEMENTS</div>
+            <p class="proc-quote">"The lack of supplies available because of cuvid and the disrupction of delivery routes"</p>
+            <div class="proc-stmts">
+              <div><span class="proc-k">Statement 1</span><span class="chip c1">cause: pandemic</span></div>
+              <div><span class="proc-k">Statement 2</span><span class="chip c1">cause: supply chain shortages</span></div>
+              <div><span class="proc-k">Link</span><span class="chip c1">pandemic</span><span class="proc-r">leads to</span><span class="chip c1">supply chain shortages</span></div>
+            </div>
+            <p class="proc-small">"Because of" states the connection, so the encoder links statement 1 to statement 2, and the graph gets a cause → cause edge. Without the link rule, the two causes would sit side by side, unconnected.</p>
           </div>
         </div></article>
 
@@ -119,6 +129,17 @@
           <p>Where the question itself defines groups, every node and edge also carries counts per group. For example, the ANES question was asked about each party, so per-party shares come with 95&nbsp;% intervals from resampling respondents. The group comes from which question was asked, never from coding.</p>
           <p>On the <a href="#graph">Question graph</a> tab, the <i>columns</i> layout puts each facet in a column with relations running left to right. The <i>party lean</i> layout places each value by how much more it is said about one party.</p>
         </div></article>
+
+        <article class="proc-step"><div class="proc-no">5</div><div>
+          <h3>Optional: extend the schema from missed points</h3>
+          <p>A schema derived from the question alone can miss whole kinds of content. One extension review adds them under gates:</p>
+          <ul>
+            <li><b>Audit.</b> A fresh call reads 100 encoded answers and lists points the schema could not express.</li>
+            <li><b>Proposal.</b> A second fresh call proposes at most three optional facets or relations for the recurring kinds, each with starter values.</li>
+            <li><b>Backfill and gates.</b> The answers are re-encoded with the extended schema. Each addition is kept only if it is used in at least 3&nbsp;% of answers, overlaps no existing facet (NMI ≤ 0.8) and codes reliably (α ≥ 0.667 on a re-encode). Failed additions are stripped.</li>
+          </ul>
+          <p>On the inflation question this added <i>perceived motive</i> (α 0.87) and <i>policy instrument</i> (α 0.92), and stripped a timing facet (α 0.53). Kept additions are marked <i>provisional</i> on the <a href="#graph">Question graph</a> tab. The extended schema can also take the link relation from step 2: the <i>extended + chains</i> runs.</p>
+        </div></article>
       </div>
 
       <div class="section-head mt"><div><div class="eyebrow">CHECKS</div><h2>How each run is tested</h2></div><p>Each check is written into the plan before any answer is coded. A metric beyond its threshold is a flag for review, not an automatic change.</p></div>
@@ -126,6 +147,8 @@
         <div class="finding"><b>Re-encoding agreement</b><p>A fresh call re-encodes 100 answers with the vocabulary frozen. Agreement per facet is Krippendorff's α on the set of values each answer uses (MASI distance), with a bootstrap interval. Flag: below 0.667.</p></div>
         <div class="finding"><b>Missed points</b><p>A fresh call reads 50 answers next to their encodings and lists anything the schema could not express. Recurring kinds show what a facet is missing.</p></div>
         <div class="finding"><b>Use and redundancy</b><p>Flags: a facet used in under 5&nbsp;% of statements; two facets whose values overlap too much (normalised mutual information above 0.8); a relation with no edge reaching 5 respondents.</p></div>
+        <div class="finding"><b>Edge recovery (step F)</b><p>On the inflation narratives, whose authors hand-coded a causal graph for each answer, the induced graph is compared with a star of the same causes, each pointing at inflation. Values are mapped to the authors' nodes by two fresh alignment calls, and a mapping counts only if both agree. Arms that share a vocabulary share one map. Outcome: edge F1 over fresh test answers, with a paired bootstrap interval.</p></div>
+        <div class="finding"><b>Link reliability</b><p>Links are re-encoded like facets, and α is computed on each answer's set of (relation, from, to) links, with a bootstrap interval. The gate is 0.667, and so far links have not passed it on 100 answers.</p></div>
         <div class="finding"><b>Held-out test</b><p>After at most one revision from the review, the question-only and revised schemas each encode the same 200 unseen test answers. The pre-stated outcome is the missed-point rate, compared with a paired interval and an exact McNemar test.</p></div>
       </div>
 
@@ -139,10 +162,11 @@
 
       <div class="section-head mt"><div><div class="eyebrow">KNOWN LIMITS</div><h2>What the graph cannot yet do</h2></div><p></p></div>
       <div class="proc-guard">
-        <p><b>No chains within a facet.</b> A relation must join two different facets, so "Covid → supply chains → inflation" cannot be written down. In the authors' coding, 45&nbsp;% of inflation answers contain such a chain.</p>
+        <p><b>Links are rare and unreliable.</b> About two thirds of drawn links match the authors' chains, and they raise chain recall by about 40&nbsp;%. But only about 15&nbsp;% of answers get one, and link α has ranged from 0.4 to 0.7, below the gate on the larger checks. In the authors' coding, 45&nbsp;% of inflation answers contain a chain.</p>
         <p><b>One dominant value lowers α.</b> When most answers share one value (ANES: "the party as an organisation"), a few disagreements pull α down even at 81&nbsp;% exact agreement.</p>
         <p><b>The missed-point audit is noisy.</b> One audit call per 50 answers can move by around 10 answers between runs.</p>
-        <p><b>No flat-codebook comparison yet.</b> Whether the graph beats a flat codebook on a pre-stated outcome (H8 vs H9) is still open.</p>
+        <p><b>Mixed against a flat codebook.</b> On BES, the graph recovers more of the human categories than a one-shot LLM codebook (24 vs 16 of 46 on fresh answers), but scores lower on AMI (0.84 vs 0.88), so H9 is not supported under the pre-stated rule.</p>
+        <p><b>Values are flat.</b> Named actors collapse into coarse values (101 of 700 inflation answers name Biden, coded as <i>federal government</i>), and the name is not kept. Hierarchical values are a planned follow-up.</p>
       </div>
     </section>
 
