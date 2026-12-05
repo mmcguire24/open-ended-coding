@@ -537,6 +537,17 @@ Written before any model call for it, at the user's request ("keep doing some mo
   - the share of answers with links.
 - **Exploratory:** the same comparisons pooled over answers 401–1000. The 401–600 set was scored in 15 and 16.
 
+### 17.3 Result (`docs/results/H9cx2_narr_stepF.md`)
+
+- **Links do not count.**
+  - Primary: run 8 − run 6 = +0.004 (−0.008 to +0.016).
+  - Link α 0.45 (0.20 to 0.66) on 100 answers.
+- **Secondary:**
+  - links ablation +0.005 (−0.004 to +0.014);
+  - chain recall 74 vs 52 of 333; 25 of 40 link edges right.
+- **Exploratory, pooled over 401–1000:** links ablation +0.0075 (+0.0003 to +0.014); chain recall 111 vs 79 of 484.
+- **Deviation:** value examples now also skip quotes on the banned list (`qgraph/report.py`). One offensive value quote, already banned as a relation example, had been selected for run 8's 700-answer graph.
+
 ## Potential follow-ups
 
 - **Hierarchical values (2026-12-05, user discussion; not started).** The codebook supports a tree (a `parent` field, governed merge and split), but H9 values are all flat under their facet. So named actors collapse into coarse values, and the name is not recorded. In the 700 inflation `dev` answers, Biden is named in 101, "president / administration" in 90, companies in 75, Democrats in 29, Trump in 26, and the Fed / Powell in 11. Most of these become *federal government* or *businesses*. Proposed design:

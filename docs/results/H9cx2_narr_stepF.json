@@ -1,0 +1,123 @@
+{
+ "answers": 400,
+ "tag": "_r2",
+ "reference_edges": 1143,
+ "reference_chain_edges": 333,
+ "alignment": {
+  "6": {
+   "map_agreement": 0.871,
+   "relations": {
+    "factor_attributed_to_party": "effect_to_cause",
+    "motive_attributed_to_party": "cause_to_effect",
+    "instrument_produces_factor": "cause_to_effect"
+   },
+   "values": 62,
+   "values_to_none": 45
+  },
+  "8": {
+   "map_agreement": 0.871,
+   "relations": {
+    "factor_attributed_to_party": "effect_to_cause",
+    "motive_attributed_to_party": "cause_to_effect",
+    "instrument_produces_factor": "cause_to_effect",
+    "factor_leads_to_factor": "cause_to_effect"
+   },
+   "values": 62,
+   "values_to_none": 45
+  }
+ },
+ "arms": {
+  "6_graph": {
+   "precision": 0.7259,
+   "recall": 0.4471,
+   "f1": 0.5533
+  },
+  "6_star": {
+   "precision": 0.7211,
+   "recall": 0.4252,
+   "f1": 0.5349
+  },
+  "8_graph": {
+   "precision": 0.7151,
+   "recall": 0.4567,
+   "f1": 0.5574
+  },
+  "8_star": {
+   "precision": 0.7004,
+   "recall": 0.4296,
+   "f1": 0.5325
+  },
+  "8_nolinks_graph": {
+   "precision": 0.7092,
+   "recall": 0.4523,
+   "f1": 0.5524
+  },
+  "8_nolinks_star": {
+   "precision": 0.7004,
+   "recall": 0.4296,
+   "f1": 0.5325
+  }
+ },
+ "differences": {
+  "primary_8_graph_minus_6_graph": {
+   "point": 0.0041,
+   "ci": [
+    -0.0079,
+    0.0163
+   ]
+  },
+  "8_links_ablation": {
+   "point": 0.005,
+   "ci": [
+    -0.0038,
+    0.0141
+   ]
+  },
+  "8_graph_minus_8_star": {
+   "point": 0.0249,
+   "ci": [
+    0.0103,
+    0.0402
+   ]
+  },
+  "6_graph_minus_6_star": {
+   "point": 0.0184,
+   "ci": [
+    0.0074,
+    0.0299
+   ]
+  },
+  "8_star_minus_6_star": {
+   "point": -0.0024,
+   "ci": [
+    -0.0102,
+    0.0056
+   ]
+  }
+ },
+ "chains": {
+  "6": {
+   "hit": 52,
+   "drawn": 84,
+   "of": 333,
+   "link_edges": 0,
+   "link_hits": 0
+  },
+  "8": {
+   "hit": 74,
+   "drawn": 116,
+   "of": 333,
+   "link_edges": 40,
+   "link_hits": 25
+  },
+  "8_nolinks": {
+   "hit": 51,
+   "drawn": 78,
+   "of": 333,
+   "link_edges": 0,
+   "link_hits": 0
+  }
+ },
+ "primary": "primary_8_graph_minus_6_graph",
+ "primary_interval_above_zero": false
+}

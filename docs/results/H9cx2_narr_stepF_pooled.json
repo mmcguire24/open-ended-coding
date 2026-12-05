@@ -1,0 +1,116 @@
+{
+ "answers": 600,
+ "tag": "_pool",
+ "reference_edges": 1697,
+ "reference_chain_edges": 484,
+ "alignment": {
+  "6": {
+   "map_agreement": 0.871,
+   "relations": {
+    "factor_attributed_to_party": "effect_to_cause",
+    "motive_attributed_to_party": "cause_to_effect",
+    "instrument_produces_factor": "cause_to_effect"
+   },
+   "values": 62,
+   "values_to_none": 45
+  },
+  "8": {
+   "map_agreement": 0.871,
+   "relations": {
+    "factor_attributed_to_party": "effect_to_cause",
+    "motive_attributed_to_party": "cause_to_effect",
+    "instrument_produces_factor": "cause_to_effect",
+    "factor_leads_to_factor": "cause_to_effect"
+   },
+   "values": 62,
+   "values_to_none": 45
+  }
+ },
+ "arms": {
+  "6_graph": {
+   "precision": 0.7351,
+   "recall": 0.4643,
+   "f1": 0.5692
+  },
+  "6_star": {
+   "precision": 0.7259,
+   "recall": 0.4402,
+   "f1": 0.5481
+  },
+  "8_graph": {
+   "precision": 0.7325,
+   "recall": 0.4744,
+   "f1": 0.5758
+  },
+  "8_star": {
+   "precision": 0.7136,
+   "recall": 0.4449,
+   "f1": 0.5481
+  },
+  "8_nolinks_graph": {
+   "precision": 0.7238,
+   "recall": 0.4679,
+   "f1": 0.5684
+  },
+  "8_nolinks_star": {
+   "precision": 0.7136,
+   "recall": 0.4449,
+   "f1": 0.5481
+  }
+ },
+ "differences": {
+  "8_graph_minus_6_graph": {
+   "point": 0.0067,
+   "ci": [
+    -0.0048,
+    0.0173
+   ]
+  },
+  "8_links_ablation": {
+   "point": 0.0075,
+   "ci": [
+    0.0003,
+    0.014
+   ]
+  },
+  "8_graph_minus_8_star": {
+   "point": 0.0277,
+   "ci": [
+    0.0155,
+    0.0402
+   ]
+  },
+  "6_graph_minus_6_star": {
+   "point": 0.0211,
+   "ci": [
+    0.0122,
+    0.0308
+   ]
+  }
+ },
+ "chains": {
+  "6": {
+   "hit": 79,
+   "drawn": 129,
+   "of": 484,
+   "link_edges": 0,
+   "link_hits": 0
+  },
+  "8": {
+   "hit": 111,
+   "drawn": 169,
+   "of": 484,
+   "link_edges": 57,
+   "link_hits": 39
+  },
+  "8_nolinks": {
+   "hit": 74,
+   "drawn": 114,
+   "of": 484,
+   "link_edges": 0,
+   "link_hits": 0
+  }
+ },
+ "primary": "8_graph_minus_6_graph",
+ "primary_interval_above_zero": false
+}

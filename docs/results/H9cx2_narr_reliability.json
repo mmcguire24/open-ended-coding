@@ -1,0 +1,32 @@
+{
+ "answers": 100,
+ "missing_or_invalid": 0,
+ "alpha": {
+  "causal_factor": 0.812,
+  "responsible_party": 0.913,
+  "perceived_motive": 0.778,
+  "policy_instrument": 0.938,
+  "_links": 0.446
+ },
+ "exact_agreement": {
+  "causal_factor": 0.72,
+  "responsible_party": 0.93,
+  "perceived_motive": 0.95,
+  "policy_instrument": 0.99
+ },
+ "links": {
+  "alpha": 0.446,
+  "exact_agreement": 0.87,
+  "answers_with_link": [
+   12,
+   12
+  ],
+  "ci": [
+   0.201,
+   0.664
+  ]
+ },
+ "flags": [
+  "facet _links: alpha 0.446 (< 0.667)"
+ ]
+}

@@ -66,12 +66,16 @@ def main():
     g = graph(run)
 
     # examples: first statement of the answer uses the value
+    from .edge_examples import banned as _banned
+    banned = _banned()
     cand = {}
     for aid, enc in st["enc"].items():
         if enc == UNCODABLE or aid in bad:
             continue
         raw = str(text[aid]).strip()
         if len(raw.split()) > (80 if os.environ.get("INDUCE_DATASET") == "cfpb_sl" else MAX_WORDS) or _possible_name(raw, anes_names=True) or SENSITIVE.search(raw):
+            continue
+        if any(raw.startswith(b) for b in banned):      # quotes that failed a hand read (qgraph/edge_examples_banned.txt)
             continue
         for f, t in enc[0].items():
             t = run.cbs[f].resolve(t)
