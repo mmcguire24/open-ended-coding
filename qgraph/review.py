@@ -227,6 +227,11 @@ def reencode_apply(run, replies, tag=""):
               for a in meta["aids"] if norm_text(text[a]) in second]
         out["links"] = dict(alpha=round(kalpha(lu, masi), 3), exact_agreement=round(np.mean([u[0] == u[1] for u in lu]), 3),
                             answers_with_link=[sum(bool(u[0]) for u in lu), sum(bool(u[1]) for u in lu)])
+        rng, bs = np.random.default_rng(1), []                         # plan 17: interval over answers
+        for _ in range(2000):
+            bs.append(kalpha([lu[i] for i in rng.integers(0, len(lu), len(lu))], masi))
+        bs = [b for b in bs if b == b]
+        out["links"]["ci"] = [round(float(np.percentile(bs, 2.5)), 3), round(float(np.percentile(bs, 97.5)), 3)]
         out["alpha"]["_links"] = out["links"]["alpha"]
     out["flags"] = [f"facet {f}: alpha {a} (< {ALPHA_MIN})" for f, a in out["alpha"].items() if a < ALPHA_MIN]
     json.dump(out, open(os.path.join(_review_dir(run), f"reliability{tag}.json"), "w"), indent=1)
