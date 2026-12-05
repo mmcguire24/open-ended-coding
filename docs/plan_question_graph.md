@@ -548,6 +548,47 @@ Written before any model call for it, at the user's request ("keep doing some mo
 - **Exploratory, pooled over 401–1000:** links ablation +0.0075 (+0.0003 to +0.014); chain recall 111 vs 79 of 484.
 - **Deviation:** value examples now also skip quotes on the banned list (`qgraph/report.py`). One offensive value quote, already banned as a relation example, had been selected for run 8's 700-answer graph.
 
+## 18. Extended + chains on ANES party dislikes (addendum, 2026-12-05)
+
+Written before any model call for it, at the user's request ("run this extended chain on the political party one too"). It runs the procedure of sections 14–17 on the ANES 2020 "dislike about the party" question. **Base:** run 4, the revised schema with 5 facets and 2,000 `test` answers in the seed-1 order (section 10.5).
+
+### 18.1 Method
+
+1. **Chains (v3 schema).**
+   - Five fresh v3 replicates from the question alone; the medoid is chosen as in section 15.
+   - **Stop rule:** if the medoid declares no within-facet relation, no link is added and the run continues as an extension only.
+   - **Otherwise:** its link relation is attached to the run 4 facet that best matches the medoid facet it joins. The match uses the facet-matching embedding of `qgraph/stability.py`, and its similarity is reported. The relation's name and meaning are kept word for word.
+2. **Extension review (section 14 procedure).**
+   - Missed-point audit of 100 run 4 answers (seed 2, two calls of 50).
+   - One proposal call: at most 3 optional facets or relations.
+3. **Backfill.**
+   - Run 5 = run 4's schema, plus the extension, plus the link.
+   - The first 500 answers of run 4's order are re-encoded sequentially (batches of 50) with the v3 encoder, so new facets can grow values.
+   - Old facets keep run 4's vocabulary.
+4. **Gates (section 14) on the 500 answers:**
+   - use ≥ 3 %;
+   - NMI ≤ 0.8;
+   - α ≥ 0.667 on a 100-answer frozen re-encode.
+
+   Failed additions are stripped, giving run 6. The link is gated the same way: link α ≥ 0.667, and at least 3 % of answers carrying a link. If it fails, it is stripped like a facet.
+5. **Site graph.** Run 6's vocabulary is frozen, and answers 501–1000 of the same order are encoded in parallel, giving a 1,000-answer descriptive graph.
+
+### 18.2 Outcome (pre-stated)
+
+ANES has no reference graph, so step F cannot be used. The outcome is the one used for the ANES held-out test (section 10): the **missed-point rate on fresh answers**.
+
+- **Data:** `test` answers 2,001–2,200 of the seed-1 order, not used before.
+- **Encodings:** frozen-encoded by run 4 (v2 prompt, its own vocabulary) and by run 6 (v3 prompt, its vocabulary).
+- **Audit:** each encoding is audited by fresh calls with the same missed-point prompt.
+- **Primary:** the share of answers with at least one missed point, run 6 − run 4. Paired 95 % bootstrap interval over answers, plus an exact McNemar test.
+- **Rule:** the combined schema counts as an improvement only if the interval lies entirely below 0.
+- **Secondary:**
+  - per-facet α;
+  - link α (with interval) and the link rate;
+  - which additions passed their gates;
+  - per-party shares of any new facet.
+- **Caveat** [reader note]: the audit is noisy (about ±10 answers per 50), and the extension was proposed from audit findings on the same population, so a fall in missed points is expected. That is why fresh answers are used.
+
 ## Potential follow-ups
 
 - **Hierarchical values (2026-12-05, user discussion; not started).** The codebook supports a tree (a `parent` field, governed merge and split), but H9 values are all flat under their facet. So named actors collapse into coarse values, and the name is not recorded. In the 700 inflation `dev` answers, Biden is named in 101, "president / administration" in 90, companies in 75, Democrats in 29, Trump in 26, and the Fed / Powell in 11. Most of these become *federal government* or *businesses*. Proposed design:
