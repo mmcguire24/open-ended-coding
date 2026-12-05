@@ -589,6 +589,15 @@ ANES has no reference graph, so step F cannot be used. The outcome is the one us
   - per-party shares of any new facet.
 - **Caveat** [reader note]: the audit is noisy (about ±10 answers per 50), and the extension was proposed from audit findings on the same population, so a fall in missed points is expected. That is why fresh answers are used.
 
+### 18.3 Result (`docs/results/H9x_anes_party.md`)
+
+- **Chains: stop rule triggered.** 1 of 5 v3 replicates declared a link; the medoid (r2) declared none.
+- **Extension:** one facet proposed, *comparison to the other party*. It failed the use gate (2.6 % < 3 %) and was stripped, so the combined schema equals run 4's.
+- **The pre-stated test was not run.** With identical schemas it would measure only audit noise.
+- **Base arm, measured before the gates:** 53 of 200 fresh answers have a missed point.
+- **Flag:** *target* α 0.26 in the 100-answer gate re-encode.
+- **Deviation:** an edit to `qgraph/review.py` briefly broke `reencode_requests` and `revise_request`. It was found when the first reliability call failed, and fixed before any reply was used. The missed-point audit, which uses `missing_request`, was unaffected.
+
 ## Potential follow-ups
 
 - **Hierarchical values (2026-12-05, user discussion; not started).** The codebook supports a tree (a `parent` field, governed merge and split), but H9 values are all flat under their facet. So named actors collapse into coarse values, and the name is not recorded. In the 700 inflation `dev` answers, Biden is named in 101, "president / administration" in 90, companies in 75, Democrats in 29, Trump in 26, and the Fed / Powell in 11. Most of these become *federal government* or *businesses*. Proposed design:

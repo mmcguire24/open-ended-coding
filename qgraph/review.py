@@ -137,10 +137,7 @@ def metrics(run):
 def reencode_requests(run, out_dir, n=N_REENCODE, seed=1, tag="", skip=0):
     """Re-encode a sample with the vocabulary frozen. `tag` keeps a second check's files apart (plan 10.5)."""
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
-    enc = run.state["enc"] if encs is None else encs      # plan 18: audit frozen encodings of fresh answers
-    if encs is not None:
-        aids = list(encs)
-    elif skip:      # sample only answers after the first `skip` of the run's order (plan 10.5, gate 3: new answers only)
+    if skip:      # sample only answers after the first `skip` of the run's order (plan 10.5, gate 3: new answers only)
         old = set(run.state["order"][:skip])
         pool = sorted(a for a in run.state["enc"] if a not in old)
         aids = [pool[i] for i in np.random.default_rng(seed).permutation(len(pool))[:n]]
@@ -319,7 +316,7 @@ def revise_request(run, out_dir):
              missing=json.load(open(os.path.join(rd, "missing.json"))))
     text = dict(zip(*[_dev()[c] for c in ("aid", "text")]))
     aids = json.load(open(os.path.join(rd, "missing_meta.json")))["aids"][:N_MISSING]
-    items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, enc[a])}"
+    items = "\n".join(f"M{i + 1}: {json.dumps(text[a], ensure_ascii=False)}\n    ENCODED AS: {_render(run, run.state['enc'][a])}"
                       for i, a in enumerate(aids))
     sch = {k: run.schema[k] for k in ("intent", "facets", "relations", "statement_rule")}
     p = os.path.join(out_dir, "revise_001.txt")

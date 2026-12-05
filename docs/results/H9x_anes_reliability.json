@@ -1,0 +1,23 @@
+{
+ "answers": 100,
+ "missing_or_invalid": 0,
+ "alpha": {
+  "stance_fault": 0.817,
+  "conduct_fault": 0.748,
+  "target": 0.264,
+  "issue_area": 0.854,
+  "group_served_or_harmed": 0.814,
+  "comparison_to_other_party": 1.0
+ },
+ "exact_agreement": {
+  "stance_fault": 0.85,
+  "conduct_fault": 0.73,
+  "target": 0.53,
+  "issue_area": 0.9,
+  "group_served_or_harmed": 0.92,
+  "comparison_to_other_party": 1.0
+ },
+ "flags": [
+  "facet target: alpha 0.264 (< 0.667)"
+ ]
+}

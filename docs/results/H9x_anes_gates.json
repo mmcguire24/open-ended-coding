@@ -1,0 +1,17 @@
+{
+ "answers": 500,
+ "thresholds": {
+  "use": 0.03,
+  "nmi": 0.8,
+  "alpha": 0.667
+ },
+ "facets": {
+  "comparison_to_other_party": {
+   "use": 0.026,
+   "max_nmi": 0.0,
+   "alpha": 1.0,
+   "pass": false
+  }
+ },
+ "relations": {}
+}
