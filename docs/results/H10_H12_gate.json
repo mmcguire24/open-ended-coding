@@ -1,0 +1,40 @@
+{
+ "n_answers": 1000,
+ "alpha": 0.8902102962883435,
+ "ci": [
+  0.8657555918528289,
+  0.9135693964287778
+ ],
+ "answers_with_entity_A": 346,
+ "answers_with_entity_B": 359,
+ "exact_set_agreement": 0.923,
+ "alpha_nonempty_units": 0.8048446298172558,
+ "n_nonempty_units": 371,
+ "by_kind": {
+  "person": {
+   "alpha": 0.9743296922760625,
+   "units_with_any": 121
+  },
+  "organisation": {
+   "alpha": 0.7822823987557248,
+   "units_with_any": 87
+  },
+  "law_or_policy": {
+   "alpha": 0.9285103576071573,
+   "units_with_any": 46
+  },
+  "event": {
+   "alpha": 0.954790372356592,
+   "units_with_any": 172
+  },
+  "place": {
+   "alpha": 0.8451449080920286,
+   "units_with_any": 60
+  },
+  "other_named": {
+   "alpha": 0.6862345000784806,
+   "units_with_any": 10
+  }
+ },
+ "pass": true
+}

@@ -1,6 +1,6 @@
 # Entity extraction and cross-question linking: research note and plan
 
-Date: 2026-12-08. Status: research and pre-registration only. Nothing has been run and no outcome has been looked at.
+Date: 2026-12-08. Status: pre-registered here, then run the same day; results in `docs/results/H10_H12_entities.md` (H10-H12 rejected, D1 descriptive, deviations listed there).
 
 ## 1. The question
 

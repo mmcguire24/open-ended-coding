@@ -1,0 +1,429 @@
+{
+ "H10": {
+  "n": 1492,
+  "mentions_judged": 2557,
+  "attr_mean": 0.7785806351825119,
+  "partial_rho": {
+   "attr": 0.056099553449840085,
+   "len": 0.07207028888202514,
+   "kraft": 0.08485366997312646
+  },
+  "partial_rho_ci": {
+   "attr": [
+    0.0048921137162806095,
+    0.10513325830027798
+   ],
+   "len": [
+    0.02162398449962103,
+    0.1260912099063324
+   ],
+   "kraft": [
+    0.033758962505669295,
+    0.13581410558838206
+   ]
+  },
+  "diff": {
+   "attr-len": {
+    "est": -0.01597073543218506,
+    "ci": [
+     -0.09440048314921963,
+     0.059069444759827304
+    ]
+   },
+   "attr-kraft": {
+    "est": -0.028754116523286376,
+    "ci": [
+     -0.09900508793404376,
+     0.04272104042492119
+    ]
+   }
+  },
+  "counts": false,
+  "gender_descriptive": {
+   "attr": {
+    "male_mean_z": 0.023378804737214424,
+    "female_mean_z": -0.02300573870417379
+   },
+   "len": {
+    "male_mean_z": -0.007491781627813136,
+    "female_mean_z": 0.007372231920986402
+   },
+   "kraft": {
+    "male_mean_z": 0.09227812455544607,
+    "female_mean_z": -0.09080560129126315
+   },
+   "know": {
+    "male_mean_z": 0.18511801766637562,
+    "female_mean_z": -0.18216400674616745
+   }
+  }
+ },
+ "H11": {
+  "n": 1515,
+  "share_rep_vote": 0.37623762376237624,
+  "n_union_features": 25,
+  "n_link_features": 2,
+  "respondents_with_any_link_feature": 44,
+  "prior_logloss": 0.662192181868297,
+  "logloss": {
+   "union": 0.578850756825697,
+   "union+links": 0.5785575526552721,
+   "emb": 0.3105280245138016,
+   "kelley_mirer": 0.43880780777216316
+  },
+  "diff": {
+   "union - union+links": {
+    "est": 0.0002932041704248989,
+    "ci": [
+     -0.0005278135725599495,
+     0.0009510176111640938
+    ]
+   },
+   "emb - union+links": {
+    "est": -0.2680295281414704,
+    "ci": [
+     -0.2949304196670024,
+     -0.24092471744632515
+    ]
+   },
+   "kelley_mirer - union+links": {
+    "est": -0.13974974488310887,
+    "ci": [
+     -0.1677319888915979,
+     -0.10876579168492578
+    ]
+   }
+  },
+  "counts": false,
+  "link_features": [
+   "dislike_pty_rep~mip|E|Q22686",
+   "dislike_pty_rep~mip|P|Republican politician"
+  ]
+ },
+ "H12": {
+  "panel_respondents": 2185,
+  "entity": {
+   "n": 282,
+   "corrected": 0.08716601447192213,
+   "observed": 0.219779353821907,
+   "chance": 0.13261333934998487,
+   "distinct_labels": 140
+  },
+  "flat": {
+   "n": 1774,
+   "corrected": 0.10381179372581126,
+   "observed": 0.2387669261919046,
+   "chance": 0.13495513246609334,
+   "K": 22
+  },
+  "diff_entity_minus_flat": {
+   "est": -0.01664577925388913,
+   "ci": [
+    -0.05196349598720809,
+    0.019359571945214666
+   ],
+   "bootstrap": 2000
+  },
+  "counts": false
+ },
+ "D1": {
+  "respondents": 5185,
+  "draws": 10000,
+  "items": [
+   {
+    "item": "entity: COVID-19 pandemic",
+    "n_mip": 2505,
+    "carry_share": 0.045508982035928146,
+    "chance_share": 0.04352027944111776,
+    "p": 0.25907409259074093,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.02304631476104795,
+     "dislike_pty_dem": 0.006406149699686197,
+     "like_pty_rep": 0.006323883166622149,
+     "dislike_pty_rep": 0.020124955291197472
+    },
+    "p_holm": 1.0
+   },
+   {
+    "item": "class: pandemic",
+    "n_mip": 2505,
+    "carry_share": 0.045508982035928146,
+    "chance_share": 0.04352027944111776,
+    "p": 0.25907409259074093,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.02304631476104795,
+     "dislike_pty_dem": 0.006406149699686197,
+     "like_pty_rep": 0.006323883166622149,
+     "dislike_pty_rep": 0.020124955291197472
+    },
+    "p_holm": 1.0
+   },
+   {
+    "item": "class: Republican politician",
+    "n_mip": 505,
+    "carry_share": 0.4514851485148515,
+    "chance_share": 0.28733287128712875,
+    "p": 9.999000099990002e-05,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.042802802404146516,
+     "dislike_pty_dem": 0.07962636582258371,
+     "like_pty_rep": 0.054219485791077125,
+     "dislike_pty_rep": 0.3625836783102243
+    },
+    "p_holm": 0.0020997900209979003
+   },
+   {
+    "item": "entity: Donald Trump",
+    "n_mip": 494,
+    "carry_share": 0.4433198380566802,
+    "chance_share": 0.27339817813765177,
+    "p": 9.999000099990002e-05,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.04378334559020911,
+     "dislike_pty_dem": 0.07050355984197909,
+     "like_pty_rep": 0.04748346470460448,
+     "dislike_pty_rep": 0.35119354338715625
+    },
+    "p_holm": 0.0020997900209979003
+   },
+   {
+    "item": "class: political party",
+    "n_mip": 170,
+    "carry_share": 0.08235294117647059,
+    "chance_share": 0.06164352941176471,
+    "p": 0.1625837416258374,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.00788786464582925,
+     "like_pty_rep": 0.02931609395973263,
+     "dislike_pty_rep": 0.02116504634169226
+    },
+    "p_holm": 1.0
+   },
+   {
+    "item": "class: Democratic politician",
+    "n_mip": 167,
+    "carry_share": 0.1437125748502994,
+    "chance_share": 0.07572814371257484,
+    "p": 0.0020997900209979003,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0311728505530381,
+     "dislike_pty_dem": 0.16047696690147523,
+     "like_pty_rep": 0.019508096416863557,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 0.025197480251974803
+   },
+   {
+    "item": "class: country",
+    "n_mip": 166,
+    "carry_share": 0.06626506024096386,
+    "chance_share": 0.01676265060240964,
+    "p": 0.00019998000199980003,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.045176063847004594,
+     "like_pty_rep": 0.03784895499634426,
+     "dislike_pty_rep": 0.006728604223215125
+    },
+    "p_holm": 0.0033996600339966003
+   },
+   {
+    "item": "class: social movement",
+    "n_mip": 146,
+    "carry_share": 0.06164383561643835,
+    "chance_share": 0.018295205479452056,
+    "p": 0.0012998700129987,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.054021404374592304,
+     "like_pty_rep": 0.00481662788559883,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 0.0168983101689831
+   },
+   {
+    "item": "entity: Black Lives Matter",
+    "n_mip": 143,
+    "carry_share": 0.055944055944055944,
+    "chance_share": 0.017588811188811188,
+    "p": 0.0038996100389961006,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.047908505625654345,
+     "like_pty_rep": 0.004858122708187236,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 0.04289571042895711
+   },
+   {
+    "item": "entity: People's Republic of China",
+    "n_mip": 142,
+    "carry_share": 0.056338028169014086,
+    "chance_share": 0.010330985915492958,
+    "p": 0.00029997000299970003,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.023970151101417522,
+     "like_pty_rep": 0.0316284000918294,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 0.0047995200479952005
+   },
+   {
+    "item": "entity: Joe Biden",
+    "n_mip": 120,
+    "carry_share": 0.008333333333333333,
+    "chance_share": 0.0152975,
+    "p": 0.8458154184581542,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.002400856457411785,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 1.0
+   },
+   {
+    "item": "entity: Democratic Party",
+    "n_mip": 115,
+    "carry_share": 0.0782608695652174,
+    "chance_share": 0.038426086956521735,
+    "p": 0.028997100289971003,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.0,
+     "like_pty_rep": 0.038872104305745676,
+     "dislike_pty_rep": 0.015305933878248012
+    },
+    "p_holm": 0.28997100289971
+   },
+   {
+    "item": "entity: United States Congress",
+    "n_mip": 103,
+    "carry_share": 0.07766990291262135,
+    "chance_share": 0.015196116504854367,
+    "p": 0.00029997000299970003,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.037004452967513736,
+     "dislike_pty_dem": 0.06059120155692625,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.03817224281694816
+    },
+    "p_holm": 0.0047995200479952005
+   },
+   {
+    "item": "class: bicameral legislature",
+    "n_mip": 103,
+    "carry_share": 0.07766990291262135,
+    "chance_share": 0.015196116504854367,
+    "p": 0.00029997000299970003,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.037004452967513736,
+     "dislike_pty_dem": 0.06059120155692625,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.03817224281694816
+    },
+    "p_holm": 0.0047995200479952005
+   },
+   {
+    "item": "entity: Republican Party",
+    "n_mip": 82,
+    "carry_share": 0.036585365853658534,
+    "chance_share": 0.047871951219512196,
+    "p": 0.7593240675932407,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.015909296434609328,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 1.0
+   },
+   {
+    "item": "entity: Old-Age, Survivors, and Disability Insurance",
+    "n_mip": 63,
+    "carry_share": 0.09523809523809523,
+    "chance_share": 0.012153968253968256,
+    "p": 9.999000099990002e-05,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.08355320213064908,
+     "dislike_pty_dem": 0.0,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.005264780039182565
+    },
+    "p_holm": 0.0020997900209979003
+   },
+   {
+    "item": "class: pension fund",
+    "n_mip": 63,
+    "carry_share": 0.09523809523809523,
+    "chance_share": 0.012153968253968256,
+    "p": 9.999000099990002e-05,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.08355320213064908,
+     "dislike_pty_dem": 0.0,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.005264780039182565
+    },
+    "p_holm": 0.0020997900209979003
+   },
+   {
+    "item": "class: United States presidential election",
+    "n_mip": 55,
+    "carry_share": 0.03636363636363636,
+    "chance_share": 0.005589090909090909,
+    "p": 0.0374962503749625,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.03459812202873876,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 0.3374662533746625
+   },
+   {
+    "item": "entity: 2020 United States presidential election",
+    "n_mip": 54,
+    "carry_share": 0.0,
+    "chance_share": 0.0007388888888888889,
+    "p": 1.0,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.0,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.0
+    },
+    "p_holm": 1.0
+   },
+   {
+    "item": "entity: Supreme Court of the United States",
+    "n_mip": 52,
+    "carry_share": 0.038461538461538464,
+    "chance_share": 0.014165384615384616,
+    "p": 0.16768323167683233,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.009428723530728466,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.03602379340846528
+    },
+    "p_holm": 1.0
+   },
+   {
+    "item": "class: supreme court",
+    "n_mip": 52,
+    "carry_share": 0.038461538461538464,
+    "chance_share": 0.014165384615384616,
+    "p": 0.16768323167683233,
+    "weighted_share_by_question": {
+     "like_pty_dem": 0.0,
+     "dislike_pty_dem": 0.009428723530728466,
+     "like_pty_rep": 0.0,
+     "dislike_pty_rep": 0.03602379340846528
+    },
+    "p_holm": 1.0
+   }
+  ]
+ }
+}

@@ -249,19 +249,37 @@ def h12():
                 flat[r20][w] |= set(tags)
     K_ent = len({x for v in ent.values() for s_ in v for x in s_})
     rids = sorted(set(ent) | set(flat))
-    def layer(D, rs):
-        pr = [(frozenset(D[r][0]), frozenset(D[r][1])) for r in rs if r in D and D[r][0] and D[r][1]]
-        return corrected_overlap(pr), len(pr)
-    (ce, oe, ee), ne = layer(ent, rids)
-    (cf, of, ef), nf = layer(flat, rids)
+
+    def jmat(D):
+        """Jaccard matrix J[i, j] = J(2016 set of i, 2020 set of j) over respondents non-empty in both waves."""
+        rs = [r for r in rids if r in D and D[r][0] and D[r][1]]
+        vocab = sorted({x for r in rs for w in (0, 1) for x in D[r][w]})
+        ix = {x: i for i, x in enumerate(vocab)}
+        A, B = np.zeros((len(rs), len(vocab))), np.zeros((len(rs), len(vocab)))
+        for k, r in enumerate(rs):
+            A[k, [ix[x] for x in D[r][0]]] = 1
+            B[k, [ix[x] for x in D[r][1]]] = 1
+        inter = A @ B.T
+        return rs, inter / (A.sum(1)[:, None] + B.sum(1)[None, :] - inter)
+
+    def corr(J, idx):
+        Js = J[np.ix_(idx, idx)]
+        return float(np.mean(np.diag(Js)) - Js.mean()), float(np.mean(np.diag(Js))), float(Js.mean())
+
+    re_, Je = jmat(ent)
+    rf_, Jf = jmat(flat)
+    (ce, oe, ee), ne = corr(Je, np.arange(len(re_))), len(re_)
+    (cf, of, ef), nf = corr(Jf, np.arange(len(rf_))), len(rf_)
+    pe, pf = {r: i for i, r in enumerate(re_)}, {r: i for i, r in enumerate(rf_)}
     rng = np.random.default_rng(3)
     bs = []
-    for _ in range(500):                                   # 500: each draw recomputes two n x n matrices
+    for _ in range(NB):                       # resample panel respondents; each layer uses its non-empty members
         rr = [rids[i] for i in rng.integers(0, len(rids), len(rids))]
-        bs.append(layer(ent, rr)[0][0] - layer(flat, rr)[0][0])
+        ie = np.array([pe[r] for r in rr if r in pe]); jf = np.array([pf[r] for r in rr if r in pf])
+        bs.append(corr(Je, ie)[0] - corr(Jf, jf)[0])
     res = {"panel_respondents": len(rids), "entity": {"n": ne, "corrected": ce, "observed": oe, "chance": ee,
            "distinct_labels": K_ent}, "flat": {"n": nf, "corrected": cf, "observed": of, "chance": ef, "K": 22},
-           "diff_entity_minus_flat": {"est": ce - cf, "ci": _ci(bs), "bootstrap": 500}}
+           "diff_entity_minus_flat": {"est": ce - cf, "ci": _ci(bs), "bootstrap": NB}}
     res["counts"] = res["diff_entity_minus_flat"]["ci"][0] > 0
     _save("H12", res)
     print(json.dumps(res, indent=1))
