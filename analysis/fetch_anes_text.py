@@ -3,6 +3,7 @@
 Source: Harvard Dataverse doi:10.7910/DVN/FSK6NZ, datafile 10639044 (capsule zip, 12.9 GB, CC0 per its
 data/LICENSE). The text is ANES's public open-ended release; the ANES terms of use also apply.
 Only the few small files below are read, with HTTP range requests (curl), so the zip is never downloaded.
+Also fetches the 2020 cumulative-file extract and the 2016-2020 panel id map (closed items; never committed).
 Output: data/raw/anes_hg/ (gitignored). Usage: python analysis/fetch_anes_text.py
 """
 import os, struct, subprocess, sys
@@ -11,7 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "raw", "anes_hg")
 URL = "https://dataverse.harvard.edu/api/access/datafile/10639044"
 WANT = ("data/LICENSE", "data/likes_dislikes_text_formatted_v2_with_08.csv", "data/mips_text_formatted_v2.csv",
-        "data/anes_1984_to_2004_like_dislike_codes.R", "data/anes_1988_on_mip_codes.R")
+        "data/anes_1984_to_2004_like_dislike_codes.R", "data/anes_1988_on_mip_codes.R",
+        "data/anes_key_demographic_variables.RData", "data/anes_16to20_panel_ids.RData")
 TAIL = 4 * 1024 * 1024
 
 

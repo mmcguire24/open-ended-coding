@@ -19,6 +19,7 @@ DOCS = [  # (id, path, group, title)
     ("h9fresh", "docs/results/H9_bes_fresh.md", "H9 question graph", "BES fresh retest: split review and replication"),
     ("h9stepf", "docs/results/H9_narr_stepF.md", "H9 question graph", "Inflation step F: does the graph beat the star?"),
     ("h9xanes", "docs/results/H9x_anes_party.md", "H9 question graph", "ANES party dislikes: extended + chains"),
+    ("entities", "docs/research_entities_crosslinking.md", "Research note", "Entities and cross-question linking: plan for H10-H12"),
     ("h9cx2stepf", "docs/results/H9cx2_narr_stepF.md", "H9 question graph", "Combined, round 2: shared value map, 400 fresh answers"),
     ("h9cxstepf", "docs/results/H9cx_narr_stepF.md", "H9 question graph", "Combined: extended facets plus chain links"),
     ("h9cstepf", "docs/results/H9c_narr_stepF.md", "H9 question graph", "Chains: links between statements, tested with step F"),
