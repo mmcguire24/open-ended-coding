@@ -1,0 +1,7 @@
+{
+  // Static site on Cloudflare Workers. site/export.py rebuilds site/data/ before each deploy.
+  "name": "open-ended-coding",
+  "compatibility_date": "2026-12-31",
+  "build": { "command": "python3 site/export.py" },
+  "assets": { "directory": "./site" }
+}
